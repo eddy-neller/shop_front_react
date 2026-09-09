@@ -1,13 +1,15 @@
 import { useLocation, useNavigate } from "react-router-dom";
+import useIsAuthenticated from "react-auth-kit/hooks/useIsAuthenticated";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { useCartContext } from "@/features/Shop/contexts/CartContext";
+import { useAddToCart } from "@/features/Shop/hooks/useCart";
 
 export const useAddToCartAction = () => {
   const { t } = useTranslation("catalog");
   const navigate = useNavigate();
   const location = useLocation();
-  const { addToCart, isAuthenticated, isMutating } = useCartContext();
+  const isAuthenticated = useIsAuthenticated();
+  const { mutate: addToCart, isPending } = useAddToCart();
 
   const handleAddToCart = (productId: string, quantity = 1) => {
     if (!isAuthenticated) {
@@ -18,8 +20,8 @@ export const useAddToCartAction = () => {
       return;
     }
 
-    void addToCart({ productId, quantity });
+    addToCart({ productId, quantity });
   };
 
-  return { handleAddToCart, isAuthenticated, isMutating };
+  return { handleAddToCart, isAuthenticated, isMutating: isPending };
 };

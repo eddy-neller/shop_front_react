@@ -1,6 +1,6 @@
 import { User as UserIcon, Mail } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { coupeMot, formatDate, supRepLettre } from "@/lib/utils/format";
+import { coupeMot, formatDate, supRepLettre } from "@/lib/utils/helper";
 import type { User } from "@/features/User/types/user";
 import UserAvatar from "@/features/User/components/UserAvatar";
 import UserRole from "@/features/User/components/UserRole";

@@ -17,6 +17,9 @@ import { Badge } from "@/components/ui/badge";
 
 type CategoryNode = NodeModel<{ count: number }>;
 
+// Config statique : la recréer à chaque rendu réinitialiserait le backend dnd.
+const dndBackendOptions = getBackendOptions();
+
 interface CategoryMenuProps {
   rawCategories: CategoryTree[];
   getCategoryChildren: (id: string) => Promise<CategoryTree[]>;
@@ -97,7 +100,7 @@ const CategoryMenu: React.FC<CategoryMenuProps> = ({
         <b className="leading-none">{t("categoryMenu.title")}</b>
       </CardHeader>
       <CardContent className="py-2 pl-2 pr-4">
-        <DndProvider backend={MultiBackend} options={getBackendOptions()}>
+        <DndProvider backend={MultiBackend} options={dndBackendOptions}>
           <Tree
             tree={categories}
             rootId={0}

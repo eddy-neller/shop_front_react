@@ -55,12 +55,13 @@ describe("RegisterValidationPage", () => {
     expect(activeItem).toHaveAttribute("aria-current", "page");
   });
 
-  it("should show loading state while validating", () => {
+  it("should show loading state while validating", async () => {
     mockValidateActivation.mockImplementation(() => new Promise(() => {}));
 
     setup();
 
-    expect(screen.getByRole("status")).toBeInTheDocument();
+    // L'état pending de la mutation arrive après le flush initial du rendu.
+    expect(await screen.findByRole("status")).toBeInTheDocument();
     expect(
       screen.getByText("Validating your activation link…")
     ).toBeInTheDocument();

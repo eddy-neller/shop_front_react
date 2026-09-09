@@ -1,4 +1,9 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  useIsMutating,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import useAuthUser from "react-auth-kit/hooks/useAuthUser";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
@@ -32,12 +37,17 @@ export const useCart = () => {
   });
 };
 
+// Vrai dès qu'une mutation panier est en cours, quel que soit le composant émetteur.
+export const useIsCartMutating = () =>
+  useIsMutating({ mutationKey: cartKeys.all }) > 0;
+
 export const useAddToCart = () => {
   const queryClient = useQueryClient();
   const cartKey = useCartKey();
   const { t } = useTranslation("cart");
 
   return useMutation({
+    mutationKey: cartKeys.all,
     mutationFn: (payload: AddToCartPayload) => addToCart(payload),
     onSuccess: (cart) => {
       queryClient.setQueryData(cartKey, cart);
@@ -54,6 +64,7 @@ export const useUpdateCartLine = () => {
   const { t } = useTranslation("cart");
 
   return useMutation({
+    mutationKey: cartKeys.all,
     mutationFn: (payload: UpdateCartLinePayload) => updateCartLine(payload),
     onSuccess: (cart) => queryClient.setQueryData(cartKey, cart),
     onError: (error) =>
@@ -67,6 +78,7 @@ export const useRemoveCartLine = () => {
   const { t } = useTranslation("cart");
 
   return useMutation({
+    mutationKey: cartKeys.all,
     mutationFn: (productId: string) => removeCartLine(productId),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: cartKey });
@@ -83,6 +95,7 @@ export const useClearCart = () => {
   const { t } = useTranslation("cart");
 
   return useMutation({
+    mutationKey: cartKeys.all,
     mutationFn: clearCart,
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: cartKey });

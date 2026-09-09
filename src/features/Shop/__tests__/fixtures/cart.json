@@ -1,0 +1,20 @@
+{
+  "id": "550e8400-e29b-41d4-a716-446655440000",
+  "items": [
+    {
+      "id": "550e8400-e29b-41d4-a716-446655440001",
+      "productId": "550e8400-e29b-41d4-a716-446655440002",
+      "productTitle": "Mechanical Keyboard",
+      "productSlug": "mechanical-keyboard",
+      "imageUrl": null,
+      "unitPrice": 129.99,
+      "quantity": 2,
+      "lineTotal": 259.98
+    }
+  ],
+  "totalQuantity": 2,
+  "subtotal": 259.98,
+  "currency": "EUR",
+  "createdAt": "2026-06-08T12:00:00+00:00",
+  "updatedAt": "2026-06-08T12:00:00+00:00"
+}

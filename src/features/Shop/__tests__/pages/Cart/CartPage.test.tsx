@@ -1,52 +1,68 @@
 import "@/lib/utils/tests/mocks/mockAuthHelper";
 import { screen } from "@testing-library/react";
-import { useCartContext } from "@/features/Shop/contexts/CartContext";
+import userEvent from "@testing-library/user-event";
+import {
+  useCart,
+  useClearCart,
+  useIsCartMutating,
+  useRemoveCartLine,
+  useUpdateCartLine,
+} from "@/features/Shop/hooks/useCart";
+import rawCart from "@/features/Shop/__tests__/fixtures/cart.json";
+import rawEmptyCart from "@/features/Shop/__tests__/fixtures/cart-empty.json";
 import type { Cart } from "@/features/Shop/types/cart";
+import { expectSpinnerWhileLoading } from "@/lib/utils/tests/base-tests";
 import { renderPage } from "@/lib/utils/tests/renderPage";
 
-vi.mock("@/features/Shop/contexts/CartContext", () => ({
-  CartProvider: ({ children }: { children: React.ReactNode }) => children,
-  useCartContext: vi.fn(),
+vi.mock("@/features/Shop/hooks/useCart", () => ({
+  useCart: vi.fn(),
+  useIsCartMutating: vi.fn(),
+  useUpdateCartLine: vi.fn(),
+  useRemoveCartLine: vi.fn(),
+  useClearCart: vi.fn(),
 }));
 
-const mockUseCartContext = vi.mocked(useCartContext);
-
-const cart: Cart = {
-  id: "550e8400-e29b-41d4-a716-446655440000",
-  items: [
-    {
-      id: "550e8400-e29b-41d4-a716-446655440001",
-      productId: "550e8400-e29b-41d4-a716-446655440002",
-      productTitle: "Mechanical Keyboard",
-      productSlug: "mechanical-keyboard",
-      imageUrl: null,
-      unitPrice: 129.99,
-      quantity: 2,
-      lineTotal: 259.98,
-    },
-  ],
-  totalQuantity: 2,
-  subtotal: 259.98,
-  currency: "EUR",
-  createdAt: "2026-06-08T12:00:00+00:00",
-  updatedAt: "2026-06-08T12:00:00+00:00",
-};
+const cart = rawCart as Cart;
+const emptyCart = rawEmptyCart as Cart;
 
 describe("CartPage", () => {
-  it("renders the empty state", async () => {
-    mockUseCartContext.mockReturnValue({
-      isAuthenticated: true,
-      cart: { ...cart, items: [], totalQuantity: 0, subtotal: 0 },
-      isPending: false,
-      itemCount: 0,
-      isMutating: false,
-      addToCart: vi.fn(),
-      updateLine: vi.fn(),
-      removeLine: vi.fn(),
-      clearCart: vi.fn(),
-    });
+  const clearCart = vi.fn();
 
-    renderPage("/cart");
+  const setup = ({
+    data,
+    isLoading = false,
+    isMutating = false,
+  }: {
+    data?: Cart;
+    isLoading?: boolean;
+    isMutating?: boolean;
+  }) => {
+    vi.mocked(useCart).mockReturnValue({ data, isLoading } as ReturnType<
+      typeof useCart
+    >);
+    vi.mocked(useIsCartMutating).mockReturnValue(isMutating);
+    vi.mocked(useUpdateCartLine).mockReturnValue({
+      mutate: vi.fn(),
+    } as unknown as ReturnType<typeof useUpdateCartLine>);
+    vi.mocked(useRemoveCartLine).mockReturnValue({
+      mutate: vi.fn(),
+    } as unknown as ReturnType<typeof useRemoveCartLine>);
+    vi.mocked(useClearCart).mockReturnValue({
+      mutate: clearCart,
+    } as unknown as ReturnType<typeof useClearCart>);
+
+    return renderPage("/cart");
+  };
+
+  it("should render a spinner while the cart is loading", async () => {
+    setup({ isLoading: true });
+
+    await screen.findByRole("status");
+    expectSpinnerWhileLoading();
+  });
+
+  it("should render the empty state", async () => {
+    setup({ data: emptyCart });
 
     expect(await screen.findByText("Your cart is empty.")).toBeInTheDocument();
     expect(
@@ -54,25 +70,28 @@ describe("CartPage", () => {
     ).toHaveAttribute("href", "/products");
   });
 
-  it("renders cart lines and subtotal", async () => {
-    mockUseCartContext.mockReturnValue({
-      isAuthenticated: true,
-      cart,
-      isPending: false,
-      itemCount: 2,
-      isMutating: false,
-      addToCart: vi.fn(),
-      updateLine: vi.fn(),
-      removeLine: vi.fn(),
-      clearCart: vi.fn(),
-    });
-
-    renderPage("/cart");
+  it("should render cart lines and subtotal", async () => {
+    setup({ data: cart });
 
     expect(await screen.findByText("Mechanical Keyboard")).toBeInTheDocument();
     expect(screen.getAllByText("€259.98")).toHaveLength(2);
     expect(
       screen.getByRole("button", { name: "Clear cart" })
     ).toBeInTheDocument();
+  });
+
+  it("should clear the cart when the clear button is clicked", async () => {
+    const user = userEvent.setup();
+    setup({ data: cart });
+
+    await user.click(await screen.findByRole("button", { name: "Clear cart" }));
+
+    expect(clearCart).toHaveBeenCalled();
+  });
+
+  it("should disable the clear button while a cart mutation runs", async () => {
+    setup({ data: cart, isMutating: true });
+
+    expect(await screen.findByRole("button", { name: "Clear cart" })).toBeDisabled();
   });
 });

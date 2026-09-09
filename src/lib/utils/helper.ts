@@ -56,28 +56,82 @@ const formatFileSize = (octets: number): string => {
   return filesize(octets, { locale: "fr", round: 2, base: 2 }) as string;
 };
 
+const DATE_OPTIONS_WITH_TIME: Intl.DateTimeFormatOptions = {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+};
+
+const DATE_OPTIONS_WITHOUT_TIME: Intl.DateTimeFormatOptions = {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+};
+
+// Même logique que pour les prix, mais limitée aux deux jeux d'options par
+// défaut : des options sur mesure ne sont pas une clé de cache fiable.
+const dateFormatters = new Map<string, Intl.DateTimeFormat>();
+
+const getDateFormatter = (
+  locale: string,
+  showTime: boolean
+): Intl.DateTimeFormat => {
+  const key = `${locale}|${showTime}`;
+  const cached = dateFormatters.get(key);
+
+  if (cached) return cached;
+
+  const formatter = new Intl.DateTimeFormat(
+    locale,
+    showTime ? DATE_OPTIONS_WITH_TIME : DATE_OPTIONS_WITHOUT_TIME
+  );
+  dateFormatters.set(key, formatter);
+
+  return formatter;
+};
+
 const formatDate = (
   date: string,
   locale: string = "en-US",
   showTime: boolean = true,
   options?: Intl.DateTimeFormatOptions
 ) => {
-  const defaultOptions: Intl.DateTimeFormatOptions = showTime
-    ? {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-      }
-    : {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      };
+  const parsedDate = new Date(date);
 
-  return new Date(date).toLocaleDateString(locale, options || defaultOptions);
+  // Chaîne vide plutôt qu'un "Invalid Date" affiché à l'utilisateur — et
+  // Intl.DateTimeFormat.format() lèverait un RangeError sur une date invalide.
+  if (Number.isNaN(parsedDate.getTime())) return "";
+
+  // Options sur mesure : pas une clé de cache fiable, on garde le chemin natif.
+  if (options) return parsedDate.toLocaleDateString(locale, options);
+
+  return getDateFormatter(locale, showTime).format(parsedDate);
+};
+
+// Construire un Intl.NumberFormat coûte bien plus cher que de formater avec :
+// on les garde par couple (locale, devise). Le cache reste borné en pratique
+// (2 langues x les devises du backend).
+const priceFormatters = new Map<string, Intl.NumberFormat>();
+
+const getPriceFormatter = (
+  locale: string,
+  currency: string
+): Intl.NumberFormat => {
+  const key = `${locale}|${currency}`;
+  const cached = priceFormatters.get(key);
+
+  if (cached) return cached;
+
+  const formatter = new Intl.NumberFormat(locale, {
+    style: "currency",
+    currency,
+  });
+  priceFormatters.set(key, formatter);
+
+  return formatter;
 };
 
 const formatPrice = (
@@ -85,10 +139,7 @@ const formatPrice = (
   locale: string,
   currency: string = "EUR"
 ): string => {
-  return new Intl.NumberFormat(locale, {
-    style: "currency",
-    currency,
-  }).format(price);
+  return getPriceFormatter(locale, currency).format(price);
 };
 
 export {

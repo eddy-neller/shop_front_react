@@ -15,14 +15,14 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
-import { useBreadcrumb } from "@/contexts/BreadcrumbContext";
+import { useBreadcrumbItems } from "@/contexts/BreadcrumbContext";
 
 function MainLayout() {
   const location = useLocation();
   const isHomePage = location.pathname === "/";
 
   const isAuthenticated = useIsAuthenticated();
-  const { breadcrumbItems } = useBreadcrumb();
+  const breadcrumbItems = useBreadcrumbItems();
 
   useEffect(() => {
     if (!isAuthenticated && localStorage.getItem("_auth_shop")) {

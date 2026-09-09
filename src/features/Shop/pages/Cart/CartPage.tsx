@@ -6,20 +6,31 @@ import Spinner from "@/components/Spinner";
 import { Button } from "@/components/ui/button";
 import { useBreadcrumb } from "@/contexts/BreadcrumbContext";
 import CartLineRow from "@/features/Shop/components/Cart/CartLineRow";
-import { useCartContext } from "@/features/Shop/contexts/CartContext";
+import {
+  useCart,
+  useClearCart,
+  useIsCartMutating,
+  useRemoveCartLine,
+  useUpdateCartLine,
+} from "@/features/Shop/hooks/useCart";
 import { formatPrice } from "@/lib/utils/helper";
 
 const CartPage = () => {
   const { t, i18n } = useTranslation("cart");
   const { setBreadcrumbItems } = useBreadcrumb();
-  const { cart, isPending, isMutating, updateLine, removeLine, clearCart } =
-    useCartContext();
+
+  // isLoading (et non isPending) : une requête désactivée reste "pending" à vie.
+  const { data: cart, isLoading } = useCart();
+  const { mutate: updateLine } = useUpdateCartLine();
+  const { mutate: removeLine } = useRemoveCartLine();
+  const { mutate: clearCart } = useClearCart();
+  const isMutating = useIsCartMutating();
 
   useEffect(() => {
     setBreadcrumbItems([{ key: "cart", title: t("title"), active: true }]);
   }, [setBreadcrumbItems, t]);
 
-  if (isPending) {
+  if (isLoading) {
     return <Spinner loading />;
   }
 
@@ -47,9 +58,9 @@ const CartPage = () => {
                   line={line}
                   disabled={isMutating}
                   onQuantityChange={(quantity) =>
-                    void updateLine({ productId: line.productId, quantity })
+                    updateLine({ productId: line.productId, quantity })
                   }
-                  onRemove={() => void removeLine(line.productId)}
+                  onRemove={() => removeLine(line.productId)}
                 />
               ))}
             </div>
@@ -63,7 +74,7 @@ const CartPage = () => {
                 variant="outline"
                 className="mt-6 w-full"
                 disabled={isMutating}
-                onClick={() => void clearCart()}
+                onClick={() => clearCart()}
               >
                 {t("clear")}
               </Button>

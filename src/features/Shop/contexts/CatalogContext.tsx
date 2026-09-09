@@ -1,4 +1,10 @@
-import { createContext, ReactNode, useCallback, useContext } from "react";
+import {
+  createContext,
+  ReactNode,
+  useCallback,
+  useContext,
+  useMemo,
+} from "react";
 import { useSearchParams } from "react-router-dom";
 import { CategoryContextValue } from "@/lib/utils/category-tree";
 
@@ -33,12 +39,15 @@ export const CatalogProvider = ({ children }: CatalogProviderProps) => {
     [setSearchParams]
   );
 
+  // Mémoïsé : useSearchParams change à chaque query param (dont ?page=),
+  // ce qui rejouerait tout l'arbre de CategoryMenu sans raison.
+  const value = useMemo(
+    () => ({ selectedCategoryId, setSelectedCategoryId }),
+    [selectedCategoryId, setSelectedCategoryId]
+  );
+
   return (
-    <CatalogContext.Provider
-      value={{ selectedCategoryId, setSelectedCategoryId }}
-    >
-      {children}
-    </CatalogContext.Provider>
+    <CatalogContext.Provider value={value}>{children}</CatalogContext.Provider>
   );
 };
 

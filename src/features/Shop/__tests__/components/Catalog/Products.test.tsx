@@ -1,3 +1,4 @@
+import "@/lib/utils/tests/mocks/mockAuthHelper";
 import type { ComponentProps } from "react";
 import { MemoryRouter } from "react-router-dom";
 import { screen, within } from "@testing-library/react";

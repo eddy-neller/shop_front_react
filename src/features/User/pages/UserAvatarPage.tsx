@@ -1,7 +1,7 @@
 import AvatarForm from "@/features/User/components/AvatarForm";
 import UserAvatar from "@/features/User/components/UserAvatar";
 import UserErrorCard from "@/features/User/components/UserErrorCard";
-import { coupeMot, supRepLettre } from "@/lib/utils/format";
+import { coupeMot, supRepLettre } from "@/lib/utils/helper";
 import { Card, CardContent } from "@/components/ui/card";
 import { useMe } from "@/features/User/hooks/useUser";
 import { useBreadcrumb } from "@/contexts/BreadcrumbContext";

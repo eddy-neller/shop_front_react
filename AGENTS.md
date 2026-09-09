@@ -103,6 +103,12 @@ QueryClientProvider          // TanStack Query (one shared client)
 
 A `<Toaster />` from `sonner` is rendered inside `MainLayout`.
 
+The router (`createBrowserRouter`) and the auth store (`createStore`) are built
+**at module scope in `App.tsx`, never inside the component body**. They are
+session-lived singletons: rebuilding them on a render would unmount the whole
+app and hand `AuthProvider` a fresh store. The same rule applies to anything
+else that owns state outside React.
+
 ### Routing (`src/routes.tsx`)
 
 All routes share `MainLayout`. Three access tiers:
@@ -123,6 +129,17 @@ Pages that live below `/` should populate the breadcrumb on mount by calling
 `setBreadcrumbItems([...])` from `useBreadcrumb()`, using **translated** titles.
 Items have shape `{ key, title, active?, linkProps? }` — set `active: true` on
 the trailing item.
+
+`BreadcrumbProvider` exposes **two** contexts, and the split is deliberate:
+
+- `useBreadcrumb()` → `{ setBreadcrumbItems }` only. Stable identity, so the ~19
+  pages that merely *write* their trail never re-render when the trail changes.
+- `useBreadcrumbItems()` → the item array. Reserved for the layout that renders
+  it (`MainLayout`).
+
+Never merge the two back into a single context value, and never widen
+`useBreadcrumb()` to return the items: that re-subscribes every page in the app
+to state it does not read.
 
 ## Environment & Configuration
 
@@ -160,7 +177,7 @@ through `VITE_API_URL` / `VITE_STATIC_URL` (directly or via `httpClient` /
 - **Prettier** (authoritative): 2-space indent, double quotes, semicolons,
   trailing commas `es5`, `printWidth: 80`, `arrowParens: always`, LF endings.
 - **Naming**: `PascalCase` for components and pages (`LoginForm.tsx`,
-  `UserHomePage.tsx`); `camelCase` for hooks/utils (`useLogin.ts`, `format.ts`);
+  `UserHomePage.tsx`); `camelCase` for hooks/utils (`useLogin.ts`, `helper.ts`);
   schema factories are `createXxxSchema(t)`; Zod form types are
   `XxxFormData = z.infer<ReturnType<typeof createXxxSchema>>`; local kebab-case
   utility files where they match nearby files (`category-tree.ts`).
@@ -208,11 +225,17 @@ through `VITE_API_URL` / `VITE_STATIC_URL` (directly or via `httpClient` /
 - **`lib/utils/errorCodes.ts`** — `ERROR_CODES.JWT.*` (synced with backend
   `InfoCodes.php`). Extend here when the backend adds new code families.
 - **`lib/utils/url.ts`** — `resolveStaticUrl(path)` and `getStaticBaseUrl()`.
-- **`lib/utils/format.ts` / `helper.ts`** — date/string formatters
-  (`formatDate`, `diffForHumans`, `truncate`, `formatFileSize`, `coupeMot`,
-  `supRepLettre`). `helper.ts` is canonical; `format.ts` predates it and ships
-  only a subset (`formatDate`, `coupeMot`, `supRepLettre`). Prefer `helper.ts`
-  for new code.
+- **`lib/utils/helper.ts`** — the single home for date/string/file-size
+  formatters (`formatDate`, `formatPrice`, `diffForHumans`, `truncate`,
+  `formatFileSize`, `coupeMot`, `supRepLettre`). The older `format.ts` that
+  duplicated a subset of these has been removed — do not reintroduce a second
+  formatter module.
+  `formatDate` and `formatPrice` cache their `Intl` instances per
+  (locale, currency) / (locale, showTime): building an `Intl` formatter costs
+  one to two orders of magnitude more than formatting with it, and these run
+  once per product card or cart line. Custom `Intl.DateTimeFormatOptions` are
+  not a reliable cache key, so `formatDate` falls back to the native path when
+  `options` is passed. An unparsable date returns `""`.
 - **`lib/utils/category-tree.ts`** — types/helpers for nested category trees
   (used by `CategoryMenu`).
 - **`lib/utils/form.ts`** — shared form constants (`ADDON_W`, `PASSWORD_REGEX`).
@@ -284,6 +307,22 @@ Actions: `READ`, `CREATE`, `UPDATE`, `DELETE`, `MODERATE`. Subjects:
 `ADMIN_CONTENT`, `MODERATOR_CONTENT`, `MEMBER_CONTENT`. Gate UI with the CASL
 `Can` component and extend `ROLE_PERMISSIONS` when new (action, subject) pairs
 are added.
+
+**Always gate rendering with `<Can>`, never with `useAbility()`.** This is not a
+style preference — `useAbility()` will not re-render on a permission change:
+
+- `react-auth-kit`'s `AuthProvider` publishes a *stable* token object as its
+  context value and `useAuthUser()` merely reads a property off it, so signing
+  in or out re-renders nothing on its own.
+- `AbilityProvider` therefore keeps handing down the same `AppAbility` instance
+  for the whole session; `useLogin` / `useLogout` mutate that instance in place
+  via `ability.update(...)`, they do not replace it.
+- `<Can>` works because `@casl/react` subscribes to the instance's `updated`
+  event. A component reading `useAbility()` gets no such subscription and will
+  keep showing the previous role's UI until something else re-renders it.
+
+Reserve `useAbility()` for imperative, non-rendering use — `ability.update(...)`
+in the auth hooks, or a one-off `ability.can(...)` inside an event handler.
 
 ## Forms & Validation
 
@@ -610,14 +649,39 @@ cached data. Models: `features/Shop/__tests__/hooks/useCart.test.ts` and
 
 #### Fixtures
 
-Store test data as JSON in `src/features/<Feature>/__tests__/fixtures/`.
-Type-cast on import — never inline large objects in test files:
+Store test data as JSON in `src/features/<Feature>/__tests__/fixtures/` and
+type-cast it on import:
 
 ```typescript
 import rawAddresses from "@/features/Shop/__tests__/fixtures/addresses.json";
 import type { Address } from "@/features/Shop/types/address";
 const addresses = rawAddresses as Address[];
 ```
+
+**Any value typed as a domain model must come from a fixture file** — a `Cart`,
+a `Product`, a `User`, an `Address`, an order… — regardless of its size. This
+applies to a *single* object, not only to lists: an inline
+`const cart: Cart = { ... }` in a test file is a rule violation, even when it is
+only fifteen lines long. Fixtures are shared across test files, so the shape
+stays in one place when the backend contract moves.
+
+Conventions:
+
+- **Naming**: singular file for one entity (`product.json`, `category.json`,
+  `cart.json`), plural for a collection (`products.json`, `addresses.json`).
+  Suffix variants of the same entity (`cart-empty.json`,
+  `user-member-empty.json`).
+- **Import alias**: `raw<Thing>` (`rawCart`, `rawAddresses`), then a cast into a
+  typed local: `const cart = rawCart as Cart;`.
+- **Variants**: prefer a second fixture file over deriving a variant by spread
+  (`{ ...cart, items: [] }`) when the variant is a meaningful state of the
+  domain — an empty cart, a user with no data. Reserve the spread for a one-off
+  tweak local to a single assertion.
+- Fixtures must be **valid JSON only** — no comments, no trailing commas, and no
+  values a real API response could not return.
+
+Ad hoc literals that are *not* domain models — a props override, a payload sent
+to a mocked mutation, an auth user stub — stay inline in the test file.
 
 #### Describe / it naming
 

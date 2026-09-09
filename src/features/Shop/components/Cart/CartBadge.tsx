@@ -1,11 +1,13 @@
 import { Link } from "react-router-dom";
 import { ShoppingCart } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { useCartContext } from "@/features/Shop/contexts/CartContext";
+import { useCart } from "@/features/Shop/hooks/useCart";
 
 const CartBadge = () => {
-  const { itemCount } = useCartContext();
+  const { data: cart } = useCart();
   const { t } = useTranslation("cart");
+
+  const itemCount = cart?.totalQuantity ?? 0;
 
   return (
     <Link
