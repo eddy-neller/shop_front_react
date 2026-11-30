@@ -3,13 +3,12 @@
  * Le corps arrive en `unknown` : rien n'est lu sans vérification préalable.
  */
 
+import { isRecord, readStringField } from "@/lib/utils/typeGuards";
+
 export interface Violation {
   propertyPath: string;
   message: string;
 }
-
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  typeof value === "object" && value !== null;
 
 const isViolation = (value: unknown): value is Violation =>
   isRecord(value) &&
@@ -18,7 +17,7 @@ const isViolation = (value: unknown): value is Violation =>
 
 /** `message` du corps d'erreur, s'il s'agit bien d'une chaîne. */
 export const getErrorMessage = (data: unknown): string | undefined =>
-  isRecord(data) && typeof data.message === "string" ? data.message : undefined;
+  readStringField(data, "message");
 
 /** Violations d'une 422, uniquement si chaque entrée a la forme attendue. */
 export const getViolations = (data: unknown): Violation[] | undefined => {

@@ -1,3 +1,8 @@
+import type {
+  CategoryListParams,
+  ProductListParams,
+} from "@/features/Shop/types/catalog";
+
 /**
  * Clés de requête centralisées pour TanStack Query
  */
@@ -13,10 +18,11 @@ export const userKeys = {
 
 export const shopKeys = {
   all: ["shop"] as const,
-  products: (params: unknown) => [...shopKeys.all, "products", params] as const,
+  products: (params: ProductListParams) =>
+    [...shopKeys.all, "products", params] as const,
   product: (id: string | undefined) =>
     [...shopKeys.all, "product", id] as const,
-  categories: (params: unknown) =>
+  categories: (params: CategoryListParams) =>
     [...shopKeys.all, "categories", params] as const,
   category: (id: string | undefined) =>
     [...shopKeys.all, "category", id] as const,

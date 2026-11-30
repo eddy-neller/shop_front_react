@@ -50,6 +50,10 @@ export enum Role {
   ADMIN = "ROLE_ADMIN",
 }
 
+// Les rôles viennent du JWT : un rôle inconnu du front est ignoré, pas casté
+const KNOWN_ROLES: ReadonlySet<string> = new Set<string>(Object.values(Role));
+const isRole = (value: string): value is Role => KNOWN_ROLES.has(value);
+
 const ROLE_HIERARCHY: Record<Role, Role[]> = {
   [Role.USER]: [Role.USER],
   [Role.MODERATEUR]: [Role.USER, Role.MODERATEUR],
@@ -87,7 +91,7 @@ export const defineAbilityFor = (
   const { can, build } = new AbilityBuilder<AppAbility>(createMongoAbility);
 
   if (user) {
-    const userRoles = (user.roles || []) as Role[];
+    const userRoles = (user.roles || []).filter(isRole);
 
     const effectiveRoles = new Set<Role>();
     userRoles.forEach((role) => {

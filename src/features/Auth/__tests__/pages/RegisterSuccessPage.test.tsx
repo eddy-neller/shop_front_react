@@ -91,6 +91,16 @@ describe("RegisterSuccessPage", () => {
     ).toHaveAttribute("href", "/login");
   });
 
+  it("should redirect to register if the state email is not a string", async () => {
+    setup({ email: 42 });
+
+    await waitFor(() => {
+      expect(
+        screen.getByRole("heading", { name: /create.*account/i })
+      ).toBeInTheDocument();
+    });
+  });
+
   it("should redirect to register if no state is provided", async () => {
     setup(null);
 

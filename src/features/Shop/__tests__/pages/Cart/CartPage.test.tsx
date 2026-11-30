@@ -13,6 +13,7 @@ import rawEmptyCart from "@/features/Shop/__tests__/fixtures/cart-empty.json";
 import type { Cart } from "@/features/Shop/types/cart";
 import { expectSpinnerWhileLoading } from "@/lib/utils/tests/base-tests";
 import { renderPage } from "@/lib/utils/tests/renderPage";
+import { partialMock } from "@/lib/utils/tests/partialMock";
 
 vi.mock("@/features/Shop/hooks/useCart", () => ({
   useCart: vi.fn(),
@@ -37,19 +38,19 @@ describe("CartPage", () => {
     isLoading?: boolean;
     isMutating?: boolean;
   }) => {
-    vi.mocked(useCart).mockReturnValue({ data, isLoading } as ReturnType<
-      typeof useCart
-    >);
+    vi.mocked(useCart).mockReturnValue(
+      partialMock<ReturnType<typeof useCart>>({ data, isLoading })
+    );
     vi.mocked(useIsCartMutating).mockReturnValue(isMutating);
-    vi.mocked(useUpdateCartLine).mockReturnValue({
-      mutate: vi.fn(),
-    } as unknown as ReturnType<typeof useUpdateCartLine>);
-    vi.mocked(useRemoveCartLine).mockReturnValue({
-      mutate: vi.fn(),
-    } as unknown as ReturnType<typeof useRemoveCartLine>);
-    vi.mocked(useClearCart).mockReturnValue({
-      mutate: clearCart,
-    } as unknown as ReturnType<typeof useClearCart>);
+    vi.mocked(useUpdateCartLine).mockReturnValue(
+      partialMock<ReturnType<typeof useUpdateCartLine>>({ mutate: vi.fn() })
+    );
+    vi.mocked(useRemoveCartLine).mockReturnValue(
+      partialMock<ReturnType<typeof useRemoveCartLine>>({ mutate: vi.fn() })
+    );
+    vi.mocked(useClearCart).mockReturnValue(
+      partialMock<ReturnType<typeof useClearCart>>({ mutate: clearCart })
+    );
 
     return renderPage("/cart");
   };
@@ -92,6 +93,8 @@ describe("CartPage", () => {
   it("should disable the clear button while a cart mutation runs", async () => {
     setup({ data: cart, isMutating: true });
 
-    expect(await screen.findByRole("button", { name: "Clear cart" })).toBeDisabled();
+    expect(
+      await screen.findByRole("button", { name: "Clear cart" })
+    ).toBeDisabled();
   });
 });

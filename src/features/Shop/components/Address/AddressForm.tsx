@@ -130,7 +130,7 @@ export default function AddressForm({
         onSaved();
       },
       onError: (error) => {
-        if (isAxiosError(error) && error.response?.status === 409) {
+        if (isAxiosError<unknown>(error) && error.response?.status === 409) {
           toast.error(t("form.toast.addressLimitTitle"), {
             description: t("form.toast.addressLimitDescription"),
           });

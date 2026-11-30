@@ -7,13 +7,14 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { useBreadcrumb } from "@/contexts/BreadcrumbContext";
+import { readStringField } from "@/lib/utils/typeGuards";
 
 export default function RegisterSuccessPage() {
   const { setBreadcrumbItems } = useBreadcrumb();
   const { t } = useTranslation("auth-register");
   const navigate = useNavigate();
   const location = useLocation();
-  const email = (location.state as { email?: string } | null)?.email ?? null;
+  const email = readStringField(location.state, "email") ?? null;
 
   useEffect(() => {
     if (!email) {

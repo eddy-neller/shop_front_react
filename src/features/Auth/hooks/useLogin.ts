@@ -9,6 +9,7 @@ import { login } from "@/features/Auth/lib/api/auth";
 import type { JwtPayload, LoginCredentials } from "@/features/Auth/types/auth";
 import { setupAuthLogoutListener } from "@/features/Auth/utils/authEventListener";
 import { useLogout } from "@/features/Auth/hooks/useLogout";
+import { readStringField } from "@/lib/utils/typeGuards";
 
 export const useLogin = () => {
   const navigate = useNavigate();
@@ -44,8 +45,7 @@ export const useLogin = () => {
         );
         setupAuthLogoutListener(clearAndRedirect);
 
-        const requestedPath = (location.state as { from?: string } | null)
-          ?.from;
+        const requestedPath = readStringField(location.state, "from");
 
         navigate(requestedPath?.startsWith("/") ? requestedPath : "/user", {
           replace: true,

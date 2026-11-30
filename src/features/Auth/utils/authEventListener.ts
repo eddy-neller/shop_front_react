@@ -3,6 +3,8 @@
  * L'event listener est créé lors de la connexion et supprimé lors de la déconnexion
  */
 
+import { readStringField } from "@/lib/utils/typeGuards";
+
 type LogoutHandler = (reason?: string) => void;
 
 let eventListener: ((event: Event) => void) | null = null;
@@ -19,7 +21,11 @@ export function setupAuthLogoutListener(handler: LogoutHandler): void {
   }
 
   const onAuthLogout = (event: Event) => {
-    const reason = (event as CustomEvent<{ reason?: string }>).detail?.reason;
+    // `detail` n'est pas typé : on ne lit `reason` que s'il s'agit d'une chaîne
+    const reason =
+      event instanceof CustomEvent
+        ? readStringField(event.detail, "reason")
+        : undefined;
     handler(reason);
   };
 

@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useTranslation } from "react-i18next";
 import { useBreadcrumb } from "@/contexts/BreadcrumbContext";
+import { readStringField } from "@/lib/utils/typeGuards";
 
 export default function ForgotPasswordSuccessPage() {
   const { setBreadcrumbItems } = useBreadcrumb();
@@ -22,7 +23,7 @@ export default function ForgotPasswordSuccessPage() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const email = (location.state as { email?: string } | null)?.email ?? null;
+  const email = readStringField(location.state, "email") ?? null;
 
   useEffect(() => {
     if (!email) {

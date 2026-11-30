@@ -3,7 +3,7 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import CatalogCard from "@/features/Shop/components/Catalog/CatalogCard";
 import { useCatalogData } from "@/features/Shop/hooks/useCatalog";
-import categoryFixture from "@/features/Shop/__tests__/fixtures/category.json";
+import rawCategory from "@/features/Shop/__tests__/fixtures/category.json";
 import productsFixture from "@/features/Shop/__tests__/fixtures/products.json";
 import type {
   PaginatedResult,
@@ -11,6 +11,7 @@ import type {
   ShopProductSummary,
 } from "@/features/Shop/types/catalog";
 import { renderComponentQuery } from "@/lib/utils/tests/renderComponent";
+import { partialMock } from "@/lib/utils/tests/partialMock";
 
 vi.mock("@/features/Shop/hooks/useCatalog", () => ({
   useCatalogData: vi.fn(),
@@ -54,6 +55,7 @@ vi.mock("@/features/Shop/components/Catalog/Products", () => ({
 }));
 
 const mockUseCatalogData = vi.mocked(useCatalogData);
+const category = rawCategory as ShopCategory;
 
 function LocationProbe() {
   const location = useLocation();
@@ -73,29 +75,33 @@ function renderCatalogCard(path = "/products") {
 describe("CatalogCard", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    mockUseCatalogData.mockReturnValue({
-      category: { data: categoryFixture as unknown as ShopCategory },
-      products: {
-        data: {
-          items: productsFixture as ShopProductSummary[],
-          totalItems: 24,
-          totalPages: 4,
-        } satisfies PaginatedResult<ShopProductSummary>,
-      },
-      isPending: false,
-      isError: false,
-      error: null,
-    } as unknown as ReturnType<typeof useCatalogData>);
+    mockUseCatalogData.mockReturnValue(
+      partialMock<ReturnType<typeof useCatalogData>>({
+        category: { data: category },
+        products: {
+          data: {
+            items: productsFixture as ShopProductSummary[],
+            totalItems: 24,
+            totalPages: 4,
+          } satisfies PaginatedResult<ShopProductSummary>,
+        },
+        isPending: false,
+        isError: false,
+        error: null,
+      })
+    );
   });
 
   it("shows a spinner while loading", () => {
-    mockUseCatalogData.mockReturnValue({
-      category: { data: undefined },
-      products: { data: undefined },
-      isPending: true,
-      isError: false,
-      error: null,
-    } as unknown as ReturnType<typeof useCatalogData>);
+    mockUseCatalogData.mockReturnValue(
+      partialMock<ReturnType<typeof useCatalogData>>({
+        category: { data: undefined },
+        products: { data: undefined },
+        isPending: true,
+        isError: false,
+        error: null,
+      })
+    );
 
     renderCatalogCard();
 
@@ -103,13 +109,15 @@ describe("CatalogCard", () => {
   });
 
   it("shows an error card when isError is true", () => {
-    mockUseCatalogData.mockReturnValue({
-      category: { data: undefined },
-      products: { data: undefined },
-      isPending: false,
-      isError: true,
-      error: null,
-    } as unknown as ReturnType<typeof useCatalogData>);
+    mockUseCatalogData.mockReturnValue(
+      partialMock<ReturnType<typeof useCatalogData>>({
+        category: { data: undefined },
+        products: { data: undefined },
+        isPending: false,
+        isError: true,
+        error: null,
+      })
+    );
 
     renderCatalogCard();
 
@@ -119,19 +127,21 @@ describe("CatalogCard", () => {
   });
 
   it("shows an error card when category data is missing", () => {
-    mockUseCatalogData.mockReturnValue({
-      category: { data: undefined },
-      products: {
-        data: {
-          items: productsFixture as ShopProductSummary[],
-          totalItems: 24,
-          totalPages: 4,
-        } satisfies PaginatedResult<ShopProductSummary>,
-      },
-      isPending: false,
-      isError: false,
-      error: null,
-    } as unknown as ReturnType<typeof useCatalogData>);
+    mockUseCatalogData.mockReturnValue(
+      partialMock<ReturnType<typeof useCatalogData>>({
+        category: { data: undefined },
+        products: {
+          data: {
+            items: productsFixture as ShopProductSummary[],
+            totalItems: 24,
+            totalPages: 4,
+          } satisfies PaginatedResult<ShopProductSummary>,
+        },
+        isPending: false,
+        isError: false,
+        error: null,
+      })
+    );
 
     renderCatalogCard();
 
@@ -141,13 +151,15 @@ describe("CatalogCard", () => {
   });
 
   it("shows an error card when products data is missing", () => {
-    mockUseCatalogData.mockReturnValue({
-      category: { data: categoryFixture as unknown as ShopCategory },
-      products: { data: undefined },
-      isPending: false,
-      isError: false,
-      error: null,
-    } as unknown as ReturnType<typeof useCatalogData>);
+    mockUseCatalogData.mockReturnValue(
+      partialMock<ReturnType<typeof useCatalogData>>({
+        category: { data: category },
+        products: { data: undefined },
+        isPending: false,
+        isError: false,
+        error: null,
+      })
+    );
 
     renderCatalogCard();
 

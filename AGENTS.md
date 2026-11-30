@@ -239,6 +239,12 @@ through `VITE_API_URL` / `VITE_STATIC_URL` (directly or via `httpClient` /
 - **`lib/utils/category-tree.ts`** — types/helpers for nested category trees
   (used by `CategoryMenu`).
 - **`lib/utils/form.ts`** — shared form constants (`ADDON_W`, `PASSWORD_REGEX`).
+- **`lib/utils/typeGuards.ts`** — `isRecord` and `readStringField(value, key)`.
+  Read any `unknown` / `any` value (API body, `location.state`, an event
+  `detail`) through them instead of casting it with `as`.
+- **`lib/utils/apiErrorPayload.ts`** — `getErrorMessage` and `getViolations`,
+  the checked readers of an API error body used by `httpClient` and
+  `handleAxiosError`.
 - **`lib/utils.ts`** — shadcn's `cn(...)` (clsx + tailwind-merge).
 
 ## API, Data Fetching & Errors
@@ -563,6 +569,18 @@ vi.mock("@/features/User/hooks/useMe");
 beforeEach(() => {
   vi.mocked(useMe).mockReturnValue({ data: user, isPending: false, isError: false });
 });
+```
+
+When the mocked hook is typed (`vi.mocked(...)`) and the component reads only a
+few fields of a large result (`UseQueryResult`, `UseMutationResult`), wrap the
+partial value in `partialMock<T>()` from `@/lib/utils/tests/partialMock`. Never
+write `{ ... } as unknown as ReturnType<typeof useX>`: that cast accepts any
+shape, while `partialMock` still type-checks every field you provide.
+
+```typescript
+vi.mocked(useClearCart).mockReturnValue(
+  partialMock<ReturnType<typeof useClearCart>>({ mutate: clearCart })
+);
 ```
 
 **spyOn**: use `vi.spyOn` only for methods on already-constructed objects (e.g.
