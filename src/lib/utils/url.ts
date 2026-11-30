@@ -6,14 +6,14 @@ export function trimTrailingSlashes(value: string): string {
 
 export function getStaticBaseUrl(): string {
   const configuredStaticUrl = trimTrailingSlashes(
-    (import.meta.env.VITE_STATIC_URL as string | undefined)?.trim() || ""
+    import.meta.env.VITE_STATIC_URL?.trim() || ""
   );
 
   if (configuredStaticUrl) {
     return configuredStaticUrl;
   }
 
-  const apiUrl = (import.meta.env.VITE_API_URL as string | undefined)?.trim();
+  const apiUrl = import.meta.env.VITE_API_URL?.trim();
 
   if (!apiUrl || apiUrl.startsWith("/")) {
     return "";

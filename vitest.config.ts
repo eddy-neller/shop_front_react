@@ -7,6 +7,9 @@ export default defineConfig({
     environment: "jsdom",
     globals: true,
     setupFiles: "src/setupTests.ts",
+    // Valeur fixe pour les tests, indépendante du `.env` du développeur et
+    // absente en CI : sans elle, httpClient signale une VITE_API_URL vide.
+    env: { VITE_API_URL: "/api" },
     reporters: ["dot"],
     testTimeout: 10000,
     coverage: {

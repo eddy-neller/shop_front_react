@@ -143,18 +143,25 @@ to state it does not read.
 
 ## Environment & Configuration
 
-Vite reads public runtime variables through `import.meta.env`. `.env` documents
-the variable names; keep developer-specific values in `.env.local`, which is
-git-ignored. Both are read by Vite. The known variables are:
+Vite reads public runtime variables through `import.meta.env`. `.env.dist` is
+the versioned template that documents every variable; copy it to `.env` (the
+local configuration, git-ignored) and fill in your values. The known variables
+are:
 
 ```env
-VITE_API_URL=/api                       # Base URL for httpClient (relative or absolute)
-VITE_STATIC_URL=http://127.0.0.1:20900  # Optional; absolute URL for static assets (avatars, etc.)
+VITE_API_URL=/api   # Base URL for httpClient (relative or absolute)
+VITE_STATIC_URL=    # Optional; leave empty to request static assets relatively
 ```
 
-`VITE_API_URL` may be relative (`/api`) — the dev server proxies `/api` to
-`http://localhost:20900` (see `vite.config.ts`). In production it is typically
-an absolute URL.
+Each variable is typed in `src/vite-env.d.ts` (`ImportMetaEnv`): declare a new
+one there instead of casting `import.meta.env.X` where it is read.
+
+`VITE_API_URL` may be relative (`/api`) — the dev server proxies `/api` and
+`/uploads` to the Kong gateway on `http://localhost:20800` (see
+`vite.config.ts`). In production it is typically an absolute URL.
+
+Tests do not read your `.env`: `vitest.config.ts` sets `VITE_API_URL=/api`
+(`test.env`), so the suite behaves the same locally and in CI.
 
 `resolveStaticUrl()` in `src/lib/utils/url.ts` resolves uploaded/static backend
 files: it passes absolute URLs through unchanged, then prefers `VITE_STATIC_URL`,

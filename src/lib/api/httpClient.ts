@@ -2,8 +2,7 @@ import axios, { AxiosError } from "axios";
 import { ERROR_CODES } from "@/lib/utils/errorCodes";
 import { getErrorMessage } from "@/lib/utils/apiErrorPayload";
 
-const API_BASE_URL =
-  (import.meta.env.VITE_API_URL as string)?.replace(/\/$/, "") || "";
+const API_BASE_URL = import.meta.env.VITE_API_URL?.replace(/\/$/, "") || "";
 
 if (!API_BASE_URL) {
   console.error(
