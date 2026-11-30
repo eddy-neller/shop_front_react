@@ -390,12 +390,12 @@ For password-related logic, **reuse `PASSWORD_REGEX` and constants from
 
 `.husky/pre-commit`:
 
-1. **Refuses commits on `main` / `master`** (use a feature branch; `--no-verify`
-   only in emergencies).
+1. **Refuses commits on `main` / `master`** (use a `feat/*`, `fix/*` or
+   `chore/*` branch; `--no-verify` only in emergencies).
 2. Runs `npm run lint`.
-3. Runs `npm run test:ci`.
+3. Runs `npm run test:ci`, which type-checks first through `pretest:ci`.
 
-Pushing directly to `main` bypasses the hook — don't.
+`main` is protected on GitLab: it only moves through a merge request.
 
 ## Testing Guidelines
 
@@ -749,28 +749,38 @@ assertions across files.
 ## CI
 
 GitLab CI uses **Node 20**, runs `npm ci`, then `npm run lint`, then
-`npm run test:cov`. The `coverage/` directory is uploaded as an artifact. Keep
-tests fast and deterministic — no real network calls, no real timers without
-`vi.useFakeTimers()`.
+`npm run test:cov` (type-checked first through `pretest:cov`). The `coverage/`
+directory is uploaded as an artifact. Keep tests fast and deterministic — no
+real network calls, no real timers without `vi.useFakeTimers()`.
 
 ## Git & Hygiene
 
-Local Git aliases used in this project:
+Same policy as the PHP backend (`back_php/AGENTS.md`).
 
-- **Commit**: `git cm "<message>"`. Use a concise English imperative subject in
-  sentence case, without a conventional-commit prefix or trailing period (e.g.
-  `Expand cart and catalog test coverage`, `Memoize cart context value`,
-  `Correct avatar upload size validation copy`,
-  `Use JWT subject as authenticated user ID`, `Replace local env file with
-  distributable defaults`).
-- **Push**: `git psa && git fa`.
+- **Branches**: `main` is protected. Before any commit, create a dedicated
+  branch from an up-to-date `main`, prefixed by scope: `feat/*`, `fix/*` or
+  `chore/*`, in kebab-case (e.g. `feat/cart`, `fix/avatar-size-copy`,
+  `chore/type-aware-lint`). One branch per merge request, kept small.
+- **Commit**: `git cm "<message>"`. Imperative English subject, **≤ 70
+  characters**, sentence case, no conventional-commit prefix, no trailing
+  period (e.g. `Add …`, `Fix …`, `Refactor …`, `Memoize cart context value`).
+  Use the body for context, breaking changes and design decisions.
+- **Push**: `git ps && git f` (push to `origin`, then fetch with prune).
+- **Remote**: GitLab (`origin`) is the only remote. GitHub is fed by the GitLab
+  push mirror — never push to GitHub directly.
+- **Merge**: through a GitLab merge request only. The project uses
+  **fast-forward merge** without squash: when the branch is behind, update
+  `main` (`git s main && git plr`), then rebase the branch onto it
+  (`git rebase main`). GitLab deletes the source branch after the merge.
+- **After the merge**: `git done` switches to `main`, pulls with rebase and
+  deletes the local branches whose remote is gone.
 
 ## Commit & Pull Request Guidelines
 
-Commit subjects: follow the Git & Hygiene convention above: concise, imperative,
-in English, and scoped to one change. The pre-commit hook blocks
-`main`/`master` and runs lint + tests; bypassing with `--no-verify` is for
-emergencies only.
+Commit subjects: follow the Git & Hygiene convention above: imperative, in
+English, ≤ 70 characters, and scoped to one change. The pre-commit hook blocks
+`main`/`master` and runs lint + type-check + tests; bypassing with
+`--no-verify` is for emergencies only.
 
 PR / MR descriptions should include:
 
