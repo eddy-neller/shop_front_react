@@ -129,7 +129,10 @@ describe("useLogin", () => {
       });
 
       await waitFor(() => {
-        expect(mockDefineAbilityFor).toHaveBeenCalledWith(mockDecodedToken);
+        expect(mockDefineAbilityFor).toHaveBeenCalledWith({
+          id: mockDecodedToken.sub,
+          roles: mockDecodedToken.roles,
+        });
         expect(updateAbilitySpy).toHaveBeenCalledWith([]);
       });
     });
@@ -437,7 +440,10 @@ describe("useLogin", () => {
       });
 
       await waitFor(() => {
-        expect(mockDefineAbilityFor).toHaveBeenCalledWith(modToken);
+        expect(mockDefineAbilityFor).toHaveBeenCalledWith({
+          id: modToken.sub,
+          roles: modToken.roles,
+        });
       });
     });
   });

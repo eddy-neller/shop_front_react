@@ -58,7 +58,7 @@ export default function RegisterForm() {
   }, [passwordWatch, confirmPasswordWatch, setError, clearErrors, t]);
 
   const getDefaultLang = (): LangCode => {
-    return "FR" as LangCode;
+    return "FR";
   };
 
   const mutation = useMutation({

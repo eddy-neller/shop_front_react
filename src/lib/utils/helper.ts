@@ -53,7 +53,7 @@ const coupeMot = (
 };
 
 const formatFileSize = (octets: number): string => {
-  return filesize(octets, { locale: "fr", round: 2, base: 2 }) as string;
+  return filesize(octets, { locale: "fr", round: 2, base: 2 });
 };
 
 const DATE_OPTIONS_WITH_TIME: Intl.DateTimeFormatOptions = {

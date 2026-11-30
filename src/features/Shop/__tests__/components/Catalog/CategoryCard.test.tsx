@@ -5,7 +5,7 @@ import rawCategory from "@/features/Shop/__tests__/fixtures/category.json";
 import { renderComponentQuery } from "@/lib/utils/tests/renderComponent";
 
 describe("CategoryCard", () => {
-  const category: ShopCategory = rawCategory as ShopCategory;
+  const category: ShopCategory = rawCategory;
 
   const setup = (cat: ShopCategory) => {
     renderComponentQuery(<CategoryCard category={cat} />);

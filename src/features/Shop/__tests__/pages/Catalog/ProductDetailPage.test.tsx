@@ -39,7 +39,7 @@ vi.mock("@/features/Shop/contexts/CatalogContext", () => ({
 }));
 
 const mockUseProduct = useProduct as Mock;
-const product: ShopProductDetail = rawProduct as ShopProductDetail;
+const product: ShopProductDetail = rawProduct;
 
 describe("ProductDetailPage", () => {
   beforeEach(() => {
@@ -122,8 +122,8 @@ describe("ProductDetailPage", () => {
       ).toBeInTheDocument();
     });
 
-    expect(screen.getByText(product.subtitle!)).toBeInTheDocument();
-    expect(screen.getByText(product.description!)).toBeInTheDocument();
+    expect(screen.getByText(product.subtitle)).toBeInTheDocument();
+    expect(screen.getByText(product.description)).toBeInTheDocument();
   });
 
   it("uses the product description as meta description when subtitle is missing", async () => {

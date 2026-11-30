@@ -1,5 +1,6 @@
 import { vi } from "vitest";
-import type { Location as RouterLocation } from "react-router-dom";
+import type { ComponentPropsWithoutRef } from "react";
+import type { Location as RouterLocation, To } from "react-router-dom";
 
 export const navigate = vi.fn();
 
@@ -10,6 +11,7 @@ const makeLocation = (over: Partial<RouterLocation> = {}): RouterLocation => ({
   hash: "",
   state: null,
   key: "test",
+  unstable_mask: undefined,
   ...over,
 });
 
@@ -17,7 +19,7 @@ const makeLocation = (over: Partial<RouterLocation> = {}): RouterLocation => ({
 export const location = vi.fn<() => RouterLocation>(() => makeLocation());
 
 // helper pour ajuster la valeur retournée par useLocation()
-export const setLocation = (over: Partial<Location>) => {
+export const setLocation = (over: Partial<RouterLocation>) => {
   location.mockReturnValue(makeLocation(over));
 };
 
@@ -36,9 +38,10 @@ vi.mock("react-router-dom", async () => {
     );
 
   // ⬇⬇ garde onClick, className, id, etc.
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const Anchor = ({ to, children, onClick, ...rest }: any) => {
-    const href = typeof to === "string" ? to : (to?.pathname ?? "#");
+  type AnchorProps = Omit<ComponentPropsWithoutRef<"a">, "href"> & { to: To };
+
+  const Anchor = ({ to, children, onClick, ...rest }: AnchorProps) => {
+    const href = typeof to === "string" ? to : (to.pathname ?? "#");
     const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
       e.preventDefault(); // ⬅️ empêche jsdom de "naviguer"
       onClick?.(e); // ⬅️ déclenche tes handlers (closeAuthNow, etc.)

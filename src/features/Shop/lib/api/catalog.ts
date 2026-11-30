@@ -1,3 +1,4 @@
+import type { AxiosResponse } from "axios";
 import httpClient from "@/lib/api/httpClient";
 import type {
   CategoryListParams,
@@ -10,24 +11,31 @@ import type {
 
 const DEFAULT_TOTAL_PAGES = 1;
 
+// Un en-tête Axios peut valoir string, number, string[], null… : on vérifie avant de lire
+function readCountHeader(
+  headers: AxiosResponse["headers"],
+  name: string,
+  fallback: number
+): number {
+  const raw: unknown = headers[name];
+  const value =
+    typeof raw === "number"
+      ? raw
+      : typeof raw === "string"
+        ? Number.parseInt(raw, 10)
+        : Number.NaN;
+
+  return Number.isNaN(value) ? fallback : value;
+}
+
 function readPaginationHeaders<T>(
   items: T[],
-  headers: unknown
+  headers: AxiosResponse["headers"]
 ): PaginatedResult<T> {
-  const normalizedHeaders = headers as Record<string, string | undefined>;
-  const totalItems = Number.parseInt(
-    normalizedHeaders["x-total-count"] ?? String(items.length),
-    10
-  );
-  const totalPages = Number.parseInt(
-    normalizedHeaders["x-total-pages"] ?? String(DEFAULT_TOTAL_PAGES),
-    10
-  );
-
   return {
     items,
-    totalItems: Number.isNaN(totalItems) ? items.length : totalItems,
-    totalPages: Number.isNaN(totalPages) ? DEFAULT_TOTAL_PAGES : totalPages,
+    totalItems: readCountHeader(headers, "x-total-count", items.length),
+    totalPages: readCountHeader(headers, "x-total-pages", DEFAULT_TOTAL_PAGES),
   };
 }
 

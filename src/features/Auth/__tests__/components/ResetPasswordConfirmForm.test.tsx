@@ -218,12 +218,13 @@ describe("ResetPasswordConfirmForm", () => {
   it("should toggle password visibility", async () => {
     setup();
 
-    const newPasswordInput = screen.getByPlaceholderText(
+    const newPasswordInput = screen.getByPlaceholderText<HTMLInputElement>(
       /choose a new password/i
-    ) as HTMLInputElement;
-    const confirmNewPasswordInput = screen.getByPlaceholderText(
-      /confirm your new password/i
-    ) as HTMLInputElement;
+    );
+    const confirmNewPasswordInput =
+      screen.getByPlaceholderText<HTMLInputElement>(
+        /confirm your new password/i
+      );
 
     expect(newPasswordInput.type).toBe("password");
     expect(confirmNewPasswordInput.type).toBe("password");

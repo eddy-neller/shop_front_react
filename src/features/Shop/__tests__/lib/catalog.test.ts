@@ -46,8 +46,8 @@ describe("shop catalog api", () => {
         order: { title: "asc" },
       },
     });
-    expect(result[0].children).toHaveLength(categories[0].children.length);
-    expect(result[0].children[0].hasChildren).toBe(false);
+    expect(result[0].children).toEqual(categories[0].children);
+    expect(result[0].children?.[0]?.hasChildren).toBe(false);
     expect(result[0].hasChildren).toBe(true);
   });
 
@@ -109,6 +109,36 @@ describe("shop catalog api", () => {
       totalItems: 24,
       totalPages: 2,
     });
+  });
+
+  it("should fall back to defaults when pagination headers are missing or invalid", async () => {
+    const products = rawProducts as ShopProductSummary[];
+    mockGet.mockResolvedValueOnce(
+      makeAxiosResponse(products, 200, "OK", { "x-total-pages": "abc" })
+    );
+
+    const result = await getProducts({ page: 1 });
+
+    expect(result).toEqual({
+      items: products,
+      totalItems: products.length,
+      totalPages: 1,
+    });
+  });
+
+  it("should read numeric pagination headers", async () => {
+    const products = rawProducts as ShopProductSummary[];
+    mockGet.mockResolvedValueOnce(
+      makeAxiosResponse(products, 200, "OK", {
+        "x-total-count": 30,
+        "x-total-pages": 3,
+      })
+    );
+
+    const result = await getProducts({ page: 1 });
+
+    expect(result.totalItems).toBe(30);
+    expect(result.totalPages).toBe(3);
   });
 
   it("loads one product by id", async () => {

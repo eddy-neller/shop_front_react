@@ -38,7 +38,7 @@ export default function AuthNav() {
     closeTimerRef.current = window.setTimeout(() => {
       setOpen(false);
       closeTimerRef.current = null;
-    }, CLOSE_DELAY) as unknown as number;
+    }, CLOSE_DELAY);
   };
 
   const closeAuthNow = useCallback(() => {

@@ -57,7 +57,7 @@ export default function RegisterValidationPage() {
     if (noToken) {
       setIsTokenInvalid(true);
     } else {
-      mutation.mutate({ token } as ValidateActivationPayload);
+      mutation.mutate({ token });
     }
   }, [noToken, token]);
 

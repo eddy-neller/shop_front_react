@@ -39,4 +39,41 @@ export default defineConfig([
       "react/react-in-jsx-scope": "off",
     },
   },
+  {
+    // Règles typées : détectent aussi les `any` implicites (ex. `instanceof`
+    // sur une classe générique) et les casts inutiles
+    files: ["src/**/*.{ts,tsx}"],
+    languageOptions: {
+      parserOptions: {
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname,
+      },
+    },
+    linterOptions: {
+      reportUnusedDisableDirectives: "error",
+    },
+    rules: {
+      "@typescript-eslint/no-explicit-any": "error",
+      "@typescript-eslint/no-unsafe-argument": "error",
+      "@typescript-eslint/no-unsafe-assignment": "error",
+      "@typescript-eslint/no-unsafe-call": "error",
+      "@typescript-eslint/no-unsafe-member-access": "error",
+      "@typescript-eslint/no-unsafe-return": "error",
+      "@typescript-eslint/no-unnecessary-type-assertion": "error",
+    },
+  },
+  {
+    // Les matchers asymétriques de Vitest (`expect.any()`,
+    // `expect.objectContaining()`…) sont typés `any` par la bibliothèque.
+    // Les autres règles `no-unsafe-*` restent actives : un `any` stocké dans
+    // une variable puis utilisé est toujours signalé.
+    files: [
+      "src/**/__tests__/**/*.{ts,tsx}",
+      "src/**/*.test.{ts,tsx}",
+      "src/lib/utils/tests/**/*.{ts,tsx}",
+    ],
+    rules: {
+      "@typescript-eslint/no-unsafe-assignment": "off",
+    },
+  },
 ]);

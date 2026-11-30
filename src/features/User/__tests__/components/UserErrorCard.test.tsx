@@ -27,7 +27,7 @@ describe("UserErrorCard", () => {
 
   it("reloads the page when the retry button is clicked", async () => {
     const reload = vi.fn();
-    const windowMock = Object.create(window, {
+    const windowMock: unknown = Object.create(window, {
       location: {
         value: {
           ...window.location,

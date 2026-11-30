@@ -16,12 +16,12 @@ function createTestQueryClient() {
   });
 }
 
-export const renderHookTest = ({
+// Générique : `result.current` garde le type de retour réel du hook testé
+export const renderHookTest = <TResult,>({
   hook,
   queryClient,
 }: {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  hook: () => any;
+  hook: () => TResult;
   queryClient?: QueryClient | undefined;
 }) => {
   const client = queryClient || createTestQueryClient();

@@ -1,23 +1,22 @@
-import { AxiosError } from "axios";
+import { isAxiosError } from "axios";
 import { toast } from "sonner";
-import { UseFormSetError } from "react-hook-form";
+import type { FieldValues, Path, UseFormSetError } from "react-hook-form";
+import { getErrorMessage, getViolations } from "@/lib/utils/apiErrorPayload";
 
-export interface Violation {
-  propertyPath: string;
-  message: string;
-}
+export type { Violation } from "@/lib/utils/apiErrorPayload";
 
 /**
  * Centralized error handler for Axios errors
  * Handles common error patterns like 429 (rate limit) and 422 (validation errors)
  */
-export const handleAxiosError = (
+export const handleAxiosError = <TFieldValues extends FieldValues>(
   error: unknown,
-  setError?: UseFormSetError<any>, // eslint-disable-line @typescript-eslint/no-explicit-any
+  setError?: UseFormSetError<TFieldValues>,
   showToast?: boolean,
   defaultMessage?: string
 ): void => {
-  if (!(error instanceof AxiosError)) {
+  // `<unknown>` : sans lui, `response.data` serait typé `any`
+  if (!isAxiosError<unknown>(error)) {
     if (showToast) {
       toast.error(defaultMessage || "Une erreur est survenue");
     }
@@ -36,12 +35,14 @@ export const handleAxiosError = (
     return;
   }
 
-  if (response?.status === 422 && response.data?.violations) {
-    const violations: Violation[] = response.data.violations;
+  const violations =
+    response?.status === 422 ? getViolations(response.data) : undefined;
 
+  if (violations) {
     if (setError) {
-      violations.forEach((violation: Violation) => {
-        setError(violation.propertyPath as string, {
+      violations.forEach((violation) => {
+        // Le nom du champ vient du serveur : on ne peut que le supposer valide
+        setError(violation.propertyPath as Path<TFieldValues>, {
           type: "server",
           message: violation.message,
         });
@@ -98,8 +99,7 @@ export const handleAxiosError = (
   }
 
   if (showToast) {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const errorMessage = (response.data as any)?.message || defaultMessage;
+    const errorMessage = getErrorMessage(response.data) || defaultMessage;
 
     toast.error("Erreur", {
       description: errorMessage || "Une erreur est survenue.",

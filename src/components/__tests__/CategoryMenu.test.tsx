@@ -6,7 +6,7 @@ import type { ShopCategory } from "@/features/Shop/types/catalog";
 import type { CategoryTree } from "@/lib/utils/category-tree";
 import { renderComponentQuery } from "@/lib/utils/tests/renderComponent";
 
-const mockRawCategories = vi.fn();
+const mockRawCategories = vi.fn<() => ShopCategory[]>();
 const mockGetCategoryChildren = vi.fn();
 const mockContext = vi.fn();
 const mockSetSelectedCategoryId = vi.fn();

@@ -29,8 +29,11 @@ vi.mock("@/features/Shop/hooks/useAddresses", () => ({
 const mockUseAddresses = useAddresses as Mock;
 const mockUseDeleteAddress = useDeleteAddress as Mock;
 const mockUseSetDefaultAddress = useSetDefaultAddress as Mock;
-const deleteMutate = vi.fn();
-const setDefaultMutate = vi.fn();
+// Options passées à `mutate` par la page : typées pour pouvoir appeler les callbacks
+type MutateCallbacks = { onSuccess: () => void; onError: () => void };
+const deleteMutate = vi.fn<(id: string, options: MutateCallbacks) => void>();
+const setDefaultMutate =
+  vi.fn<(id: string, options: MutateCallbacks) => void>();
 
 describe("UserAddressesPage", () => {
   const addresses = rawAddresses as ShopAddress[];

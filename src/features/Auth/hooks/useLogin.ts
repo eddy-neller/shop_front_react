@@ -39,7 +39,9 @@ export const useLogin = () => {
           throw new Error("signIn returned false (storage not written)");
         }
 
-        ability.update(defineAbilityFor(decoded).rules);
+        ability.update(
+          defineAbilityFor({ id: decoded.sub, roles: decoded.roles }).rules
+        );
         setupAuthLogoutListener(clearAndRedirect);
 
         const requestedPath = (location.state as { from?: string } | null)

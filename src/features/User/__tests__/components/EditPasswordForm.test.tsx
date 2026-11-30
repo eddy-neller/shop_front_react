@@ -8,12 +8,16 @@ import EditPasswordForm from "@/features/User/components/EditPasswordForm";
 import { updatePassword } from "@/features/User/lib/api/user";
 import { makeValidationError422 } from "@/lib/utils/tests/axiosHelper";
 import { renderComponentQuery } from "@/lib/utils/tests/renderComponent";
+import rawUser from "@/features/User/__tests__/fixtures/user-member.json";
+import type { User } from "@/features/User/types/user";
 
 vi.mock("@/features/User/lib/api/user", () => ({
   updatePassword: vi.fn(),
 }));
 
 describe("EditPasswordForm", () => {
+  const user = rawUser as User;
+
   const setup = () => {
     renderComponentQuery(<EditPasswordForm />);
   };
@@ -39,9 +43,7 @@ describe("EditPasswordForm", () => {
       expect(
         screen.getByText(/current password is required/i)
       ).toBeInTheDocument();
-      expect(
-        screen.getByText(/new password is required/i)
-      ).toBeInTheDocument();
+      expect(screen.getByText(/new password is required/i)).toBeInTheDocument();
       expect(
         screen.getByText(/please confirm your new password/i)
       ).toBeInTheDocument();
@@ -51,10 +53,7 @@ describe("EditPasswordForm", () => {
   it("should display validation error for weak new password", async () => {
     setup();
 
-    await userEvent.type(
-      screen.getByLabelText(/^new password$/i),
-      "weak"
-    );
+    await userEvent.type(screen.getByLabelText(/^new password$/i), "weak");
 
     await userEvent.click(
       screen.getByRole("button", { name: /change password/i })
@@ -88,9 +87,7 @@ describe("EditPasswordForm", () => {
     );
 
     await waitFor(() => {
-      expect(
-        screen.getByText(/passwords do not match/i)
-      ).toBeInTheDocument();
+      expect(screen.getByText(/passwords do not match/i)).toBeInTheDocument();
     });
   });
 
@@ -107,14 +104,10 @@ describe("EditPasswordForm", () => {
     );
 
     await waitFor(() => {
-      expect(
-        screen.getByText(/passwords do not match/i)
-      ).toBeInTheDocument();
+      expect(screen.getByText(/passwords do not match/i)).toBeInTheDocument();
     });
 
-    await userEvent.clear(
-      screen.getByLabelText(/^confirm new password$/i)
-    );
+    await userEvent.clear(screen.getByLabelText(/^confirm new password$/i));
     await userEvent.type(
       screen.getByLabelText(/^confirm new password$/i),
       "ValidPass1!"
@@ -141,7 +134,9 @@ describe("EditPasswordForm", () => {
 
     await waitFor(() => {
       expect(
-        screen.getByText(/new password must be different from current password/i)
+        screen.getByText(
+          /new password must be different from current password/i
+        )
       ).toBeInTheDocument();
     });
 
@@ -161,7 +156,7 @@ describe("EditPasswordForm", () => {
   });
 
   it("submits a password update", async () => {
-    vi.mocked(updatePassword).mockResolvedValueOnce(undefined);
+    vi.mocked(updatePassword).mockResolvedValueOnce(user);
     setup();
 
     await userEvent.type(
@@ -260,15 +255,13 @@ describe("EditPasswordForm", () => {
   it("should toggle password visibility", async () => {
     setup();
 
-    const currentPasswordInput = screen.getByLabelText(
-      /^current password$/i
-    ) as HTMLInputElement;
-    const newPasswordInput = screen.getByLabelText(
-      /^new password$/i
-    ) as HTMLInputElement;
-    const confirmPasswordInput = screen.getByLabelText(
+    const currentPasswordInput =
+      screen.getByLabelText<HTMLInputElement>(/^current password$/i);
+    const newPasswordInput =
+      screen.getByLabelText<HTMLInputElement>(/^new password$/i);
+    const confirmPasswordInput = screen.getByLabelText<HTMLInputElement>(
       /^confirm new password$/i
-    ) as HTMLInputElement;
+    );
 
     expect(currentPasswordInput.type).toBe("password");
     expect(newPasswordInput.type).toBe("password");

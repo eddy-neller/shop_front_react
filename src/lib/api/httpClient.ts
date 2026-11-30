@@ -1,5 +1,6 @@
 import axios, { AxiosError } from "axios";
 import { ERROR_CODES } from "@/lib/utils/errorCodes";
+import { getErrorMessage } from "@/lib/utils/apiErrorPayload";
 
 const API_BASE_URL =
   (import.meta.env.VITE_API_URL as string)?.replace(/\/$/, "") || "";
@@ -102,8 +103,7 @@ httpClient.interceptors.response.use(
   (error: AxiosError) => {
     const status = error?.response?.status;
     const url = error?.config?.url;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const errorCode = (error?.response?.data as any)?.message;
+    const errorCode = getErrorMessage(error?.response?.data);
 
     const isLoginEndpoint = url === "/login" || url?.endsWith("/login");
     const isLogoutEndpoint =

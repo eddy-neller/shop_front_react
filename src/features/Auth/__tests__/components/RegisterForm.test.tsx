@@ -295,12 +295,11 @@ describe("RegisterForm", () => {
   it("should toggle password visibility", async () => {
     setup();
 
-    const passwordInput = screen.getByPlaceholderText(
-      /choose a password/i
-    ) as HTMLInputElement;
-    const confirmPasswordInput = screen.getByPlaceholderText(
+    const passwordInput =
+      screen.getByPlaceholderText<HTMLInputElement>(/choose a password/i);
+    const confirmPasswordInput = screen.getByPlaceholderText<HTMLInputElement>(
       /confirm your password/i
-    ) as HTMLInputElement;
+    );
 
     expect(passwordInput.type).toBe("password");
     expect(confirmPasswordInput.type).toBe("password");

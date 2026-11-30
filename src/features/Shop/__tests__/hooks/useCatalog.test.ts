@@ -42,7 +42,7 @@ describe("useCatalog hooks", () => {
   const categories = rawCategories as ShopCategory[];
   const product = rawProduct as ShopProductDetail;
   const products: PaginatedResult<ShopProductSummary> = {
-    items: rawProducts as ShopProductSummary[],
+    items: rawProducts,
     totalItems: 2,
     totalPages: 1,
   };

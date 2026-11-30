@@ -22,7 +22,7 @@ vi.mock("@/lib/utils/helper.ts", () => ({
     return formatDistanceToNow(parsedDate, { addSuffix: true, locale: enUS });
   }),
   formatFileSize: vi.fn((octets: number) => {
-    return filesize(octets, { locale: "fr", round: 2, base: 2 }) as string;
+    return filesize(octets, { locale: "fr", round: 2, base: 2 });
   }),
   truncate: vi.fn((text: string, chars: number = 25) => {
     if (text.length <= chars) {
