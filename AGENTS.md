@@ -766,10 +766,12 @@ assertions across files.
 
 ## CI
 
-GitLab CI uses **Node 20**, runs `npm ci`, then `npm run lint`, then
-`npm run test:cov` (type-checked first through `pretest:cov`). The `coverage/`
-directory is uploaded as an artifact. Keep tests fast and deterministic — no
-real network calls, no real timers without `vi.useFakeTimers()`.
+GitLab CI uses **Node 20** and runs `npm ci`, then `lint` (`npm run lint`) and
+`typecheck` (`npm run typecheck`) in parallel, then `test`
+(`npm run test:cov --ignore-scripts`: the flag skips `pretest:cov`, since the
+`typecheck` job already ran it). The `coverage/` directory is uploaded as an
+artifact. Keep tests fast and deterministic — no real network calls, no real
+timers without `vi.useFakeTimers()`.
 
 ## Git & Hygiene
 

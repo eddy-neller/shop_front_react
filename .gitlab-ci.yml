@@ -41,11 +41,24 @@ lint:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_COMMIT_BRANCH
 
+# Vérification des types dans son propre job, en parallèle du lint : une erreur
+# de type se lit comme telle au lieu de faire échouer le job `test`.
+typecheck:
+  stage: lint
+  needs: [install]
+  script:
+    - npm run typecheck
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH
+
 test:
   stage: test
   needs: [install]
   script:
-    - npm run test:cov
+    # --ignore-scripts saute `pretest:cov` : les types sont déjà vérifiés par
+    # le job `typecheck`, inutile de relancer tsc ici
+    - npm run test:cov --ignore-scripts
   artifacts:
     when: always
     paths:
