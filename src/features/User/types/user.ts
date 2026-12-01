@@ -26,10 +26,10 @@ export interface User {
   subscriptionPreferencesInterval?: string;
 }
 
-export type AuthUser = {
+export interface AuthUser {
   id: string;
   roles: string[];
-};
+}
 
 export interface UserLink {
   id: string;

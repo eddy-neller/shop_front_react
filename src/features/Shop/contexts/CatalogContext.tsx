@@ -13,9 +13,9 @@ const CatalogContext = createContext<CategoryContextValue | undefined>(
 );
 CatalogContext.displayName = "CatalogContext";
 
-type CatalogProviderProps = {
+interface CatalogProviderProps {
   children: ReactNode;
-};
+}
 
 export const CatalogProvider = ({ children }: CatalogProviderProps) => {
   const [searchParams, setSearchParams] = useSearchParams();

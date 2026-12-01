@@ -188,6 +188,12 @@ through `VITE_API_URL` / `VITE_STATIC_URL` (directly or via `httpClient` /
   schema factories are `createXxxSchema(t)`; Zod form types are
   `XxxFormData = z.infer<ReturnType<typeof createXxxSchema>>`; local kebab-case
   utility files where they match nearby files (`category-tree.ts`).
+- **`interface` vs `type`**: use an `interface` for any named object shape —
+  domain models, API payloads, component props (`XxxProps`), context values,
+  service contracts. Use a `type` alias only when the declaration is not a plain
+  object: a union (`LangCode`, `AppSubject`), an intersection
+  (`ButtonProps & { … }`), a mapped/utility type (`Partial<…>`, `Pick<…>`), a
+  function signature, a conditional type, or a `z.infer<…>`.
 - **Imports**: always `@/` absolute. Group order in practice: external libs,
   then `@/...`.
 - **Locale of comments and toasts**: French (the project's working language;

@@ -46,7 +46,9 @@ export const useBreadcrumbItems = () => {
   return ctx;
 };
 
-type BreadcrumbProviderProps = { children: ReactNode };
+interface BreadcrumbProviderProps {
+  children: ReactNode;
+}
 
 export const BreadcrumbProvider: React.FC<BreadcrumbProviderProps> = ({
   children,

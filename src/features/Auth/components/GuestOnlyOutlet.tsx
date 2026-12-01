@@ -2,9 +2,9 @@ import React from "react";
 import { Navigate, Outlet } from "react-router-dom";
 import useIsAuthenticated from "react-auth-kit/hooks/useIsAuthenticated";
 
-type GuestOnlyOutletProps = {
+interface GuestOnlyOutletProps {
   fallbackPath?: string;
-};
+}
 
 const DEFAULT_REDIRECT_PATH = "/user";
 

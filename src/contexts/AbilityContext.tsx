@@ -16,9 +16,9 @@ export const Can = createContextualCan(AbilityContext.Consumer);
  */
 export const useAbility = () => useContext(AbilityContext);
 
-type AbilityProviderProps = {
+interface AbilityProviderProps {
   children: ReactNode;
-};
+}
 
 export const AbilityProvider = ({ children }: AbilityProviderProps) => {
   const authUser = useAuthUser<AuthUser | null>();
