@@ -1,8 +1,6 @@
 import { BaseCategory } from "@/lib/utils/category-tree";
 
 export interface ShopCategory extends BaseCategory {
-  id: string;
-  title: string;
   description?: string | null;
   slug: string;
   nbProduct: number;

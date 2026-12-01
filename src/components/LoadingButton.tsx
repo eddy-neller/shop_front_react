@@ -2,12 +2,12 @@ import * as React from "react";
 import { Button, type ButtonProps } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 
-type LoadingButtonProps = ButtonProps & {
+interface LoadingButtonProps extends ButtonProps {
   isBusy?: boolean;
   label: React.ReactNode;
   busyLabel?: React.ReactNode;
   icon?: React.ReactNode;
-};
+}
 
 const LoadingButton = React.forwardRef<HTMLButtonElement, LoadingButtonProps>(
   (

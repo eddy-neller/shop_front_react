@@ -191,9 +191,20 @@ through `VITE_API_URL` / `VITE_STATIC_URL` (directly or via `httpClient` /
 - **`interface` vs `type`**: use an `interface` for any named object shape —
   domain models, API payloads, component props (`XxxProps`), context values,
   service contracts. Use a `type` alias only when the declaration is not a plain
-  object: a union (`LangCode`, `AppSubject`), an intersection
-  (`ButtonProps & { … }`), a mapped/utility type (`Partial<…>`, `Pick<…>`), a
-  function signature, a conditional type, or a `z.infer<…>`.
+  object: a union (`LangCode`, `AppSubject`), an intersection with a non-interface
+  type (`Omit<…> & { … }`, `ComponentProps<"div"> & VariantProps<…>`), a
+  mapped/utility type (`Partial<…>`, `Pick<…>`), a function signature, a
+  conditional type, or a `z.infer<…>`. When the base is itself an interface,
+  extend it (`interface LoadingButtonProps extends ButtonProps`) rather than
+  intersect it: `extends` rejects an incompatible property at the declaration,
+  whereas `&` silently turns it into `never`.
+- **Payloads stay separate from domain models**: always declare a request
+  payload (`XxxCreatePayload`, `XxxUpdatePayload`, …) as its own interface,
+  independent of the "pure" domain type it creates or updates (`ShopAddress`).
+  Never link the two — no `extends`, no `&`, no `Pick` / `Omit` in either
+  direction — even when they share most of their fields: what the API accepts
+  and what it returns evolve on their own. Deriving one payload from another
+  payload stays fine (`XxxUpdatePayload = Partial<XxxCreatePayload>`).
 - **Imports**: always `@/` absolute. Group order in practice: external libs,
   then `@/...`.
 - **Locale of comments and toasts**: French (the project's working language;
