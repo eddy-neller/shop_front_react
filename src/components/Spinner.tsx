@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Spinner as ShadcnSpinner } from "@/components/ui/spinner";
 import { cn } from "@/lib/utils";
 
-interface SpinnerProps {
+export interface SpinnerProps {
   loading: boolean;
   /** Affiche un overlay plein écran centré */
   fullscreen?: boolean;

@@ -1,15 +1,5 @@
 import { render, screen } from "@testing-library/react";
-import Spinner from "@/components/Spinner";
-
-interface SpinnerProps {
-  loading: boolean;
-  fullscreen?: boolean;
-  message?: string;
-  size?: number;
-  color?: string;
-  backdrop?: boolean;
-  className?: string;
-}
+import Spinner, { type SpinnerProps } from "@/components/Spinner";
 
 describe("Spinner", () => {
   const setup = (props: SpinnerProps) => render(<Spinner {...props} />);
@@ -57,7 +47,9 @@ describe("Spinner", () => {
   describe("mode standard (non fullscreen)", () => {
     it("n'affiche pas de backdrop même si backdrop=true", () => {
       setup({ loading: true, backdrop: true });
-      expect(document.body.querySelector("div[aria-hidden='true']")).not.toBeInTheDocument();
+      expect(
+        document.body.querySelector("div[aria-hidden='true']")
+      ).not.toBeInTheDocument();
     });
 
     it("applique la classe min-h sur le conteneur", () => {
@@ -69,7 +61,9 @@ describe("Spinner", () => {
   describe("mode fullscreen", () => {
     it("utilise un portail vers document.body", () => {
       setup({ loading: true, fullscreen: true });
-      expect(document.body.querySelector('[role="status"]')).toBeInTheDocument();
+      expect(
+        document.body.querySelector('[role="status"]')
+      ).toBeInTheDocument();
     });
 
     it("applique la classe fixed inset-0 sur le conteneur", () => {

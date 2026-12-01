@@ -30,7 +30,10 @@ const mockUseAddresses = useAddresses as Mock;
 const mockUseDeleteAddress = useDeleteAddress as Mock;
 const mockUseSetDefaultAddress = useSetDefaultAddress as Mock;
 // Options passées à `mutate` par la page : typées pour pouvoir appeler les callbacks
-type MutateCallbacks = { onSuccess: () => void; onError: () => void };
+interface MutateCallbacks {
+  onSuccess: () => void;
+  onError: () => void;
+}
 const deleteMutate = vi.fn<(id: string, options: MutateCallbacks) => void>();
 const setDefaultMutate =
   vi.fn<(id: string, options: MutateCallbacks) => void>();

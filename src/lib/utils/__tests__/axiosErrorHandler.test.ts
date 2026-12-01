@@ -11,7 +11,10 @@ import {
 
 import { handleAxiosError } from "@/lib/utils/axiosErrorHandler";
 
-type FormValues = { email: string; username: string };
+interface FormValues {
+  email: string;
+  username: string;
+}
 
 describe("handleAxiosError", () => {
   describe("on 422 validation error", () => {

@@ -27,3 +27,8 @@ export interface ShopAddressCreatePayload {
 }
 
 export type ShopAddressUpdatePayload = Partial<ShopAddressCreatePayload>;
+
+export interface UpdateAddressVariables {
+  id: string;
+  data: ShopAddressUpdatePayload;
+}

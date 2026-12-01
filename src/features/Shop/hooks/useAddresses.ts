@@ -11,7 +11,7 @@ import {
 import type {
   ShopAddress,
   ShopAddressCreatePayload,
-  ShopAddressUpdatePayload,
+  UpdateAddressVariables,
 } from "@/features/Shop/types/address";
 import type { AuthUser } from "@/features/User/types/user";
 import { shopKeys } from "@/lib/utils/queryKeys";
@@ -63,13 +63,8 @@ export const useUpdateAddress = () => {
   const userId = useUserId();
 
   return useMutation({
-    mutationFn: ({
-      id,
-      data,
-    }: {
-      id: string;
-      data: ShopAddressUpdatePayload;
-    }) => updateAddress(id, data),
+    mutationFn: ({ id, data }: UpdateAddressVariables) =>
+      updateAddress(id, data),
     onSuccess: (address) => {
       queryClient.setQueryData(shopKeys.address(userId, address.id), address);
       void queryClient.invalidateQueries({

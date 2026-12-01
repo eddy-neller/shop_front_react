@@ -16,14 +16,16 @@ function createTestQueryClient() {
   });
 }
 
+export interface RenderHookTestOptions<TResult> {
+  hook: () => TResult;
+  queryClient?: QueryClient | undefined;
+}
+
 // Générique : `result.current` garde le type de retour réel du hook testé
 export const renderHookTest = <TResult,>({
   hook,
   queryClient,
-}: {
-  hook: () => TResult;
-  queryClient?: QueryClient | undefined;
-}) => {
+}: RenderHookTestOptions<TResult>) => {
   const client = queryClient || createTestQueryClient();
 
   const wrapper = ({ children }: { children: React.ReactNode }) => (
