@@ -1,5 +1,5 @@
 import httpClient from "@/lib/api/httpClient";
-import type { User } from "@/features/User/types/user";
+import type { User, UserAvatarResponse } from "@/features/User/types/user";
 
 export const getMe = async (): Promise<User> => {
   const response = await httpClient.get<User>("/users/me");
@@ -29,10 +29,15 @@ export const updatePassword = async (data: {
   return response.data;
 };
 
-export const updateAvatar = async (avatarFile: File): Promise<User> => {
+export const updateAvatar = async (
+  avatarFile: File
+): Promise<UserAvatarResponse> => {
   const formData = new FormData();
   formData.append("avatarFile", avatarFile);
 
-  const response = await httpClient.post<User>("/users/me/avatar", formData);
+  const response = await httpClient.post<UserAvatarResponse>(
+    "/users/me/avatar",
+    formData
+  );
   return response.data;
 };

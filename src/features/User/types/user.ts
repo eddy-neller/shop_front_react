@@ -52,3 +52,8 @@ export interface UserContactCard {
   avatarUrl: string;
   lastVisit: string;
 }
+
+/** Response of `POST /users/me/avatar`: only the URL of the new avatar. */
+export interface UserAvatarResponse {
+  avatarUrl: string;
+}
