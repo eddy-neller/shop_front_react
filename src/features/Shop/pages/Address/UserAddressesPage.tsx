@@ -22,6 +22,12 @@ import {
 } from "@/features/Shop/hooks/useAddresses";
 import type { ShopAddress } from "@/features/Shop/types/address";
 
+// Formulaire fermé, en création, ou en édition d'une adresse de la liste.
+type AddressFormState =
+  | { mode: "closed" }
+  | { mode: "create" }
+  | { mode: "edit"; addressId: string };
+
 export default function UserAddressesPage() {
   const { setBreadcrumbItems } = useBreadcrumb();
   const { t } = useTranslation("addresses");
@@ -31,8 +37,17 @@ export default function UserAddressesPage() {
   const deleteMutation = useDeleteAddress();
   const setDefaultMutation = useSetDefaultAddress();
 
-  const [formOpen, setFormOpen] = useState(false);
-  const [editedAddress, setEditedAddress] = useState<ShopAddress | null>(null);
+  const [addressForm, setAddressForm] = useState<AddressFormState>({
+    mode: "closed",
+  });
+  // L'adresse éditée est retrouvée dans la liste, jamais recopiée : elle ne
+  // peut pas être périmée. Disparue de la liste, le formulaire se ferme.
+  const editedAddress =
+    addressForm.mode === "edit"
+      ? (addresses?.find((address) => address.id === addressForm.addressId) ??
+        null)
+      : null;
+  const formOpen = addressForm.mode === "create" || editedAddress !== null;
 
   useEffect(() => {
     setBreadcrumbItems([
@@ -50,18 +65,15 @@ export default function UserAddressesPage() {
   }, [setBreadcrumbItems, t]);
 
   const openCreateForm = () => {
-    setEditedAddress(null);
-    setFormOpen(true);
+    setAddressForm({ mode: "create" });
   };
 
   const openEditForm = (address: ShopAddress) => {
-    setEditedAddress(address);
-    setFormOpen(true);
+    setAddressForm({ mode: "edit", addressId: address.id });
   };
 
   const closeForm = () => {
-    setEditedAddress(null);
-    setFormOpen(false);
+    setAddressForm({ mode: "closed" });
   };
 
   const handleDelete = (address: ShopAddress) => {
@@ -72,9 +84,11 @@ export default function UserAddressesPage() {
     deleteMutation.mutate(address.id, {
       onSuccess: () => {
         toast.success(t("form.toast.deleted"));
-        if (editedAddress?.id === address.id) {
-          closeForm();
-        }
+        setAddressForm((prev) =>
+          prev.mode === "edit" && prev.addressId === address.id
+            ? { mode: "closed" }
+            : prev
+        );
       },
       onError: () => {
         toast.error(t("form.toast.deleteError"));
@@ -128,6 +142,7 @@ export default function UserAddressesPage() {
           {formOpen && (
             <div className="mb-6">
               <AddressForm
+                key={editedAddress?.id ?? "new"}
                 address={editedAddress}
                 onCancel={closeForm}
                 onSaved={closeForm}

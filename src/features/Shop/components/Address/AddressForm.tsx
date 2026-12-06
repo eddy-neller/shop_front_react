@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { isAxiosError } from "axios";
 import { Save } from "lucide-react";
@@ -92,12 +91,10 @@ export default function AddressForm({
     formState: { errors, isSubmitting },
   } = useForm<AddressFormData>({
     resolver: zodResolver(createAddressFormSchema(t)),
-    defaultValues: emptyValues,
+    // Valeurs lues au montage : la page remonte le formulaire (`key`) quand
+    // l'adresse éditée change, au lieu de le resynchroniser par un effet.
+    defaultValues: toFormValues(address),
   });
-
-  useEffect(() => {
-    reset(toFormValues(address));
-  }, [address, reset]);
 
   const onSubmit = (data: AddressFormData) => {
     const payload = normalizePayload(data);

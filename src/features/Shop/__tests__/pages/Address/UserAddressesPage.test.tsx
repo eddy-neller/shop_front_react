@@ -139,6 +139,19 @@ describe("UserAddressesPage", () => {
     expect(screen.getByDisplayValue("Home")).toBeInTheDocument();
   });
 
+  it("should fill the form with the other address when switching edits", async () => {
+    const user = userEvent.setup();
+    setup();
+
+    await user.click(screen.getAllByRole("button", { name: /edit/i })[0]);
+    expect(await screen.findByDisplayValue("Home")).toBeInTheDocument();
+
+    await user.click(screen.getAllByRole("button", { name: /edit/i })[1]);
+
+    expect(await screen.findByDisplayValue("Office")).toBeInTheDocument();
+    expect(screen.queryByDisplayValue("Home")).not.toBeInTheDocument();
+  });
+
   it("sets a secondary address as default", async () => {
     setup();
 
