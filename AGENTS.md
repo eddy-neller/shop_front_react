@@ -204,6 +204,19 @@ through `VITE_API_URL` / `VITE_STATIC_URL` (directly or via `httpClient` /
   previous one, use the updater form, even for a simple toggle:
   `setOpen((prev) => !prev)`, not `setOpen(!open)` — React queues updates,
   and the updater always receives the latest one. Reference: `CategoryMenu`.
+- **Derive, don't copy into state**: a value computable from props, another
+  state, the URL or a query or mutation result (a full name, a filtered list,
+  a token check outcome) is computed during render — never stored in
+  `useState` and kept in sync from an effect or a callback, a copy that
+  drifts the day one source changes without the other. Read
+  `mutation.isSuccess` / `mutation.variables` instead of copying them in
+  `onSuccess`. Keep in state only what nothing else holds (a toggle, a user
+  choice, data loaded on demand), and store an id rather than a copy of an
+  object from a list (`addressId`, then `addresses.find(...)`). `useMemo` is
+  for a costly computation or a reference a child needs stable; the value
+  stays derived. To reset a component when its input changes, give it a
+  `key` instead of resetting it from an effect. References: `CatalogContext`
+  (category read from the URL), `CategoryMenu`, `UserAddressesPage`.
 - **Composition over copy**: when the same frame (page shell, card, column
   layout, icon + title row) appears in a second place, extract a container
   that defines only that frame and takes its content from the parent through
