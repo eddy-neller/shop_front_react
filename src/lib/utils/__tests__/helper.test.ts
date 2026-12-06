@@ -1,4 +1,4 @@
-import { formatDate, formatPrice } from "@/lib/utils/helper";
+import { formatDate, formatPrice, truncate } from "@/lib/utils/helper";
 
 describe("formatPrice", () => {
   it("should format a price in the given locale and currency", () => {
@@ -117,5 +117,30 @@ describe("formatDate", () => {
     expect(dateTimeFormatSpy).toHaveBeenCalledTimes(3);
 
     dateTimeFormatSpy.mockRestore();
+  });
+});
+
+describe("truncate", () => {
+  it("should return an empty string for a missing text", () => {
+    expect(truncate(undefined)).toBe("");
+    expect(truncate(null)).toBe("");
+    expect(truncate("")).toBe("");
+  });
+
+  it("should return the text unchanged when it fits the limit", () => {
+    expect(truncate("Short title", 25)).toBe("Short title");
+    expect(truncate("Exactly ten", 11)).toBe("Exactly ten");
+  });
+
+  it("should cut at the last word boundary and append an ellipsis", () => {
+    expect(truncate("The quick brown fox jumps", 12)).toBe("The quick...");
+  });
+
+  it("should keep the boundary word when the cut lands right after it", () => {
+    expect(truncate("Hello world again", 11)).toBe("Hello world...");
+  });
+
+  it("should cut mid-word when the text has no space", () => {
+    expect(truncate("Supercalifragilistic", 5)).toBe("Superc...");
   });
 });

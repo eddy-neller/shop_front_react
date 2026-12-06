@@ -4,7 +4,7 @@ import ProductCard from "@/features/Shop/components/Catalog/ProductCard";
 import type { ShopProductSummary } from "@/features/Shop/types/catalog";
 
 interface ProductsProps {
-  products: ShopProductSummary[];
+  readonly products: readonly ShopProductSummary[];
   page: number;
   totalPages: number;
   totalItems: number;

@@ -2,7 +2,7 @@ import { Badge } from "@/components/ui/badge";
 import { useTranslation } from "react-i18next";
 
 interface UserRoleProps {
-  roles: string[];
+  readonly roles: readonly string[];
 }
 
 export default function UserRole({ roles }: UserRoleProps) {

@@ -29,14 +29,12 @@ vi.mock("@/lib/utils/helper.ts", () => ({
       return text;
     }
 
-    text = text.slice(0, chars + 1);
+    const sliced = text.slice(0, chars + 1);
+    const lastSpaceIndex = sliced.lastIndexOf(" ");
+    const cut =
+      lastSpaceIndex !== -1 ? sliced.slice(0, lastSpaceIndex) : sliced;
 
-    const lastSpaceIndex = text.lastIndexOf(" ");
-    if (lastSpaceIndex !== -1) {
-      text = text.slice(0, lastSpaceIndex);
-    }
-
-    return text + "...";
+    return cut + "...";
   }),
   formatDate: vi.fn(
     (

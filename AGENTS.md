@@ -181,6 +181,13 @@ through `VITE_API_URL` / `VITE_STATIC_URL` (directly or via `httpClient` /
 - **ESLint flat config** (`eslint.config.js`): JS recommended + TypeScript
   ESLint recommended + React + React Hooks. `react/react-in-jsx-scope` is off
   (JSX runtime is `react-jsx`). Vite/Vitest/Tailwind config files are ignored.
+- **Props are read-only**: `no-param-reassign` (`props: true`) forbids
+  reassigning a parameter or writing to its properties, so a component never
+  mutates what it receives — the parent produces the new value. Only `config`
+  is exempt (Axios interceptors). The rule does not see mutating method calls
+  (`items.push(...)`, `.sort()` in place): type array props as read-only in
+  `XxxProps` (`readonly items: readonly CartItem[]`) so TypeScript rejects
+  them, and copy first (`[...items].sort(...)`). Keep domain models mutable.
 - **Prettier** (authoritative): 2-space indent, double quotes, semicolons,
   trailing commas `es5`, `printWidth: 80`, `arrowParens: always`, LF endings.
 - **Naming**: `PascalCase` for components and pages (`LoginForm.tsx`,

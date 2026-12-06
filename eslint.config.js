@@ -60,6 +60,13 @@ export default defineConfig([
       "@typescript-eslint/no-unsafe-member-access": "error",
       "@typescript-eslint/no-unsafe-return": "error",
       "@typescript-eslint/no-unnecessary-type-assertion": "error",
+      // Props en lecture seule : un composant ne modifie jamais ce qu'il
+      // reçoit, le parent produit une nouvelle valeur. `config` : les
+      // intercepteurs Axios modifient la requête par conception.
+      "no-param-reassign": [
+        "error",
+        { props: true, ignorePropertyModificationsFor: ["config"] },
+      ],
     },
   },
   {

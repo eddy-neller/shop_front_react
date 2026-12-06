@@ -21,7 +21,7 @@ type CategoryNode = NodeModel<{ count: number }>;
 const dndBackendOptions = getBackendOptions();
 
 interface CategoryMenuProps {
-  rawCategories: CategoryTree[];
+  readonly rawCategories: readonly CategoryTree[];
   getCategoryChildren: (id: string) => Promise<CategoryTree[]>;
   context: () => CategoryContextValue;
 }
