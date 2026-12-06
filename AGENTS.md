@@ -29,6 +29,12 @@ Use the existing feature-first layout.
   contains shadcn-style primitives. Public-page components without a feature
   live in `src/components/<topic>/` (e.g. `home/Hero.tsx`,
   `contact/ContactForm.tsx`, `not-found/BackButton.tsx`).
+- `src/components/layout/PageShell.tsx`: the page background and centered
+  container. A page needing that frame renders inside it (`className` adds
+  spacing such as `py-8`) instead of repeating the two wrapping `div`s.
+- `src/features/Auth/components/Layout/`: Auth page containers —
+  `AuthPageLayout` (centered column, or two columns with an `aside` slot),
+  `AuthCard`, `AuthHero`, `AuthStatusHero`, `BenefitItem`, `AuthInfoBox`.
 - `src/lib/api/`: cross-cutting API clients, especially the shared Axios
   `httpClient`.
 - `src/lib/utils/`: shared helpers, query keys, permission rules, test helpers,
@@ -196,6 +202,15 @@ through `VITE_API_URL` / `VITE_STATIC_URL` (directly or via `httpClient` /
   previous one, use the updater form, even for a simple toggle:
   `setOpen((prev) => !prev)`, not `setOpen(!open)` — React queues updates,
   and the updater always receives the latest one. Reference: `CategoryMenu`.
+- **Composition over copy**: when the same frame (page shell, card, column
+  layout, icon + title row) appears in a second place, extract a container
+  that defines only that frame and takes its content from the parent through
+  `children`, or through named slots when there are several areas (`aside`,
+  `icon`, `title`). A container never decides its own place in the page:
+  `UserErrorCard` renders the card alone, and each page wraps it in
+  `PageShell`. Components driven by their data (`ProductCard({ product })`)
+  stay specialized: the rule targets frames, not every component.
+  References: `PageShell`, `AuthPageLayout`, `RoleSection` in `UserDashboard`.
 - **Prettier** (authoritative): 2-space indent, double quotes, semicolons,
   trailing commas `es5`, `printWidth: 80`, `arrowParens: always`, LF endings.
 - **Naming**: `PascalCase` for components and pages (`LoginForm.tsx`,
