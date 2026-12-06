@@ -1,10 +1,5 @@
 import { ShopCategory } from "@/features/Shop/types/catalog";
 
-export interface CategoryContextValue {
-  setSelectedCategoryId: (id: string | null) => void;
-  selectedCategoryId: string | null;
-}
-
 export interface BaseCategory {
   id: string;
   title: string;

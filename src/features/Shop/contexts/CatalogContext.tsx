@@ -6,7 +6,11 @@ import {
   useMemo,
 } from "react";
 import { useSearchParams } from "react-router-dom";
-import { CategoryContextValue } from "@/lib/utils/category-tree";
+
+export interface CategoryContextValue {
+  setSelectedCategoryId: (id: string | null) => void;
+  selectedCategoryId: string | null;
+}
 
 const CatalogContext = createContext<CategoryContextValue | undefined>(
   undefined
