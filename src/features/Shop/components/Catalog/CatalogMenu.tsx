@@ -9,6 +9,7 @@ import { useTranslation } from "react-i18next";
 const CatalogMenu = () => {
   const { t } = useTranslation("catalog");
   const { data: categories, isPending, isError } = useCategories();
+  const { selectedCategoryId, setSelectedCategoryId } = useCatalogContext();
 
   if (isPending) return <Spinner loading={isPending} fullscreen />;
   if (isError || !categories) {
@@ -19,7 +20,8 @@ const CatalogMenu = () => {
     <CategoryMenu
       rawCategories={categories}
       getCategoryChildren={getCategoryChildren}
-      context={useCatalogContext}
+      selectedCategoryId={selectedCategoryId}
+      onSelectCategory={setSelectedCategoryId}
     />
   );
 };

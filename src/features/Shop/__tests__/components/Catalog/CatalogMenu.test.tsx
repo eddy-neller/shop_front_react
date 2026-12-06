@@ -1,4 +1,5 @@
 import { screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { Mock, vi } from "vitest";
 import CatalogMenu from "@/features/Shop/components/Catalog/CatalogMenu";
 import { useCategories } from "@/features/Shop/hooks/useCatalog";
@@ -18,6 +19,7 @@ vi.mock("@/features/Shop/contexts/CatalogContext", () => ({
 
 const mockUseCategories = useCategories as Mock;
 const mockUseCatalogContext = useCatalogContext as Mock;
+const setSelectedCategoryId = vi.fn();
 
 describe("CatalogMenu", () => {
   const categories = rawCategories as ShopCategory[];
@@ -26,7 +28,7 @@ describe("CatalogMenu", () => {
     vi.clearAllMocks();
     mockUseCatalogContext.mockReturnValue({
       selectedCategoryId: null,
-      setSelectedCategoryId: vi.fn(),
+      setSelectedCategoryId,
     });
   });
 
@@ -71,6 +73,43 @@ describe("CatalogMenu", () => {
       expect(
         screen.getByRole("list", { name: /tree category menu/i })
       ).toBeInTheDocument();
+    });
+  });
+
+  describe("selection", () => {
+    beforeEach(() => {
+      mockUseCategories.mockReturnValue({
+        data: categories,
+        isPending: false,
+        isError: false,
+      });
+    });
+
+    it("should pass the selected category from the context to the menu", () => {
+      mockUseCatalogContext.mockReturnValue({
+        selectedCategoryId: categories[0].id,
+        setSelectedCategoryId,
+      });
+
+      renderComponentQuery(<CatalogMenu />);
+
+      const category = screen.getByRole("button", {
+        name: new RegExp(`select category ${categories[0].id}`, "i"),
+      });
+      expect(category.closest(".custom-hover")).toHaveClass("active");
+    });
+
+    it("should update the context when a category is clicked", async () => {
+      const user = userEvent.setup();
+      renderComponentQuery(<CatalogMenu />);
+
+      await user.click(
+        screen.getByRole("button", {
+          name: new RegExp(`select category ${categories[1].id}`, "i"),
+        })
+      );
+
+      expect(setSelectedCategoryId).toHaveBeenCalledWith(categories[1].id);
     });
   });
 });

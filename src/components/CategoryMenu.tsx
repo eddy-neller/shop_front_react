@@ -9,7 +9,7 @@ import { DndProvider } from "react-dnd";
 import { coupeMot, truncate } from "@/lib/utils/helper";
 import { FaCaretDown, FaCaretRight, FaList } from "react-icons/fa";
 import { useMutation } from "@tanstack/react-query";
-import { CategoryContextValue, CategoryTree } from "@/lib/utils/category-tree";
+import { CategoryTree } from "@/lib/utils/category-tree";
 import { extractData } from "@/lib/utils/category-tree";
 import { useTranslation } from "react-i18next";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
@@ -37,16 +37,18 @@ const toNode = (
 interface CategoryMenuProps {
   readonly rawCategories: readonly CategoryTree[];
   getCategoryChildren: (id: string) => Promise<CategoryTree[]>;
-  context: () => CategoryContextValue;
+  // Sélection détenue par le parent : le menu l'affiche et signale un clic.
+  selectedCategoryId: string | null;
+  onSelectCategory: (id: string) => void;
 }
 
 const CategoryMenu: React.FC<CategoryMenuProps> = ({
   rawCategories,
   getCategoryChildren,
-  context,
+  selectedCategoryId,
+  onSelectCategory,
 }) => {
   const { t } = useTranslation("common");
-  const { setSelectedCategoryId, selectedCategoryId } = context();
   // Seul vrai état : les sous-catégories chargées à la demande. Les racines se
   // calculent depuis la prop, à chaque rendu.
   const [loadedChildren, setLoadedChildren] = useState<CategoryNode[]>([]);
@@ -99,10 +101,6 @@ const CategoryMenu: React.FC<CategoryMenuProps> = ({
     }
   };
 
-  const handleCategoryClick = (categoryId: string) => {
-    setSelectedCategoryId(categoryId);
-  };
-
   return (
     <Card>
       <CardHeader className="flex-row items-center gap-2 space-y-0 p-4">
@@ -149,7 +147,7 @@ const CategoryMenu: React.FC<CategoryMenuProps> = ({
                   >
                     <button
                       type="button"
-                      onClick={() => handleCategoryClick(node.id as string)}
+                      onClick={() => onSelectCategory(String(node.id))}
                       className="mx-2 my-1 cursor-pointer border-0 bg-transparent p-0 text-left"
                       aria-label={t("categoryMenu.selectAria", { id: node.id })}
                     >

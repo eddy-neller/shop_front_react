@@ -10,8 +10,7 @@ import { renderComponentQuery } from "@/lib/utils/tests/renderComponent";
 
 const mockRawCategories = vi.fn<() => ShopCategory[]>();
 const mockGetCategoryChildren = vi.fn();
-const mockContext = vi.fn();
-const mockSetSelectedCategoryId = vi.fn();
+const onSelectCategory = vi.fn();
 
 describe("CategoryMenu", () => {
   const shopCategories: ShopCategory[] = mockShopCategories;
@@ -19,21 +18,17 @@ describe("CategoryMenu", () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
-
-    mockContext.mockReturnValue({
-      setSelectedCategoryId: mockSetSelectedCategoryId,
-      selectedCategoryId: null,
-    });
   });
 
-  const setup = () => {
+  const setup = (selectedCategoryId: string | null = null) => {
     mockRawCategories.mockReturnValue(shopCategories);
 
     renderComponentQuery(
       <CategoryMenu
         rawCategories={mockRawCategories()}
         getCategoryChildren={mockGetCategoryChildren}
-        context={mockContext}
+        selectedCategoryId={selectedCategoryId}
+        onSelectCategory={onSelectCategory}
       />
     );
   };
@@ -65,17 +60,12 @@ describe("CategoryMenu", () => {
     await userEvent.click(category);
 
     await waitFor(() => {
-      expect(mockSetSelectedCategoryId).toHaveBeenCalled();
+      expect(onSelectCategory).toHaveBeenCalledWith(shopCategories[0].id);
     });
   });
 
   it("renders the active state if category id matches selectedCategoryId", async () => {
-    mockContext.mockReturnValue({
-      setSelectedCategoryId: mockSetSelectedCategoryId,
-      selectedCategoryId: shopCategories[0].id,
-    });
-
-    setup();
+    setup(shopCategories[0].id);
 
     const regex = new RegExp(`select category ${shopCategories[0].id}`, "i");
     const category = screen.getByRole("button", {
@@ -151,7 +141,8 @@ describe("CategoryMenu", () => {
       <CategoryMenu
         rawCategories={shopCategories}
         getCategoryChildren={mockGetCategoryChildren}
-        context={mockContext}
+        selectedCategoryId={null}
+        onSelectCategory={onSelectCategory}
       />
     );
     const expandParent = () =>
@@ -172,7 +163,8 @@ describe("CategoryMenu", () => {
       <CategoryMenu
         rawCategories={translatedCategories}
         getCategoryChildren={mockGetCategoryChildren}
-        context={mockContext}
+        selectedCategoryId={null}
+        onSelectCategory={onSelectCategory}
       />
     );
 
