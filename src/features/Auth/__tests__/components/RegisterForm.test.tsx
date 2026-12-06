@@ -176,6 +176,32 @@ describe("RegisterForm", () => {
     });
   });
 
+  it("should clear the mismatch error when the password is changed to match", async () => {
+    const user = userEvent.setup();
+    setup();
+    const password = screen.getByPlaceholderText(/choose a password/i);
+
+    await user.type(password, "ValidPass1!");
+    await user.type(
+      screen.getByPlaceholderText(/confirm your password/i),
+      "OtherPass1!"
+    );
+    await user.click(screen.getByRole("button", { name: /create account/i }));
+    expect(
+      await screen.findByText(/passwords do not match/i)
+    ).toBeInTheDocument();
+
+    await user.clear(password);
+    await user.type(password, "OtherPass1!");
+
+    await waitFor(() => {
+      expect(
+        screen.queryByText(/passwords do not match/i)
+      ).not.toBeInTheDocument();
+    });
+    expect(registration).not.toHaveBeenCalled();
+  });
+
   it("should submit the form successfully", async () => {
     vi.mocked(registration).mockResolvedValueOnce(undefined);
     setup();

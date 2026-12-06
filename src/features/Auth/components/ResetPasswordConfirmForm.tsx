@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
@@ -40,7 +40,6 @@ export default function ResetPasswordConfirmForm({
     handleSubmit,
     watch,
     setError,
-    clearErrors,
     formState: { errors, isSubmitting },
   } = useForm<PasswordResetConfirmFormData>({
     resolver: zodResolver(createPasswordResetConfirmSchema(t)),
@@ -49,19 +48,15 @@ export default function ResetPasswordConfirmForm({
   const passwordWatch = watch("newPassword");
   const confirmPasswordWatch = watch("confirmNewPassword");
 
-  // Validation en temps réel pour confirmNewPassword quand newPassword change
-  useEffect(() => {
-    if (confirmPasswordWatch) {
-      if (passwordWatch !== confirmPasswordWatch) {
-        setError("confirmNewPassword", {
-          type: "manual",
-          message: t("forms.resetConfirm.confirmNewPassword.match"),
-        });
-      } else {
-        clearErrors("confirmNewPassword");
-      }
-    }
-  }, [passwordWatch, confirmPasswordWatch, setError, clearErrors, t]);
+  // Écart affiché pendant la saisie, calculé au rendu plutôt que recopié dans
+  // les erreurs par un effet ; le schéma Zod reste seul juge à la soumission.
+  const passwordsDiffer =
+    !!confirmPasswordWatch && passwordWatch !== confirmPasswordWatch;
+  const confirmNewPasswordError =
+    errors.confirmNewPassword ??
+    (passwordsDiffer
+      ? { message: t("forms.resetConfirm.confirmNewPassword.match") }
+      : undefined);
 
   const mutation = useMutation({
     mutationFn: (data: PasswordResetConfirmFormData) =>
@@ -130,7 +125,7 @@ export default function ResetPasswordConfirmForm({
                 placeholder={t("forms.resetConfirm.newPassword.placeholder")}
                 autoComplete="new-password"
                 className={`pl-10 pr-10 ${errors.newPassword ? "border-destructive" : ""}`}
-                {...register("newPassword")}
+                {...register("newPassword", { deps: "confirmNewPassword" })}
               />
               <button
                 type="button"
@@ -159,7 +154,7 @@ export default function ResetPasswordConfirmForm({
         </Field>
 
         {/* Confirm New Password */}
-        <Field data-invalid={!!errors.confirmNewPassword}>
+        <Field data-invalid={!!confirmNewPasswordError}>
           <FieldLabel htmlFor="confirmNewPassword">
             {t("forms.resetConfirm.confirmNewPassword.label")}
           </FieldLabel>
@@ -173,7 +168,7 @@ export default function ResetPasswordConfirmForm({
                   "forms.resetConfirm.confirmNewPassword.placeholder"
                 )}
                 autoComplete="new-password"
-                className={`pl-10 pr-10 ${errors.confirmNewPassword ? "border-destructive" : ""}`}
+                className={`pl-10 pr-10 ${confirmNewPasswordError ? "border-destructive" : ""}`}
                 {...register("confirmNewPassword")}
               />
               <button
@@ -195,9 +190,7 @@ export default function ResetPasswordConfirmForm({
             </div>
             <FieldError
               errors={
-                errors.confirmNewPassword
-                  ? [errors.confirmNewPassword]
-                  : undefined
+                confirmNewPasswordError ? [confirmNewPasswordError] : undefined
               }
             />
           </FieldContent>

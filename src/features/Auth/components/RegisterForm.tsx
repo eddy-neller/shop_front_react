@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useNavigate } from "react-router-dom";
@@ -34,7 +34,6 @@ export default function RegisterForm() {
     handleSubmit,
     watch,
     setError,
-    clearErrors,
     formState: { errors, isSubmitting },
   } = useForm<RegisterFormData>({
     resolver: zodResolver(createRegisterSchema(t)),
@@ -43,19 +42,15 @@ export default function RegisterForm() {
   const passwordWatch = watch("password");
   const confirmPasswordWatch = watch("confirmPassword");
 
-  // Validation en temps réel pour confirmPassword quand password change
-  useEffect(() => {
-    if (confirmPasswordWatch) {
-      if (passwordWatch !== confirmPasswordWatch) {
-        setError("confirmPassword", {
-          type: "manual",
-          message: t("forms.register.confirmPassword.match"),
-        });
-      } else {
-        clearErrors("confirmPassword");
-      }
-    }
-  }, [passwordWatch, confirmPasswordWatch, setError, clearErrors, t]);
+  // Écart affiché pendant la saisie, calculé au rendu plutôt que recopié dans
+  // les erreurs par un effet ; le schéma Zod reste seul juge à la soumission.
+  const passwordsDiffer =
+    !!confirmPasswordWatch && passwordWatch !== confirmPasswordWatch;
+  const confirmPasswordError =
+    errors.confirmPassword ??
+    (passwordsDiffer
+      ? { message: t("forms.register.confirmPassword.match") }
+      : undefined);
 
   const getDefaultLang = (): LangCode => {
     return "FR";
@@ -174,7 +169,7 @@ export default function RegisterForm() {
                 placeholder={t("forms.register.password.placeholder")}
                 autoComplete="off"
                 className={`pl-10 pr-10 ${errors.password ? "border-destructive" : ""}`}
-                {...register("password")}
+                {...register("password", { deps: "confirmPassword" })}
               />
               <button
                 type="button"
@@ -203,7 +198,7 @@ export default function RegisterForm() {
         </Field>
 
         {/* Confirm Password */}
-        <Field data-invalid={!!errors.confirmPassword}>
+        <Field data-invalid={!!confirmPasswordError}>
           <FieldLabel htmlFor="confirmPassword">
             {t("forms.register.confirmPassword.label")}
           </FieldLabel>
@@ -214,7 +209,7 @@ export default function RegisterForm() {
                 id="confirmPassword"
                 type={showConfirmPassword ? "text" : "password"}
                 placeholder={t("forms.register.confirmPassword.placeholder")}
-                className={`pl-10 pr-10 ${errors.confirmPassword ? "border-destructive" : ""}`}
+                className={`pl-10 pr-10 ${confirmPasswordError ? "border-destructive" : ""}`}
                 {...register("confirmPassword")}
               />
               <button
@@ -235,9 +230,7 @@ export default function RegisterForm() {
               </button>
             </div>
             <FieldError
-              errors={
-                errors.confirmPassword ? [errors.confirmPassword] : undefined
-              }
+              errors={confirmPasswordError ? [confirmPasswordError] : undefined}
             />
           </FieldContent>
         </Field>
