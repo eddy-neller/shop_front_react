@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
@@ -23,7 +22,6 @@ import { toast } from "sonner";
 import { useTranslation, Trans } from "react-i18next";
 
 export default function RegisterActivationEmailResendForm() {
-  const [sentTo, setSentTo] = useState<string | null>(null);
   const { t } = useTranslation("auth-registerValidation");
 
   const {
@@ -38,8 +36,7 @@ export default function RegisterActivationEmailResendForm() {
   const mutation = useMutation({
     mutationFn: (data: ResendActivationFormData) =>
       resendActivationEmail({ email: data.email }),
-    onSuccess: (_res, variables) => {
-      setSentTo(variables.email);
+    onSuccess: () => {
       toast.success(t("validation.forms.resendActivation.toast.success"));
     },
     onError: (error) => {
@@ -57,6 +54,8 @@ export default function RegisterActivationEmailResendForm() {
   };
 
   const isBusy = isSubmitting || mutation.isPending;
+  // Adresse de l'envoi réussi, lue dans la mutation plutôt que recopiée.
+  const sentTo = mutation.isSuccess ? mutation.variables.email : null;
 
   if (sentTo) {
     return (

@@ -34,7 +34,6 @@ export default function ResetPasswordConfirmForm({
   const { t } = useTranslation("auth-forgotPassword");
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const [isSuccess, setIsSuccess] = useState(false);
 
   const {
     register,
@@ -72,7 +71,6 @@ export default function ResetPasswordConfirmForm({
         confirmNewPassword: data.confirmNewPassword,
       }),
     onSuccess: () => {
-      setIsSuccess(true);
       toast.success(t("forms.resetConfirm.toast.success"), {
         description: t("forms.resetConfirm.success.redirecting"),
       });
@@ -96,7 +94,7 @@ export default function ResetPasswordConfirmForm({
 
   const isBusy = isSubmitting || mutation.isPending;
 
-  if (isSuccess) {
+  if (mutation.isSuccess) {
     return (
       <Alert className="bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800">
         <div className="text-center">
