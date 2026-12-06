@@ -1,10 +1,11 @@
-import { screen, waitFor, within } from "@testing-library/react";
+import { act, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Mock, vi } from "vitest";
 import { renderPage } from "@/lib/utils/tests/renderPage";
 import { useProduct } from "@/features/Shop/hooks/useCatalog";
 import { expectSpinnerWhileLoading } from "@/lib/utils/tests/base-tests";
 import rawProduct from "@/features/Shop/__tests__/fixtures/product.json";
+import rawProductDock from "@/features/Shop/__tests__/fixtures/product-dock.json";
 import type { ShopProductDetail } from "@/features/Shop/types/catalog";
 
 const mockNavigate = vi.hoisted(() => vi.fn());
@@ -40,6 +41,7 @@ vi.mock("@/features/Shop/contexts/CatalogContext", () => ({
 
 const mockUseProduct = useProduct as Mock;
 const product: ShopProductDetail = rawProduct;
+const productDock = rawProductDock as ShopProductDetail;
 
 describe("ProductDetailPage", () => {
   beforeEach(() => {
@@ -185,5 +187,34 @@ describe("ProductDetailPage", () => {
     );
 
     expect(mockNavigate).toHaveBeenCalledWith(-1);
+  });
+
+  // Même route `:id` : la page reste montée d'un produit à l'autre.
+  it("should reset the quantity when another product is opened", async () => {
+    const user = userEvent.setup();
+    mockUseProduct.mockImplementation((id?: string) => ({
+      data: id === productDock.id ? productDock : product,
+      isPending: false,
+      isError: false,
+    }));
+    const { router } = renderPage(`/products/${product.id}`);
+
+    const increase = await screen.findByRole("button", {
+      name: /increase quantity/i,
+    });
+    await user.click(increase);
+    await user.click(increase);
+    expect(screen.getByRole("spinbutton", { name: /quantity/i })).toHaveValue(
+      3
+    );
+
+    await act(() => router.navigate(`/products/${productDock.id}`));
+
+    expect(
+      await screen.findByRole("heading", { name: productDock.title })
+    ).toBeInTheDocument();
+    expect(screen.getByRole("spinbutton", { name: /quantity/i })).toHaveValue(
+      1
+    );
   });
 });

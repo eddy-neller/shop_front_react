@@ -65,5 +65,7 @@ export const renderPage = (
       </QueryClientProvider>
     ),
     queryClient,
+    // Pour naviguer dans le test sans démonter la page (`router.navigate`).
+    router,
   };
 };

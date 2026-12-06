@@ -1,0 +1,17 @@
+{
+  "id": "22222222-2222-4222-8222-222222222222",
+  "title": "USB-C Dock",
+  "subtitle": "Seven ports for one cable",
+  "description": "A USB-C dock with HDMI, Ethernet and USB-A ports.",
+  "price": 89.5,
+  "slug": "usb-c-dock",
+  "imageUrl": null,
+  "category": {
+    "id": "9542748f-33b9-4fd5-81b2-67497e90645b",
+    "title": "Accessories",
+    "nbProduct": 4,
+    "level": 0
+  },
+  "createdAt": "2025-01-14T04:06:10+01:00",
+  "updatedAt": "2025-01-14T04:07:05+01:00"
+}
