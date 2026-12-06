@@ -215,8 +215,14 @@ through `VITE_API_URL` / `VITE_STATIC_URL` (directly or via `httpClient` /
   object from a list (`addressId`, then `addresses.find(...)`). `useMemo` is
   for a costly computation or a reference a child needs stable; the value
   stays derived. To reset a component when its input changes, give it a
-  `key` instead of resetting it from an effect. References: `CatalogContext`
-  (category read from the URL), `CategoryMenu`, `UserAddressesPage`.
+  `key` instead of resetting it from an effect (`ProductCartControls`,
+  remounted per product). When only part of the state must follow the
+  input, adjust it during render: keep the previous input in state and,
+  when it differs, update both in the same render
+  (`if (pathname !== location.pathname) { setPathname(...); setOpen(false); }`)
+  — never from an effect, which first renders the stale state. References:
+  `CatalogContext` (category read from the URL), `CategoryMenu`,
+  `UserAddressesPage`, `AuthNav`.
 - **Composition over copy**: when the same frame (page shell, card, column
   layout, icon + title row) appears in a second place, extract a container
   that defines only that frame and takes its content from the parent through
@@ -498,10 +504,15 @@ Pick the **smallest helper that fits**, never re-build providers manually:
   `createMemoryRouter(AppRoutes)` with HelmetProvider + BreadcrumbProvider +
   AbilityContext + QueryClientProvider + Suspense. Mocks `AuthOutlet` to a
   passthrough `<Outlet />` so protected pages render unconditionally. Use for
-  **page integration tests**.
+  **page integration tests**. It also returns the `router`: call
+  `await act(() => router.navigate("/products/2"))` to change the URL while
+  the page stays mounted (a route param change, as in `ProductDetailPage`).
 - **`renderComponentQuery(children)` / `renderComponentAbility(children,
   userType?, customUser?)`** (`renderComponent.tsx`) — narrower providers for
-  **component-level** tests.
+  **component-level** tests. The providers go through Testing Library's
+  `wrapper` option, so `rerender(<Component {...newProps} />)` keeps them and
+  the component stays mounted with its state: never wrap the `rerender`
+  element in a provider again.
 - **`renderHookTest({ hook, queryClient? })`** (`renderHook.tsx`) — wraps in
   `QueryClientProvider` for **hook tests**.
 - All three create a fresh `QueryClient` with `retry: false`, `staleTime: 0`,
