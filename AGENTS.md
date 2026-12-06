@@ -223,6 +223,21 @@ through `VITE_API_URL` / `VITE_STATIC_URL` (directly or via `httpClient` /
   — never from an effect, which first renders the stale state. References:
   `CatalogContext` (category read from the URL), `CategoryMenu`,
   `UserAddressesPage`, `AuthNav`.
+- **Lift state up**: when several components read or change the same value,
+  it lives once, in their closest common owner, which passes it down as
+  props with a callback to change it (`value` + `onChange`); the children
+  hold no copy of it. Pick the owner by what spans them: the parent
+  component (`CartPage` owns the cart mutations, `CartLineRow` only reports
+  `onQuantityChange` / `onRemove`), the URL for navigable state (`?cat` in
+  `CatalogContext`, `?page` in `CatalogCard`), the React Query cache for
+  server data, a context only when the readers are far apart
+  (`BreadcrumbProvider`). Between two routes, the owner is the navigation:
+  pass the value in `navigate(to, { state })` and read it with
+  `readStringField(location.state, …)`. Never hand it over through
+  `sessionStorage` / `localStorage`: a second channel, invisible to both
+  sides' tests, drifted once already (the success pages could not be
+  reached). Cover such a handoff with a test that goes from the first page
+  to the second.
 - **Composition over copy**: when the same frame (page shell, card, column
   layout, icon + title row) appears in a second place, extract a container
   that defines only that frame and takes its content from the parent through
