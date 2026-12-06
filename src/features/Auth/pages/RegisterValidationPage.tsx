@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { XCircle, Mail, Loader2 } from "lucide-react";
@@ -23,7 +23,6 @@ export default function RegisterValidationPage() {
   const token = searchParams.get("token") ?? "";
 
   const noToken = !token.trim();
-  const [isTokenInvalid, setIsTokenInvalid] = useState<boolean | null>(null);
 
   const mutation = useMutation({
     mutationFn: (payload: ValidateActivationPayload) =>
@@ -35,10 +34,10 @@ export default function RegisterValidationPage() {
       }
       navigate("/register/validation/success", { state: {} });
     },
-    onError: () => {
-      setIsTokenInvalid(true);
-    },
   });
+
+  // Dérivé de l'URL et de la vérification ; un succès redirige.
+  const isTokenInvalid = noToken || mutation.isError;
 
   useEffect(() => {
     setBreadcrumbItems([
@@ -57,15 +56,13 @@ export default function RegisterValidationPage() {
 
   // Vérifier le token au chargement
   useEffect(() => {
-    if (noToken) {
-      setIsTokenInvalid(true);
-    } else {
+    if (!noToken) {
       mutation.mutate({ token });
     }
   }, [noToken, token]);
 
   // Afficher le loading
-  if (isTokenInvalid === null) {
+  if (!isTokenInvalid) {
     return (
       <>
         <Helmet>

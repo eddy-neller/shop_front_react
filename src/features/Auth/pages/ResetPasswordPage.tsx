@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link, useSearchParams } from "react-router-dom";
 import { XCircle, Loader2, Lock, AlertTriangle } from "lucide-react";
@@ -23,17 +23,14 @@ export default function ResetPasswordPage() {
   const token = searchParams.get("token") ?? "";
 
   const noToken = !token.trim();
-  const [isTokenValid, setIsTokenValid] = useState<boolean | null>(null);
 
   const mutation = useMutation({
     mutationFn: (token: string) => checkPasswordResetToken({ token }),
-    onSuccess: () => {
-      setIsTokenValid(true);
-    },
-    onError: () => {
-      setIsTokenValid(false);
-    },
   });
+
+  // Dérivé de l'URL et de la vérification : null tant qu'elle n'a pas abouti.
+  const isTokenValid =
+    noToken || mutation.isError ? false : mutation.isSuccess ? true : null;
 
   useEffect(() => {
     setBreadcrumbItems([
@@ -50,8 +47,6 @@ export default function ResetPasswordPage() {
   useEffect(() => {
     if (!noToken) {
       mutation.mutate(token);
-    } else {
-      setIsTokenValid(false);
     }
   }, [noToken, token]);
 
