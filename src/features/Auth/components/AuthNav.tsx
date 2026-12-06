@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { User, UserPlus, LogIn } from "lucide-react";
 import {
@@ -11,17 +11,22 @@ import { cn } from "@/lib/utils";
 import { useTranslation } from "react-i18next";
 
 const CLOSE_DELAY = 150;
+const AUTH_PATHS = ["/login", "/register", "/forgot-password"];
 
 export default function AuthNav() {
   const location = useLocation();
   const { t } = useTranslation("auth");
   const [open, setOpen] = useState(false);
+  // Changement de page : fermeture ajustée pendant le rendu, pas dans un effet
+  // (qui afficherait d'abord le panneau ouvert sur la nouvelle page).
+  const [pathname, setPathname] = useState(location.pathname);
+  if (pathname !== location.pathname) {
+    setPathname(location.pathname);
+    setOpen(false);
+  }
   const closeTimerRef = useRef<number | null>(null);
 
-  const AUTH_PATHS = ["/login", "/register", "/forgot-password"];
-  const isAuthActive = AUTH_PATHS.some((p) =>
-    location.pathname.startsWith(p)
-  );
+  const isAuthActive = AUTH_PATHS.some((p) => location.pathname.startsWith(p));
 
   const openAuth = () => {
     if (closeTimerRef.current) {
@@ -41,17 +46,13 @@ export default function AuthNav() {
     }, CLOSE_DELAY);
   };
 
-  const closeAuthNow = useCallback(() => {
+  const closeAuthNow = () => {
     if (closeTimerRef.current) {
       clearTimeout(closeTimerRef.current);
       closeTimerRef.current = null;
     }
     setOpen(false);
-  }, []);
-
-  useEffect(() => {
-    closeAuthNow();
-  }, [location.pathname, closeAuthNow]);
+  };
 
   useEffect(() => {
     return () => {
@@ -85,8 +86,8 @@ export default function AuthNav() {
             aria-expanded={open}
             aria-controls="authPanel"
             onClick={(e) => e.preventDefault()}
-            >
-              <User className="h-5 w-5" />
+          >
+            <User className="h-5 w-5" />
             <span className="hidden md:inline">{t("nav.signInUp")}</span>
           </button>
         </PopoverTrigger>
