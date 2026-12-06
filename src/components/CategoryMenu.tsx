@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useMemo, useState } from "react";
 import {
   getBackendOptions,
   MultiBackend,
@@ -20,6 +20,20 @@ type CategoryNode = NodeModel<{ count: number }>;
 // Config statique : la recréer à chaque rendu réinitialiserait le backend dnd.
 const dndBackendOptions = getBackendOptions();
 
+const toNode = (
+  category: CategoryTree,
+  parent: CategoryNode["parent"]
+): CategoryNode => {
+  const { id, title, hasChildren, count } = extractData(category);
+  return {
+    id,
+    text: truncate(coupeMot(title, 15), 25),
+    parent,
+    droppable: hasChildren,
+    data: { count },
+  };
+};
+
 interface CategoryMenuProps {
   readonly rawCategories: readonly CategoryTree[];
   getCategoryChildren: (id: string) => Promise<CategoryTree[]>;
@@ -33,53 +47,49 @@ const CategoryMenu: React.FC<CategoryMenuProps> = ({
 }) => {
   const { t } = useTranslation("common");
   const { setSelectedCategoryId, selectedCategoryId } = context();
-  const [categories, setCategories] = useState<CategoryNode[]>([]);
+  // Seul vrai état : les sous-catégories chargées à la demande. Les racines se
+  // calculent depuis la prop, à chaque rendu.
+  const [loadedChildren, setLoadedChildren] = useState<CategoryNode[]>([]);
   const [expandedNodes, setExpandedNodes] = useState<Set<string>>(new Set());
 
-  useEffect(() => {
-    const transformedCategories = rawCategories.map(
-      (category: CategoryTree) => {
-        const { id, title, hasChildren, count } = extractData(category);
-        return {
-          id,
-          text: truncate(coupeMot(title, 15), 25),
-          parent: 0,
-          droppable: hasChildren,
-          data: { count },
-        };
-      }
-    );
-    setCategories(transformedCategories);
-  }, [rawCategories]);
+  // Nouvelle liste (ex. changement de langue) : les sous-catégories chargées
+  // sont périmées. Ajustement pendant le rendu plutôt que dans un effet ;
+  // `generation` remonte l'arbre pour le refermer.
+  const [source, setSource] = useState({
+    categories: rawCategories,
+    generation: 0,
+  });
+  if (source.categories !== rawCategories) {
+    setSource((prev) => ({
+      categories: rawCategories,
+      generation: prev.generation + 1,
+    }));
+    setLoadedChildren([]);
+    setExpandedNodes(new Set());
+  }
+
+  const tree = useMemo(
+    () => [
+      ...rawCategories.map((category) => toNode(category, 0)),
+      ...loadedChildren,
+    ],
+    [rawCategories, loadedChildren]
+  );
 
   const loadChildrenMutation = useMutation({
     mutationFn: (parentId: string) => getCategoryChildren(parentId),
-    onSuccess: (children: CategoryTree[], variables: string) => {
+    onSuccess: (children: CategoryTree[], parentId: string) => {
       const newChildren = children
-        .map((child: CategoryTree) => {
-          const { id, title, hasChildren, count } = extractData(child);
-          return {
-            id,
-            text: truncate(coupeMot(title, 15), 25),
-            parent: variables,
-            droppable: hasChildren,
-            data: { count },
-          };
-        })
-        .sort((a: { text: string }, b: { text: string }) =>
-          a.text.localeCompare(b.text)
-        );
+        .map((child) => toNode(child, parentId))
+        .sort((a, b) => a.text.localeCompare(b.text));
 
-      setCategories((prevCategories) => [
-        ...prevCategories,
+      setLoadedChildren((prev) => [
+        ...prev,
         ...newChildren.filter(
-          (child) =>
-            !prevCategories.some(
-              (category) => String(category.id) === String(child.id)
-            )
+          (child) => !prev.some((node) => String(node.id) === String(child.id))
         ),
       ]);
-      setExpandedNodes((prev) => new Set(prev).add(String(variables)));
+      setExpandedNodes((prev) => new Set(prev).add(String(parentId)));
     },
   });
 
@@ -102,7 +112,8 @@ const CategoryMenu: React.FC<CategoryMenuProps> = ({
       <CardContent className="py-2 pl-2 pr-4">
         <DndProvider backend={MultiBackend} options={dndBackendOptions}>
           <Tree
-            tree={categories}
+            key={source.generation}
+            tree={tree}
             rootId={0}
             sort
             onDrop={() => {}}

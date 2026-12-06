@@ -1,7 +1,9 @@
 import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { QueryClientProvider } from "@tanstack/react-query";
 import CategoryMenu from "@/components/CategoryMenu";
 import mockShopCategories from "@/features/Shop/__tests__/fixtures/categories.json";
+import rawTranslatedCategories from "@/features/Shop/__tests__/fixtures/categories-fr.json";
 import type { ShopCategory } from "@/features/Shop/types/catalog";
 import type { CategoryTree } from "@/lib/utils/category-tree";
 import { renderComponentQuery } from "@/lib/utils/tests/renderComponent";
@@ -13,6 +15,7 @@ const mockSetSelectedCategoryId = vi.fn();
 
 describe("CategoryMenu", () => {
   const shopCategories: ShopCategory[] = mockShopCategories;
+  const translatedCategories = rawTranslatedCategories as ShopCategory[];
 
   beforeEach(() => {
     vi.clearAllMocks();
@@ -148,5 +151,52 @@ describe("CategoryMenu", () => {
         name: /expand category child-zulu/i,
       })
     ).toBeInTheDocument();
+  });
+
+  // Changement de langue : la requête renvoie un nouveau tableau de catégories.
+  it("should reload child categories after the categories are refreshed", async () => {
+    const user = userEvent.setup();
+    const parent = shopCategories[0];
+    const translatedParent = translatedCategories[0];
+    mockGetCategoryChildren
+      .mockResolvedValueOnce(parent.children)
+      .mockResolvedValueOnce(translatedParent.children);
+
+    const { rerender, queryClient } = renderComponentQuery(
+      <CategoryMenu
+        rawCategories={shopCategories}
+        getCategoryChildren={mockGetCategoryChildren}
+        context={mockContext}
+      />
+    );
+    const expandParent = () =>
+      user.click(
+        screen.getByRole("button", {
+          name: new RegExp(`expand category ${parent.id}`, "i"),
+        })
+      );
+    const childButton = () =>
+      screen.queryByRole("button", {
+        name: new RegExp(`select category ${parent.children?.[0].id}`, "i"),
+      });
+
+    await expandParent();
+    await waitFor(() => expect(childButton()).toBeInTheDocument());
+
+    rerender(
+      <QueryClientProvider client={queryClient}>
+        <CategoryMenu
+          rawCategories={translatedCategories}
+          getCategoryChildren={mockGetCategoryChildren}
+          context={mockContext}
+        />
+      </QueryClientProvider>
+    );
+
+    expect(await screen.findByText(translatedParent.title)).toBeInTheDocument();
+    await expandParent();
+
+    await waitFor(() => expect(childButton()).toBeInTheDocument());
+    expect(mockGetCategoryChildren).toHaveBeenCalledTimes(2);
   });
 });
