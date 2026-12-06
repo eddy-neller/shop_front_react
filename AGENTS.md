@@ -848,7 +848,15 @@ Same policy as the PHP backend (`back_php/AGENTS.md`).
 - **Branches**: `main` is protected. Before any commit, create a dedicated
   branch from an up-to-date `main`, prefixed by scope: `feat/*`, `fix/*` or
   `chore/*`, in kebab-case (e.g. `feat/cart`, `fix/avatar-size-copy`,
-  `chore/type-aware-lint`). One branch per merge request, kept small.
+  `chore/type-aware-lint`). One branch per merge request.
+- **Cleanup branch** (exception to the backend policy): small cleanup and
+  refactoring commits that change no behavior go together on one
+  `chore/cleanup` branch, even when they are unrelated, so they share one MR
+  and one pipeline instead of one each. Each commit still covers exactly one
+  change, with its own subject: the merge is a fast-forward without squash,
+  so they stay separate in `main`'s history. Rebase the branch onto `main`
+  before merging; GitLab deletes it after the merge, and the next batch
+  starts a new `chore/cleanup`. Features and fixes keep their own branch.
 - **Commit**: `git cm "<message>"`. Imperative English subject, **≤ 70
   characters**, sentence case, no conventional-commit prefix, no trailing
   period (e.g. `Add …`, `Fix …`, `Refactor …`, `Memoize cart context value`).
