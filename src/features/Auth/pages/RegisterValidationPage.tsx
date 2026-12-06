@@ -10,6 +10,9 @@ import RegisterActivationEmailResendForm from "@/features/Auth/components/Regist
 import type { ValidateActivationPayload } from "@/features/Auth/types/auth";
 import { useTranslation } from "react-i18next";
 import { useBreadcrumb } from "@/contexts/BreadcrumbContext";
+import AuthPageLayout from "@/features/Auth/components/Layout/AuthPageLayout";
+import AuthCard from "@/features/Auth/components/Layout/AuthCard";
+import AuthStatusHero from "@/features/Auth/components/Layout/AuthStatusHero";
 
 export default function RegisterValidationPage() {
   const { setBreadcrumbItems } = useBreadcrumb();
@@ -73,35 +76,23 @@ export default function RegisterValidationPage() {
           />
         </Helmet>
 
-        <div className="bg-gray-50 min-h-screen">
-          <div className="container mx-auto px-4">
-            <div className="max-w-2xl mx-auto">
-              <Card
-                className="shadow-lg border border-blue-100"
-                style={{
-                  background:
-                    "linear-gradient(180deg, rgba(37, 99, 235, 0.08) 0%, #fff 100%)",
-                }}
+        <AuthPageLayout>
+          <AuthCard contentClassName="p-8">
+            {mutation.isPending && (
+              <div
+                role="status"
+                className="text-center"
+                aria-live="polite"
+                aria-busy="true"
               >
-                <CardContent className="p-8">
-                  {mutation.isPending && (
-                    <div
-                      role="status"
-                      className="text-center"
-                      aria-live="polite"
-                      aria-busy="true"
-                    >
-                      <Loader2 className="h-8 w-8 animate-spin mx-auto text-blue-600" />
-                      <p className="text-muted-foreground mt-3 mb-0">
-                        {t("validation.pending")}
-                      </p>
-                    </div>
-                  )}
-                </CardContent>
-              </Card>
-            </div>
-          </div>
-        </div>
+                <Loader2 className="h-8 w-8 animate-spin mx-auto text-blue-600" />
+                <p className="text-muted-foreground mt-3 mb-0">
+                  {t("validation.pending")}
+                </p>
+              </div>
+            )}
+          </AuthCard>
+        </AuthPageLayout>
       </>
     );
   }
@@ -117,67 +108,54 @@ export default function RegisterValidationPage() {
         />
       </Helmet>
 
-      <div className="bg-gray-50 min-h-screen">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <Card
-              className="shadow-lg border border-blue-100"
-              style={{
-                background:
-                  "linear-gradient(180deg, rgba(37, 99, 235, 0.08) 0%, #fff 100%)",
-              }}
-            >
-              <CardContent className="p-8">
-                <div className="text-center mb-6">
-                  <div className="rounded-full bg-red-100 dark:bg-red-900 inline-flex items-center justify-center w-16 h-16 mb-4">
-                    <XCircle className="text-red-600 dark:text-red-400 h-10 w-10" />
-                  </div>
-                  <h3 className="text-2xl font-bold mb-2">
-                    {t("validation.invalid.title")}
-                  </h3>
-                  <p className="text-muted-foreground">
-                    {t("validation.invalid.text")}
-                  </p>
+      <AuthPageLayout className="max-w-4xl">
+        <AuthCard contentClassName="p-8">
+          <AuthStatusHero
+            tone="error"
+            icon={<XCircle />}
+            title={t("validation.invalid.title")}
+            className="mb-6"
+          >
+            <p className="text-muted-foreground">
+              {t("validation.invalid.text")}
+            </p>
+          </AuthStatusHero>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+            <Card className="border-0 shadow-sm h-full">
+              <CardContent className="p-4">
+                <div className="font-semibold mb-3">
+                  {t("validation.resend.title")}
                 </div>
+                <RegisterActivationEmailResendForm />
+              </CardContent>
+            </Card>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
-                  <Card className="border-0 shadow-sm h-full">
-                    <CardContent className="p-4">
-                      <div className="font-semibold mb-3">
-                        {t("validation.resend.title")}
-                      </div>
-                      <RegisterActivationEmailResendForm />
-                    </CardContent>
-                  </Card>
-
-                  <Card className="border-0 shadow-sm h-full">
-                    <CardContent className="p-4 flex flex-col">
-                      <div className="font-semibold mb-3">
-                        {t("validation.contact.title")}
-                      </div>
-                      <p className="text-muted-foreground text-sm mb-4">
-                        {t("validation.contact.text")}
-                      </p>
-                      <div>
-                        <Button
-                          asChild
-                          variant="default"
-                          className="w-full rounded-full bg-blue-600 hover:bg-blue-700 text-white"
-                        >
-                          <Link to="/contact" className="block">
-                            <Mail className="mr-2 h-4 w-4" />
-                            {t("validation.contact.cta")}
-                          </Link>
-                        </Button>
-                      </div>
-                    </CardContent>
-                  </Card>
+            <Card className="border-0 shadow-sm h-full">
+              <CardContent className="p-4 flex flex-col">
+                <div className="font-semibold mb-3">
+                  {t("validation.contact.title")}
+                </div>
+                <p className="text-muted-foreground text-sm mb-4">
+                  {t("validation.contact.text")}
+                </p>
+                <div>
+                  <Button
+                    asChild
+                    variant="default"
+                    className="w-full rounded-full bg-blue-600 hover:bg-blue-700 text-white"
+                  >
+                    <Link to="/contact" className="block">
+                      <Mail className="mr-2 h-4 w-4" />
+                      {t("validation.contact.cta")}
+                    </Link>
+                  </Button>
                 </div>
               </CardContent>
             </Card>
           </div>
-        </div>
-      </div>
+        </AuthCard>
+      </AuthPageLayout>
     </>
   );
 }
