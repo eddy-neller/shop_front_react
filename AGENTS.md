@@ -238,6 +238,17 @@ through `VITE_API_URL` / `VITE_STATIC_URL` (directly or via `httpClient` /
   sides' tests, drifted once already (the success pages could not be
   reached). Cover such a handoff with a test that goes from the first page
   to the second.
+- **One-way data flow**: data goes down as props, change requests go up as
+  callbacks. The owner of a state is the only one that changes it; a child
+  shows the value it receives and calls a callback named after the intent
+  (`onSelectCategory`, `onQuantityChange`, `onRemove`) — the owner decides
+  what it does. A controlled child may receive a setter as that callback
+  (`onOpenChange={setOpen}`). A child never pulls its parent's state
+  itself: never pass a hook or a getter as a prop (`context={useXxx}`, then
+  `context()` in the child) — the parent calls the hook and passes down the
+  value and the callback. A hook passed as a value also escapes the
+  `react-hooks` lint. References: `CatalogMenu` → `CategoryMenu`,
+  `CartPage` → `CartLineRow`, `Products` → `Paginate`.
 - **Composition over copy**: when the same frame (page shell, card, column
   layout, icon + title row) appears in a second place, extract a container
   that defines only that frame and takes its content from the parent through
