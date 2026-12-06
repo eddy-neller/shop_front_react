@@ -797,12 +797,26 @@ assertions across files.
 
 ## CI
 
-GitLab CI uses **Node 20** and runs `npm ci`, then `lint` (`npm run lint`) and
-`typecheck` (`npm run typecheck`) in parallel, then `test`
-(`npm run test:cov --ignore-scripts`: the flag skips `pretest:cov`, since the
-`typecheck` job already ran it). The `coverage/` directory is uploaded as an
-artifact. Keep tests fast and deterministic — no real network calls, no real
-timers without `vi.useFakeTimers()`.
+GitLab CI uses **Node 20** (`node:20-slim`) and runs `npm ci` (the job alone
+fills the `.npm/` cache, keyed on `package-lock.json`), then `lint`,
+`typecheck` and the tests in parallel:
+
+- **MR and branch pipelines**: `test` splits the suite over 3 parallel jobs
+  (`vitest run --shard=$CI_NODE_INDEX/$CI_NODE_TOTAL`). The runners have
+  2 vCPU, so the suite is CPU-bound: add shards rather than expect a faster
+  single job.
+- **`main`**: `coverage` runs the full suite once with coverage
+  (`npm run test:cov --ignore-scripts`: the flag skips `pretest:cov`, since the
+  `typecheck` job already ran it) and uploads `coverage/` as an artifact.
+
+`workflow:rules` keep one pipeline per change: once a branch has an open MR,
+only the MR pipeline runs. A change that touches no code or config file (only
+`*.md`, images…) starts no pipeline at all; extend the `changes` pattern in
+`.gitlab-ci.yml` if a new kind of file must be checked. A newer push cancels
+the running pipeline (`interruptible`).
+
+Keep tests fast and deterministic — no real network calls, no real timers
+without `vi.useFakeTimers()`.
 
 ## Git & Hygiene
 

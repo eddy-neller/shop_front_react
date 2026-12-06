@@ -1,16 +1,30 @@
-image: node:20
+# Image slim : bien plus légère à télécharger que `node:20`, au démarrage de
+# chaque job.
+image: node:20-slim
 
 variables:
   NPM_CONFIG_CACHE: "$CI_PROJECT_DIR/.npm"
   CI: "true"
   HUSKY: "0"
 
-cache:
-  key:
-    files:
-      - package-lock.json
-  paths:
-    - .npm/
+workflow:
+  rules:
+    # MR ouverte : un seul pipeline, celui de la MR, au lieu d'un pipeline de
+    # branche en double. Une MR qui ne touche que la doc (*.md) ou des assets
+    # n'en lance pas.
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes: &code_changes
+        - "**/*.{ts,tsx,js,cjs,mjs,json,css,scss,html,yml,yaml}"
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      when: never
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_BRANCH
+      changes: *code_changes
+
+default:
+  # Un nouveau push annule le pipeline devenu obsolète.
+  interruptible: true
 
 stages:
   - install
@@ -20,26 +34,27 @@ stages:
 install:
   stage: install
   script:
-    - if [ -f package-lock.json ]; then npm ci; else npm install; fi
+    - npm ci --prefer-offline --no-audit --no-fund
+  # Cache déclaré entièrement ici : un `cache:` de job remplace le cache
+  # global au lieu de le compléter, et seul ce job remplit `.npm/`.
   cache:
+    key:
+      files:
+        - package-lock.json
+    paths:
+      - .npm/
     policy: pull-push
   artifacts:
     name: "deps-$CI_COMMIT_SHA"
     paths:
       - node_modules/
     expire_in: 1h
-  rules:
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-    - if: $CI_COMMIT_BRANCH
 
 lint:
   stage: lint
   needs: [install]
   script:
     - npm run lint
-  rules:
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-    - if: $CI_COMMIT_BRANCH
 
 # Vérification des types dans son propre job, en parallèle du lint : une erreur
 # de type se lit comme telle au lieu de faire échouer le job `test`.
@@ -48,11 +63,21 @@ typecheck:
   needs: [install]
   script:
     - npm run typecheck
-  rules:
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-    - if: $CI_COMMIT_BRANCH
 
+# MR et branches : la suite est répartie sur 3 jobs parallèles, car les tests
+# sont limités par le CPU des runners (2 vCPU).
 test:
+  stage: test
+  needs: [install]
+  parallel: 3
+  script:
+    - npx vitest run --shard=$CI_NODE_INDEX/$CI_NODE_TOTAL
+  rules:
+    - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH
+
+# `main` : suite complète avec couverture, publiée en artefact. Personne
+# n'attend ce pipeline : le commit a déjà été testé dans sa MR (fast-forward).
+coverage:
   stage: test
   needs: [install]
   script:
@@ -65,5 +90,4 @@ test:
       - coverage/
     expire_in: 7 days
   rules:
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-    - if: $CI_COMMIT_BRANCH
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
