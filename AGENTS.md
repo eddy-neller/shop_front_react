@@ -188,6 +188,14 @@ through `VITE_API_URL` / `VITE_STATIC_URL` (directly or via `httpClient` /
   (`items.push(...)`, `.sort()` in place): type array props as read-only in
   `XxxProps` (`readonly items: readonly CartItem[]`) so TypeScript rejects
   them, and copy first (`[...items].sort(...)`). Keep domain models mutable.
+- **State is read-only**: never mutate a value held in `useState` (or in the
+  React Query cache) — build a new one and pass it to the setter
+  (`setUser({ ...user, name })`, `new Set(prev).add(id)`). React detects
+  changes by reference, so an in-place mutation can skip the re-render or
+  alter a previous render's state. When the next value depends on the
+  previous one, use the updater form, even for a simple toggle:
+  `setOpen((prev) => !prev)`, not `setOpen(!open)` — React queues updates,
+  and the updater always receives the latest one. Reference: `CategoryMenu`.
 - **Prettier** (authoritative): 2-space indent, double quotes, semicolons,
   trailing commas `es5`, `printWidth: 80`, `arrowParens: always`, LF endings.
 - **Naming**: `PascalCase` for components and pages (`LoginForm.tsx`,
