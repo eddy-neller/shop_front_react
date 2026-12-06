@@ -32,6 +32,8 @@ Use the existing feature-first layout.
 - `src/components/layout/PageShell.tsx`: the page background and centered
   container. A page needing that frame renders inside it (`className` adds
   spacing such as `py-8`) instead of repeating the two wrapping `div`s.
+- `src/components/layout/PageHeader.tsx`: the centered `h1` + tagline of the
+  public pages (`<PageHeader title={…}>tagline</PageHeader>`).
 - `src/features/Auth/components/Layout/`: Auth page containers —
   `AuthPageLayout` (centered column, or two columns with an `aside` slot),
   `AuthCard`, `AuthHero`, `AuthStatusHero`, `BenefitItem`, `AuthInfoBox`.

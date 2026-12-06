@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useEffect } from "react";
 import { useBreadcrumb } from "@/contexts/BreadcrumbContext";
 import PageShell from "@/components/layout/PageShell";
+import PageHeader from "@/components/layout/PageHeader";
 
 export default function AboutPage() {
   const { t } = useTranslation("about");
@@ -21,12 +22,9 @@ export default function AboutPage() {
 
       <PageShell>
         <div className="max-w-2xl mx-auto">
-          <div className="text-center mb-12">
-            <h1 className="text-4xl font-bold text-gray-900 mb-4">
-              {t("hero.title")}
-            </h1>
-            <p className="text-gray-600">{t("hero.description")}</p>
-          </div>
+          <PageHeader title={t("hero.title")}>
+            {t("hero.description")}
+          </PageHeader>
 
           <div className="text-gray-600">
             <p>{t("content.description")}</p>
