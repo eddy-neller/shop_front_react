@@ -12,6 +12,7 @@ import { useTranslation } from "react-i18next";
 import type { User } from "@/features/User/types/user";
 import { Action, SubjectType } from "@/lib/utils/ability";
 import { Can } from "@/contexts/AbilityContext";
+import { cn } from "@/lib/utils";
 
 interface UserDashboardProps {
   user: User;
@@ -26,6 +27,45 @@ const Accent = ({ color }: { color: string }) => (
       background: color,
     }}
   />
+);
+
+interface RoleSectionProps {
+  accent: string;
+  icon: React.ReactNode;
+  // Fond et couleur de la pastille d'icône (ex. "bg-blue-100 text-blue-600").
+  iconClassName: string;
+  title: React.ReactNode;
+  children: React.ReactNode;
+  className?: string;
+}
+
+const RoleSection = ({
+  accent,
+  icon,
+  iconClassName,
+  title,
+  children,
+  className,
+}: RoleSectionProps) => (
+  <Card className={cn("border-0 shadow-sm rounded-2xl", className)}>
+    <CardContent className="p-0 flex">
+      <Accent color={accent} />
+      <div className="p-6 w-full">
+        <div className="flex items-center mb-3">
+          <div
+            className={cn(
+              "mr-3 inline-flex items-center justify-center rounded-full w-9 h-9 [&_svg]:h-5 [&_svg]:w-5",
+              iconClassName
+            )}
+          >
+            {icon}
+          </div>
+          <h5 className="text-lg font-semibold mb-0">{title}</h5>
+        </div>
+        {children}
+      </div>
+    </CardContent>
+  </Card>
 );
 
 const FeatureItem = ({ children }: { children: React.ReactNode }) => (
@@ -72,88 +112,64 @@ export default function UserDashboard({ user }: UserDashboardProps) {
 
       {/* Admin Section */}
       <Can I={Action.READ} a={SubjectType.ADMIN_CONTENT}>
-        <Card className="border-0 shadow-sm rounded-2xl mb-3">
-          <CardContent className="p-0 flex">
-            <Accent color="#fbbf24" />
-            <div className="p-6 w-full">
-              <div className="flex items-center mb-3">
-                <div className="mr-3 inline-flex items-center justify-center rounded-full w-9 h-9 bg-yellow-100">
-                  <Crown className="h-5 w-5 text-yellow-600" />
-                </div>
-                <h5 className="text-lg font-semibold mb-0">
-                  {t("dashboard.admin.title")}
-                </h5>
-              </div>
-              <p className="text-gray-600 mb-0">{t("dashboard.admin.text")}</p>
-            </div>
-          </CardContent>
-        </Card>
+        <RoleSection
+          accent="#fbbf24"
+          icon={<Crown />}
+          iconClassName="bg-yellow-100 text-yellow-600"
+          title={t("dashboard.admin.title")}
+          className="mb-3"
+        >
+          <p className="text-gray-600 mb-0">{t("dashboard.admin.text")}</p>
+        </RoleSection>
       </Can>
 
       {/* Moderator Section (visible only if not admin) */}
       <Can I={Action.READ} a={SubjectType.MODERATOR_CONTENT}>
         <Can not I={Action.READ} a={SubjectType.ADMIN_CONTENT}>
-          <Card className="border-0 shadow-sm rounded-2xl mb-3">
-            <CardContent className="p-0 flex">
-              <Accent color="#3b82f6" />
-              <div className="p-6 w-full">
-                <div className="flex items-center mb-3">
-                  <div className="mr-3 inline-flex items-center justify-center rounded-full w-9 h-9 bg-blue-100">
-                    <Shield className="h-5 w-5 text-blue-600" />
-                  </div>
-                  <h5 className="text-lg font-semibold mb-0">
-                    {t("dashboard.moderator.title")}
-                  </h5>
-                </div>
-                <p className="text-gray-600 mb-3">
-                  {t("dashboard.moderator.intro")}
-                </p>
-                <div className="space-y-1">
-                  <FeatureItem>
-                    {t("dashboard.moderator.features.delete")}
-                  </FeatureItem>
-                  <FeatureItem>
-                    {t("dashboard.moderator.features.rules")}
-                  </FeatureItem>
-                  <FeatureItem>
-                    {t("dashboard.moderator.features.resolve")}
-                  </FeatureItem>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+          <RoleSection
+            accent="#3b82f6"
+            icon={<Shield />}
+            iconClassName="bg-blue-100 text-blue-600"
+            title={t("dashboard.moderator.title")}
+            className="mb-3"
+          >
+            <p className="text-gray-600 mb-3">
+              {t("dashboard.moderator.intro")}
+            </p>
+            <div className="space-y-1">
+              <FeatureItem>
+                {t("dashboard.moderator.features.delete")}
+              </FeatureItem>
+              <FeatureItem>
+                {t("dashboard.moderator.features.rules")}
+              </FeatureItem>
+              <FeatureItem>
+                {t("dashboard.moderator.features.resolve")}
+              </FeatureItem>
+            </div>
+          </RoleSection>
         </Can>
       </Can>
 
       {/* Member Section (visible only if not moderator) */}
       <Can I={Action.READ} a={SubjectType.MEMBER_CONTENT}>
         <Can not I={Action.READ} a={SubjectType.MODERATOR_CONTENT}>
-          <Card className="border-0 shadow-sm rounded-2xl">
-            <CardContent className="p-0 flex">
-              <Accent color="#3b82f6" />
-              <div className="p-6 w-full">
-                <div className="flex items-center mb-3">
-                  <div className="mr-3 inline-flex items-center justify-center rounded-full w-9 h-9 bg-blue-100">
-                    <UserIcon className="h-5 w-5 text-blue-600" />
-                  </div>
-                  <h5 className="text-lg font-semibold mb-0">
-                    {t("dashboard.member.title")}
-                  </h5>
-                </div>
-                <p className="text-gray-600 mb-3">
-                  {t("dashboard.member.intro")}
-                </p>
-                <div className="space-y-1">
-                  <FeatureItem>
-                    {t("dashboard.member.features.private")}
-                  </FeatureItem>
-                  <FeatureItem>
-                    {t("dashboard.member.features.profile")}
-                  </FeatureItem>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+          <RoleSection
+            accent="#3b82f6"
+            icon={<UserIcon />}
+            iconClassName="bg-blue-100 text-blue-600"
+            title={t("dashboard.member.title")}
+          >
+            <p className="text-gray-600 mb-3">{t("dashboard.member.intro")}</p>
+            <div className="space-y-1">
+              <FeatureItem>
+                {t("dashboard.member.features.private")}
+              </FeatureItem>
+              <FeatureItem>
+                {t("dashboard.member.features.profile")}
+              </FeatureItem>
+            </div>
+          </RoleSection>
         </Can>
       </Can>
     </div>

@@ -9,6 +9,7 @@ import { useTranslation } from "react-i18next";
 import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import Spinner from "@/components/Spinner";
+import PageShell from "@/components/layout/PageShell";
 
 const UserAvatarPage = () => {
   const { setBreadcrumbItems } = useBreadcrumb();
@@ -28,7 +29,13 @@ const UserAvatarPage = () => {
   }, [setBreadcrumbItems, t]);
 
   if (isPending) return <Spinner loading={isPending} fullscreen />;
-  if (isError || !user) return <UserErrorCard />;
+  if (isError || !user) {
+    return (
+      <PageShell className="py-8">
+        <UserErrorCard />
+      </PageShell>
+    );
+  }
 
   const formattedUser = {
     username: coupeMot(supRepLettre(user.username), 15),
@@ -41,34 +48,32 @@ const UserAvatarPage = () => {
         <meta name="description" content={t("helmet.avatar.description")} />
       </Helmet>
 
-      <div className="bg-gray-50 min-h-screen py-8">
-        <div className="container mx-auto px-4">
-          <div className="max-w-2xl mx-auto space-y-6">
-            <Card>
-              <CardContent className="pt-6">
-                <div className="text-center mb-6">
-                  <p className="text-muted-foreground mb-4">
-                    {t("avatarPage.p1")}
-                  </p>
-                  {user.avatarUrl && (
-                    <div className="flex justify-center">
-                      <UserAvatar
-                        avatarUrl={user.avatarUrl}
-                        username={formattedUser.username}
-                      />
-                    </div>
-                  )}
-                  <p className="text-sm text-muted-foreground mb-6">
-                    {t("avatarPage.p2")}
-                  </p>
-                </div>
-              </CardContent>
-            </Card>
+      <PageShell className="py-8">
+        <div className="max-w-2xl mx-auto space-y-6">
+          <Card>
+            <CardContent className="pt-6">
+              <div className="text-center mb-6">
+                <p className="text-muted-foreground mb-4">
+                  {t("avatarPage.p1")}
+                </p>
+                {user.avatarUrl && (
+                  <div className="flex justify-center">
+                    <UserAvatar
+                      avatarUrl={user.avatarUrl}
+                      username={formattedUser.username}
+                    />
+                  </div>
+                )}
+                <p className="text-sm text-muted-foreground mb-6">
+                  {t("avatarPage.p2")}
+                </p>
+              </div>
+            </CardContent>
+          </Card>
 
-            <AvatarForm />
-          </div>
+          <AvatarForm />
         </div>
-      </div>
+      </PageShell>
     </>
   );
 };

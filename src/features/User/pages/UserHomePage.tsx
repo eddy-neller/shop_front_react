@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import Spinner from "@/components/Spinner";
 import UserErrorCard from "@/features/User/components/UserErrorCard";
 import { useMe } from "@/features/User/hooks/useUser";
+import PageShell from "@/components/layout/PageShell";
 
 const UserHomePage = () => {
   const { setBreadcrumbItems } = useBreadcrumb();
@@ -20,7 +21,13 @@ const UserHomePage = () => {
   }, [setBreadcrumbItems, t]);
 
   if (isPending) return <Spinner loading={isPending} fullscreen />;
-  if (isError || !user) return <UserErrorCard />;
+  if (isError || !user) {
+    return (
+      <PageShell className="py-8">
+        <UserErrorCard />
+      </PageShell>
+    );
+  }
 
   return (
     <>
@@ -29,11 +36,9 @@ const UserHomePage = () => {
         <meta name="description" content={t("helmet.home.description")} />
       </Helmet>
 
-      <div className="bg-gray-50 min-h-screen py-8">
-        <div className="container mx-auto px-4">
-          <UserDashboard user={user} />
-        </div>
-      </div>
+      <PageShell className="py-8">
+        <UserDashboard user={user} />
+      </PageShell>
     </>
   );
 };

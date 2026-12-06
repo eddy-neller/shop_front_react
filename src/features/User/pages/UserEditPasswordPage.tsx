@@ -3,6 +3,7 @@ import EditPasswordForm from "@/features/User/components/EditPasswordForm";
 import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { useTranslation } from "react-i18next";
+import PageShell from "@/components/layout/PageShell";
 
 const UserEditPasswordPage = () => {
   const { setBreadcrumbItems } = useBreadcrumb();
@@ -33,11 +34,9 @@ const UserEditPasswordPage = () => {
         />
       </Helmet>
 
-      <div className="bg-gray-50 min-h-screen py-8">
-        <div className="container mx-auto px-4">
-          <EditPasswordForm />
-        </div>
-      </div>
+      <PageShell className="py-8">
+        <EditPasswordForm />
+      </PageShell>
     </>
   );
 };

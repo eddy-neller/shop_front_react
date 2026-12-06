@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import Spinner from "@/components/Spinner";
+import PageShell from "@/components/layout/PageShell";
 
 const UserProfilePage = () => {
   const { setBreadcrumbItems } = useBreadcrumb();
@@ -25,7 +26,13 @@ const UserProfilePage = () => {
   }, [setBreadcrumbItems, t]);
 
   if (isPending) return <Spinner loading={isPending} fullscreen />;
-  if (isError || !user) return <UserErrorCard />;
+  if (isError || !user) {
+    return (
+      <PageShell className="py-8">
+        <UserErrorCard />
+      </PageShell>
+    );
+  }
 
   return (
     <>
@@ -34,11 +41,9 @@ const UserProfilePage = () => {
         <meta name="description" content={t("helmet.profile.description")} />
       </Helmet>
 
-      <div className="bg-gray-50 min-h-screen py-8">
-        <div className="container mx-auto px-4">
-          <UserProfileCard user={user} />
-        </div>
-      </div>
+      <PageShell className="py-8">
+        <UserProfileCard user={user} />
+      </PageShell>
     </>
   );
 };
