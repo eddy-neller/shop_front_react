@@ -1,0 +1,16 @@
+[
+  {
+    "id": "child-zulu",
+    "title": "Zulu Cases",
+    "slug": "zulu-cases",
+    "nbProduct": 9,
+    "hasChildren": true
+  },
+  {
+    "id": "child-alpha",
+    "title": "Alpha Accessories",
+    "slug": "alpha-accessories",
+    "nbProduct": 3,
+    "hasChildren": false
+  }
+]

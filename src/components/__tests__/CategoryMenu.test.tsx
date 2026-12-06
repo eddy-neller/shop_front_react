@@ -4,6 +4,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import CategoryMenu from "@/components/CategoryMenu";
 import mockShopCategories from "@/features/Shop/__tests__/fixtures/categories.json";
 import rawTranslatedCategories from "@/features/Shop/__tests__/fixtures/categories-fr.json";
+import rawChildCategories from "@/features/Shop/__tests__/fixtures/categories-children.json";
 import type { ShopCategory } from "@/features/Shop/types/catalog";
 import type { CategoryTree } from "@/lib/utils/category-tree";
 import { renderComponentQuery } from "@/lib/utils/tests/renderComponent";
@@ -87,22 +88,7 @@ describe("CategoryMenu", () => {
 
   it("loads and renders child categories when a category is expanded once", async () => {
     const parentCategory = shopCategories[0];
-    const childCategories: CategoryTree[] = [
-      {
-        id: "child-zulu",
-        title: "Zulu Cases",
-        slug: "zulu-cases",
-        nbProduct: 9,
-        hasChildren: true,
-      },
-      {
-        id: "child-alpha",
-        title: "Alpha Accessories",
-        slug: "alpha-accessories",
-        nbProduct: 3,
-        hasChildren: false,
-      },
-    ];
+    const childCategories = rawChildCategories as CategoryTree[];
 
     mockGetCategoryChildren.mockResolvedValue(childCategories);
     setup();
