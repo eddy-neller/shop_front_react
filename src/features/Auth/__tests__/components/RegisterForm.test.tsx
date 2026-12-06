@@ -18,10 +18,6 @@ describe("RegisterForm", () => {
     renderComponentQuery(<RegisterForm />);
   };
 
-  beforeEach(() => {
-    sessionStorage.clear();
-  });
-
   it("should render the form correctly", () => {
     setup();
 
@@ -239,10 +235,9 @@ describe("RegisterForm", () => {
         "Account created successfully.",
         expect.objectContaining({ description: expect.any(String) })
       );
-      expect(sessionStorage.getItem("registerEmail")).toBe(
-        "john.doe@example.com"
-      );
-      expect(navigate).toHaveBeenCalledWith("/register/success");
+      expect(navigate).toHaveBeenCalledWith("/register/success", {
+        state: { email: "john.doe@example.com" },
+      });
     });
   });
 

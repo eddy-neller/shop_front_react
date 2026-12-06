@@ -1,5 +1,11 @@
 import { screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { renderPage } from "@/lib/utils/tests/renderPage";
+import { registration } from "@/features/Auth/lib/api/auth";
+
+vi.mock("@/features/Auth/lib/api/auth", () => ({
+  registration: vi.fn(),
+}));
 
 describe("RegisterPage", () => {
   const setup = () => {
@@ -128,5 +134,35 @@ describe("RegisterPage", () => {
     expect(screen.getByText("Uptime last 30d")).toBeInTheDocument();
     expect(screen.getByText("99.98%")).toBeInTheDocument();
     expect(screen.getByText("SOC2-ready • GDPR-friendly")).toBeInTheDocument();
+  });
+
+  // Formulaire → page de succès : l'email voyage dans l'état de navigation.
+  it("should show the success page with the email after registering", async () => {
+    const user = userEvent.setup();
+    vi.mocked(registration).mockResolvedValueOnce(undefined);
+    setup();
+
+    await user.type(
+      screen.getByPlaceholderText(/name@example.com/i),
+      "john.doe@example.com"
+    );
+    await user.type(
+      screen.getByPlaceholderText(/choose a username/i),
+      "johndoe"
+    );
+    await user.type(
+      screen.getByPlaceholderText(/choose a password/i),
+      "ValidPass1!"
+    );
+    await user.type(
+      screen.getByPlaceholderText(/confirm your password/i),
+      "ValidPass1!"
+    );
+    await user.click(screen.getByRole("button", { name: /create account/i }));
+
+    expect(
+      await screen.findByRole("heading", { name: "Account created" })
+    ).toBeInTheDocument();
+    expect(screen.getByText("john.doe@example.com")).toBeInTheDocument();
   });
 });

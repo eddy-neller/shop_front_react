@@ -74,11 +74,9 @@ export default function RegisterForm() {
         description: t("registerSuccess.subtitle"),
       });
 
-      // Stocker l'email dans sessionStorage
-      if (typeof window !== "undefined") {
-        sessionStorage.setItem("registerEmail", variables.email);
-      }
-      navigate("/register/success");
+      // L'email voyage avec la navigation : la page de succès le lit dans
+      // location.state.
+      navigate("/register/success", { state: { email: variables.email } });
     },
     onError: (error: unknown) => {
       handleAxiosError(error, setError, true, t("forms.register.toast.error"));

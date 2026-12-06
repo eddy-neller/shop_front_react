@@ -95,10 +95,9 @@ describe("ResetPasswordRequestForm", () => {
         "Password reset instructions sent successfully.",
         expect.objectContaining({ description: expect.any(String) })
       );
-      expect(sessionStorage.getItem("forgotPasswordEmail")).toBe(
-        "john.doe@example.com"
-      );
-      expect(navigate).toHaveBeenCalledWith("/forgot-password/success");
+      expect(navigate).toHaveBeenCalledWith("/forgot-password/success", {
+        state: { email: "john.doe@example.com" },
+      });
     });
   });
 

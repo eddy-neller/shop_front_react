@@ -1,5 +1,11 @@
 import { screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { renderPage } from "@/lib/utils/tests/renderPage";
+import { requestPasswordReset } from "@/features/Auth/lib/api/auth";
+
+vi.mock("@/features/Auth/lib/api/auth", () => ({
+  requestPasswordReset: vi.fn(),
+}));
 
 describe("ForgotPasswordPage", () => {
   const setup = () => {
@@ -89,5 +95,25 @@ describe("ForgotPasswordPage", () => {
     expect(
       screen.getByText("Instant delivery • Secure tokens")
     ).toBeInTheDocument();
+  });
+
+  // Formulaire → page de succès : l'email voyage dans l'état de navigation.
+  it("should show the success page with the email after requesting a reset", async () => {
+    const user = userEvent.setup();
+    vi.mocked(requestPasswordReset).mockResolvedValueOnce(undefined);
+    setup();
+
+    await user.type(
+      screen.getByPlaceholderText(/you@example.com/i),
+      "john.doe@example.com"
+    );
+    await user.click(
+      screen.getByRole("button", { name: /send reset instructions/i })
+    );
+
+    expect(
+      await screen.findByRole("heading", { name: /reset email sent/i })
+    ).toBeInTheDocument();
+    expect(screen.getByText("john.doe@example.com")).toBeInTheDocument();
   });
 });

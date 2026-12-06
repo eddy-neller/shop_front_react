@@ -28,10 +28,7 @@ export default function RegisterValidationPage() {
     mutationFn: (payload: ValidateActivationPayload) =>
       validateActivation(payload),
     onSuccess: () => {
-      // Stocker un flag dans sessionStorage pour indiquer que la validation a réussi
-      if (typeof window !== "undefined") {
-        sessionStorage.setItem("registerValidationSuccess", "true");
-      }
+      // Un state présent est le signal lu par la page de succès.
       navigate("/register/validation/success", { state: {} });
     },
   });

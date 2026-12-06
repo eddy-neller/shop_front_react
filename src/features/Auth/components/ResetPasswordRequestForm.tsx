@@ -42,11 +42,11 @@ export default function ResetPasswordRequestForm() {
         description: t("forgot.success.message.text"),
       });
 
-      // Stocker l'email dans sessionStorage
-      if (typeof window !== "undefined") {
-        sessionStorage.setItem("forgotPasswordEmail", variables.email);
-      }
-      navigate("/forgot-password/success");
+      // L'email voyage avec la navigation : la page de succès le lit dans
+      // location.state.
+      navigate("/forgot-password/success", {
+        state: { email: variables.email },
+      });
     },
     onError: (error) => {
       handleAxiosError(
