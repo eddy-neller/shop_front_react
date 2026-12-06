@@ -20,15 +20,17 @@ function createTestQueryClient() {
   });
 }
 
+// Providers passés en `wrapper`, pas autour de `ui` : `rerender(<X />)` les
+// réutilise. Sinon il les retirerait de l'arbre et remonterait X à neuf, en
+// perdant son état.
 export const renderComponentQuery = (children: React.ReactNode) => {
   const queryClient = createTestQueryClient();
 
-  return {
-    ...render(
-      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
-    ),
-    queryClient,
-  };
+  const wrapper = ({ children }: { children: React.ReactNode }) => (
+    <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+  );
+
+  return { ...render(children, { wrapper }), queryClient };
 };
 
 export const renderComponentAbility = (
@@ -41,14 +43,13 @@ export const renderComponentAbility = (
   const user = typeUser ? userMap[typeUser] : customUser;
   const ability = defineAbilityFor(user);
 
-  return {
-    ...render(
-      <QueryClientProvider client={queryClient}>
-        <AbilityContext.Provider value={ability}>
-          {children}
-        </AbilityContext.Provider>
-      </QueryClientProvider>
-    ),
-    queryClient,
-  };
+  const wrapper = ({ children }: { children: React.ReactNode }) => (
+    <QueryClientProvider client={queryClient}>
+      <AbilityContext.Provider value={ability}>
+        {children}
+      </AbilityContext.Provider>
+    </QueryClientProvider>
+  );
+
+  return { ...render(children, { wrapper }), queryClient };
 };

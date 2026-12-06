@@ -1,6 +1,5 @@
 import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { QueryClientProvider } from "@tanstack/react-query";
 import CategoryMenu from "@/components/CategoryMenu";
 import mockShopCategories from "@/features/Shop/__tests__/fixtures/categories.json";
 import rawTranslatedCategories from "@/features/Shop/__tests__/fixtures/categories-fr.json";
@@ -148,7 +147,7 @@ describe("CategoryMenu", () => {
       .mockResolvedValueOnce(parent.children)
       .mockResolvedValueOnce(translatedParent.children);
 
-    const { rerender, queryClient } = renderComponentQuery(
+    const { rerender } = renderComponentQuery(
       <CategoryMenu
         rawCategories={shopCategories}
         getCategoryChildren={mockGetCategoryChildren}
@@ -170,13 +169,11 @@ describe("CategoryMenu", () => {
     await waitFor(() => expect(childButton()).toBeInTheDocument());
 
     rerender(
-      <QueryClientProvider client={queryClient}>
-        <CategoryMenu
-          rawCategories={translatedCategories}
-          getCategoryChildren={mockGetCategoryChildren}
-          context={mockContext}
-        />
-      </QueryClientProvider>
+      <CategoryMenu
+        rawCategories={translatedCategories}
+        getCategoryChildren={mockGetCategoryChildren}
+        context={mockContext}
+      />
     );
 
     expect(await screen.findByText(translatedParent.title)).toBeInTheDocument();

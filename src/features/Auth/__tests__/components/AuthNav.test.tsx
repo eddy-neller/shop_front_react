@@ -2,7 +2,6 @@ import "@/lib/utils/tests/mocks/mockRouterHelper";
 import { setLocation } from "@/lib/utils/tests/mocks/mockRouterHelper";
 import { act, screen, waitFor, fireEvent } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { QueryClientProvider } from "@tanstack/react-query";
 import { renderComponentQuery } from "@/lib/utils/tests/renderComponent";
 import AuthNav from "@/features/Auth/components/AuthNav";
 import { vi } from "vitest";
@@ -101,7 +100,7 @@ describe("AuthNav", () => {
     // Navigation sans passer par les liens du panneau (bouton retour, etc.).
     it("should close the authentication panel when the page changes", async () => {
       const user = userEvent.setup();
-      const { rerender, queryClient } = setup();
+      const { rerender } = setup();
       const trigger = screen.getByRole("button", {
         name: /sign in \/ sign up/i,
       });
@@ -109,13 +108,8 @@ describe("AuthNav", () => {
       await user.hover(trigger);
       expect(trigger).toHaveAttribute("aria-expanded", "true");
 
-      // Même arbre qu'au rendu initial : AuthNav reste monté.
       setLocation({ pathname: "/about" });
-      rerender(
-        <QueryClientProvider client={queryClient}>
-          <AuthNav />
-        </QueryClientProvider>
-      );
+      rerender(<AuthNav />);
 
       await waitFor(() => {
         expect(trigger).toHaveAttribute("aria-expanded", "false");
@@ -127,14 +121,10 @@ describe("AuthNav", () => {
 
     it("should keep the panel closed when coming back to the page it was opened on", async () => {
       const user = userEvent.setup();
-      const { rerender, queryClient } = setup();
+      const { rerender } = setup();
       const renderAt = (pathname: string) => {
         setLocation({ pathname });
-        rerender(
-          <QueryClientProvider client={queryClient}>
-            <AuthNav />
-          </QueryClientProvider>
-        );
+        rerender(<AuthNav />);
       };
       const trigger = screen.getByRole("button", {
         name: /sign in \/ sign up/i,
