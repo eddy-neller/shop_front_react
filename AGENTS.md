@@ -282,6 +282,25 @@ through `VITE_API_URL` / `VITE_STATIC_URL` (directly or via `httpClient` /
   direction — even when they share most of their fields: what the API accepts
   and what it returns evolve on their own. Deriving one payload from another
   payload stays fine (`XxxUpdatePayload = Partial<XxxCreatePayload>`).
+- **Arrow vs classic functions**: they differ on `this`. A classic
+  `function` gets it from the call; an arrow function takes it lexically
+  from where it was created. An arrow function also has no `arguments` and
+  cannot be called with `new`. Hence:
+  - Callbacks and short logic are arrow functions: `.map(...)`, `onSuccess`,
+    event handlers, Axios interceptors.
+  - A classic `function` is required when the behavior depends on the call:
+    a function called with `new` (a constructor mock such as
+    `mockImplementation(function (...args) { return new Original(...args); })`
+    in `helper.test.ts`) or a method that reads `this`. Never write such a
+    method as an arrow function.
+  - Never read `arguments`: use rest parameters (`cn(...inputs)`).
+  - Hooks and helpers are `const` arrow functions
+    (`const useCart = () => ...`, `export const resolveStaticUrl = (...) =>`),
+    including module-private ones (`getAcceptLanguage` in `httpClient.ts`).
+    Components use both forms (`export default function LoginForm()`,
+    `const ProductCard = ({ product }: ProductCardProps) => ...`): match the
+    style of the file and its neighbours, and don't convert one form into
+    the other in an unrelated change.
 - **Imports**: always `@/` absolute. Group order in practice: external libs,
   then `@/...`.
 - **Locale of comments and toasts**: French (the project's working language;
