@@ -7,7 +7,7 @@ import { UserType, userMap } from "@/lib/utils/tests/userTypes";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { User } from "@/features/User/types/user";
 
-function createTestQueryClient() {
+const createTestQueryClient = () => {
   return new QueryClient({
     defaultOptions: {
       mutations: { retry: false },
@@ -18,7 +18,7 @@ function createTestQueryClient() {
       },
     },
   });
-}
+};
 
 // Providers passés en `wrapper`, pas autour de `ui` : `rerender(<X />)` les
 // réutilise. Sinon il les retirerait de l'arbre et remonterait X à neuf, en

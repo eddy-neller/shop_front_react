@@ -20,7 +20,7 @@ interface PaginateProps {
 
 type PageItem = number | "ellipsis-start" | "ellipsis-end";
 
-function getPageItems(pageCount: number, currentPage: number): PageItem[] {
+const getPageItems = (pageCount: number, currentPage: number): PageItem[] => {
   const pages = Array.from({ length: pageCount }, (_, index) => index + 1);
 
   if (pageCount <= 7) {
@@ -44,7 +44,7 @@ function getPageItems(pageCount: number, currentPage: number): PageItem[] {
     "ellipsis-end",
     pageCount,
   ];
-}
+};
 
 export default function Paginate({
   pageCount,

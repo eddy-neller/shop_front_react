@@ -12,24 +12,24 @@ if (!API_BASE_URL) {
 
 const AUTH_STORAGE_KEY = "_auth_shop";
 
-export function getAuthToken(): string | null {
+export const getAuthToken = (): string | null => {
   try {
     const token = localStorage.getItem(AUTH_STORAGE_KEY);
     return token ? token.trim() : null;
   } catch {
     return null;
   }
-}
+};
 
-export function setAuthToken(token: string): void {
+export const setAuthToken = (token: string): void => {
   try {
     localStorage.setItem(AUTH_STORAGE_KEY, token);
   } catch {
     // ignore
   }
-}
+};
 
-export function removeAuthToken(): void {
+export const removeAuthToken = (): void => {
   try {
     localStorage.removeItem(AUTH_STORAGE_KEY);
     localStorage.removeItem(`${AUTH_STORAGE_KEY}_type`);
@@ -37,9 +37,9 @@ export function removeAuthToken(): void {
   } catch {
     // ignore
   }
-}
+};
 
-function getAcceptLanguage(): string {
+const getAcceptLanguage = (): string => {
   try {
     const stored =
       localStorage.getItem("i18nextLng") || localStorage.getItem("locale");
@@ -55,19 +55,19 @@ function getAcceptLanguage(): string {
   } catch {
     return "en";
   }
-}
+};
 
-function handleLogout(reason?: string): void {
+const handleLogout = (reason?: string): void => {
   window.dispatchEvent(
     new CustomEvent("auth:logout", {
       detail: { reason },
     })
   );
-}
+};
 
-function handleAuthError(): void {
+const handleAuthError = (): void => {
   removeAuthToken();
-}
+};
 
 const httpClient = axios.create({
   baseURL: API_BASE_URL,

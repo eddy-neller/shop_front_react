@@ -12,11 +12,11 @@ import type {
 const DEFAULT_TOTAL_PAGES = 1;
 
 // Un en-tête Axios peut valoir string, number, string[], null… : on vérifie avant de lire
-function readCountHeader(
+const readCountHeader = (
   headers: AxiosResponse["headers"],
   name: string,
   fallback: number
-): number {
+): number => {
   const raw: unknown = headers[name];
   const value =
     typeof raw === "number"
@@ -26,18 +26,18 @@ function readCountHeader(
         : Number.NaN;
 
   return Number.isNaN(value) ? fallback : value;
-}
+};
 
-function readPaginationHeaders<T>(
+const readPaginationHeaders = <T>(
   items: T[],
   headers: AxiosResponse["headers"]
-): PaginatedResult<T> {
+): PaginatedResult<T> => {
   return {
     items,
     totalItems: readCountHeader(headers, "x-total-count", items.length),
     totalPages: readCountHeader(headers, "x-total-pages", DEFAULT_TOTAL_PAGES),
   };
-}
+};
 
 export const getCategories = async (
   params: CategoryListParams

@@ -14,7 +14,7 @@ let isListenerActive = false;
  * Crée l'event listener pour écouter les événements auth:logout
  * @param handler - Fonction à appeler lors de la réception de l'événement
  */
-export function setupAuthLogoutListener(handler: LogoutHandler): void {
+export const setupAuthLogoutListener = (handler: LogoutHandler): void => {
   // Éviter les doublons
   if (isListenerActive) {
     return;
@@ -32,22 +32,22 @@ export function setupAuthLogoutListener(handler: LogoutHandler): void {
   window.addEventListener("auth:logout", onAuthLogout);
   eventListener = onAuthLogout;
   isListenerActive = true;
-}
+};
 
 /**
  * Supprime l'event listener pour les événements auth:logout
  */
-export function removeAuthLogoutListener(): void {
+export const removeAuthLogoutListener = (): void => {
   if (eventListener && isListenerActive) {
     window.removeEventListener("auth:logout", eventListener);
     eventListener = null;
     isListenerActive = false;
   }
-}
+};
 
 /**
  * Vérifie si l'event listener est actif
  */
-export function isAuthLogoutListenerActive(): boolean {
+export const isAuthLogoutListenerActive = (): boolean => {
   return isListenerActive;
-}
+};

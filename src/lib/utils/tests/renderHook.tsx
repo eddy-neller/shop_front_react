@@ -3,7 +3,7 @@ import "@/i18n";
 import { renderHook } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
-function createTestQueryClient() {
+const createTestQueryClient = () => {
   return new QueryClient({
     defaultOptions: {
       mutations: { retry: false },
@@ -14,7 +14,7 @@ function createTestQueryClient() {
       },
     },
   });
-}
+};
 
 export interface RenderHookTestOptions<TResult> {
   hook: () => TResult;

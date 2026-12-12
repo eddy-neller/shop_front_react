@@ -1,10 +1,10 @@
 const PROTOCOL_URL_REGEX = /^[a-z][a-z\d+\-.]*:/i;
 
-export function trimTrailingSlashes(value: string): string {
+export const trimTrailingSlashes = (value: string): string => {
   return value.replace(/\/+$/, "");
-}
+};
 
-export function getStaticBaseUrl(): string {
+export const getStaticBaseUrl = (): string => {
   const configuredStaticUrl = trimTrailingSlashes(
     import.meta.env.VITE_STATIC_URL?.trim() || ""
   );
@@ -24,9 +24,9 @@ export function getStaticBaseUrl(): string {
   } catch {
     return "";
   }
-}
+};
 
-export function resolveStaticUrl(path?: string): string | undefined {
+export const resolveStaticUrl = (path?: string): string | undefined => {
   const normalizedPath = path?.trim();
 
   if (!normalizedPath) {
@@ -47,4 +47,4 @@ export function resolveStaticUrl(path?: string): string | undefined {
   }
 
   return `${staticBaseUrl}/${normalizedPath.replace(/^\/+/, "")}`;
-}
+};
