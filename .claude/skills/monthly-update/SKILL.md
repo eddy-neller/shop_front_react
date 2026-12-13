@@ -35,9 +35,10 @@ Tout tourne sur l'hôte (pas de Docker). Outil : `npm-check-updates`, appelé pa
 
 ## 3. Majeures : l'utilisateur choisit
 
-1. Lister : `ncu --target latest --cooldown 7d`, section « Major », plus les `0.x` écartés à l'étape 2. Les préversions sont exclues d'office (ex. `react-auth-kit 4.0.2-alpha` : ne jamais la proposer).
+1. Lire `majors.md` (dans le dossier de ce skill) : l'état du mois précédent, blocages compris. Lister : `ncu --target latest --cooldown 7d`, section « Major », plus les `0.x` écartés à l'étape 2. Les préversions sont exclues d'office (ex. `react-auth-kit 4.0.2-alpha` : ne jamais la proposer).
 2. Regrouper ce qui doit monter ensemble : `react` + `react-dom` + `@types/react` + `@types/react-dom` ; `vitest` + `@vitest/*` ; `eslint` + `@eslint/js` (+ `typescript-eslint` s'il le faut) ; `vite` + `@vitejs/plugin-react` ; `i18next` + `react-i18next`, etc. Vérifier les `peerDependencies` des nouvelles versions (`npm view <paquet>@<version> peerDependencies engines`) : une majeure peut être **bloquée** par un autre paquet (ex. une lib qui ne supporte pas encore React 19) ou exiger une version de Node plus récente que celle du projet (`.nvmrc` et image CI `.gitlab-ci.yml`, à monter ensemble).
 3. Présenter un **tableau numéroté** : n°, paquet(s), version actuelle → cible, ce qui casse (2-3 lignes tirées du CHANGELOG, des notes de release ou du guide de migration), bloqué par / prérequis (Node, autre groupe), effort estimé (faible / moyen / lourd). Indiquer l'ordre conseillé (outillage de dev d'abord, puis runtime ; les dépendances d'un groupe avant lui).
+   Mettre `majors.md` à jour avec ce tableau (date, majeures appliquées retirées, blocages levés ou nouveaux) et le committer avec la dernière majeure appliquée, ou dans un commit `Update pending majors` si aucune ne l'est.
 4. **Attendre la réponse de l'utilisateur** : il indique les numéros à appliquer ce mois-ci (ou « aucune »). Ne rien appliquer sans ce choix. Ceux qu'il ne retient pas sont reportés tels quels dans le résumé (« majeures reportées »), sans insister.
 5. Pour chaque groupe retenu, dans l'ordre conseillé :
    1. `ncu -u --target latest --cooldown 7d --filter "<paquets du groupe>"` puis `npm install`.
