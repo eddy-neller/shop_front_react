@@ -51,7 +51,7 @@ describe("cart hooks", () => {
 
   it("loads the authenticated customer cart", async () => {
     vi.mocked(getCart).mockResolvedValue(cart);
-    const { result } = renderHookTest({ hook: useCart });
+    const { result } = renderHookTest({ useHook: useCart });
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
     expect(result.current.data).toEqual(cart);
@@ -59,7 +59,7 @@ describe("cart hooks", () => {
 
   it("does not load a cart for a visitor", () => {
     vi.mocked(useAuthUser).mockReturnValue(null);
-    const { result } = renderHookTest({ hook: useCart });
+    const { result } = renderHookTest({ useHook: useCart });
 
     expect(result.current.fetchStatus).toBe("idle");
     expect(getCart).not.toHaveBeenCalled();
@@ -67,7 +67,7 @@ describe("cart hooks", () => {
 
   it("adds a product and updates the cart cache", async () => {
     vi.mocked(addToCart).mockResolvedValue(cart);
-    const { result, queryClient } = renderHookTest({ hook: useAddToCart });
+    const { result, queryClient } = renderHookTest({ useHook: useAddToCart });
     const setQueryData = vi.spyOn(queryClient, "setQueryData");
 
     result.current.mutate({ productId: "product-id", quantity: 1 });
@@ -82,7 +82,7 @@ describe("cart hooks", () => {
   it("updates a line and updates the cart cache", async () => {
     vi.mocked(updateCartLine).mockResolvedValue(cart);
     const { result, queryClient } = renderHookTest({
-      hook: useUpdateCartLine,
+      useHook: useUpdateCartLine,
     });
     const setQueryData = vi.spyOn(queryClient, "setQueryData");
 
@@ -98,7 +98,7 @@ describe("cart hooks", () => {
   it("invalidates the cart after removing a line", async () => {
     vi.mocked(removeCartLine).mockResolvedValue();
     const { result, queryClient } = renderHookTest({
-      hook: useRemoveCartLine,
+      useHook: useRemoveCartLine,
     });
     const invalidateQueries = vi.spyOn(queryClient, "invalidateQueries");
 
@@ -112,7 +112,7 @@ describe("cart hooks", () => {
 
   it("invalidates the cart after clearing it", async () => {
     vi.mocked(clearCart).mockResolvedValue();
-    const { result, queryClient } = renderHookTest({ hook: useClearCart });
+    const { result, queryClient } = renderHookTest({ useHook: useClearCart });
     const invalidateQueries = vi.spyOn(queryClient, "invalidateQueries");
 
     result.current.mutate();
@@ -133,7 +133,7 @@ describe("cart hooks", () => {
 
     // Les deux hooks partagent le même QueryClient, comme deux composants distincts.
     const { result } = renderHookTest({
-      hook: () => ({ add: useAddToCart(), isMutating: useIsCartMutating() }),
+      useHook: () => ({ add: useAddToCart(), isMutating: useIsCartMutating() }),
     });
 
     expect(result.current.isMutating).toBe(false);

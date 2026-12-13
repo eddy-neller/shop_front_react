@@ -17,13 +17,15 @@ const createTestQueryClient = () => {
 };
 
 export interface RenderHookTestOptions<TResult> {
-  hook: () => TResult;
+  // Nommée `use…` : react-hooks/rules-of-hooks accepte ainsi l'appel du hook
+  // testé dans la fonction passée (`useHook: () => useMe()`).
+  useHook: () => TResult;
   queryClient?: QueryClient | undefined;
 }
 
 // Générique : `result.current` garde le type de retour réel du hook testé
 export const renderHookTest = <TResult,>({
-  hook,
+  useHook,
   queryClient,
 }: RenderHookTestOptions<TResult>) => {
   const client = queryClient || createTestQueryClient();
@@ -32,5 +34,5 @@ export const renderHookTest = <TResult,>({
     <QueryClientProvider client={client}>{children}</QueryClientProvider>
   );
 
-  return { ...renderHook(hook, { wrapper }), queryClient: client };
+  return { ...renderHook(useHook, { wrapper }), queryClient: client };
 };

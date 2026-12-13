@@ -56,7 +56,7 @@ describe("useCatalog hooks", () => {
       mockGetCategory.mockResolvedValueOnce(category);
 
       const { result } = renderHookTest({
-        hook: () => useCategory(category.id),
+        useHook: () => useCategory(category.id),
       });
 
       await waitFor(() => expect(result.current.isSuccess).toBe(true));
@@ -66,14 +66,18 @@ describe("useCatalog hooks", () => {
     });
 
     it("does not fetch without an id", () => {
-      const { result } = renderHookTest({ hook: () => useCategory(undefined) });
+      const { result } = renderHookTest({
+        useHook: () => useCategory(undefined),
+      });
 
       expect(result.current.fetchStatus).toBe("idle");
       expect(getCategory).not.toHaveBeenCalled();
     });
 
     it("throws when queryFn is called without an id", async () => {
-      const { result } = renderHookTest({ hook: () => useCategory(undefined) });
+      const { result } = renderHookTest({
+        useHook: () => useCategory(undefined),
+      });
 
       const refetchResult = await result.current.refetch();
 
@@ -86,7 +90,7 @@ describe("useCatalog hooks", () => {
     it("loads root categories ordered by title", async () => {
       mockGetCategories.mockResolvedValueOnce(categories);
 
-      const { result } = renderHookTest({ hook: () => useCategories() });
+      const { result } = renderHookTest({ useHook: () => useCategories() });
 
       await waitFor(() => expect(result.current.isSuccess).toBe(true));
 
@@ -104,7 +108,7 @@ describe("useCatalog hooks", () => {
       mockGetProduct.mockResolvedValueOnce(product);
 
       const { result } = renderHookTest({
-        hook: () => useProduct(product.id),
+        useHook: () => useProduct(product.id),
       });
 
       await waitFor(() => expect(result.current.isSuccess).toBe(true));
@@ -114,14 +118,18 @@ describe("useCatalog hooks", () => {
     });
 
     it("does not fetch without an id", () => {
-      const { result } = renderHookTest({ hook: () => useProduct(undefined) });
+      const { result } = renderHookTest({
+        useHook: () => useProduct(undefined),
+      });
 
       expect(result.current.fetchStatus).toBe("idle");
       expect(getProduct).not.toHaveBeenCalled();
     });
 
     it("throws when queryFn is called without an id", async () => {
-      const { result } = renderHookTest({ hook: () => useProduct(undefined) });
+      const { result } = renderHookTest({
+        useHook: () => useProduct(undefined),
+      });
 
       const refetchResult = await result.current.refetch();
 
@@ -132,14 +140,18 @@ describe("useCatalog hooks", () => {
 
   describe("useProducts", () => {
     it("does not load products without a selected category", () => {
-      const { result } = renderHookTest({ hook: () => useProducts(undefined) });
+      const { result } = renderHookTest({
+        useHook: () => useProducts(undefined),
+      });
 
       expect(result.current.fetchStatus).toBe("idle");
       expect(getProducts).not.toHaveBeenCalled();
     });
 
     it("throws when queryFn is called without a category id", async () => {
-      const { result } = renderHookTest({ hook: () => useProducts(undefined) });
+      const { result } = renderHookTest({
+        useHook: () => useProducts(undefined),
+      });
 
       const refetchResult = await result.current.refetch();
 
@@ -154,7 +166,7 @@ describe("useCatalog hooks", () => {
       mockGetProducts.mockResolvedValueOnce(products);
 
       const { result } = renderHookTest({
-        hook: () => useCatalogData(category.id, 2),
+        useHook: () => useCatalogData(category.id, 2),
       });
 
       await waitFor(() => expect(result.current.isPending).toBe(false));

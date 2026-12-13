@@ -568,7 +568,7 @@ Pick the **smallest helper that fits**, never re-build providers manually:
 | Full page with routing, breadcrumb, Helmet | `renderPage(path, userType?)` |
 | Component using `useQuery` / `useMutation` | `renderComponentQuery(<Component />)` |
 | Component using `<Can>` or `useAbility()` | `renderComponentAbility(<Component />, userType?)` |
-| Custom hook (React Query or standalone) | `renderHookTest({ hook: () => useMyHook() })` |
+| Custom hook (React Query or standalone) | `renderHookTest({ useHook: () => useMyHook() })` |
 
 ### Mock Helpers (`src/lib/utils/tests/mocks/`)
 
@@ -760,7 +760,7 @@ it("submits the form", async () => {
 
 ```typescript
 describe("useAddresses", () => {
-  const setup = () => renderHookTest({ hook: () => useAddresses() });
+  const setup = () => renderHookTest({ useHook: () => useAddresses() });
 
   it("returns addresses on success", async () => {
     mockGetAddresses.mockResolvedValueOnce(makeAxiosResponse(addresses));
@@ -771,7 +771,7 @@ describe("useAddresses", () => {
 
   it("invalidates cache on mutation", async () => {
     mockCreateAddress.mockResolvedValueOnce(makeAxiosResponse(newAddress));
-    const { result, queryClient } = renderHookTest({ hook: () => useCreateAddress() });
+    const { result, queryClient } = renderHookTest({ useHook: () => useCreateAddress() });
     const invalidateSpy = vi.spyOn(queryClient, "invalidateQueries");
 
     result.current.mutate(payload);

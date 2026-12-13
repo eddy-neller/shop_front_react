@@ -16,7 +16,7 @@ describe("useUser", () => {
   const user: User = rawUser;
 
   const setup = (id?: string) => {
-    return renderHookTest({ hook: () => useUser(id) });
+    return renderHookTest({ useHook: () => useUser(id) });
   };
 
   beforeEach(() => {

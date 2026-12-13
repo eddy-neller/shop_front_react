@@ -18,7 +18,7 @@ describe("useMe", () => {
 
   const setup = () => {
     return renderHookTest({
-      hook: () => useMe(),
+      useHook: () => useMe(),
     });
   };
 

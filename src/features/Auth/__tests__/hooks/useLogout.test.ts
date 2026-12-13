@@ -28,7 +28,7 @@ const mockDefineAbilityFor = defineAbilityFor as Mock;
 const mockRemoveAuthLogoutListener = removeAuthLogoutListener as Mock;
 
 describe("useLogout", () => {
-  const setup = () => renderHookTest({ hook: () => useLogout() });
+  const setup = () => renderHookTest({ useHook: () => useLogout() });
 
   beforeEach(() => {
     signOut.mockReturnValue(true);

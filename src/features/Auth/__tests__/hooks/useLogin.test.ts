@@ -56,7 +56,7 @@ describe("useLogin", () => {
   };
   const mockLoginResponse = { accessToken: mockToken };
 
-  const setup = () => renderHookTest({ hook: () => useLogin() });
+  const setup = () => renderHookTest({ useHook: () => useLogin() });
 
   beforeEach(() => {
     signIn.mockReturnValue(true);

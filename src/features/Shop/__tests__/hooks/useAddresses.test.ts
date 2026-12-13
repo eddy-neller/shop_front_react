@@ -66,7 +66,7 @@ describe("useAddresses hooks", () => {
     it("loads the address list", async () => {
       mockGetAddresses.mockResolvedValueOnce(addresses);
 
-      const { result } = renderHookTest({ hook: () => useAddresses() });
+      const { result } = renderHookTest({ useHook: () => useAddresses() });
 
       await waitFor(() => expect(result.current.isSuccess).toBe(true));
 
@@ -77,7 +77,7 @@ describe("useAddresses hooks", () => {
     it("does not fetch when the user is not authenticated", () => {
       vi.mocked(useAuthUser).mockReturnValue(null);
 
-      const { result } = renderHookTest({ hook: () => useAddresses() });
+      const { result } = renderHookTest({ useHook: () => useAddresses() });
 
       expect(result.current.fetchStatus).toBe("idle");
       expect(getAddresses).not.toHaveBeenCalled();
@@ -86,7 +86,7 @@ describe("useAddresses hooks", () => {
     it("handles an API error", async () => {
       mockGetAddresses.mockRejectedValueOnce(new Error("API error"));
 
-      const { result } = renderHookTest({ hook: () => useAddresses() });
+      const { result } = renderHookTest({ useHook: () => useAddresses() });
 
       await waitFor(() => expect(result.current.isError).toBe(true));
 
@@ -103,13 +103,19 @@ describe("useAddresses hooks", () => {
       });
 
       mockGetAddresses.mockResolvedValueOnce(addresses);
-      const first = renderHookTest({ hook: () => useAddresses(), queryClient });
+      const first = renderHookTest({
+        useHook: () => useAddresses(),
+        queryClient,
+      });
       await waitFor(() => expect(first.result.current.isSuccess).toBe(true));
       expect(first.result.current.data).toEqual(addresses);
 
       vi.mocked(useAuthUser).mockReturnValue({ ...authUser, id: "user-2" });
       mockGetAddresses.mockResolvedValueOnce(otherAddresses);
-      const second = renderHookTest({ hook: () => useAddresses(), queryClient });
+      const second = renderHookTest({
+        useHook: () => useAddresses(),
+        queryClient,
+      });
       await waitFor(() => expect(second.result.current.isSuccess).toBe(true));
 
       expect(second.result.current.data).toEqual(otherAddresses);
@@ -122,7 +128,7 @@ describe("useAddresses hooks", () => {
       mockGetAddress.mockResolvedValueOnce(address);
 
       const { result } = renderHookTest({
-        hook: () => useAddress(address.id),
+        useHook: () => useAddress(address.id),
       });
 
       await waitFor(() => expect(result.current.isSuccess).toBe(true));
@@ -133,7 +139,7 @@ describe("useAddresses hooks", () => {
 
     it("does not fetch without an id", () => {
       const { result } = renderHookTest({
-        hook: () => useAddress(undefined),
+        useHook: () => useAddress(undefined),
       });
 
       expect(result.current.fetchStatus).toBe("idle");
@@ -144,7 +150,7 @@ describe("useAddresses hooks", () => {
       vi.mocked(useAuthUser).mockReturnValue(null);
 
       const { result } = renderHookTest({
-        hook: () => useAddress(address.id),
+        useHook: () => useAddress(address.id),
       });
 
       expect(result.current.fetchStatus).toBe("idle");
@@ -153,7 +159,7 @@ describe("useAddresses hooks", () => {
 
     it("throws when queryFn is called without an id", async () => {
       const { result } = renderHookTest({
-        hook: () => useAddress(undefined),
+        useHook: () => useAddress(undefined),
       });
 
       const refetchResult = await result.current.refetch();
@@ -166,7 +172,7 @@ describe("useAddresses hooks", () => {
       mockGetAddress.mockRejectedValueOnce(new Error("API error"));
 
       const { result } = renderHookTest({
-        hook: () => useAddress(address.id),
+        useHook: () => useAddress(address.id),
       });
 
       await waitFor(() => expect(result.current.isError).toBe(true));
@@ -190,7 +196,7 @@ describe("useAddresses hooks", () => {
     it("creates an address and returns the created resource", async () => {
       mockCreateAddress.mockResolvedValueOnce(address);
 
-      const { result } = renderHookTest({ hook: () => useCreateAddress() });
+      const { result } = renderHookTest({ useHook: () => useCreateAddress() });
 
       result.current.mutate(payload);
 
@@ -205,7 +211,7 @@ describe("useAddresses hooks", () => {
       mockGetAddresses.mockResolvedValue(addresses);
 
       const { result, queryClient } = renderHookTest({
-        hook: () => useCreateAddress(),
+        useHook: () => useCreateAddress(),
       });
 
       const invalidateSpy = vi.spyOn(queryClient, "invalidateQueries");
@@ -222,7 +228,7 @@ describe("useAddresses hooks", () => {
     it("handles an API error", async () => {
       mockCreateAddress.mockRejectedValueOnce(new Error("API error"));
 
-      const { result } = renderHookTest({ hook: () => useCreateAddress() });
+      const { result } = renderHookTest({ useHook: () => useCreateAddress() });
 
       result.current.mutate(payload);
 
@@ -239,7 +245,7 @@ describe("useAddresses hooks", () => {
     it("updates an address and returns the updated resource", async () => {
       mockUpdateAddress.mockResolvedValueOnce(updatedAddress);
 
-      const { result } = renderHookTest({ hook: () => useUpdateAddress() });
+      const { result } = renderHookTest({ useHook: () => useUpdateAddress() });
 
       result.current.mutate({ id: address.id, data: payload });
 
@@ -253,7 +259,7 @@ describe("useAddresses hooks", () => {
       mockUpdateAddress.mockResolvedValueOnce(updatedAddress);
 
       const { result, queryClient } = renderHookTest({
-        hook: () => useUpdateAddress(),
+        useHook: () => useUpdateAddress(),
       });
 
       const setQueryDataSpy = vi.spyOn(queryClient, "setQueryData");
@@ -272,7 +278,7 @@ describe("useAddresses hooks", () => {
       mockUpdateAddress.mockResolvedValueOnce(updatedAddress);
 
       const { result, queryClient } = renderHookTest({
-        hook: () => useUpdateAddress(),
+        useHook: () => useUpdateAddress(),
       });
 
       const invalidateSpy = vi.spyOn(queryClient, "invalidateQueries");
@@ -289,7 +295,7 @@ describe("useAddresses hooks", () => {
     it("handles an API error", async () => {
       mockUpdateAddress.mockRejectedValueOnce(new Error("API error"));
 
-      const { result } = renderHookTest({ hook: () => useUpdateAddress() });
+      const { result } = renderHookTest({ useHook: () => useUpdateAddress() });
 
       result.current.mutate({ id: address.id, data: payload });
 
@@ -303,7 +309,7 @@ describe("useAddresses hooks", () => {
     it("deletes an address", async () => {
       mockDeleteAddress.mockResolvedValueOnce(undefined);
 
-      const { result } = renderHookTest({ hook: () => useDeleteAddress() });
+      const { result } = renderHookTest({ useHook: () => useDeleteAddress() });
 
       result.current.mutate(address.id);
 
@@ -316,7 +322,7 @@ describe("useAddresses hooks", () => {
       mockDeleteAddress.mockResolvedValueOnce(undefined);
 
       const { result, queryClient } = renderHookTest({
-        hook: () => useDeleteAddress(),
+        useHook: () => useDeleteAddress(),
       });
 
       const invalidateSpy = vi.spyOn(queryClient, "invalidateQueries");
@@ -333,7 +339,7 @@ describe("useAddresses hooks", () => {
     it("handles an API error", async () => {
       mockDeleteAddress.mockRejectedValueOnce(new Error("API error"));
 
-      const { result } = renderHookTest({ hook: () => useDeleteAddress() });
+      const { result } = renderHookTest({ useHook: () => useDeleteAddress() });
 
       result.current.mutate(address.id);
 
@@ -348,7 +354,7 @@ describe("useAddresses hooks", () => {
       mockSetDefaultAddress.mockResolvedValueOnce(address);
 
       const { result } = renderHookTest({
-        hook: () => useSetDefaultAddress(),
+        useHook: () => useSetDefaultAddress(),
       });
 
       result.current.mutate(address.id);
@@ -363,7 +369,7 @@ describe("useAddresses hooks", () => {
       mockSetDefaultAddress.mockResolvedValueOnce(address);
 
       const { result, queryClient } = renderHookTest({
-        hook: () => useSetDefaultAddress(),
+        useHook: () => useSetDefaultAddress(),
       });
       const setQueryDataSpy = vi.spyOn(queryClient, "setQueryData");
       const invalidateSpy = vi.spyOn(queryClient, "invalidateQueries");
@@ -385,7 +391,7 @@ describe("useAddresses hooks", () => {
       mockSetDefaultAddress.mockRejectedValueOnce(new Error("API error"));
 
       const { result } = renderHookTest({
-        hook: () => useSetDefaultAddress(),
+        useHook: () => useSetDefaultAddress(),
       });
 
       result.current.mutate(address.id);
