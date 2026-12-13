@@ -37,6 +37,11 @@ export default defineConfig([
     },
     rules: {
       "react/react-in-jsx-scope": "off",
+      // Règles recommandées du plugin, qui suivent ses montées de version.
+      // `exhaustive-deps` passe en erreur : un warning ne bloquerait ni le
+      // hook pre-commit ni la CI.
+      ...pluginReactHooks.configs.recommended.rules,
+      "react-hooks/exhaustive-deps": "error",
     },
   },
   {
