@@ -51,12 +51,14 @@ export default function RegisterValidationPage() {
     ]);
   }, [setBreadcrumbItems, t]);
 
-  // Vérifier le token au chargement
+  // Vérifier le token au chargement. `mutate` est stable, contrairement à
+  // l'objet `mutation` qui change à chaque rendu.
+  const { mutate } = mutation;
   useEffect(() => {
     if (!noToken) {
-      mutation.mutate({ token });
+      mutate({ token });
     }
-  }, [noToken, token]);
+  }, [noToken, token, mutate]);
 
   // Afficher le loading
   if (!isTokenInvalid) {
