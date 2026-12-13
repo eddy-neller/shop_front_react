@@ -1,6 +1,6 @@
-# Image slim : bien plus légère à télécharger que `node:20`, au démarrage de
+# Image slim : bien plus légère à télécharger que `node`, au démarrage de
 # chaque job.
-image: node:20-slim
+image: node:24-slim
 
 variables:
   NPM_CONFIG_CACHE: "$CI_PROJECT_DIR/.npm"

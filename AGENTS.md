@@ -891,7 +891,8 @@ assertions across files.
 
 ## CI
 
-GitLab CI uses **Node 20** (`node:20-slim`) and runs `npm ci` (the job alone
+GitLab CI uses **Node 24** (`node:24-slim`), the version pinned in `.nvmrc`
+for local work: change both together. It runs `npm ci` (the job alone
 fills the `.npm/` cache, keyed on `package-lock.json`), then `lint`,
 `typecheck` and the tests in parallel:
 
