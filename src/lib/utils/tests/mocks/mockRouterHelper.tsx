@@ -11,7 +11,6 @@ const makeLocation = (over: Partial<RouterLocation> = {}): RouterLocation => ({
   hash: "",
   state: null,
   key: "test",
-  unstable_mask: undefined,
   ...over,
 });
 
