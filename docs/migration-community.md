@@ -1,0 +1,105 @@
+# Migration des features d'en_develop vers en_shop
+
+Inventaire pour porter les features communautaires du front
+`en_develop_v2/front_react` (React-Bootstrap, SCSS) dans ce front (Tailwind,
+shadcn), au rythme de leur migration côté back dans `service_community`.
+
+Établi le 13/12/2026 à partir de `en_develop_v2/front_react` (`main` en
+`7c6d22c`) et de ce dépôt (`main` en `47628b1`).
+
+## Décisions bloquantes (back)
+
+- [ ] **Préfixe des routes community dans Kong.** `gateway/kong/kong.yml` route
+      tout `/api/users` vers identity : les endpoints par utilisateur d'en_develop
+      (`/users/me/messages_*`, `/users/me/contacts*`, `/users/me/other-users`)
+      tomberaient sur identity. Prévoir un préfixe propre, comme `/api/shop`
+      (ex. `/api/community/...`) : tous les chemins ci-dessous changent, et
+      messagerie et contacts sortent de `/users/me`.
+- [ ] **Propriétaire du profil communautaire.** Le type `User` d'ici porte déjà
+      `citation`, `signature`, `userbarUrl`, `nbForumMessage`, `nbMessage*` :
+      identity les garde-t-il, ou community expose-t-il un profil par `userId` ?
+- [ ] **Domaines de `service_community`.** Le service n'a que son socle (shared
+      kernel, CQRS, JWT, pagination, cache), aucun domaine métier : une feature
+      ne migre côté front que lorsque ses endpoints existent.
+
+## Prérequis front
+
+Déjà présents ici : `Paginate`, `CategoryMenu`, `Spinner`, `LoadingButton`,
+`ErrorLoadingCard`, contextes `Ability` et `Breadcrumb`, formulaire de contact
+(`/util/send-mail`), composants shadcn.
+
+- [ ] `ModerationActions` en version shadcn (Mailbox, Forum).
+- [ ] `SubjectType` `NEWS_COMMENT`, `FORUM_SUJET`, `FORUM_MESSAGE`, `PARTNER`
+      et leurs règles dans `src/lib/utils/ability.ts` (n'a que les 3 types
+      génériques).
+- [ ] Routes chargées à la demande (`React.lazy` par feature), pour ne pas
+      alourdir le bundle du shop.
+- [ ] Namespaces i18n dans le résolveur et dans `ns` : `forum`,
+      `forum-sujet`, `forum-message`, `gallery`, `guestbook`, `jukebox`,
+      `mailbox`, `news`, `news-comment`, `partner`, `portfolio`, `survey`,
+      `contact`, plus les clés manquantes de `user`.
+- [ ] Conventions d'ici à appliquer en portant : `lib/api/` dans la feature (au
+      lieu de `services/`), schémas zod dans `schemas/`, `httpClient`, sonner
+      (au lieu de react-toastify).
+
+À ne pas reprendre : `react-player`, `react-router-bootstrap`,
+`react-bootstrap-icons` (déclarés dans en_develop mais utilisés nulle part).
+
+## Étape 1 : compléter User
+
+Prérequis de Mailbox, Contact, Forum et News. Manquant ici :
+
+- [ ] `EditProfileForm` + `UserEditProfilePage` — `PATCH /users/me/update-profile`
+- [ ] `UserbarForm` + `UserUserbar` + `UserUserbarPage` — `POST /users/me/userbar`
+- [ ] `UserPublicProfilePage` — `GET /users/{id}` (déjà dans `lib/api/user.ts`)
+- [ ] Liste des destinataires — `GET /users/me/other-users` (Mailbox, Contact)
+
+Ces endpoints dépendent de la décision sur le propriétaire du profil.
+
+## Features, dans l'ordre
+
+Taille = fichiers source / fichiers de tests / lignes de code dans en_develop.
+Toutes utilisent `ErrorLoadingCard`, `Spinner` et le fil d'Ariane. Chemins
+actuels, à préfixer selon la décision Kong.
+
+| #   | Feature                     | Taille         | Endpoints                                                                                             | Briques et dépendances                                              | Points d'attention                                                                                                        |
+| --- | --------------------------- | -------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| 1   | **Guestbook**               | 8 / 6 / 334    | `GET`, `POST /signatures`                                                                             | `Paginate`, `LoadingButton`                                         | Pose les patterns : liste paginée, formulaire zod, toast.                                                                 |
+| 2   | **Portfolio**               | 8 / 7 / 371    | `GET /sites`, `/sites/{id}`, `PATCH …/increment`                                                      | `Paginate`                                                          | La liste renvoie des sites partiels (`PartialSite`).                                                                      |
+| 3   | **Partner**                 | 12 / 10 / 717  | `GET`, `POST /partners`, `GET /partners/{id}`, `PATCH …/increment`                                    | `Paginate`, `AddItemButton`                                         | Premier `SubjectType` métier (`PARTNER`), route d'ajout protégée.                                                         |
+| 4   | **Survey**                  | 14 / 9 / 530   | `GET /survey/questions[/{id}]`, `GET /survey/answers`, `PATCH /survey/answers/{id}/increment`         | chart.js, react-chartjs-2                                           | Garder chart.js ou passer aux charts shadcn (recharts) ?                                                                  |
+| 5   | **Gallery**                 | 13 / 9 / 465   | `GET /gallery/categories[/{id}]`, `GET /gallery/images[/{id}]`, `PATCH …/increment`                   | `CategoryMenu`, lightGallery                                        | Licence lightGallery à vérifier (payante hors open source), sinon la remplacer.                                           |
+| 6   | **Jukebox**                 | 12 / 9 / 440   | `GET /jukebox/categories[/{id}]`, `GET /jukebox/songs[/{id}]`, `PATCH …/increment`                    | `CategoryMenu`, react-audio-player                                  | Une balise `<audio>` native suffit.                                                                                       |
+| 7   | **News**                    | 16 / 15 / 1011 | `GET /news/articles[/{id}]`, CRUD `/news/comments`                                                    | `Paginate`, `UserAvatar`, `<Can>`                                   | Commentaires modifiables par leur auteur (`NEWS_COMMENT`).                                                                |
+| 8   | **Contact** (entre membres) | 12 / 12 / 865  | CRUD `/users/me/contacts`, `contacts_received`, `contacts_sent`, `contacts_received_count`            | `Paginate`                                                          | Données par utilisateur (clés sous `userKeys`), badge de compteur dans la navigation, `other-users`.                      |
+| 9   | **Mailbox**                 | 17 / 16 / 1415 | `messages_received` (liste, détail, `PATCH`, `/moderate`), `messages_sent`, `messages_received_count` | `ModerationActions`, `Paginate`                                     | Données par utilisateur, compteur dans la navigation, `other-users`.                                                      |
+| 10  | **Forum**                   | 36 / 29 / 2327 | `categories-full`, `themes`, `sujets` (CRUD, `move`, `moderate`, `increment`), `messages` (CRUD)      | `ModerationActions`, `Paginate`, `<Can>`, `UserUserbar`, `UserRole` | La plus grosse feature, trois `SubjectType`. Thèmes avec `lastMessage` partiel, aperçu d'un sujet avec un auteur partiel. |
+
+Ordre : les petites features publiques d'abord pour figer les patterns, puis
+celles à dépendance lourde, puis celles avec droits CASL, les données par
+utilisateur, et le Forum en dernier.
+
+### Suivi
+
+- [ ] Guestbook
+- [ ] Portfolio
+- [ ] Partner
+- [ ] Survey
+- [ ] Gallery
+- [ ] Jukebox
+- [ ] News
+- [ ] Contact
+- [ ] Mailbox
+- [ ] Forum
+- [ ] Accueil et navigation : page d'accueil d'en_develop (`components/Home`),
+      menu, cohabitation shop et communauté.
+
+## Pour chaque feature
+
+1. Endpoints disponibles dans `service_community` et routés par Kong.
+2. Types, `lib/api/`, hooks TanStack Query et query keys repris d'en_develop,
+   chemins adaptés.
+3. Vues réécrites avec les composants shadcn ; formulaires en zod.
+4. Traductions `en` et `fr` copiées, namespace déclaré.
+5. Tests repris d'en_develop comme spec (sélecteurs par rôle et label), adaptés
+   aux helpers d'ici.
