@@ -27,6 +27,7 @@ Tout tourne sur l'hôte (pas de Docker). Outil : `npm-check-updates`, appelé pa
 1. `ncu --target minor --cooldown 7d` : lister. La section « Major version zero » contient des passages `0.x` → `0.y` (ex. `eslint-plugin-react-refresh` 0.4 → 0.5) : en semver ce sont des montées **majeures**. Les retirer de cette étape (sauf simple patch `0.x.y` → `0.x.z`) et les reporter à l'étape 3.
 2. `ncu -u --target minor --cooldown 7d --reject "<paquets 0.x retirés>"` : réécrit les plages du `package.json`.
 3. `npm install && npm update` : installe les nouvelles versions et rafraîchit aussi les dépendances transitives du lock (`npm update` ne touche pas au `package.json`).
+   Sortie dans le scratchpad, puis `grep -i 'npm warn deprecated'` : `ncu` propose aussi les versions dépréciées. Une dépendance **directe** dépréciée (ex. `@testing-library/jest-dom` 6.10.0, 2026-12 : changements cassants publiés en mineure) passe par la validation : rester sur la version précédente, ou monter à la majeure recommandée par le message (elle compte alors comme une majeure de l'étape 3). Pour redescendre, `npm install <paquet>@<version>` : corriger la plage du `package.json` ne suffit pas, le lock garde la version qu'elle accepte encore.
 4. `npm audit` : noter le décompte avant/après pour le résumé. S'il reste des vulnérabilités, `npm audit fix` (**jamais** `--force`, qui fait des montées majeures sans le dire). Ce qui reste exige une majeure ou n'a pas de correctif : le signaler à l'étape 3 et dans le résumé.
 5. `git diff package.json` : relire.
 6. CHECK. Tout échec passe par la validation ci-dessous ; le correctif va dans le commit de l'étape.
@@ -61,7 +62,7 @@ Cas typiques :
 
 - **Nouvelle règle ESLint** (montée d'`eslint`, `typescript-eslint`, `eslint-plugin-react-hooks`) : corriger le code si c'est un vrai problème ; sinon proposer de configurer la règle dans `eslint.config.js`, en le justifiant.
 - **Erreur de types** (montée de `typescript` ou `@types/*`) : corriger le code ; ne pas ajouter de `@ts-ignore` ni `any`.
-- **Test qui échoue une fois puis passe en relance** (suite chargée, timeout de 10 s) : relancer le CHECK une fois ; s'il passe, noter le test dans le résumé comme instable sans rien modifier.
+- **Test qui échoue une fois puis passe en relance** (suite chargée par le hook, timeout de 10 s) : relancer le CHECK une fois ; s'il passe, noter le test dans le résumé comme instable, sans rien modifier. Garder la sortie complète dans le scratchpad pour l'identifier (ne pas la tronquer avec `tail`). Un second échec est un vrai échec.
 - **Test cassé** : distinguer un changement de comportement réel de la lib (adapter le code) d'un détail de test (adapter le test).
 
 ## 4. Pousser
