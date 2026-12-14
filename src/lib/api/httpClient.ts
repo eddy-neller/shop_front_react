@@ -10,7 +10,7 @@ if (!API_BASE_URL) {
   );
 }
 
-const AUTH_STORAGE_KEY = "_auth_shop";
+const AUTH_STORAGE_KEY = "_auth_en_develop";
 
 export const getAuthToken = (): string | null => {
   try {

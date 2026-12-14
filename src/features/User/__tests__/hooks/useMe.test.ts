@@ -24,7 +24,7 @@ describe("useMe", () => {
 
   beforeEach(() => {
     vi.mocked(useIsAuthenticated).mockReturnValue(true);
-    localStorage.setItem("_auth_shop", "test-token");
+    localStorage.setItem("_auth_en_develop", "test-token");
   });
 
   afterEach(() => {

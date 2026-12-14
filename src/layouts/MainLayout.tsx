@@ -25,7 +25,7 @@ function MainLayout() {
   const breadcrumbItems = useBreadcrumbItems();
 
   useEffect(() => {
-    if (!isAuthenticated && localStorage.getItem("_auth_shop")) {
+    if (!isAuthenticated && localStorage.getItem("_auth_en_develop")) {
       window.dispatchEvent(
         new CustomEvent("auth:logout", {
           detail: { reason: "expired" },

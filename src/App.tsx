@@ -16,7 +16,7 @@ import { BreadcrumbProvider } from "@/contexts/BreadcrumbContext";
 const router = createBrowserRouter(createRoutesFromElements(AppRoutes));
 
 const store = createStore({
-  authName: "_auth_shop",
+  authName: "_auth_en_develop",
   authType: "localstorage",
 });
 

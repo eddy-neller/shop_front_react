@@ -106,7 +106,7 @@ npx vitest run -t "should call signIn with correct auth"
 QueryClientProvider          // TanStack Query (one shared client)
 └─ HelmetProvider            // <head> management
    └─ BreadcrumbProvider     // global breadcrumb state
-      └─ AuthProvider        // react-auth-kit (store: name "_auth_shop", type "localstorage")
+      └─ AuthProvider        // react-auth-kit (store: name "_auth_en_develop", type "localstorage")
          └─ AbilityProvider  // CASL ability derived from auth user
             └─ RouterProvider
 ```
@@ -132,8 +132,9 @@ All routes share `MainLayout`. Three access tiers:
 
 `MainLayout` renders `<Hero />` only on `/`; other pages render the breadcrumb
 chain from `BreadcrumbContext`. It also mounts the Sonner `<Toaster />` and
-detects "stale token" state (`!isAuthenticated && localStorage._auth_shop`),
-dispatching `auth:logout` with `reason: "expired"`.
+detects "stale token" state
+(`!isAuthenticated && localStorage._auth_en_develop`), dispatching
+`auth:logout` with `reason: "expired"`.
 
 Pages that live below `/` should populate the breadcrumb on mount by calling
 `setBreadcrumbItems([...])` from `useBreadcrumb()`, using **translated** titles.
@@ -315,10 +316,11 @@ through `VITE_API_URL` / `VITE_STATIC_URL` (directly or via `httpClient` /
 ## Shared Infrastructure (`src/lib/`)
 
 - **`lib/api/httpClient.ts`** — single Axios instance. Reads `VITE_API_URL`,
-  injects `Authorization: Bearer <token>` from `localStorage._auth_shop`, sets
-  `Accept-Language` from `i18nextLng` (clamped to `fr` or `en`, falling back to
-  browser language), strips `Content-Type` for `FormData`. The response
-  interceptor maps 401s to `auth:logout` events using `ERROR_CODES.JWT.*` from
+  injects `Authorization: Bearer <token>` from
+  `localStorage._auth_en_develop`, sets `Accept-Language` from `i18nextLng`
+  (clamped to `fr` or `en`, falling back to browser language), strips
+  `Content-Type` for `FormData`. The response interceptor maps 401s to
+  `auth:logout` events using `ERROR_CODES.JWT.*` from
   `lib/utils/errorCodes.ts` (synced with the backend's `InfoCodes.php`):
   - `EXPIRED_TOKEN` → `reason: "expired"`
   - `INVALID_TOKEN` → `reason: "invalid"`
@@ -404,7 +406,7 @@ helpers. Use `category-tree.ts` for nested category data used by `CategoryMenu`.
 ## Auth & Permissions
 
 Auth state lives in **two coordinated places** — `react-auth-kit`'s store and
-the JWT in `localStorage._auth_shop` — plus CASL ability rules.
+the JWT in `localStorage._auth_en_develop` — plus CASL ability rules.
 
 1. **Login** (`features/Auth/hooks/useLogin.ts`): POST `/login` → decode JWT →
    `signIn({ auth: { token, type: "Bearer" }, userState: { id, username, email, roles } })`
@@ -423,8 +425,9 @@ the JWT in `localStorage._auth_shop` — plus CASL ability rules.
    `removeAuthLogoutListener`). Don't add raw
    `window.addEventListener("auth:logout", ...)` calls — go through these
    helpers to avoid duplicates.
-4. **Token storage**: `react-auth-kit` writes `_auth_shop`, `_auth_shop_type`,
-   `_auth_shop_state` to `localStorage`. `removeAuthToken()` clears all three.
+4. **Token storage**: `react-auth-kit` writes `_auth_en_develop`,
+   `_auth_en_develop_type`, `_auth_en_develop_state` to `localStorage`.
+   `removeAuthToken()` clears all three.
 
 When extending auth, **prefer dispatching `auth:logout` events** over calling
 `useLogout` directly from non-React code (axios interceptors, the layout's

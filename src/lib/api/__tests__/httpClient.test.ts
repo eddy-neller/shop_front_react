@@ -25,7 +25,7 @@ describe("httpClient", () => {
   });
 
   it("reads the token from react-auth-kit storage", () => {
-    localStorage.setItem("_auth_shop", "jwt-token");
+    localStorage.setItem("_auth_en_develop", "jwt-token");
 
     expect(getAuthToken()).toBe("jwt-token");
   });
@@ -47,14 +47,14 @@ describe("httpClient", () => {
   });
 
   it("removes auth-kit storage keys when clearing the token", () => {
-    localStorage.setItem("_auth_shop", "jwt-token");
-    localStorage.setItem("_auth_shop_type", "Bearer");
-    localStorage.setItem("_auth_shop_state", JSON.stringify({ id: "1" }));
+    localStorage.setItem("_auth_en_develop", "jwt-token");
+    localStorage.setItem("_auth_en_develop_type", "Bearer");
+    localStorage.setItem("_auth_en_develop_state", JSON.stringify({ id: "1" }));
 
     removeAuthToken();
 
-    expect(localStorage.getItem("_auth_shop")).toBeNull();
-    expect(localStorage.getItem("_auth_shop_type")).toBeNull();
-    expect(localStorage.getItem("_auth_shop_state")).toBeNull();
+    expect(localStorage.getItem("_auth_en_develop")).toBeNull();
+    expect(localStorage.getItem("_auth_en_develop_type")).toBeNull();
+    expect(localStorage.getItem("_auth_en_develop_state")).toBeNull();
   });
 });
