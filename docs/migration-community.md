@@ -84,7 +84,10 @@ utilisateur, et le Forum en dernier.
 - [x] Guestbook : liste paginée (`?page=`) et ajout, sans compte. Les limites
       du formulaire suivent le back (auteur 2 à 40, message 4 à 500 caractères).
       La modération (`PATCH`, `DELETE`) existe côté back, pas encore ici.
-- [ ] Portfolio
+- [x] Portfolio : grille paginée (`?page=`) et fiche d'un site ; le lien
+      « Visiter le site » compte le clic. `role` et `description` suivent la
+      langue de l'interface. L'administration des sites (création, modification,
+      capture) existe côté back, pas encore ici.
 - [ ] Partner
 - [ ] Survey
 - [ ] Gallery

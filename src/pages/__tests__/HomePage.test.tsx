@@ -56,13 +56,24 @@ describe("HomePage", () => {
     ).toHaveAttribute("href", "/guestbook");
   });
 
+  it("should present the portfolio with a link to its websites", async () => {
+    setup();
+
+    expect(
+      await screen.findByRole("heading", { level: 2, name: "Portfolio" })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: /see all sites/i })
+    ).toHaveAttribute("href", "/portfolio");
+  });
+
   it("should not present the modules that are not migrated yet", async () => {
     setup();
 
     await screen.findByRole("heading", { level: 2, name: "Shop" });
 
     expect(
-      screen.queryByRole("heading", { name: "Portfolio" })
+      screen.queryByRole("heading", { name: "Partners" })
     ).not.toBeInTheDocument();
   });
 });

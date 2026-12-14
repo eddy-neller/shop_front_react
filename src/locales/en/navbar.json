@@ -10,5 +10,6 @@
   "modules": "Modules",
   "menu": "Menu",
   "openMenu": "Open the menu",
-  "guestbook": "Guestbook"
+  "guestbook": "Guestbook",
+  "portfolio": "Portfolio"
 }

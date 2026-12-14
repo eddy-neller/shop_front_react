@@ -1,0 +1,33 @@
+{
+  "title": "Portfolio",
+  "intro": "Voici la liste des sites web que j'ai réalisés ou sur lesquels je suis intervenu jusqu'à aujourd'hui. Il y en a beaucoup d'autres, mais ils ne peuvent pas apparaître dans cette liste, notamment pour des raisons de confidentialité.",
+  "helmet": {
+    "home": {
+      "title": "E.N Develop - Portfolio",
+      "description": "Les sites web réalisés par Eddy NELLER ou sur lesquels il est intervenu."
+    },
+    "detail": {
+      "title": "E.N Develop - Portfolio - {{title}}"
+    }
+  },
+  "list": {
+    "label": "Sites du portfolio",
+    "empty": "Aucun site à afficher pour l'instant.",
+    "previous": "Précédent",
+    "next": "Suivant"
+  },
+  "errors": {
+    "loadEntries": "Erreur lors du chargement des sites du portfolio.",
+    "loadSite": "Erreur lors du chargement du site."
+  },
+  "card": {
+    "noImage": "Pas de capture",
+    "visit": "Visiter le site",
+    "role": "Rôle",
+    "tech": "Technologies",
+    "madeIn": "Réalisé en {{date}}",
+    "clicks_one": "{{count, number}} visite",
+    "clicks_many": "{{count, number}} visites",
+    "clicks_other": "{{count, number}} visites"
+  }
+}

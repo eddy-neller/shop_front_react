@@ -1,0 +1,32 @@
+{
+  "title": "Portfolio",
+  "intro": "Here is the list of websites that I made or worked on until today. There are many others, but they cannot appear in this list, mostly for confidentiality reasons.",
+  "helmet": {
+    "home": {
+      "title": "E.N Develop - Portfolio",
+      "description": "The websites made by Eddy NELLER or that he worked on."
+    },
+    "detail": {
+      "title": "E.N Develop - Portfolio - {{title}}"
+    }
+  },
+  "list": {
+    "label": "Portfolio websites",
+    "empty": "No website to show yet.",
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "errors": {
+    "loadEntries": "Error loading the portfolio websites.",
+    "loadSite": "Error loading the website."
+  },
+  "card": {
+    "noImage": "No screenshot",
+    "visit": "Visit the website",
+    "role": "Role",
+    "tech": "Technologies",
+    "madeIn": "Made in {{date}}",
+    "clicks_one": "{{count, number}} visit",
+    "clicks_other": "{{count, number}} visits"
+  }
+}

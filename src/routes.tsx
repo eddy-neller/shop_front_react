@@ -25,6 +25,8 @@ import UserAddressesPage from "@/features/Shop/pages/Address/UserAddressesPage";
 import CartPage from "@/features/Shop/pages/Cart/CartPage";
 import GuestbookHomePage from "@/features/Guestbook/pages/GuestbookHomePage";
 import GuestbookAddPage from "@/features/Guestbook/pages/GuestbookAddPage";
+import PortfolioHomePage from "@/features/Portfolio/pages/PortfolioHomePage";
+import SiteDetailPage from "@/features/Portfolio/pages/SiteDetailPage";
 
 const AppRoutes = (
   <Route path="/" element={<MainLayout />}>
@@ -38,6 +40,10 @@ const AppRoutes = (
     <Route path="guestbook">
       <Route index element={<GuestbookHomePage />} />
       <Route path="add" element={<GuestbookAddPage />} />
+    </Route>
+    <Route path="portfolio">
+      <Route index element={<PortfolioHomePage />} />
+      <Route path=":id" element={<SiteDetailPage />} />
     </Route>
 
     <Route element={<GuestOnlyOutlet fallbackPath="/user" />}>
