@@ -2,6 +2,7 @@ import { Link, Outlet, useLocation } from "react-router-dom";
 import { Fragment, useEffect } from "react";
 import ScrollToTop from "@/components/layout/ScrollToTop";
 import { Helmet } from "react-helmet-async";
+import { useTranslation } from "react-i18next";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { Toaster } from "@/components/ui/sonner";
@@ -23,6 +24,7 @@ function MainLayout() {
 
   const isAuthenticated = useIsAuthenticated();
   const breadcrumbItems = useBreadcrumbItems();
+  const { t } = useTranslation("common");
 
   useEffect(() => {
     if (!isAuthenticated && localStorage.getItem("_auth_en_develop")) {
@@ -37,11 +39,8 @@ function MainLayout() {
   return (
     <>
       <Helmet>
-        <title>E.N Develop</title>
-        <meta
-          name="description"
-          content="Découvrez notre sélection de produits de qualité, soigneusement choisis pour vous offrir la meilleure expérience d'achat en ligne."
-        />
+        <title>{t("meta.brand")}</title>
+        <meta name="description" content={t("meta.description")} />
       </Helmet>
       <ScrollToTop />
       <Header />

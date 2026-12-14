@@ -1,6 +1,7 @@
 {
   "meta": {
-    "brand": "E.N Develop"
+    "brand": "E.N Develop",
+    "description": "Application web d'Eddy NELLER"
   },
   "buttons": {
     "seeAll": "Voir tout",
@@ -22,7 +23,7 @@
   },
   "footer": {
     "brand": "E.N Develop",
-    "description": "Votre destination pour les meilleurs produits en ligne.",
+    "description": "Projet de formation d'Eddy NELLER",
     "navigation": {
       "title": "Navigation",
       "home": "Accueil",
