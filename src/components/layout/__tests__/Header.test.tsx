@@ -34,10 +34,10 @@ describe("Header", () => {
     setup();
 
     const nav = screen.getByRole("navigation", { name: /main navigation/i });
-    const products = within(nav).getByRole("link", { name: /products/i });
+    const shop = within(nav).getByRole("link", { name: /shop/i });
 
-    expect(products).toHaveAttribute("aria-current", "page");
-    expect(products).toHaveAttribute("data-active", "true");
+    expect(shop).toHaveAttribute("aria-current", "page");
+    expect(shop).toHaveAttribute("data-active", "true");
     expect(
       within(nav).getByRole("link", { name: /about/i })
     ).not.toHaveAttribute("aria-current");
