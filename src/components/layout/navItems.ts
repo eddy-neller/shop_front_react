@@ -12,10 +12,10 @@ export interface NavItem {
 // Liens principaux, de part et d'autre du menu « Modules ».
 export const LEADING_NAV_ITEMS: readonly NavItem[] = [
   { to: "/about", labelKey: "about", icon: Eye },
-  { to: "/products", labelKey: "products", icon: ShoppingBag },
 ];
 
 export const TRAILING_NAV_ITEMS: readonly NavItem[] = [
+  { to: "/products", labelKey: "products", icon: ShoppingBag },
   { to: "/contact", labelKey: "contact", icon: Mail },
 ];
 

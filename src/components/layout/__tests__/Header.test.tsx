@@ -29,6 +29,19 @@ describe("Header", () => {
     );
   });
 
+  it("should place the modules menu between About and Shop", () => {
+    setup();
+
+    const nav = screen.getByRole("navigation", { name: /main navigation/i });
+    const sections = ["About", "Modules", "Shop", "Contact"];
+    // Liens et déclencheur de menu, dans l'ordre du document.
+    const labels = Array.from(nav.querySelectorAll("a, button"))
+      .map((element) => element.textContent?.trim() ?? "")
+      .filter((label) => sections.includes(label));
+
+    expect(labels).toEqual(sections);
+  });
+
   it("should mark the link of the current section as the current page", () => {
     setLocation({ pathname: "/products/2" });
     setup();

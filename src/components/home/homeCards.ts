@@ -22,12 +22,12 @@ export const MODULE_CARDS: readonly HomeCardItem[] = [
   { id: "partners", to: "/partner", icon: Handshake },
 ];
 
-// La boutique, puis les seuls modules déjà migrés (présents dans le menu).
+// Les seuls modules déjà migrés (présents dans le menu), puis la boutique.
 export const selectHomeCards = (
   modules: readonly NavItem[]
 ): HomeCardItem[] => [
-  SHOP_CARD,
   ...MODULE_CARDS.filter((card) =>
     modules.some((module) => module.to === card.to)
   ),
+  SHOP_CARD,
 ];

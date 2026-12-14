@@ -11,16 +11,16 @@ describe("selectHomeCards", () => {
     expect(selectHomeCards([])).toEqual([SHOP_CARD]);
   });
 
-  it("should add the migrated modules in the home page order", () => {
+  it("should list the migrated modules in the home page order, then the shop", () => {
     const modules: NavItem[] = [
       { to: "/partner", labelKey: "partners", icon: Handshake },
       { to: "/guestbook", labelKey: "guestbook", icon: PenLine },
     ];
 
     expect(selectHomeCards(modules).map((card) => card.id)).toEqual([
-      "shop",
       "guestbook",
       "partners",
+      "shop",
     ]);
   });
 
