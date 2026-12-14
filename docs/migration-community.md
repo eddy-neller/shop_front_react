@@ -91,8 +91,9 @@ utilisateur, et le Forum en dernier.
 - [ ] Contact
 - [ ] Mailbox
 - [ ] Forum
-- [ ] Accueil et navigation : page d'accueil d'en_develop (`components/Home`),
-      menu, cohabitation shop et communauté.
+- [x] Accueil et navigation : barre sombre et logo E.N Develop, menu
+      « Modules », accueil repris d'en_develop (présentation, carte Boutique).
+      Le site s'appelle E.N Develop, la boutique en est une section.
 
 ## Pour chaque feature
 
@@ -103,3 +104,8 @@ utilisateur, et le Forum en dernier.
 4. Traductions `en` et `fr` copiées, namespace déclaré.
 5. Tests repris d'en_develop comme spec (sélecteurs par rôle et label), adaptés
    aux helpers d'ici.
+6. Entrée ajoutée à `MODULE_NAV_ITEMS` (`components/layout/navItems.ts`) : le
+   module apparaît dans le menu « Modules » et, pour Guestbook, Portfolio et
+   Partner, sa carte (`components/home/homeCards.ts`) sur l'accueil. News et
+   Forum ajoutent leur propre partie à l'accueil (dernières actualités ;
+   carrousel, avec ses images converties en WebP).

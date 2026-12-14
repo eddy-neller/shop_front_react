@@ -1,33 +1,57 @@
-import { screen } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import { renderPage } from "@/lib/utils/tests/renderPage";
 
 describe("HomePage", () => {
-  it("renders the hero, featured products and benefits", async () => {
-    renderPage("/");
+  const setup = () => renderPage("/");
+
+  it("should set the page title", async () => {
+    setup();
+
+    await waitFor(() => {
+      expect(document.title).toBe("E.N Develop");
+    });
+  });
+
+  it("should render the presentation hero with a link to the about page", async () => {
+    setup();
+
+    const title = await screen.findByRole("heading", {
+      level: 1,
+      name: "E.N Develop",
+    });
+    // Le pied de page reprend aussi le sous-titre : on cherche dans le bandeau.
+    const heroSection = title.closest("section");
+    if (!heroSection) throw new Error("The hero section is missing");
+    const hero = within(heroSection);
 
     expect(
-      await screen.findByRole("heading", {
-        level: 1,
-        name: /welcome to e\.n develop/i,
-      })
+      hero.getByText("Eddy NELLER's training project")
     ).toBeInTheDocument();
-    expect(
-      screen.getByRole("heading", { name: /featured products/i })
-    ).toBeInTheDocument();
-
-    expect(screen.getAllByRole("button", { name: /view more/i })).toHaveLength(
-      3
-    );
-    expect(screen.getByRole("link", { name: /contact us/i })).toHaveAttribute(
+    expect(hero.getByText("API Platform").tagName).toBe("MARK");
+    expect(hero.getByRole("link", { name: /learn more/i })).toHaveAttribute(
       "href",
-      "/contact"
+      "/about"
     );
+  });
+
+  it("should present the shop with a link to the catalog", async () => {
+    setup();
 
     expect(
-      screen.getByRole("heading", { name: /why choose us\?/i })
+      await screen.findByRole("heading", { level: 2, name: "Shop" })
     ).toBeInTheDocument();
-    expect(screen.getByText("Fast delivery")).toBeInTheDocument();
-    expect(screen.getByText("Guaranteed quality")).toBeInTheDocument();
-    expect(screen.getByText("Customer support")).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: /visit the shop/i })
+    ).toHaveAttribute("href", "/products");
+  });
+
+  it("should not present the modules that are not migrated yet", async () => {
+    setup();
+
+    await screen.findByRole("heading", { level: 2, name: "Shop" });
+
+    expect(
+      screen.queryByRole("heading", { name: "Guestbook" })
+    ).not.toBeInTheDocument();
   });
 });

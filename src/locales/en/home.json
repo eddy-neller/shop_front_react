@@ -1,47 +1,34 @@
 {
+  "helmet": {
+    "title": "E.N Develop",
+    "description": "This is the home page of E.N Develop"
+  },
   "hero": {
-    "title": "Welcome to E.N Develop",
-    "description": "Discover our selection of quality products, carefully chosen to offer you the best online shopping experience.",
-    "cta": "Contact us"
+    "title": "E.N Develop",
+    "subtitle": "Eddy NELLER's training project",
+    "intro": "Hello, my name is Eddy NELLER and I am a software engineer specialized in web development, in particular on <mark>Symfony</mark>, <mark>API Platform</mark> & <mark>React</mark>.",
+    "cta": "Learn more »"
   },
-  "featured": {
-    "title": "Featured products",
-    "description": "Discover our selection of most popular products, chosen for their quality and exceptional value.",
-    "imagePlaceholder": "Product image",
-    "cta": "View more",
-    "products": [
-      {
-        "name": "Premium Product",
-        "description": "A top-quality product designed to meet all your needs.",
-        "category": "Premium"
-      },
-      {
-        "name": "Standard Product",
-        "description": "A reliable and affordable solution for everyday life.",
-        "category": "Standard"
-      },
-      {
-        "name": "Essential Product",
-        "description": "The essentials within reach, guaranteed quality.",
-        "category": "Essential"
-      }
-    ]
-  },
-  "benefits": {
-    "title": "Why choose us?",
-    "items": {
-      "fastDelivery": {
-        "title": "Fast delivery",
-        "description": "Receive your orders quickly and securely."
-      },
-      "quality": {
-        "title": "Guaranteed quality",
-        "description": "All our products are selected for their exceptional quality."
-      },
-      "support": {
-        "title": "Customer support",
-        "description": "Our team is here to help you at any time."
-      }
+  "cards": {
+    "shop": {
+      "title": "Shop",
+      "description": "Browse the catalog by category, fill your cart and manage your delivery addresses from your account.",
+      "cta": "Visit the shop »"
+    },
+    "guestbook": {
+      "title": "Guestbook",
+      "description": "A guestbook is a book (or web page) where people write congratulations or testimonials about something (a place, an event).\n\nIn a restaurant, at a wedding or on a website, a guest book can be written by customers, guests or visitors so that they can testify to their visit.\n\nIts main purpose is to allow these people to express their gratitude and support",
+      "cta": "See all signatures"
+    },
+    "portfolio": {
+      "title": "Portfolio",
+      "description": "A portfolio is a personal file or medium in which a person's learning outcomes and experience are defined and demonstrated with a view to recognition by an educational institution or an employer.\n\nWith the development of digital, we speak more commonly of digital portfolio or cyberfolio.\n\nThe portfolio differs from the curriculum vitae in the sense that the information it contains is articulated according to an objective, for example a job application, etc...",
+      "cta": "See all sites"
+    },
+    "partners": {
+      "title": "Partners",
+      "description": "The websites and projects of the partners of E.N Develop.",
+      "cta": "See all partners"
     }
   }
 }
