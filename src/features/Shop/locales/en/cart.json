@@ -1,6 +1,6 @@
 {
   "title": "My cart",
-  "helmet": { "title": "Cart | E.N Shop" },
+  "helmet": { "title": "Cart | E.N Develop" },
   "badge": "Cart, {{count}} item(s)",
   "empty": "Your cart is empty.",
   "continueShopping": "Continue shopping",

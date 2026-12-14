@@ -8,7 +8,7 @@ describe("HomePage", () => {
     expect(
       await screen.findByRole("heading", {
         level: 1,
-        name: /welcome to e\.n shop/i,
+        name: /welcome to e\.n develop/i,
       })
     ).toBeInTheDocument();
     expect(

@@ -37,7 +37,7 @@ function MainLayout() {
   return (
     <>
       <Helmet>
-        <title>E.N Shop</title>
+        <title>E.N Develop</title>
         <meta
           name="description"
           content="Découvrez notre sélection de produits de qualité, soigneusement choisis pour vous offrir la meilleure expérience d'achat en ligne."

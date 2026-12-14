@@ -16,7 +16,7 @@ describe("RegisterPage", () => {
     setup();
 
     await waitFor(() => {
-      expect(document.title).toBe("E.N Shop - Create account");
+      expect(document.title).toBe("E.N Develop - Create account");
     });
   });
 
@@ -50,7 +50,7 @@ describe("RegisterPage", () => {
       screen.getByText(
         (_content, element) =>
           element?.textContent?.replace(/\s+/g, " ").trim() ===
-          "Join E.N Shop today."
+          "Join E.N Develop today."
       )
     ).toBeInTheDocument();
   });

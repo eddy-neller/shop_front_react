@@ -2,11 +2,11 @@
   "title": "Produits",
   "helmet": {
     "products": {
-      "title": "Produits | E.N Shop",
+      "title": "Produits | E.N Develop",
       "description": "Parcourez les produits par catégorie."
     },
     "detail": {
-      "title": "{{title}} | E.N Shop"
+      "title": "{{title}} | E.N Develop"
     }
   },
   "page": {

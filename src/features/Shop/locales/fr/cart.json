@@ -1,6 +1,6 @@
 {
   "title": "Mon panier",
-  "helmet": { "title": "Panier | E.N Shop" },
+  "helmet": { "title": "Panier | E.N Develop" },
   "badge": "Panier, {{count}} article(s)",
   "empty": "Votre panier est vide.",
   "continueShopping": "Continuer mes achats",

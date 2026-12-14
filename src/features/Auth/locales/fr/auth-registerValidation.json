@@ -5,7 +5,7 @@
   },
   "activationSuccess": {
     "helmet": {
-      "title": "E.N Shop - Activation réussie",
+      "title": "E.N Develop - Activation réussie",
       "description": "Votre compte a été activé"
     },
     "hero": {
@@ -46,12 +46,12 @@
     "breadcrumb": "Valider le compte",
     "helmet": {
       "verify": {
-        "title": "E.N Shop - Validez votre compte",
-        "description": "Validez votre compte E.N Shop"
+        "title": "E.N Develop - Validez votre compte",
+        "description": "Validez votre compte E.N Develop"
       },
       "invalid": {
-        "title": "E.N Shop - Échec de l'activation",
-        "description": "Lien d'activation invalide pour le compte E.N Shop"
+        "title": "E.N Develop - Échec de l'activation",
+        "description": "Lien d'activation invalide pour le compte E.N Develop"
       }
     },
     "pending": "Vérification de votre compte en cours...",

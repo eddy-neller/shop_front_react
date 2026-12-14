@@ -7,7 +7,7 @@
     "title": "Create your account",
     "description": {
       "prefix": "Join",
-      "brand": "E.N Shop",
+      "brand": "E.N Develop",
       "suffix": "today."
     }
   },
@@ -50,7 +50,7 @@
   "forms": {
     "register": {
       "helmet": {
-        "title": "E.N Shop - Create account",
+        "title": "E.N Develop - Create account",
         "description": "Create an account"
       },
       "email": {
@@ -99,7 +99,7 @@
   },
   "registerSuccess": {
     "helmet": {
-      "title": "E.N Shop - Account created",
+      "title": "E.N Develop - Account created",
       "description": "Your activation link has been sent"
     },
     "subtitle": "We've sent you an activation link.",

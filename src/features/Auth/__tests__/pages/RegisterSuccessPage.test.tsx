@@ -12,7 +12,7 @@ describe("RegisterSuccessPage", () => {
     setup();
 
     await waitFor(() => {
-      expect(document.title).toBe("E.N Shop - Account created");
+      expect(document.title).toBe("E.N Develop - Account created");
     });
   });
 

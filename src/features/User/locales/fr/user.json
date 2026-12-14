@@ -1,15 +1,15 @@
 {
   "helmet": {
     "home": {
-      "title": "E.N Shop - Tableau de bord",
+      "title": "E.N Develop - Tableau de bord",
       "description": "Tableau de bord utilisateur"
     },
-    "profile": { "title": "E.N Shop - Profil", "description": "Mon profil" },
+    "profile": { "title": "E.N Develop - Profil", "description": "Mon profil" },
     "editPassword": {
-      "title": "E.N Shop - Modifier le mot de passe",
+      "title": "E.N Develop - Modifier le mot de passe",
       "description": "Modifier le mot de passe"
     },
-    "avatar": { "title": "E.N Shop - Avatar", "description": "Avatar" }
+    "avatar": { "title": "E.N Develop - Avatar", "description": "Avatar" }
   },
   "breadcrumb": {
     "dashboard": "Tableau de bord",

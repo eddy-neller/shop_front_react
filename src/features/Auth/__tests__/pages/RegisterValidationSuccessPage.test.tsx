@@ -17,7 +17,7 @@ describe("RegisterValidationSuccessPage", () => {
     setup();
 
     await waitFor(() => {
-      expect(document.title).toBe("E.N Shop - Activation success");
+      expect(document.title).toBe("E.N Develop - Activation success");
     });
   });
 

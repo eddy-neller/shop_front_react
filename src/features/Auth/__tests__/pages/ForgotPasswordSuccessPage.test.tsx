@@ -14,7 +14,7 @@ describe("ForgotPasswordSuccessPage", () => {
     setup();
 
     await waitFor(() => {
-      expect(document.title).toBe("E.N Shop - Reset Email Sent");
+      expect(document.title).toBe("E.N Develop - Reset Email Sent");
     });
   });
 

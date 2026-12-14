@@ -16,7 +16,7 @@ describe("ForgotPasswordPage", () => {
     setup();
 
     await waitFor(() => {
-      expect(document.title).toBe("E.N Shop - Forgot password");
+      expect(document.title).toBe("E.N Develop - Forgot password");
     });
   });
 

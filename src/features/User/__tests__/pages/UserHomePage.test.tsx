@@ -31,7 +31,7 @@ describe("UserHomePage", () => {
     setup();
 
     await waitFor(() => {
-      expect(document.title).toBe("E.N Shop - User Dashboard");
+      expect(document.title).toBe("E.N Develop - User Dashboard");
     });
   });
 

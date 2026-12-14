@@ -31,7 +31,7 @@ describe("UserAvatarPage", () => {
     setup();
 
     await waitFor(() => {
-      expect(document.title).toBe("E.N Shop - User Avatar");
+      expect(document.title).toBe("E.N Develop - User Avatar");
     });
   });
 

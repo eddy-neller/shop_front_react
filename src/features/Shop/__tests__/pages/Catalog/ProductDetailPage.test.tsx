@@ -61,7 +61,7 @@ describe("ProductDetailPage", () => {
     setup();
 
     await waitFor(() => {
-      expect(document.title).toBe(`${product.title} | E.N Shop`);
+      expect(document.title).toBe(`${product.title} | E.N Develop`);
     });
   });
 

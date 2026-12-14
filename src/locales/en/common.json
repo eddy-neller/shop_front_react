@@ -1,6 +1,6 @@
 {
   "meta": {
-    "brand": "E.N Shop"
+    "brand": "E.N Develop"
   },
   "buttons": {
     "seeAll": "See all",
@@ -21,7 +21,7 @@
     "selectAria": "Select category {{id}}"
   },
   "footer": {
-    "brand": "E.N Shop",
+    "brand": "E.N Develop",
     "description": "Your destination for the best products online.",
     "navigation": {
       "title": "Navigation",
@@ -34,7 +34,7 @@
       "emailLabel": "Email",
       "email": "contact@en-develop.fr"
     },
-    "copyrightBrand": "E.N Shop.",
+    "copyrightBrand": "E.N Develop.",
     "rights": "All rights reserved."
   },
   "moderation": {

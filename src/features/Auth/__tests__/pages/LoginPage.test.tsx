@@ -10,7 +10,7 @@ describe("LoginPage", () => {
     setup();
 
     await waitFor(() => {
-      expect(document.title).toBe("E.N Shop - Sign in");
+      expect(document.title).toBe("E.N Develop - Sign in");
     });
   });
 

@@ -1,18 +1,18 @@
 {
   "helmet": {
     "home": {
-      "title": "E.N Shop - User Dashboard",
+      "title": "E.N Develop - User Dashboard",
       "description": "User Dashboard"
     },
     "profile": {
-      "title": "E.N Shop - User Profile",
+      "title": "E.N Develop - User Profile",
       "description": "My Profile"
     },
     "editPassword": {
-      "title": "E.N Shop - User Edit Password",
+      "title": "E.N Develop - User Edit Password",
       "description": "Edit Password"
     },
-    "avatar": { "title": "E.N Shop - User Avatar", "description": "Avatar" }
+    "avatar": { "title": "E.N Develop - User Avatar", "description": "Avatar" }
   },
   "breadcrumb": {
     "dashboard": "Dashboard",

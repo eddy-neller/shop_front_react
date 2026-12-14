@@ -23,7 +23,7 @@ describe("ResetPasswordPage", () => {
     setup();
 
     await waitFor(() => {
-      expect(document.title).toBe("E.N Shop - Reset password");
+      expect(document.title).toBe("E.N Develop - Reset password");
     });
   });
 
@@ -61,7 +61,7 @@ describe("ResetPasswordPage", () => {
     setup();
 
     await waitFor(() => {
-      expect(document.title).toBe("E.N Shop - Verifying Reset Link");
+      expect(document.title).toBe("E.N Develop - Verifying Reset Link");
       expect(
         screen.getByText(/verifying your reset link/i)
       ).toBeInTheDocument();
@@ -82,7 +82,7 @@ describe("ResetPasswordPage", () => {
     setup();
 
     await waitFor(() => {
-      expect(document.title).toBe("E.N Shop - Invalid Reset Link");
+      expect(document.title).toBe("E.N Develop - Invalid Reset Link");
       expect(
         screen.getByText(/invalid or expired link/i)
       ).toBeInTheDocument();
@@ -123,7 +123,7 @@ describe("ResetPasswordPage", () => {
     setup();
 
     await waitFor(() => {
-      expect(document.title).toBe("E.N Shop - Reset password");
+      expect(document.title).toBe("E.N Develop - Reset password");
       expect(
         screen.getByRole("heading", { name: "Set your new password" })
       ).toBeInTheDocument();

@@ -10,7 +10,7 @@ describe("UserEditPasswordPage", () => {
     setup();
 
     await waitFor(() => {
-      expect(document.title).toBe("E.N Shop - User Edit Password");
+      expect(document.title).toBe("E.N Develop - User Edit Password");
     });
   });
 

@@ -31,7 +31,7 @@ describe("UserProfilePage", () => {
     setup();
 
     await waitFor(() => {
-      expect(document.title).toBe("E.N Shop - User Profile");
+      expect(document.title).toBe("E.N Develop - User Profile");
     });
   });
 
