@@ -1,4 +1,8 @@
 {
+  "helmet": {
+    "title": "E.N Develop - Page introuvable",
+    "description": "La page que vous recherchez n'existe pas ou a été déplacée."
+  },
   "title": "Page introuvable",
   "message": "Désolé, la page que vous recherchez n'existe pas ou a été déplacée.",
   "cta": {
