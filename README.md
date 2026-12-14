@@ -1,6 +1,6 @@
-## E.N Shop React - Frontend e-commerce avec React 18 & TypeScript
+## E.N Develop React - Frontend e-commerce avec React 18 & TypeScript
 
-E.N Shop React est le **frontend e-commerce** du projet E.N Shop, construit avec **React 18**, **TypeScript**, **Vite** et **Tailwind CSS**.  
+E.N Develop React est le **frontend e-commerce** du projet E.N Develop, construit avec **React 18**, **TypeScript**, **Vite** et **Tailwind CSS**.  
 Comme pour `en_shop_api`, ce dépôt est pensé comme un **projet portfolio** qui montre une approche moderne du front : architecture claire, typage strict, UX soignée, tests automatisés et intégration propre avec une API backend.
 
 ---
@@ -18,7 +18,7 @@ En résumé : ce repo illustre comment je conçois un **front e-commerce mainten
 
 ## 🧩 Rôle du frontend dans l'écosystème
 
-E.N Shop React fournit :
+E.N Develop React fournit :
 
 - L'**interface utilisateur** du shop : pages publiques, parcours d'authentification et espace utilisateur.
 - La **consommation de l'API** `en_shop_api` : connexion, inscription, activation de compte, réinitialisation du mot de passe, profil, avatar.
@@ -172,7 +172,7 @@ Si une licence formelle (ex. MIT, alignée sur `en_shop_api`) est ajoutée, elle
 
 ## 👤 À propos du développeur
 
-Ce projet fait partie d'un **portfolio full-stack** autour d'E.N Shop :  
+Ce projet fait partie d'un **portfolio full-stack** autour d'E.N Develop :  
 il complète `en_shop_api` (backend Symfony/API Platform) et prépare le terrain pour une future interface d'administration.  
 L'objectif est de montrer ma manière de :
 
