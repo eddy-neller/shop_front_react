@@ -6,7 +6,7 @@ agents (Claude Code reads it via an `@AGENTS.md` import in `CLAUDE.md`).
 ## Project Overview
 
 E.N Develop React is a Vite 7, React 18, and TypeScript 5 (strict) frontend
-e-commerce SPA backed by the Symfony/API Platform `en_shop_api` backend. The
+SPA backed by the Symfony/API Platform `en_shop_api` backend. The
 current app ships the public site, the full auth flow (login / register /
 activation / password reset), and an authenticated user area (dashboard /
 profile / avatar / password). `src/features/Shop` exists for shop domain types

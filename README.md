@@ -1,6 +1,6 @@
-## E.N Develop React - Frontend e-commerce avec React 18 & TypeScript
+## E.N Develop React - Frontend avec React 18 & TypeScript
 
-E.N Develop React est le **frontend e-commerce** du projet E.N Develop, construit avec **React 18**, **TypeScript**, **Vite** et **Tailwind CSS**.  
+E.N Develop React est le **frontend** du projet E.N Develop, construit avec **React 18**, **TypeScript**, **Vite** et **Tailwind CSS**.  
 Comme pour `en_shop_api`, ce dépôt est pensé comme un **projet portfolio** qui montre une approche moderne du front : architecture claire, typage strict, UX soignée, tests automatisés et intégration propre avec une API backend.
 
 ---
@@ -12,7 +12,7 @@ Comme pour `en_shop_api`, ce dépôt est pensé comme un **projet portfolio** qu
 - **Mettre en avant des bonnes pratiques de qualité** : ESLint, Prettier, TypeScript strict, Vitest, Testing Library, gestion d'état serveur avec TanStack Query.
 - **S'intégrer dans l'écosystème complet** : backend Symfony/API Platform (`en_shop_api`) + future interface d'administration.
 
-En résumé : ce repo illustre comment je conçois un **front e-commerce maintenable** au-dessus d'une vraie API métier.
+En résumé : ce repo illustre comment je conçois un **front maintenable** au-dessus d'une vraie API métier.
 
 ---
 
@@ -164,7 +164,7 @@ L'URL locale est affichée dans le terminal au démarrage, généralement `http:
 
 ## 📄 Licence / type de projet
 
-Ce dépôt est utilisé comme **projet de portfolio** pour illustrer un frontend e-commerce moderne.  
+Ce dépôt est utilisé comme **projet de portfolio** pour illustrer un frontend moderne.  
 Il peut être librement consulté et utilisé comme **référence technique** (structure, patterns, organisation du code).  
 Si une licence formelle (ex. MIT, alignée sur `en_shop_api`) est ajoutée, elle sera indiquée dans un fichier `LICENSE` dédié.
 
