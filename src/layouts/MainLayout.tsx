@@ -52,7 +52,7 @@ function MainLayout() {
             <BreadcrumbList>
               <BreadcrumbItem>
                 <BreadcrumbLink asChild>
-                  <Link to="/">Home</Link>
+                  <Link to="/">{t("breadcrumb.home")}</Link>
                 </BreadcrumbLink>
               </BreadcrumbItem>
               {breadcrumbItems.map((item) => (

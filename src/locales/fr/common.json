@@ -44,5 +44,8 @@
     "unselectAll": "Tout décocher",
     "invert": "Inverser",
     "actions": "Actions"
+  },
+  "breadcrumb": {
+    "home": "Accueil"
   }
 }

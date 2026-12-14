@@ -44,5 +44,8 @@
     "unselectAll": "Unselect all",
     "invert": "Invert",
     "actions": "Actions"
+  },
+  "breadcrumb": {
+    "home": "Home"
   }
 }
