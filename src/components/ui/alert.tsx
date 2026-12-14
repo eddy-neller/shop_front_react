@@ -11,6 +11,13 @@ const alertVariants = cva(
         default: "bg-background text-foreground",
         destructive:
           "border-destructive/50 text-destructive dark:border-destructive [&>svg]:text-destructive",
+        // Le texte reste en foreground : la couleur passe par le fond, la
+        // bordure et l'icône (l'ambre est trop pâle pour une icône sur fond clair).
+        success:
+          "border-success/50 bg-success/10 text-foreground [&>svg]:text-success",
+        warning:
+          "border-warning/50 bg-warning/10 text-foreground [&>svg]:text-warning-foreground",
+        info: "border-info/50 bg-info/10 text-foreground [&>svg]:text-info",
       },
     },
     defaultVariants: {
