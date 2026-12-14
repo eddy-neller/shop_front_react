@@ -1,0 +1,55 @@
+{
+  "title": "Guestbook",
+  "tagline": "A word, a memory, an encouragement: leave your mark.",
+  "helmet": {
+    "home": {
+      "title": "E.N Develop - Guestbook",
+      "description": "The messages left by the visitors of E.N Develop."
+    },
+    "add": {
+      "title": "E.N Develop - Guestbook - Add a message",
+      "description": "Add a message to the E.N Develop guestbook."
+    }
+  },
+  "actions": {
+    "add": "Add a message"
+  },
+  "list": {
+    "label": "Guestbook messages",
+    "empty": "No message yet. Be the first to sign the guestbook!",
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "errors": {
+    "loadEntries": "Error loading the guestbook messages.",
+    "addGeneric": "An error occurred while adding the message."
+  },
+  "toast": {
+    "addSuccess": "Your message has been added to the guestbook."
+  },
+  "card": {
+    "header": "By {{author}}, {{relativeDate}}",
+    "showMore": "Show more",
+    "showLess": "Show less"
+  },
+  "form": {
+    "author": {
+      "label": "Name",
+      "placeholder": "Your name or nickname",
+      "required": "Your name is required",
+      "min": "Your name must be at least {{count}} characters",
+      "max": "Your name must be at most {{count}} characters"
+    },
+    "message": {
+      "label": "Message",
+      "placeholder": "Your message",
+      "required": "The message is required",
+      "min": "The message must be at least {{count}} characters",
+      "max": "The message must be at most {{count}} characters"
+    },
+    "submit": {
+      "label": "Sign the guestbook",
+      "busy": "Adding…"
+    }
+  }
+}

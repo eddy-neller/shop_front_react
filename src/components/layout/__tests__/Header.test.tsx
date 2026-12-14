@@ -43,12 +43,16 @@ describe("Header", () => {
     ).not.toHaveAttribute("aria-current");
   });
 
-  it("should not render the modules menu while no module is migrated", () => {
+  it("should list the migrated modules in the modules menu", async () => {
+    const user = userEvent.setup();
     setup();
 
+    screen.getByRole("button", { name: /modules/i }).focus();
+    await user.keyboard("{Enter}");
+
     expect(
-      screen.queryByRole("button", { name: /modules/i })
-    ).not.toBeInTheDocument();
+      await screen.findByRole("menuitem", { name: "Guestbook" })
+    ).toHaveAttribute("href", "/guestbook");
   });
 
   it("should open the mobile menu with the main links", async () => {
@@ -62,7 +66,7 @@ describe("Header", () => {
       within(menu)
         .getAllByRole("link")
         .map((link) => link.getAttribute("href"))
-    ).toEqual(["/about", "/products", "/contact"]);
+    ).toEqual(["/about", "/products", "/contact", "/guestbook"]);
   });
 
   it("does not change language when selecting the current language", async () => {

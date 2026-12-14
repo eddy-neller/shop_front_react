@@ -1,0 +1,55 @@
+{
+  "title": "Livre d'or",
+  "tagline": "Un mot, un souvenir, un encouragement : laissez votre trace.",
+  "helmet": {
+    "home": {
+      "title": "E.N Develop - Livre d'or",
+      "description": "Les messages laissés par les visiteurs d'E.N Develop."
+    },
+    "add": {
+      "title": "E.N Develop - Livre d'or - Ajouter un message",
+      "description": "Ajouter un message au livre d'or d'E.N Develop."
+    }
+  },
+  "actions": {
+    "add": "Ajouter un message"
+  },
+  "list": {
+    "label": "Messages du livre d'or",
+    "empty": "Aucun message pour l'instant. Soyez le premier à signer le livre d'or !",
+    "previous": "Précédent",
+    "next": "Suivant"
+  },
+  "errors": {
+    "loadEntries": "Erreur lors du chargement des messages du livre d'or.",
+    "addGeneric": "Une erreur est survenue lors de l'ajout du message."
+  },
+  "toast": {
+    "addSuccess": "Votre message a été ajouté au livre d'or."
+  },
+  "card": {
+    "header": "Par {{author}}, {{relativeDate}}",
+    "showMore": "Voir plus",
+    "showLess": "Voir moins"
+  },
+  "form": {
+    "author": {
+      "label": "Nom",
+      "placeholder": "Votre nom ou pseudo",
+      "required": "Votre nom est obligatoire",
+      "min": "Votre nom doit contenir au moins {{count}} caractères",
+      "max": "Votre nom doit contenir au plus {{count}} caractères"
+    },
+    "message": {
+      "label": "Message",
+      "placeholder": "Votre message",
+      "required": "Le message est obligatoire",
+      "min": "Le message doit contenir au moins {{count}} caractères",
+      "max": "Le message doit contenir au plus {{count}} caractères"
+    },
+    "submit": {
+      "label": "Signer le livre d'or",
+      "busy": "Ajout en cours…"
+    }
+  }
+}

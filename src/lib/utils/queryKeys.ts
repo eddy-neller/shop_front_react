@@ -2,6 +2,7 @@ import type {
   CategoryListParams,
   ProductListParams,
 } from "@/features/Shop/types/catalog";
+import type { SignatureListParams } from "@/features/Guestbook/types/signature";
 
 /**
  * Clés de requête centralisées pour TanStack Query
@@ -36,4 +37,10 @@ export const cartKeys = {
   all: ["shop", "cart"] as const,
   mine: (userId: string | undefined) =>
     [...cartKeys.all, "mine", userId] as const,
+} as const;
+
+export const guestbookKeys = {
+  all: ["guestbook"] as const,
+  signatures: (params: SignatureListParams) =>
+    [...guestbookKeys.all, "signatures", params] as const,
 } as const;

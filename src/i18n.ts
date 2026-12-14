@@ -11,6 +11,9 @@ i18n
       if (ns === "auth" || ns.startsWith("auth-")) {
         return import(`@/features/Auth/locales/${lng}/${ns}.json`);
       }
+      if (ns === "guestbook") {
+        return import(`@/features/Guestbook/locales/${lng}/${ns}.json`);
+      }
       if (ns === "user") {
         return import(`@/features/User/locales/${lng}/${ns}.json`);
       }
@@ -55,6 +58,7 @@ i18n
       "addresses",
       "cart",
       "shop-common",
+      "guestbook",
     ],
     defaultNS: "common",
     react: {

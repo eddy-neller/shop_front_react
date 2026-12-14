@@ -9,12 +9,12 @@ shadcn), au rythme de leur migration côté back dans `service_community`.
 
 ## Décisions bloquantes (back)
 
-- [ ] **Préfixe des routes community dans Kong.** `gateway/kong/kong.yml` route
+- [x] **Préfixe des routes community dans Kong.** `gateway/kong/kong.yml` route
       tout `/api/users` vers identity : les endpoints par utilisateur d'en_develop
       (`/users/me/messages_*`, `/users/me/contacts*`, `/users/me/other-users`)
-      tomberaient sur identity. Prévoir un préfixe propre, comme `/api/shop`
-      (ex. `/api/community/...`) : tous les chemins ci-dessous changent, et
-      messagerie et contacts sortent de `/users/me`.
+      tomberaient sur identity. Retenu : `/api/community/...`, comme `/api/shop`.
+      Tous les chemins ci-dessous en prennent le préfixe, et messagerie et
+      contacts sortent de `/users/me`.
 - [ ] **Propriétaire du profil communautaire.** Le type `User` d'ici porte déjà
       `citation`, `signature`, `userbarUrl`, `nbForumMessage`, `nbMessage*` :
       identity les garde-t-il, ou community expose-t-il un profil par `userId` ?
@@ -60,7 +60,7 @@ Ces endpoints dépendent de la décision sur le propriétaire du profil.
 
 Taille = fichiers source / fichiers de tests / lignes de code dans en_develop.
 Toutes utilisent `ErrorLoadingCard`, `Spinner` et le fil d'Ariane. Chemins
-actuels, à préfixer selon la décision Kong.
+d'en_develop, à préfixer de `/community` (`httpClient` part de `/api`).
 
 | #   | Feature                     | Taille         | Endpoints                                                                                             | Briques et dépendances                                              | Points d'attention                                                                                                        |
 | --- | --------------------------- | -------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
@@ -81,7 +81,9 @@ utilisateur, et le Forum en dernier.
 
 ### Suivi
 
-- [ ] Guestbook
+- [x] Guestbook : liste paginée (`?page=`) et ajout, sans compte. Les limites
+      du formulaire suivent le back (auteur 2 à 40, message 4 à 500 caractères).
+      La modération (`PATCH`, `DELETE`) existe côté back, pas encore ici.
 - [ ] Portfolio
 - [ ] Partner
 - [ ] Survey

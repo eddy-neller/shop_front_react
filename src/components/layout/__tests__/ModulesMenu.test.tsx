@@ -48,7 +48,7 @@ describe("ModulesMenu", () => {
     expect(forum).toHaveAttribute("href", "/forum");
     expect(forum).toHaveAttribute("aria-current", "page");
     expect(
-      screen.getByRole("menuitem", { name: "guestbook" })
+      screen.getByRole("menuitem", { name: "Guestbook" })
     ).not.toHaveAttribute("aria-current");
   });
 });

@@ -45,13 +45,24 @@ describe("HomePage", () => {
     ).toHaveAttribute("href", "/products");
   });
 
+  it("should present the guestbook with a link to its messages", async () => {
+    setup();
+
+    expect(
+      await screen.findByRole("heading", { level: 2, name: "Guestbook" })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: /see all signatures/i })
+    ).toHaveAttribute("href", "/guestbook");
+  });
+
   it("should not present the modules that are not migrated yet", async () => {
     setup();
 
     await screen.findByRole("heading", { level: 2, name: "Shop" });
 
     expect(
-      screen.queryByRole("heading", { name: "Guestbook" })
+      screen.queryByRole("heading", { name: "Portfolio" })
     ).not.toBeInTheDocument();
   });
 });

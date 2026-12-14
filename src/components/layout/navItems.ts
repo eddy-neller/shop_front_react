@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { Eye, Mail, ShoppingBag } from "lucide-react";
+import { Eye, Mail, PenLine, ShoppingBag } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export interface NavItem {
@@ -21,7 +21,9 @@ export const TRAILING_NAV_ITEMS: readonly NavItem[] = [
 
 // Modules communautaires d'en_develop, ajoutés au fil de leur migration
 // (docs/migration-community.md). Le menu reste masqué tant que la liste est vide.
-export const MODULE_NAV_ITEMS: readonly NavItem[] = [];
+export const MODULE_NAV_ITEMS: readonly NavItem[] = [
+  { to: "/guestbook", labelKey: "guestbook", icon: PenLine },
+];
 
 // Actif sur la page elle-même et ses sous-pages (/products/2).
 export const isPathActive = (pathname: string, to: string) =>
