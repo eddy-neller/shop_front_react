@@ -36,22 +36,29 @@ vi.mock("react-router-dom", async () => {
       "react-router-dom"
     );
 
+  const { forwardRef } = await vi.importActual<typeof import("react")>("react");
+
   // ⬇⬇ garde onClick, className, id, etc.
   type AnchorProps = Omit<ComponentPropsWithoutRef<"a">, "href"> & { to: To };
 
-  const Anchor = ({ to, children, onClick, ...rest }: AnchorProps) => {
-    const href = typeof to === "string" ? to : (to.pathname ?? "#");
-    const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-      e.preventDefault(); // ⬅️ empêche jsdom de "naviguer"
-      onClick?.(e); // ⬅️ déclenche tes handlers (closeAuthNow, etc.)
-    };
+  // Comme le vrai Link : transmet sa ref (les composants Radix en `asChild`
+  // y placent le focus) et appelle onClick AVANT preventDefault (Radix ignore
+  // un clic déjà empêché, ce qui bloquerait par exemple SheetClose).
+  const Anchor = forwardRef<HTMLAnchorElement, AnchorProps>(
+    ({ to, children, onClick, ...rest }, ref) => {
+      const href = typeof to === "string" ? to : (to.pathname ?? "#");
+      const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+        onClick?.(e); // ⬅️ déclenche tes handlers (closeAuthNow, etc.)
+        e.preventDefault(); // ⬅️ empêche jsdom de "naviguer"
+      };
 
-    return (
-      <a href={href} onClick={handleClick} {...rest}>
-        {children}
-      </a>
-    );
-  };
+      return (
+        <a ref={ref} href={href} onClick={handleClick} {...rest}>
+          {children}
+        </a>
+      );
+    }
+  );
 
   return {
     ...actual,
