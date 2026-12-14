@@ -1,7 +1,8 @@
 import "@/lib/utils/tests/mocks/mockRouterHelper";
 import "@/lib/utils/tests/mocks/mockAuthHelper";
+import { setLocation } from "@/lib/utils/tests/mocks/mockRouterHelper";
 import i18n from "@/i18n";
-import { screen, waitFor } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import useIsAuthenticated from "react-auth-kit/hooks/useIsAuthenticated";
 import Header from "@/components/layout/Header";
@@ -16,6 +17,53 @@ describe("Header", () => {
 
     return renderComponentQuery(<Header />);
   };
+
+  beforeEach(() => setLocation({ pathname: "/" }));
+
+  it("should render the brand logo as a link to the home page", () => {
+    setup();
+
+    expect(screen.getByRole("link", { name: "E.N Develop" })).toHaveAttribute(
+      "href",
+      "/"
+    );
+  });
+
+  it("should mark the link of the current section as the current page", () => {
+    setLocation({ pathname: "/products/2" });
+    setup();
+
+    const nav = screen.getByRole("navigation", { name: /main navigation/i });
+    const products = within(nav).getByRole("link", { name: /products/i });
+
+    expect(products).toHaveAttribute("aria-current", "page");
+    expect(products).toHaveAttribute("data-active", "true");
+    expect(
+      within(nav).getByRole("link", { name: /about/i })
+    ).not.toHaveAttribute("aria-current");
+  });
+
+  it("should not render the modules menu while no module is migrated", () => {
+    setup();
+
+    expect(
+      screen.queryByRole("button", { name: /modules/i })
+    ).not.toBeInTheDocument();
+  });
+
+  it("should open the mobile menu with the main links", async () => {
+    const user = userEvent.setup();
+    setup();
+
+    await user.click(screen.getByRole("button", { name: /open the menu/i }));
+
+    const menu = await screen.findByRole("dialog", { name: "Menu" });
+    expect(
+      within(menu)
+        .getAllByRole("link")
+        .map((link) => link.getAttribute("href"))
+    ).toEqual(["/about", "/products", "/contact"]);
+  });
 
   it("does not change language when selecting the current language", async () => {
     const user = userEvent.setup();

@@ -7,7 +7,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { NAV_ITEM_CLASS } from "@/components/layout/navItems";
 import { useTranslation } from "react-i18next";
 
 const CLOSE_DELAY = 150;
@@ -72,16 +72,8 @@ export default function AuthNav() {
         <PopoverTrigger asChild>
           <button
             type="button"
-            className={cn(
-              "relative flex items-center gap-2 px-4 py-2 text-base font-medium transition-all duration-300 rounded-lg",
-              "active:scale-95",
-              "before:absolute before:bottom-0 before:left-1/2 before:-translate-x-1/2",
-              "before:w-0 before:h-0.5 before:bg-blue-600 before:transition-all before:duration-300",
-              "hover:before:w-3/4",
-              isAuthActive
-                ? "text-blue-600 before:w-3/4 before:bg-blue-600"
-                : "text-gray-700 hover:text-blue-600"
-            )}
+            className={NAV_ITEM_CLASS}
+            data-active={isAuthActive}
             aria-haspopup="dialog"
             aria-expanded={open}
             aria-controls="authPanel"

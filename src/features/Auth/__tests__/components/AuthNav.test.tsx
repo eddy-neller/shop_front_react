@@ -311,7 +311,7 @@ describe("AuthNav", () => {
 
       expect(
         screen.getByRole("button", { name: /sign in \/ sign up/i })
-      ).toHaveClass("text-blue-600");
+      ).toHaveAttribute("data-active", "true");
     });
 
     it("shows active styling on register path", () => {
@@ -320,7 +320,7 @@ describe("AuthNav", () => {
 
       expect(
         screen.getByRole("button", { name: /sign in \/ sign up/i })
-      ).toHaveClass("text-blue-600");
+      ).toHaveAttribute("data-active", "true");
     });
 
     it("does not show active styling on unrelated paths", () => {
@@ -329,7 +329,7 @@ describe("AuthNav", () => {
 
       expect(
         screen.getByRole("button", { name: /sign in \/ sign up/i })
-      ).toHaveClass("text-gray-700");
+      ).toHaveAttribute("data-active", "false");
     });
   });
 

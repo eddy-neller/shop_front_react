@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/popover";
 import { Separator } from "@/components/ui/separator";
 import { useLogout } from "@/features/Auth/hooks/useLogout";
-import { cn } from "@/lib/utils";
+import { NAV_ITEM_CLASS } from "@/components/layout/navItems";
 import type { AuthUser } from "@/features/User/types/user";
 import { useTranslation } from "react-i18next";
 
@@ -45,16 +45,8 @@ const UserNav = () => {
         <PopoverTrigger asChild>
           <button
             type="button"
-            className={cn(
-              "relative flex items-center gap-2 px-4 py-2 text-base font-medium transition-all duration-300 rounded-lg",
-              "active:scale-95",
-              "before:absolute before:bottom-0 before:left-1/2 before:-translate-x-1/2",
-              "before:w-0 before:h-0.5 before:bg-blue-600 before:transition-all before:duration-300",
-              "hover:before:w-3/4",
-              isAuthActive
-                ? "text-blue-600 before:w-3/4 before:bg-blue-600"
-                : "text-gray-700 hover:text-blue-600"
-            )}
+            className={NAV_ITEM_CLASS}
+            data-active={isAuthActive}
             aria-haspopup="menu"
             aria-expanded={open}
             aria-label={t("userNav.menu")}
