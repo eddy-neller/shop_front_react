@@ -2,14 +2,22 @@
   "title": "About",
   "helmet": {
     "title": "E.N Develop - About",
-    "description": "Discover the story of our online store and our commitment to quality."
+    "description": "All you need to know about me"
   },
-  "hero": {
-    "title": "About",
-    "description": "Discover the story of our online store and our commitment to quality."
-  },
-  "content": {
-    "description": "We are an online store passionate about quality and customer satisfaction."
+  "tagline": "All you need to know about me",
+  "chapter": "Chapter {{number}}",
+  "chapters": {
+    "spark": {
+      "title": "A Spark of Passion",
+      "description": "When I was 17, I stumbled upon the exciting world of web development, right after getting my first internet connection.\n\nAt first, I dipped my toes into the basics using Microsoft FrontPage. A tool that while simple, opened up a world of possibilities for me.\n\nI started with small experiments, dragging and dropping elements, and marveling at how I could bring ideas to life on a screen. It felt like crafting digital art; every click and tweak was a step closer to something real and uniquely mine.\n\nBut as much as I wanted to dive deeper, the looming high school exams required my full attention. So, reluctantly, I had to set this newfound passion aside and focus on my studies."
+    },
+    "unveil": {
+      "title": "Unveiling the World of Coding",
+      "description": "The lightbulb moment came during my second year of my BTS program, especially during Christmas holidays. Web development, which had always fascinated me, resurfaced, and this time, I was ready to dive in wholeheartedly.\n\nIt was around then that PHP started gaining traction in the web world, praised for its ease of use. Curious to explore this new language, I decided to give it a try.\n\nWhat started as curiosity quickly turned into countless hours spent exploring HTML, CSS, PHP & MySQL. I remember the thrill of seeing my first « Guest Book » page come to life—simple, yet it felt like magic.\n\nI was captivated by how easily it could bring dynamic content to the screen, creating interactive experiences with surprising simplicity.\n\nThis sparked a growing passion for the language, and I eagerly began developing my very first dynamic website."
+    },
+    "birth": {
+      "title": "The Birth of E.N Develop",
+      "description": "Early in my professional journey, I quickly realized the importance of standing out in job interviews. The idea of showcasing a personal project that demonstrated my skills felt like the perfect approach. That’s how E.N Develop came to life.\n\nThis project became my playground to both apply and deepen my web development knowledge, building hands-on experience while fueling my passion for the field. Every free moment of my days was dedicated to diving into tutorials and devouring any online resource I could find.\n\nI’d often lose track of time, staying up well past midnight—whether it was to build new features or break them down to understand how they worked. There were countless frustrating moments with broken code and confusing errors, but the feeling of finally getting something right was like solving a thrilling puzzle.\n\nIt wasn’t just a hobby; it became part of my daily routine, like a playground where I could experiment and learn.\n\nSince then, my enthusiasm for web development—and PHP, in particular—has only grown. It’s led me to continuously learn, evolve, and innovate within this ever-changing landscape."
+    }
   }
 }
-

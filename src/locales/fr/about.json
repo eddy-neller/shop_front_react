@@ -2,13 +2,22 @@
   "title": "À propos",
   "helmet": {
     "title": "E.N Develop - À propos",
-    "description": "Découvrez l'histoire de notre boutique en ligne et notre engagement envers la qualité."
+    "description": "Tout ce qu'il faut savoir sur moi"
   },
-  "hero": {
-    "title": "À propos",
-    "description": "Découvrez l'histoire de notre boutique en ligne et notre engagement envers la qualité."
-  },
-  "content": {
-    "description": "Nous sommes une boutique en ligne passionnée par la qualité et la satisfaction de nos clients."
+  "tagline": "Tout ce qu'il faut savoir sur moi",
+  "chapter": "Chapitre {{number}}",
+  "chapters": {
+    "spark": {
+      "title": "Une étincelle de passion",
+      "description": "À 17 ans, j’ai découvert par hasard l’univers passionnant du développement web, juste après avoir eu ma première connexion internet.\n\nAu début, j’ai mis un pied dedans avec Microsoft FrontPage. Un outil simple, certes, mais qui m’a ouvert un champ de possibilités.\n\nJ’ai commencé par de petits essais : glisser-déposer des éléments, m’émerveiller de voir des idées prendre forme à l’écran. C’était comme créer une œuvre numérique ; chaque clic, chaque réglage me rapprochait de quelque chose de réel, d’unique, et vraiment à moi.\n\nMais autant j’avais envie d’aller plus loin, autant l’échéance du bac exigeait toute mon attention. J’ai donc dû, à contrecœur, mettre cette nouvelle passion entre parenthèses pour me consacrer à mes études."
+    },
+    "unveil": {
+      "title": "La découverte du code",
+      "description": "Le déclic est arrivé en deuxième année de BTS, particulièrement pendant les vacances de Noël. Le développement web, qui m’avait toujours fasciné, a refait surface et, cette fois, j’étais prêt à m’y plonger à fond.\n\nC’est à ce moment-là que PHP a commencé à s’imposer dans le monde du web, salué pour sa simplicité d’usage. Curieux de découvrir ce nouveau langage, j’ai décidé de m’y mettre.\n\nPartie d’une simple curiosité, l’aventure s’est vite transformée en d’innombrables heures à explorer HTML, CSS, PHP et MySQL. Je me souviens encore de l’excitation en voyant ma première page de « Livre d’or » prendre vie — c’était simple, mais ça avait quelque chose de magique.\n\nJ’étais fasciné par la facilité avec laquelle on pouvait afficher du contenu dynamique à l’écran et créer des expériences interactives avec une étonnante simplicité.\n\nDe là est née une passion grandissante pour le langage, et j’ai commencé avec enthousiasme à développer mon tout premier site dynamique."
+    },
+    "birth": {
+      "title": "La naissance d’E.N Develop",
+      "description": "Au début de mon parcours professionnel, j’ai très vite compris l’importance de se démarquer en entretien. L’idée de présenter un projet personnel pour démontrer mes compétences m’a paru idéale. C’est ainsi qu’est né E.N Develop.\n\nCe projet est devenu mon terrain de jeu pour mettre en pratique et approfondir mes connaissances en développement web, tout en construisant une vraie expérience concrète et en nourrissant ma passion. Chaque moment libre de mes journées y passait : je plongeais dans des tutoriels et dévorais toutes les ressources en ligne que je pouvais trouver.\n\nJe perdais souvent la notion du temps, veillant bien après minuit — que ce soit pour créer de nouvelles fonctionnalités ou les démonter pour comprendre comment elles fonctionnaient. Il y a eu d’innombrables moments de frustration, entre bugs et erreurs obscures, mais la satisfaction de faire enfin marcher quelque chose ressemblait à la résolution d’un casse-tête exaltant.\n\nCe n’était pas qu’un hobby ; c’est devenu une routine quotidienne, un véritable terrain d’expérimentation et d’apprentissage.\n\nDepuis, mon enthousiasme pour le développement web — et pour PHP en particulier — n’a fait que grandir. Il m’a poussé à apprendre en continu, à évoluer et à innover dans un paysage en perpétuelle mutation."
+    }
   }
 }
