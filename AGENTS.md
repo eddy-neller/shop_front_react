@@ -63,8 +63,10 @@ Existing features: `Auth`, `User`, `Shop`. Tests mirror source ownership in
 ## Path Alias
 
 `@/` → `src/`. Wired in `tsconfig.app.json` (`paths`), `vite.config.ts`, and
-`vitest.config.ts`; keep all three in sync if the alias changes. Always import
-via `@/...`, never relative `../../...`.
+`vitest.config.ts`; keep all three in sync if the alias changes. The root
+`tsconfig.json` repeats the `paths` for the shadcn CLI, which reads only that
+file: without it, `npx shadcn add` writes into a literal `@/` folder. Always
+import via `@/...`, never relative `../../...`.
 
 ## Build, Test, and Development Commands
 
