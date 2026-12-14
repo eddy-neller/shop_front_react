@@ -7,6 +7,7 @@ import {
   CardFooter,
   CardHeader,
 } from "@/components/ui/card";
+import TextParagraphs from "@/components/TextParagraphs";
 import type { HomeCardItem } from "@/components/home/homeCards";
 
 interface HomeCardProps {
@@ -16,11 +17,6 @@ interface HomeCardProps {
 // Carte de présentation d'une section du site sur l'accueil.
 export default function HomeCard({ card }: HomeCardProps) {
   const { t } = useTranslation("home");
-
-  // Les descriptions reprises d'en_develop séparent leurs paragraphes par \n\n.
-  const paragraphs = t(`cards.${card.id}.description`)
-    .split("\n")
-    .filter((line) => line.trim() !== "");
 
   return (
     <Card className="flex w-full flex-col text-center">
@@ -33,9 +29,7 @@ export default function HomeCard({ card }: HomeCardProps) {
         </h2>
       </CardHeader>
       <CardContent className="flex-1 space-y-3 text-muted-foreground">
-        {paragraphs.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
-        ))}
+        <TextParagraphs text={t(`cards.${card.id}.description`)} />
       </CardContent>
       <CardFooter className="justify-center">
         <Button asChild variant="secondary">
