@@ -57,9 +57,3 @@ export interface ProductListParams {
     "category.title"?: "asc" | "desc";
   };
 }
-
-export interface PaginatedResult<T> {
-  items: T[];
-  totalItems: number;
-  totalPages: number;
-}

@@ -6,10 +6,10 @@ import { useCatalogData } from "@/features/Shop/hooks/useCatalog";
 import rawCategory from "@/features/Shop/__tests__/fixtures/category.json";
 import productsFixture from "@/features/Shop/__tests__/fixtures/products.json";
 import type {
-  PaginatedResult,
   ShopCategory,
   ShopProductSummary,
 } from "@/features/Shop/types/catalog";
+import type { PaginatedResult } from "@/lib/api/pagination";
 import { renderComponentQuery } from "@/lib/utils/tests/renderComponent";
 import { partialMock } from "@/lib/utils/tests/partialMock";
 

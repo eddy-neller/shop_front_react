@@ -6,11 +6,11 @@ import {
   getProducts,
 } from "@/features/Shop/lib/api/catalog";
 import type {
-  PaginatedResult,
   ShopCategory,
   ShopProductDetail,
   ShopProductSummary,
 } from "@/features/Shop/types/catalog";
+import type { PaginatedResult } from "@/lib/api/pagination";
 import { shopKeys } from "@/lib/utils/queryKeys";
 
 const DEFAULT_PRODUCTS_PER_PAGE = 12;

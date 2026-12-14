@@ -19,11 +19,11 @@ import rawCategories from "@/features/Shop/__tests__/fixtures/categories.json";
 import rawProduct from "@/features/Shop/__tests__/fixtures/product.json";
 import rawProducts from "@/features/Shop/__tests__/fixtures/products.json";
 import type {
-  PaginatedResult,
   ShopCategory,
   ShopProductDetail,
   ShopProductSummary,
 } from "@/features/Shop/types/catalog";
+import type { PaginatedResult } from "@/lib/api/pagination";
 
 vi.mock("@/features/Shop/lib/api/catalog", () => ({
   getCategories: vi.fn(),
