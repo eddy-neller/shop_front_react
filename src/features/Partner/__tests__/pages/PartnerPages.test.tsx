@@ -69,6 +69,7 @@ describe("Partner pages", () => {
       expect(document.title).toBe(`E.N Develop - Partners - ${partner.title}`)
     );
     expect(screen.getByText(partner.description)).toBeInTheDocument();
+    expect(screen.getByText(partner.url)).toBeInTheDocument();
     await user.click(screen.getByRole("link", { name: "Visit the website" }));
     await waitFor(() =>
       expect(incrementPartnerClick).toHaveBeenCalledWith(partner.id)

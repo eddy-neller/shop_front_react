@@ -175,6 +175,7 @@ export default function PartnerAddForm({ userAccountId }: PartnerAddFormProps) {
                 headingLevel="h3"
                 partner={{
                   title: values.title?.trim() ?? "",
+                  url: values.url?.trim() ?? "",
                   description: previewDescription ?? "",
                   imageUrl: null,
                   createdAt: previewDate,
@@ -182,7 +183,7 @@ export default function PartnerAddForm({ userAccountId }: PartnerAddFormProps) {
                   published: false,
                 }}
                 action={
-                  <Button disabled title={values.url?.trim()}>
+                  <Button disabled>
                     {t("card.visit")}
                     <ExternalLink className="h-4 w-4" aria-hidden="true" />
                   </Button>
