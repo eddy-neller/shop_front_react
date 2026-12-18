@@ -40,6 +40,9 @@ describe("Partner pages", () => {
       await screen.findByRole("heading", { level: 1, name: "Partners" })
     ).toBeInTheDocument();
     expect(
+      screen.getByText(/sorted by number of visitors brought/)
+    ).toBeInTheDocument();
+    expect(
       await screen.findByRole("list", { name: "Partner websites" })
     ).toBeInTheDocument();
     await waitFor(() => expect(document.title).toBe("E.N Develop - Partners"));
