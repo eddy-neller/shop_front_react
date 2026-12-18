@@ -977,6 +977,26 @@ PR / MR descriptions should include:
   from `InfoCodes.php`. Keep it in sync; a desync silently breaks the JWT-driven
   auto-logout reasons.
 
+## Migrating a Module from en_develop
+
+Modules are ported from the old front `en_develop_v2/front_react`
+(`src/features/<Name>/`); `docs/migration-community.md` tracks their progress.
+
+A migration keeps the behaviors and user flows of the old module. Any
+difference must be justified by a verified constraint of the new backend or by
+an explicit request from the user.
+
+- **Before implementing**: examine the old module's pages, components, hooks,
+  API calls and tests. Note its navigation, the position of its actions, its
+  forms, preview, validation, loading, errors and permissions. Examine the
+  modules already migrated to reuse their visual conventions.
+- **While implementing**: reuse the same presentation for a preview and the
+  real page, adapt only what the contract imposes, and test the secondary
+  interactions.
+- **Before delivering**: compare the flows with the old module, check them
+  visually when the tools allow it, and report the remaining differences as
+  well as the checks not performed.
+
 ## Agent-Specific Instructions
 
 - Run `git status --short` before editing — never overwrite uncommitted user
