@@ -88,7 +88,11 @@ utilisateur, et le Forum en dernier.
       « Visiter le site » compte le clic. `role` et `description` suivent la
       langue de l'interface. L'administration des sites (création, modification,
       capture) existe côté back, pas encore ici.
-- [ ] Partner
+- [x] Partner : liste paginée (`?page=`), fiche et proposition réservée aux
+      membres, avec aperçu. Création JSON (description anglaise obligatoire,
+      française facultative), statut en attente et cache isolé par compte,
+      purgé à la déconnexion. Les clics des partenaires publiés sont comptés.
+      Publication, modification et upload de l’image restent dans l’administration.
 - [ ] Survey
 - [ ] Gallery
 - [ ] Jukebox
