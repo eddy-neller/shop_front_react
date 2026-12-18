@@ -46,6 +46,9 @@ describe("PartnerAddForm", () => {
       await screen.findByText("The website name is required")
     ).toBeInTheDocument();
     expect(screen.getByText("The URL is required")).toBeInTheDocument();
+    expect(
+      screen.getByText("The English description is required")
+    ).toBeInTheDocument();
     expect(addPartner).not.toHaveBeenCalled();
   });
   it("should preview without submitting or opening the website", async () => {

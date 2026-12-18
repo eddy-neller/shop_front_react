@@ -63,6 +63,7 @@
     "description": {
       "en": "Description in English (required)",
       "fr": "Description in French (optional)",
+      "required": "The English description is required",
       "min": "The description must be at least 2 characters",
       "max": "The description must be at most 1000 characters"
     }

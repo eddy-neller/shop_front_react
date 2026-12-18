@@ -63,6 +63,7 @@
     "description": {
       "en": "Description en anglais (obligatoire)",
       "fr": "Description en français (facultative)",
+      "required": "La description en anglais est obligatoire",
       "min": "La description doit contenir au moins 2 caractères",
       "max": "La description doit contenir au plus 1000 caractères"
     }

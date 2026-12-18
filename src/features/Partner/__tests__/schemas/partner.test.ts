@@ -27,6 +27,15 @@ describe("createPartnerSchema", () => {
   ])("should reject unsafe or incomplete URL %s", (url) => {
     expect(setup().safeParse({ ...valid, url }).success).toBe(false);
   });
+  it("should require the English description before checking its length", () => {
+    const result = setup().safeParse({
+      ...valid,
+      description: { en: "  ", fr: "" },
+    });
+    expect(result.error?.issues.map((issue) => issue.message)).toEqual([
+      "The English description is required",
+    ]);
+  });
   it("should reject missing English and overlong translations", () => {
     for (const description of [
       { en: "", fr: "Texte" },

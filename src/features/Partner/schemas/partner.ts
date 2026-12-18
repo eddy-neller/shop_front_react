@@ -34,7 +34,11 @@ export const createPartnerSchema = (t: TFunction<"partner">) => {
         }
       }, t("form.url.invalid")),
     description: z.object({
-      en: description,
+      en: z
+        .string()
+        .trim()
+        .min(1, t("form.description.required"))
+        .pipe(description),
       fr: z
         .string()
         .trim()
