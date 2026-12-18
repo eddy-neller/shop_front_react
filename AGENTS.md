@@ -947,6 +947,10 @@ Same policy as the PHP backend (`back_php/AGENTS.md`).
   (`git rebase main`). GitLab deletes the source branch after the merge.
 - **After the merge**: `git done` switches to `main`, pulls with rebase and
   deletes the local branches whose remote is gone.
+- **Agents**: the `/livrer` skill (`.claude/skills/livrer/`) runs this whole
+  flow — checks, commit split for approval, push, merge request, merge on
+  explicit approval, cleanup — and knows the current CI state (no CI credits:
+  pipelines are skipped or canceled).
 
 ## Commit & Pull Request Guidelines
 
