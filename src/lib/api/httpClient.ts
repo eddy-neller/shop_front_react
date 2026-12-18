@@ -100,6 +100,11 @@ httpClient.interceptors.request.use(
 httpClient.interceptors.response.use(
   (response) => response,
   (error: AxiosError) => {
+    // Une annulation (démontage, StrictMode) n'est pas une perte de session.
+    if (axios.isCancel(error)) {
+      return Promise.reject(error);
+    }
+
     const status = error?.response?.status;
     const url = error?.config?.url;
     const errorCode = getErrorMessage(error?.response?.data);
