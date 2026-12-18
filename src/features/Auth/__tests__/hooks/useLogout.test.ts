@@ -1,3 +1,4 @@
+import { partnerKeys } from "@/lib/utils/queryKeys";
 import "@/lib/utils/tests/mocks/mockAuthHelper";
 import "@/lib/utils/tests/mocks/mockRouterHelper";
 import "@/lib/utils/tests/mocks/mockToastHelper";
@@ -33,6 +34,14 @@ describe("useLogout", () => {
   beforeEach(() => {
     signOut.mockReturnValue(true);
     mockDefineAbilityFor.mockReturnValue({ rules: [] });
+  });
+
+  it("should purge private partner data on logout", () => {
+    const { result, queryClient } = setup();
+    const key = partnerKeys.partner("user-a", "partner-id");
+    queryClient.setQueryData(key, { published: false });
+    result.current.logout();
+    expect(queryClient.getQueryData(key)).toBeUndefined();
   });
 
   it("should return logout function", () => {

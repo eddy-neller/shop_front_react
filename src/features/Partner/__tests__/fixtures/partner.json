@@ -1,0 +1,11 @@
+{
+  "id": "a229929b-2323-4996-a111-111111111111",
+  "title": "Example partner",
+  "slug": "example-partner",
+  "nbClic": 12,
+  "imageUrl": null,
+  "createdAt": "2026-12-01T10:00:00+00:00",
+  "updatedAt": "2026-12-01T10:00:00+00:00",
+  "url": "https://example.com",
+  "description": "A partner website."
+}

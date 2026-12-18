@@ -4,6 +4,7 @@ import type {
 } from "@/features/Shop/types/catalog";
 import type { SignatureListParams } from "@/features/Guestbook/types/signature";
 import type { SiteListParams } from "@/features/Portfolio/types/site";
+import type { PartnerListParams } from "@/features/Partner/types/partner";
 
 /**
  * Clés de requête centralisées pour TanStack Query
@@ -51,4 +52,14 @@ export const portfolioKeys = {
   sites: (params: SiteListParams) =>
     [...portfolioKeys.all, "sites", params] as const,
   site: (id: string | undefined) => [...portfolioKeys.all, "site", id] as const,
+} as const;
+
+export const partnerKeys = {
+  all: ["partner"] as const,
+  viewer: (userId: string | undefined) =>
+    [...partnerKeys.all, "viewer", userId ?? null] as const,
+  partners: (userId: string | undefined, params: PartnerListParams) =>
+    [...partnerKeys.viewer(userId), "list", params] as const,
+  partner: (userId: string | undefined, id: string | undefined) =>
+    [...partnerKeys.viewer(userId), "detail", id] as const,
 } as const;
