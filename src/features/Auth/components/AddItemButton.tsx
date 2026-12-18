@@ -37,7 +37,12 @@ const AddItemButton: React.FC<AddItemButtonProps> = ({
       ) : (
         <p>
           {t("addItemButton.mustBeLoggedIn")}{" "}
-          <Link to="/login">{t("addItemButton.login")}</Link>{" "}
+          <Link
+            to="/login"
+            className="font-medium text-blue-600 underline-offset-4 hover:text-blue-700 hover:underline"
+          >
+            {t("addItemButton.login")}
+          </Link>{" "}
           {t("addItemButton.message", { message })}
         </p>
       )}
