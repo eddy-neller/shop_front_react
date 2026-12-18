@@ -47,6 +47,7 @@
       "title": "Member",
       "intro": "Welcome to your member area. Enjoy all available features.",
       "features": {
+        "partner": "Propose partnerships to the site",
         "private": "Access private content",
         "profile": "Manage your profile"
       }

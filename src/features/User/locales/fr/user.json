@@ -44,6 +44,7 @@
       "title": "Membre",
       "intro": "Bienvenue dans votre espace membre. Profitez de toutes les fonctionnalités disponibles.",
       "features": {
+        "partner": "Proposer des partenariats au site",
         "private": "Accéder aux contenus privés",
         "profile": "Gérer votre profil"
       }

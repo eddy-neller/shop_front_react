@@ -163,6 +163,9 @@ export default function UserDashboard({ user }: UserDashboardProps) {
             <p className="text-gray-600 mb-3">{t("dashboard.member.intro")}</p>
             <div className="space-y-1">
               <FeatureItem>
+                {t("dashboard.member.features.partner")}
+              </FeatureItem>
+              <FeatureItem>
                 {t("dashboard.member.features.private")}
               </FeatureItem>
               <FeatureItem>

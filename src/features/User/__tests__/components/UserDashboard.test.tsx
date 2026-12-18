@@ -42,6 +42,9 @@ describe("UserDashboard", () => {
       screen.getByRole("heading", { name: /Member/i })
     ).toBeInTheDocument();
     expect(
+      screen.getByText("Propose partnerships to the site")
+    ).toBeInTheDocument();
+    expect(
       screen.queryByRole("heading", { name: /Administrator/i })
     ).not.toBeInTheDocument();
     expect(
