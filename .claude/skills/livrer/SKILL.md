@@ -118,10 +118,12 @@ Pour chaque commit validé, dans l'ordre :
 
 1. `git fetch -q -p` puis `git rev-list --count HEAD..origin/main`. Si `main` a avancé (le merge
    en avance rapide l'impose) :
-   - branche **jamais poussée** : `git rebase origin/main` ;
+   - branche **jamais poussée** : `git -c rebase.autoStash=true rebase origin/main` — la ligne
+     `.gstack/` de `.gitignore` bloque un rebase simple (« You have unstaged changes ») ;
+     `autoStash` la met de côté et la remet ;
    - branche **déjà poussée** : le rebase impose un force-push → demander, sauf si le merge est
      autorisé (le rebase en fait alors partie, le dire), puis `git push --force-with-lease`.
-   - **branche empilée dont la base vient d'être mergée** : `git rebase origin/main` retire les
+   - **branche empilée dont la base vient d'être mergée** : le même rebase retire les
      commits de la base, déjà dans `main` ; vérifier que `git log --oneline origin/main..HEAD` ne
      montre plus que les siens.
      Conflit de rebase : s'arrêter et montrer.
@@ -165,6 +167,10 @@ Sans CI, annuler la pipeline que la MR déclenche (`ci.skip` ne l'empêche pas) 
 ```bash
 .claude/skills/livrer/scripts/cancel-pipelines.sh <branche> refs/merge-requests/<N>/head
 ```
+
+Sans quota, cette pipeline peut aussi finir d'elle-même en `failed` avant d'être annulée, tous ses
+jobs en `failure_reason: ci_quota_exceeded` : aucun job n'a tourné, la MR reste mergeable. Code 1
+du script avec « lecture impossible » : l'API de GitLab a répondu 429, relancer un peu plus tard.
 
 ## 7. Pipeline
 

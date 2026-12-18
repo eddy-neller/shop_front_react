@@ -5,22 +5,35 @@
 #
 # Une pipeline met quelques secondes a apparaitre (MR creee, merge sur main) : le script observe
 # les refs pendant GRACE secondes et annule tout ce qui demarre. `ci.skip` au push ne suffit pas :
-# il n'empeche ni la pipeline de la MR, ni celle de main apres le merge.
+# il n'empeche ni la pipeline de la MR, ni celle de main apres le merge. Sans quota, une pipeline
+# peut aussi finir d'elle-meme en `failed` (`ci_quota_exceeded`) sans qu'aucun job ne tourne.
 #
-# Codes de sortie : 0 rien ne reste actif, 1 une annulation a echoue.
+# Un seul appel par ref et par tour : l'API de GitLab repond 429 au-dela de quelques appels par
+# seconde, et une reponse illisible n'est jamais prise pour « aucune pipeline ».
+#
+# Codes de sortie : 0 rien ne reste actif, 1 une annulation ou une lecture a echoue.
 set -uo pipefail
 [ $# -gt 0 ] || { echo "usage : $0 <ref>…"; exit 1; }
 
 cd "$(dirname "$0")/../../../.." || exit 1
 GRACE=${CANCEL_PIPELINES_GRACE:-45}
-ACTIVE="created waiting_for_resource preparing pending running scheduled"
+INTERVAL=10
 
+# Imprime « id statut source » des pipelines actives de la ref ; code 1 si l'API ne repond pas.
 active_pipelines() {
-  local ref=$1 status
-  for status in $ACTIVE; do
-    glab api "projects/:id/pipelines?ref=$(python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1],safe=""))' "$ref")&status=$status&per_page=20" 2>/dev/null \
-      | python3 -c 'import sys,json; [print(p["id"], p["status"], p["source"]) for p in json.load(sys.stdin)]' 2>/dev/null
-  done
+  local ref
+  ref=$(python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1],safe=""))' "$1")
+  glab api "projects/:id/pipelines?ref=$ref&per_page=10" 2>/dev/null | python3 -c '
+import sys, json
+ACTIVE = {"created", "waiting_for_resource", "preparing", "pending", "running", "scheduled"}
+try:
+    pipelines = json.load(sys.stdin)
+except ValueError:
+    sys.exit(1)
+for p in pipelines:
+    if p["status"] in ACTIVE:
+        print(p["id"], p["status"], p["source"])
+'
 }
 
 START=$(date +%s)
@@ -28,6 +41,11 @@ FAILED=0
 CANCELED=""
 while :; do
   for REF in "$@"; do
+    if ! LIST=$(active_pipelines "$REF"); then
+      echo "lecture impossible des pipelines de $REF (API GitLab, 429 ?)"
+      FAILED=1
+      continue
+    fi
     while read -r ID STATUS SOURCE; do
       [ -n "${ID:-}" ] || continue
       case " $CANCELED " in *" $ID "*) continue ;; esac
@@ -38,11 +56,11 @@ while :; do
         echo "annulation impossible : pipeline $ID ($REF, $STATUS)"
         FAILED=1
       fi
-    done < <(active_pipelines "$REF")
+    done <<<"$LIST"
   done
   [ $(( $(date +%s) - START )) -ge "$GRACE" ] && break
-  sleep 5
+  sleep "$INTERVAL"
 done
 
-[ -z "$CANCELED" ] && echo "aucune pipeline active sur : $*"
+[ -z "$CANCELED" ] && [ "$FAILED" -eq 0 ] && echo "aucune pipeline active sur : $*"
 exit $FAILED
