@@ -1,0 +1,70 @@
+{
+  "title": "Partners",
+  "intro": "Discover the websites and projects of our partners.",
+  "tagline": "Propose your website as an E.N Develop partner.",
+  "helmet": {
+    "home": {
+      "title": "E.N Develop - Partners",
+      "description": "Discover the partners of E.N Develop."
+    },
+    "detail": {
+      "title": "E.N Develop - Partners - {{title}}"
+    },
+    "add": {
+      "title": "E.N Develop - Propose a partner",
+      "description": "Propose your website as a partner."
+    }
+  },
+  "actions": {
+    "add": "Propose a partner",
+    "sending": "Sending…",
+    "preview": "Preview"
+  },
+  "messages": {
+    "propose": "to propose a partnership"
+  },
+  "errors": {
+    "loadEntries": "Error loading the partners.",
+    "loadPartner": "Error loading the partner.",
+    "addGeneric": "Unable to submit your proposal."
+  },
+  "list": {
+    "label": "Partner websites",
+    "empty": "No partner to show yet.",
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "card": {
+    "noImage": "No image available",
+    "pending": "Awaiting approval",
+    "created": "Added on {{date}}",
+    "clicks_one": "{{count}} click",
+    "clicks_other": "{{count}} clicks",
+    "visit": "Visit the website"
+  },
+  "toast": {
+    "addSuccess": "Your proposal has been submitted and is awaiting approval."
+  },
+  "form": {
+    "notice": "An administrator will review your proposal before publishing it and will add its image.",
+    "title": {
+      "label": "Website name",
+      "required": "The website name is required",
+      "min": "The website name must be at least 2 characters",
+      "max": "The website name must be at most 100 characters"
+    },
+    "url": {
+      "label": "Website URL",
+      "required": "The URL is required",
+      "min": "The URL must be at least 10 characters",
+      "max": "The URL must be at most 100 characters",
+      "invalid": "Enter a valid HTTP or HTTPS URL with a domain name"
+    },
+    "description": {
+      "en": "Description in English (required)",
+      "fr": "Description in French (optional)",
+      "min": "The description must be at least 2 characters",
+      "max": "The description must be at most 1000 characters"
+    }
+  }
+}

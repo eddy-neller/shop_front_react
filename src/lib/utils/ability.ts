@@ -18,6 +18,7 @@ export enum SubjectType {
   ADMIN_CONTENT = "AdminContent",
   MODERATOR_CONTENT = "ModeratorContent",
   MEMBER_CONTENT = "MemberContent",
+  PARTNER = "Partner",
 }
 
 // Définition d'interfaces pour chaque type de subject
@@ -35,10 +36,7 @@ export interface MemberContent {
 
 // Type union pour tous les subjects
 export type AppSubject =
-  | AdminContent
-  | ModeratorContent
-  | MemberContent
-  | SubjectType; // On garde aussi les strings pour la compatibilité
+  AdminContent | ModeratorContent | MemberContent | SubjectType; // On garde aussi les strings pour la compatibilité
 
 // Type pour l'ability
 export type AppAbility = MongoAbility<[Action, AppSubject]>;
@@ -73,6 +71,7 @@ const ROLE_PERMISSIONS: Record<Role, PermissionDefinition> = {
   [Role.USER]: (can) => {
     can(Action.READ, SubjectType.MEMBER_CONTENT);
     can(Action.CREATE, SubjectType.MEMBER_CONTENT);
+    can(Action.CREATE, SubjectType.PARTNER);
   },
   [Role.MODERATEUR]: (can) => {
     can(Action.READ, SubjectType.MODERATOR_CONTENT);

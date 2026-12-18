@@ -1,0 +1,70 @@
+{
+  "title": "Partenaires",
+  "intro": "Découvrez les sites et les projets de nos partenaires.",
+  "tagline": "Proposez votre site comme partenaire d’E.N Develop.",
+  "helmet": {
+    "home": {
+      "title": "E.N Develop - Partenaires",
+      "description": "Découvrez les partenaires d’E.N Develop."
+    },
+    "detail": {
+      "title": "E.N Develop - Partenaires - {{title}}"
+    },
+    "add": {
+      "title": "E.N Develop - Proposer un partenaire",
+      "description": "Proposez votre site comme partenaire."
+    }
+  },
+  "actions": {
+    "add": "Proposer un partenaire",
+    "sending": "Envoi…",
+    "preview": "Aperçu"
+  },
+  "messages": {
+    "propose": "pour proposer un partenariat"
+  },
+  "errors": {
+    "loadEntries": "Erreur lors du chargement des partenaires.",
+    "loadPartner": "Erreur lors du chargement du partenaire.",
+    "addGeneric": "Impossible d’envoyer votre proposition."
+  },
+  "list": {
+    "label": "Sites partenaires",
+    "empty": "Aucun partenaire à afficher pour le moment.",
+    "previous": "Précédent",
+    "next": "Suivant"
+  },
+  "card": {
+    "noImage": "Aucune image disponible",
+    "pending": "En attente de validation",
+    "created": "Ajouté le {{date}}",
+    "clicks_one": "{{count}} clic",
+    "clicks_other": "{{count}} clics",
+    "visit": "Visiter le site"
+  },
+  "toast": {
+    "addSuccess": "Votre proposition a été envoyée et attend sa validation."
+  },
+  "form": {
+    "notice": "Un administrateur examinera votre proposition avant sa publication et ajoutera son image.",
+    "title": {
+      "label": "Nom du site",
+      "required": "Le nom du site est obligatoire",
+      "min": "Le nom du site doit contenir au moins 2 caractères",
+      "max": "Le nom du site doit contenir au plus 100 caractères"
+    },
+    "url": {
+      "label": "Adresse du site",
+      "required": "L’adresse est obligatoire",
+      "min": "L’adresse doit contenir au moins 10 caractères",
+      "max": "L’adresse doit contenir au plus 100 caractères",
+      "invalid": "Saisissez une adresse HTTP ou HTTPS valide avec un nom de domaine"
+    },
+    "description": {
+      "en": "Description en anglais (obligatoire)",
+      "fr": "Description en français (facultative)",
+      "min": "La description doit contenir au moins 2 caractères",
+      "max": "La description doit contenir au plus 1000 caractères"
+    }
+  }
+}

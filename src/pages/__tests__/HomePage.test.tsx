@@ -67,13 +67,13 @@ describe("HomePage", () => {
     ).toHaveAttribute("href", "/portfolio");
   });
 
-  it("should not present the modules that are not migrated yet", async () => {
+  it("should present the partners with a link to their websites", async () => {
     setup();
-
-    await screen.findByRole("heading", { level: 2, name: "Shop" });
-
     expect(
-      screen.queryByRole("heading", { name: "Partners" })
-    ).not.toBeInTheDocument();
+      await screen.findByRole("heading", { level: 2, name: "Partners" })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: /see all partners/i })
+    ).toHaveAttribute("href", "/partner");
   });
 });

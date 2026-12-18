@@ -79,7 +79,14 @@ describe("Header", () => {
       within(menu)
         .getAllByRole("link")
         .map((link) => link.getAttribute("href"))
-    ).toEqual(["/about", "/products", "/contact", "/guestbook", "/portfolio"]);
+    ).toEqual([
+      "/about",
+      "/products",
+      "/contact",
+      "/guestbook",
+      "/portfolio",
+      "/partner",
+    ]);
   });
 
   it("does not change language when selecting the current language", async () => {

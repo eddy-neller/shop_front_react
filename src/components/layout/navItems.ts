@@ -1,5 +1,12 @@
 import type { LucideIcon } from "lucide-react";
-import { Eye, Globe, Mail, PenLine, ShoppingBag } from "lucide-react";
+import {
+  Eye,
+  Globe,
+  Handshake,
+  Mail,
+  PenLine,
+  ShoppingBag,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export interface NavItem {
@@ -24,6 +31,7 @@ export const TRAILING_NAV_ITEMS: readonly NavItem[] = [
 export const MODULE_NAV_ITEMS: readonly NavItem[] = [
   { to: "/guestbook", labelKey: "guestbook", icon: PenLine },
   { to: "/portfolio", labelKey: "portfolio", icon: Globe },
+  { to: "/partner", labelKey: "partners", icon: Handshake },
 ];
 
 // Actif sur la page elle-même et ses sous-pages (/products/2).

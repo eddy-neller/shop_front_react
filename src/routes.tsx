@@ -1,5 +1,6 @@
 import { Route } from "react-router-dom";
 import AuthOutlet from "@auth-kit/react-router/AuthOutlet";
+import Spinner from "@/components/Spinner";
 import MainLayout from "@/layouts/MainLayout";
 import HomePage from "@/pages/HomePage";
 import AboutPage from "@/pages/AboutPage";
@@ -29,7 +30,11 @@ import PortfolioHomePage from "@/features/Portfolio/pages/PortfolioHomePage";
 import SiteDetailPage from "@/features/Portfolio/pages/SiteDetailPage";
 
 const AppRoutes = (
-  <Route path="/" element={<MainLayout />}>
+  <Route
+    path="/"
+    element={<MainLayout />}
+    hydrateFallbackElement={<Spinner loading />}
+  >
     <Route index element={<HomePage />} />
     <Route path="about" element={<AboutPage />} />
     <Route path="contact" element={<ContactPage />} />
@@ -44,6 +49,33 @@ const AppRoutes = (
     <Route path="portfolio">
       <Route index element={<PortfolioHomePage />} />
       <Route path=":id" element={<SiteDetailPage />} />
+    </Route>
+
+    <Route path="partner">
+      <Route
+        index
+        lazy={async () => ({
+          Component: (await import("@/features/Partner/pages/PartnerHomePage"))
+            .default,
+        })}
+      />
+      <Route
+        path=":id"
+        lazy={async () => ({
+          Component: (
+            await import("@/features/Partner/pages/PartnerDetailPage")
+          ).default,
+        })}
+      />
+      <Route element={<AuthOutlet fallbackPath="/login" />}>
+        <Route
+          path="add"
+          lazy={async () => ({
+            Component: (await import("@/features/Partner/pages/PartnerAddPage"))
+              .default,
+          })}
+        />
+      </Route>
     </Route>
 
     <Route element={<GuestOnlyOutlet fallbackPath="/user" />}>

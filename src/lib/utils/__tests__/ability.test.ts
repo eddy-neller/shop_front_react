@@ -25,6 +25,15 @@ describe("defineAbilityFor", () => {
     expect(ability.rules).toEqual([]);
   });
 
+  it.each(["ROLE_USER", "ROLE_MODERATEUR", "ROLE_ADMIN"])(
+    "should allow %s to propose a partner",
+    (role) => {
+      const ability = defineAbilityFor({ id: "1", roles: [role] });
+      expect(ability.can(Action.CREATE, SubjectType.PARTNER)).toBe(true);
+      expect(ability.can(Action.UPDATE, SubjectType.PARTNER)).toBe(false);
+    }
+  );
+
   it("should grant nothing without a user", () => {
     expect(defineAbilityFor(null).rules).toEqual([]);
   });

@@ -1,0 +1,128 @@
+import "@/lib/utils/tests/mocks/mockAuthHelper";
+import { act, screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import useAuthUser from "react-auth-kit/hooks/useAuthUser";
+import useIsAuthenticated from "react-auth-kit/hooks/useIsAuthenticated";
+import { renderPage } from "@/lib/utils/tests/renderPage";
+import { makeAxiosError } from "@/lib/utils/tests/axiosHelper";
+import partner from "@/features/Partner/__tests__/fixtures/partner.json";
+import partners from "@/features/Partner/__tests__/fixtures/partners.json";
+vi.mock("@/features/Partner/lib/api/partners", () => ({
+  getPartners: vi.fn(),
+  getPartner: vi.fn(),
+  addPartner: vi.fn(),
+  incrementPartnerClick: vi.fn(),
+}));
+import {
+  getPartners,
+  getPartner,
+  addPartner,
+  incrementPartnerClick,
+} from "@/features/Partner/lib/api/partners";
+
+describe("Partner pages", () => {
+  const setup = (path = "/partner", member = false) => {
+    vi.mocked(useAuthUser).mockReturnValue(member ? { id: "user-a" } : null);
+    vi.mocked(useIsAuthenticated).mockReturnValue(member);
+    return renderPage(path, member ? "UserMember" : undefined);
+  };
+  beforeEach(() => {
+    vi.mocked(getPartners).mockResolvedValue({
+      items: partners,
+      totalItems: 1,
+      totalPages: 1,
+    });
+    vi.mocked(getPartner).mockResolvedValue(partner);
+  });
+  it("should show the home title, cards, breadcrumb and login invitation", async () => {
+    setup();
+    expect(
+      await screen.findByRole("heading", { level: 1, name: "Partners" })
+    ).toBeInTheDocument();
+    expect(
+      await screen.findByRole("list", { name: "Partner websites" })
+    ).toBeInTheDocument();
+    await waitFor(() => expect(document.title).toBe("E.N Develop - Partners"));
+    expect(
+      within(screen.getByRole("navigation", { name: /breadcrumb/i })).getByText(
+        "Partners"
+      )
+    ).toHaveAttribute("aria-current", "page");
+    expect(
+      screen.queryByRole("link", { name: "Propose a partner" })
+    ).not.toBeInTheDocument();
+  });
+  it("should show the member proposal link", async () => {
+    setup("/partner", true);
+    expect(
+      await screen.findByRole("link", { name: "Propose a partner" })
+    ).toHaveAttribute("href", "/partner/add");
+  });
+  it("should display the detail and count outgoing clicks", async () => {
+    vi.mocked(incrementPartnerClick).mockResolvedValue(undefined);
+    const user = userEvent.setup();
+    setup(`/partner/${partner.id}`);
+    expect(
+      await screen.findByRole("heading", { level: 1, name: partner.title })
+    ).toBeInTheDocument();
+    await waitFor(() =>
+      expect(document.title).toBe(`E.N Develop - Partners - ${partner.title}`)
+    );
+    expect(screen.getByText(partner.description)).toBeInTheDocument();
+    await user.click(screen.getByRole("link", { name: "Visit the website" }));
+    await waitFor(() =>
+      expect(incrementPartnerClick).toHaveBeenCalledWith(partner.id)
+    );
+  });
+  it("should show pending status without counting a click", async () => {
+    vi.mocked(getPartner).mockResolvedValue({ ...partner, published: false });
+    const user = userEvent.setup();
+    setup(`/partner/${partner.id}`, true);
+    expect(await screen.findByText("Awaiting approval")).toBeInTheDocument();
+    await user.click(screen.getByRole("link", { name: "Visit the website" }));
+    expect(incrementPartnerClick).not.toHaveBeenCalled();
+  });
+  it("should show detail errors", async () => {
+    vi.mocked(getPartner).mockRejectedValue(
+      makeAxiosError(404, "Not Found", {})
+    );
+    setup(`/partner/${partner.id}`);
+    expect(
+      await screen.findByText("Error loading the partner.")
+    ).toBeInTheDocument();
+  });
+  it("should hand a submitted proposal over to its detail page", async () => {
+    vi.mocked(addPartner).mockResolvedValue({ ...partner, published: false });
+    vi.mocked(getPartner).mockResolvedValue({ ...partner, published: false });
+    const user = userEvent.setup();
+    const { router } = setup("/partner/add", true);
+    await user.type(
+      await screen.findByLabelText("Website name"),
+      partner.title
+    );
+    await user.type(screen.getByLabelText("Website URL"), partner.url);
+    await user.type(
+      screen.getByLabelText("Description in English (required)"),
+      partner.description
+    );
+    await user.click(screen.getByRole("button", { name: "Propose a partner" }));
+    expect(
+      await screen.findByRole("heading", { name: partner.title })
+    ).toBeInTheDocument();
+    expect(screen.getByText("Awaiting approval")).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe(`/partner/${partner.id}`);
+  });
+  it("should follow detail parameter changes", async () => {
+    const { router } = setup(`/partner/${partner.id}`);
+    await screen.findByRole("heading", { name: partner.title });
+    vi.mocked(getPartner).mockResolvedValue({
+      ...partner,
+      id: "another",
+      title: "Another partner",
+    });
+    await act(() => router.navigate("/partner/another"));
+    expect(
+      await screen.findByRole("heading", { name: "Another partner" })
+    ).toBeInTheDocument();
+  });
+});
