@@ -41,6 +41,14 @@ Object.defineProperty(window, "matchMedia", {
   })),
 });
 
+// jsdom n'a pas de ResizeObserver : ResponsiveContainer (recharts) l'appelle
+// pour mesurer son parent.
+globalThis.ResizeObserver = class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+};
+
 // Supprimer totalement le dump du DOM
 domConfigure({
   getElementError: (message) => {

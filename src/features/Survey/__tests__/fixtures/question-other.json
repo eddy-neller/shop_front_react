@@ -1,0 +1,23 @@
+{
+  "id": "be0cbcc1-5197-475f-b724-fc380a7c7a47",
+  "title": "Alice, (she had kept a piece.",
+  "slug": "alice-she-had-kept-a-piece",
+  "nbAnswer": 2,
+  "nbVote": 1,
+  "answers": [
+    {
+      "id": "15804671-1fec-4b92-b295-35900cecd0de",
+      "title": "CHAPTER VI Pig and Pepper",
+      "nbVote": 1,
+      "ordre": 0
+    },
+    {
+      "id": "7fe9f6df-665f-4313-a556-ab834c1e6bdd",
+      "title": "At this the White Rabbit",
+      "nbVote": 0,
+      "ordre": 1
+    }
+  ],
+  "createdAt": "2014-05-28T08:40:15+02:00",
+  "updatedAt": "2014-05-28T08:40:15+02:00"
+}

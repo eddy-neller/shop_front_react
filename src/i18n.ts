@@ -11,6 +11,9 @@ i18n
       if (ns === "auth" || ns.startsWith("auth-")) {
         return import(`@/features/Auth/locales/${lng}/${ns}.json`);
       }
+      if (ns === "survey") {
+        return import(`@/features/Survey/locales/${lng}/${ns}.json`);
+      }
       if (ns === "partner") {
         return import(`@/features/Partner/locales/${lng}/${ns}.json`);
       }
@@ -67,6 +70,7 @@ i18n
       "guestbook",
       "portfolio",
       "partner",
+      "survey",
     ],
     defaultNS: "common",
     react: {

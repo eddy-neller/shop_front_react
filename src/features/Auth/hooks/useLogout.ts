@@ -7,6 +7,7 @@ import {
   cartKeys,
   partnerKeys,
   shopKeys,
+  surveyKeys,
   userKeys,
 } from "@/lib/utils/queryKeys";
 import { useNavigate } from "react-router-dom";
@@ -27,6 +28,7 @@ export const useLogout = () => {
       queryClient.removeQueries({ queryKey: cartKeys.all });
       queryClient.removeQueries({ queryKey: shopKeys.all });
       queryClient.removeQueries({ queryKey: partnerKeys.all });
+      queryClient.removeQueries({ queryKey: surveyKeys.all });
       signOut();
       ability.update(defineAbilityFor(null).rules);
 

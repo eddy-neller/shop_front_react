@@ -5,6 +5,7 @@ import type {
 import type { SignatureListParams } from "@/features/Guestbook/types/signature";
 import type { SiteListParams } from "@/features/Portfolio/types/site";
 import type { PartnerListParams } from "@/features/Partner/types/partner";
+import type { SurveyQuestionListParams } from "@/features/Survey/types/survey";
 
 /**
  * Clés de requête centralisées pour TanStack Query
@@ -62,4 +63,15 @@ export const partnerKeys = {
     [...partnerKeys.viewer(userId), "list", params] as const,
   partner: (userId: string | undefined, id: string | undefined) =>
     [...partnerKeys.viewer(userId), "detail", id] as const,
+} as const;
+
+// L'administrateur voit aussi les questions non publiées : clés par compte.
+export const surveyKeys = {
+  all: ["survey"] as const,
+  viewer: (userId: string | undefined) =>
+    [...surveyKeys.all, "viewer", userId ?? null] as const,
+  questions: (userId: string | undefined, params: SurveyQuestionListParams) =>
+    [...surveyKeys.viewer(userId), "questions", params] as const,
+  question: (userId: string | undefined, id: string | undefined) =>
+    [...surveyKeys.viewer(userId), "question", id] as const,
 } as const;

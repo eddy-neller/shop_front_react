@@ -1,0 +1,26 @@
+[
+  {
+    "id": "decd2ad7-9e67-4b07-a837-5dfe0262c446",
+    "title": "Forty-two. ALL PERSONS MORE.",
+    "slug": "forty-two-all-persons-more",
+    "nbAnswer": 3,
+    "nbVote": 144,
+    "createdAt": "2022-02-03T06:08:12+01:00"
+  },
+  {
+    "id": "be0cbcc1-5197-475f-b724-fc380a7c7a47",
+    "title": "Alice, (she had kept a piece.",
+    "slug": "alice-she-had-kept-a-piece",
+    "nbAnswer": 2,
+    "nbVote": 1,
+    "createdAt": "2014-05-28T08:40:15+02:00"
+  },
+  {
+    "id": "412ecdc8-fc98-4e7c-901c-9f05790326b5",
+    "title": "Bill's got the other--Bill!.",
+    "slug": "bills-got-the-other-bill",
+    "nbAnswer": 4,
+    "nbVote": 350,
+    "createdAt": "2011-10-02T20:33:06+02:00"
+  }
+]

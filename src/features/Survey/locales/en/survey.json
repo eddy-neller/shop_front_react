@@ -1,0 +1,44 @@
+{
+  "title": "Surveys",
+  "intro": "Pick a survey, cast your vote and see what the others answered.",
+  "helmet": {
+    "home": {
+      "title": "E.N Develop - Surveys",
+      "description": "This is the surveys home page"
+    }
+  },
+  "page": {
+    "select": "Please select a survey you want to vote."
+  },
+  "errors": {
+    "loadEntries": "Error loading surveys entries.",
+    "notFound": "Question or answers not found"
+  },
+  "menu": {
+    "title": "Surveys",
+    "label": "Survey menu",
+    "empty": "No survey yet.",
+    "votes_one": "{{count}} vote",
+    "votes_other": "{{count}} votes"
+  },
+  "answers": {
+    "questionAria": "Survey Answers"
+  },
+  "form": {
+    "label": "Vote form",
+    "vote": {
+      "label": "Vote",
+      "busy": "Voting..."
+    }
+  },
+  "toast": {
+    "voteSuccess": "Thank you for voting!",
+    "voteError": "An error occurred while submitting the vote."
+  },
+  "chart": {
+    "votes": "Votes",
+    "aria": "Vote Results Pie Chart",
+    "answerVotes_one": "{{title}}: {{count}} vote",
+    "answerVotes_other": "{{title}}: {{count}} votes"
+  }
+}

@@ -51,6 +51,13 @@ const AppRoutes = (
       <Route path=":id" element={<SiteDetailPage />} />
     </Route>
 
+    <Route
+      path="survey"
+      lazy={async () => ({
+        Component: (await import("@/features/Survey/pages/SurveyPage")).default,
+      })}
+    />
+
     <Route path="partner">
       <Route
         index

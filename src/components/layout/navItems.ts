@@ -1,5 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import {
+  ChartPie,
   Eye,
   Globe,
   Handshake,
@@ -31,6 +32,7 @@ export const TRAILING_NAV_ITEMS: readonly NavItem[] = [
 export const MODULE_NAV_ITEMS: readonly NavItem[] = [
   { to: "/guestbook", labelKey: "guestbook", icon: PenLine },
   { to: "/portfolio", labelKey: "portfolio", icon: Globe },
+  { to: "/survey", labelKey: "survey", icon: ChartPie },
   { to: "/partner", labelKey: "partners", icon: Handshake },
 ];
 

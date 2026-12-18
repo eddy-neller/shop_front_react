@@ -67,7 +67,7 @@ d'en_develop, à préfixer de `/community` (`httpClient` part de `/api`).
 | 1   | **Guestbook**               | 8 / 6 / 334    | `GET`, `POST /signatures`                                                                             | `Paginate`, `LoadingButton`                                         | Pose les patterns : liste paginée, formulaire zod, toast.                                                                 |
 | 2   | **Portfolio**               | 8 / 7 / 371    | `GET /sites`, `/sites/{id}`, `PATCH …/increment`                                                      | `Paginate`                                                          | La liste renvoie des sites partiels (`PartialSite`).                                                                      |
 | 3   | **Partner**                 | 12 / 10 / 717  | `GET`, `POST /partners`, `GET /partners/{id}`, `PATCH …/increment`                                    | `Paginate`, `AddItemButton`                                         | Premier `SubjectType` métier (`PARTNER`), route d'ajout protégée.                                                         |
-| 4   | **Survey**                  | 14 / 9 / 530   | `GET /survey/questions[/{id}]`, `GET /survey/answers`, `PATCH /survey/answers/{id}/increment`         | chart.js, react-chartjs-2                                           | Garder chart.js ou passer aux charts shadcn (recharts) ?                                                                  |
+| 4   | **Survey**                  | 14 / 9 / 530   | `GET /survey/questions[/{id}]`, `GET /survey/answers`, `PATCH /survey/answers/{id}/increment`         | shadcn Chart (recharts)                                             | Tranché : shadcn Chart remplace chart.js.                                                                                 |
 | 5   | **Gallery**                 | 13 / 9 / 465   | `GET /gallery/categories[/{id}]`, `GET /gallery/images[/{id}]`, `PATCH …/increment`                   | `CategoryMenu`, lightGallery                                        | Licence lightGallery à vérifier (payante hors open source), sinon la remplacer.                                           |
 | 6   | **Jukebox**                 | 12 / 9 / 440   | `GET /jukebox/categories[/{id}]`, `GET /jukebox/songs[/{id}]`, `PATCH …/increment`                    | `CategoryMenu`, react-audio-player                                  | Une balise `<audio>` native suffit.                                                                                       |
 | 7   | **News**                    | 16 / 15 / 1011 | `GET /news/articles[/{id}]`, CRUD `/news/comments`                                                    | `Paginate`, `UserAvatar`, `<Can>`                                   | Commentaires modifiables par leur auteur (`NEWS_COMMENT`).                                                                |
@@ -93,7 +93,14 @@ utilisateur, et le Forum en dernier.
       française facultative), statut en attente et cache isolé par compte,
       purgé à la déconnexion. Les clics des partenaires publiés sont comptés.
       Publication, modification et upload de l’image restent dans l’administration.
-- [ ] Survey
+- [x] Survey : menu des sondages publiés et carte de la question choisie, gardée
+      dans l'URL (`?question=`). Vote anonyme, retenu un an par le navigateur
+      et seulement s'il a compté ; ensuite les résultats en camembert (shadcn
+      Chart, recharts, à la place de chart.js), avec légende. La question lue
+      porte ses réponses : `GET /survey/answers` n'est plus appelé. Le menu
+      demande 100 questions, le maximum d'une page de l'API. Cache isolé par
+      compte (l'administrateur voit les questions non publiées), purgé à la
+      déconnexion. L'administration des questions existe côté back, pas ici.
 - [ ] Gallery
 - [ ] Jukebox
 - [ ] News

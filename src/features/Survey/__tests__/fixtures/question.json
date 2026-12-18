@@ -1,0 +1,29 @@
+{
+  "id": "decd2ad7-9e67-4b07-a837-5dfe0262c446",
+  "title": "Forty-two. ALL PERSONS MORE.",
+  "slug": "forty-two-all-persons-more",
+  "nbAnswer": 3,
+  "nbVote": 144,
+  "answers": [
+    {
+      "id": "f6a05e59-4b43-460d-8d6f-b520a6b59546",
+      "title": "Run home this moment and",
+      "nbVote": 88,
+      "ordre": 0
+    },
+    {
+      "id": "1d8be776-4ca8-479b-97cf-34a19c38ee5c",
+      "title": "Hatter and just as the",
+      "nbVote": 1,
+      "ordre": 1
+    },
+    {
+      "id": "530d5a5c-dec9-45ce-91df-269a699adb5e",
+      "title": "Oh, I shouldn't like THAT!'.",
+      "nbVote": 55,
+      "ordre": 2
+    }
+  ],
+  "createdAt": "2022-02-03T06:08:12+01:00",
+  "updatedAt": "2025-01-14T04:07:37+01:00"
+}
