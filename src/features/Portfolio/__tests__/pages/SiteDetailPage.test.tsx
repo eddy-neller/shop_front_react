@@ -37,12 +37,12 @@ describe("SiteDetailPage", () => {
 
     await waitFor(() => {
       expect(document.title).toBe(`E.N Develop - Portfolio - ${site.title}`);
+      expect(
+        document
+          .querySelector('meta[name="description"]')
+          ?.getAttribute("content")
+      ).toMatch(/^Depuis l'année 2000/);
     });
-    expect(
-      document
-        .querySelector('meta[name="description"]')
-        ?.getAttribute("content")
-    ).toMatch(/^Depuis l'année 2000/);
   });
 
   it("should end the breadcrumb with the site, after a link to the portfolio", async () => {
