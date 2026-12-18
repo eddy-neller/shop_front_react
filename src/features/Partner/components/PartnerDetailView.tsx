@@ -47,7 +47,10 @@ export default function PartnerDetailView({
       action={action}
       headingLevel={headingLevel}
     >
-      <PartnerImage imageUrl={partner.imageUrl} alt={partner.title} />
+      {/* Comme l'ancienne fiche : pas de bloc image tant que l'admin n'en a pas ajouté. */}
+      {partner.imageUrl && (
+        <PartnerImage imageUrl={partner.imageUrl} alt={partner.title} />
+      )}
       <p className="whitespace-pre-line break-words leading-relaxed text-gray-600">
         {partner.description}
       </p>

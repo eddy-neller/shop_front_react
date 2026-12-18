@@ -57,7 +57,9 @@ describe("PartnerAddForm", () => {
     ).toBeInTheDocument();
     expect(within(dialog).getByText(partner.description)).toBeInTheDocument();
     expect(within(dialog).getByText("0 clicks")).toBeInTheDocument();
-    expect(within(dialog).getByText("No image available")).toBeInTheDocument();
+    expect(
+      within(dialog).queryByText("No image available")
+    ).not.toBeInTheDocument();
     expect(
       within(dialog).getByRole("button", { name: "Visit the website" })
     ).toBeDisabled();

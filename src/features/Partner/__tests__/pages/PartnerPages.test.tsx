@@ -82,6 +82,24 @@ describe("Partner pages", () => {
     await user.click(screen.getByRole("link", { name: "Visit the website" }));
     expect(incrementPartnerClick).not.toHaveBeenCalled();
   });
+  it("should leave out the image block when the partner has no image", async () => {
+    setup(`/partner/${partner.id}`);
+    await screen.findByRole("heading", { level: 1, name: partner.title });
+    expect(screen.queryByText("No image available")).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("img", { name: partner.title })
+    ).not.toBeInTheDocument();
+  });
+  it("should show the partner image when there is one", async () => {
+    vi.mocked(getPartner).mockResolvedValue({
+      ...partner,
+      imageUrl: "/uploads/partners/example.png",
+    });
+    setup(`/partner/${partner.id}`);
+    expect(
+      await screen.findByRole("img", { name: partner.title })
+    ).toHaveAttribute("src", "/uploads/partners/example.png");
+  });
   it("should show detail errors", async () => {
     vi.mocked(getPartner).mockRejectedValue(
       makeAxiosError(404, "Not Found", {})
