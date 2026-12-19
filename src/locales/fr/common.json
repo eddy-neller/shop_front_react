@@ -21,6 +21,10 @@
     "expandAria": "Déplier la catégorie {{id}}",
     "selectAria": "Sélectionner la catégorie {{id}}"
   },
+  "categoryCard": {
+    "dotTitlePrefix": ".: ",
+    "description": "Description"
+  },
   "footer": {
     "brand": "E.N Develop",
     "description": "Projet de formation d'Eddy NELLER",

@@ -34,6 +34,10 @@ Use the existing feature-first layout.
   spacing such as `py-8`) instead of repeating the two wrapping `div`s.
 - `src/components/layout/PageHeader.tsx`: the centered `h1` + tagline of the
   public pages (`<PageHeader title={…}>tagline</PageHeader>`).
+- `src/components/category/`: frames of the category modules (Gallery,
+  Jukebox) — `CategoryBrowser` (category menu in a `menu` slot, the chosen
+  category as `children`) and `CategorySummaryCard` (title, description and a
+  `count` badge slot).
 - `src/features/Auth/components/Layout/`: Auth page containers —
   `AuthPageLayout` (centered column, or two columns with an `aside` slot),
   `AuthCard`, `AuthHero`, `AuthStatusHero`, `BenefitItem`, `AuthInfoBox`.

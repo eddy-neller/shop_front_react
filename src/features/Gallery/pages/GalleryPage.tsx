@@ -3,6 +3,7 @@ import { Helmet } from "react-helmet-async";
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
 import { useBreadcrumb } from "@/contexts/BreadcrumbContext";
+import CategoryBrowser from "@/components/category/CategoryBrowser";
 import PageHeader from "@/components/layout/PageHeader";
 import PageShell from "@/components/layout/PageShell";
 import GalleryCard from "@/features/Gallery/components/GalleryCard";
@@ -57,27 +58,26 @@ export default function GalleryPage() {
         <div className="mx-auto max-w-3xl">
           <PageHeader title={t("title")}>{t("intro")}</PageHeader>
         </div>
-        <div className="flex flex-col gap-6 md:flex-row">
-          <aside className="w-full shrink-0 md:w-72">
+        <CategoryBrowser
+          menu={
             <GalleryMenu
               selectedCategoryId={selectedCategoryId}
               onSelectCategory={handleSelectCategory}
             />
-          </aside>
-          <section className="min-w-0 flex-1">
-            {selectedCategoryId ? (
-              <GalleryCard
-                categoryId={selectedCategoryId}
-                page={page}
-                onPageChange={handlePageChange}
-              />
-            ) : (
-              <p className="py-8 text-center text-lg text-muted-foreground">
-                {t("page.selectCategory")}
-              </p>
-            )}
-          </section>
-        </div>
+          }
+        >
+          {selectedCategoryId ? (
+            <GalleryCard
+              categoryId={selectedCategoryId}
+              page={page}
+              onPageChange={handlePageChange}
+            />
+          ) : (
+            <p className="py-8 text-center text-lg text-muted-foreground">
+              {t("page.selectCategory")}
+            </p>
+          )}
+        </CategoryBrowser>
       </PageShell>
     </>
   );
