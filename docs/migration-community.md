@@ -114,7 +114,18 @@ utilisateur, et le Forum en dernier.
       Cache isolé par compte (l'administrateur reçoit l'auteur des images),
       purgé à la déconnexion. Le dépôt et la gestion des images existent côté
       back, pas ici.
-- [ ] Jukebox
+- [x] Jukebox : même page que Gallery (menu, catégorie dans `?cat=`, morceaux
+      les plus écoutés d'abord, paginés par 30 dans `?page=`), dont les cadres
+      sont désormais partagés (`components/category/`). Une balise `<audio>`
+      native remplace react-audio-player ; rien n'est chargé avant la lecture
+      (`preload="none"`), la durée vient de l'API. Une écoute compte quand la
+      lecture part du début ; le compteur s'incrémente dans le cache sans
+      relire la page, qui se retrierait et pourrait arrêter le morceau en
+      cours. Le back expose `hasChildren` dans la liste des catégories
+      (`service_community`, branche `feat/jukebox-list-fields`). Cache isolé
+      par compte (l'administrateur reçoit l'auteur des morceaux), purgé à la
+      déconnexion. Le dépôt et la gestion des morceaux existent côté back, pas
+      ici.
 - [ ] News
 - [ ] Contact
 - [ ] Mailbox

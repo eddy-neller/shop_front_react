@@ -1,0 +1,34 @@
+{
+  "title": "Jukebox",
+  "intro": "Parcourez les catégories musicales et écoutez leurs morceaux.",
+  "helmet": {
+    "home": {
+      "title": "E.N Develop - Jukebox",
+      "description": "Page d'accueil du jukebox"
+    }
+  },
+  "page": {
+    "selectCategory": "Veuillez sélectionner une catégorie pour écouter des morceaux."
+  },
+  "errors": {
+    "loadCategories": "Erreur lors du chargement des catégories du jukebox.",
+    "loadData": "Erreur lors du chargement des données du Jukebox"
+  },
+  "category": {
+    "songCount_one": "{{count}} morceau",
+    "songCount_other": "{{count}} morceaux"
+  },
+  "songs": {
+    "regionLabel": "Morceaux du jukebox",
+    "empty": "Aucun morceau dans cette catégorie.",
+    "dotTitlePrefix": ".: ",
+    "player": "Morceau {{title}}",
+    "details": "{{duration}} ({{weight}})",
+    "listens_one": "{{count}} écoute",
+    "listens_other": "{{count}} écoutes"
+  },
+  "pagination": {
+    "previous": "Précédent",
+    "next": "Suivant"
+  }
+}

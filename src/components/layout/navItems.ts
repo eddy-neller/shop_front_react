@@ -6,6 +6,7 @@ import {
   Handshake,
   Images,
   Mail,
+  Music,
   PenLine,
   ShoppingBag,
 } from "lucide-react";
@@ -34,6 +35,7 @@ export const MODULE_NAV_ITEMS: readonly NavItem[] = [
   { to: "/guestbook", labelKey: "guestbook", icon: PenLine },
   { to: "/portfolio", labelKey: "portfolio", icon: Globe },
   { to: "/gallery", labelKey: "gallery", icon: Images },
+  { to: "/jukebox", labelKey: "jukebox", icon: Music },
   { to: "/survey", labelKey: "survey", icon: ChartPie },
   { to: "/partner", labelKey: "partners", icon: Handshake },
 ];

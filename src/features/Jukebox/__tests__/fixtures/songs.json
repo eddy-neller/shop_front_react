@@ -1,0 +1,35 @@
+[
+  {
+    "id": "3e5a7c9b-1d2f-4a6c-8e0b-2d4f6a8c0e19",
+    "categoryId": "b5e8a3f2-61d4-4a7b-8c9e-2f3d1a6b7c05",
+    "title": "Blue Lantern - Night Walk",
+    "songUrl": "/uploads/audio/community/jukebox/5f3c2a9e8b1d4c7a.mp3",
+    "duration": "03:58",
+    "msDuration": 238837,
+    "weight": 3821446,
+    "nbListen": 7375,
+    "createdAt": "2025-02-11T21:14:09+01:00"
+  },
+  {
+    "id": "8b0d2f4a-6c8e-4b1d-9f3a-5c7e9b1d3f52",
+    "categoryId": "b5e8a3f2-61d4-4a7b-8c9e-2f3d1a6b7c05",
+    "title": "Quiet Harbour",
+    "songUrl": "/uploads/audio/community/jukebox/a81e4d6b2c9f3e05.mp3",
+    "duration": "06:57",
+    "msDuration": 417210,
+    "weight": 5201424,
+    "nbListen": 245,
+    "createdAt": "2025-04-03T08:52:31+02:00"
+  },
+  {
+    "id": "c4e6a8b0-2d4f-4c6e-8a0b-7d9f1b3c5e64",
+    "categoryId": "b5e8a3f2-61d4-4a7b-8c9e-2f3d1a6b7c05",
+    "title": "Late Train",
+    "songUrl": "/uploads/audio/community/jukebox/0c7b5e3a9d2f6e18.mp3",
+    "duration": "02:46",
+    "msDuration": 166700,
+    "weight": 41700,
+    "nbListen": 1,
+    "createdAt": "2026-10-30T17:05:44+01:00"
+  }
+]

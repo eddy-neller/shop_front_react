@@ -1,0 +1,34 @@
+{
+  "title": "Jukebox",
+  "intro": "Browse the music categories and listen to their songs.",
+  "helmet": {
+    "home": {
+      "title": "E.N Develop - Jukebox",
+      "description": "This is the jukebox home page"
+    }
+  },
+  "page": {
+    "selectCategory": "Please select a category to listen to songs."
+  },
+  "errors": {
+    "loadCategories": "Error loading jukebox categories.",
+    "loadData": "Error loading Jukebox data"
+  },
+  "category": {
+    "songCount_one": "{{count}} song",
+    "songCount_other": "{{count}} songs"
+  },
+  "songs": {
+    "regionLabel": "Jukebox songs",
+    "empty": "No songs in this category.",
+    "dotTitlePrefix": ".: ",
+    "player": "Song {{title}}",
+    "details": "{{duration}} ({{weight}})",
+    "listens_one": "{{count}} listen",
+    "listens_other": "{{count}} listens"
+  },
+  "pagination": {
+    "previous": "Previous",
+    "next": "Next"
+  }
+}

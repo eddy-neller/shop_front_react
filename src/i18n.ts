@@ -14,6 +14,9 @@ i18n
       if (ns === "gallery") {
         return import(`@/features/Gallery/locales/${lng}/${ns}.json`);
       }
+      if (ns === "jukebox") {
+        return import(`@/features/Jukebox/locales/${lng}/${ns}.json`);
+      }
       if (ns === "survey") {
         return import(`@/features/Survey/locales/${lng}/${ns}.json`);
       }
@@ -75,6 +78,7 @@ i18n
       "partner",
       "survey",
       "gallery",
+      "jukebox",
     ],
     defaultNS: "common",
     react: {

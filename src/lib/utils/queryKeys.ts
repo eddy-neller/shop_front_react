@@ -10,6 +10,10 @@ import type {
   GalleryCategoryListParams,
   GalleryImageListParams,
 } from "@/features/Gallery/types/gallery";
+import type {
+  JukeboxCategoryListParams,
+  JukeboxSongListParams,
+} from "@/features/Jukebox/types/jukebox";
 
 /**
  * Clés de requête centralisées pour TanStack Query
@@ -93,4 +97,19 @@ export const galleryKeys = {
     userId: string | undefined,
     params: GalleryImageListParams | undefined
   ) => [...galleryKeys.viewer(userId), "images", params ?? null] as const,
+} as const;
+
+// Indexées sur le lecteur : l'administrateur reçoit l'auteur de chaque morceau.
+export const jukeboxKeys = {
+  all: ["jukebox"] as const,
+  viewer: (userId: string | undefined) =>
+    [...jukeboxKeys.all, "viewer", userId ?? null] as const,
+  categories: (userId: string | undefined, params: JukeboxCategoryListParams) =>
+    [...jukeboxKeys.viewer(userId), "categories", params] as const,
+  category: (userId: string | undefined, id: string | undefined) =>
+    [...jukeboxKeys.viewer(userId), "category", id] as const,
+  songs: (
+    userId: string | undefined,
+    params: JukeboxSongListParams | undefined
+  ) => [...jukeboxKeys.viewer(userId), "songs", params ?? null] as const,
 } as const;

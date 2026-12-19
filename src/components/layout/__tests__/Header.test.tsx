@@ -86,6 +86,7 @@ describe("Header", () => {
       "/guestbook",
       "/portfolio",
       "/gallery",
+      "/jukebox",
       "/survey",
       "/partner",
     ]);
