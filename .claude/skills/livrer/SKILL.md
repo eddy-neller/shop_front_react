@@ -66,12 +66,11 @@ Sur le travail **pas encore committé** (le hook a déjà vérifié chaque commi
 
 ```bash
 npm run lint 2>&1 | tail -20
-npm run test:ci 2>&1 | grep -v "width(0)\|please check\|or add a min\|height and width\|^stderr" | tail -20   # pretest:ci = typecheck
+npm run test:ci 2>&1 | tail -20   # pretest:ci = typecheck
 npx prettier --check <fichiers modifiés .ts .tsx .js .json .css .scss .md>
 ```
 
-- `test:ci` prend environ 30 s : timeout 10 min. Les avertissements recharts « width(0) and
-  height(0) » viennent de jsdom, sans effet.
+- `test:ci` prend environ 30 s : timeout 10 min.
 - Prettier : seulement les fichiers de la livraison (`git diff --name-only origin/main...HEAD`
   plus l'arbre de travail). Un fichier déjà non conforme sur `main` n'est pas reformaté en entier :
   le signaler, sans élargir le diff.
