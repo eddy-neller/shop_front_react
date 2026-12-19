@@ -5,6 +5,7 @@ import { defineAbilityFor } from "@/lib/utils/ability";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   cartKeys,
+  galleryKeys,
   partnerKeys,
   shopKeys,
   surveyKeys,
@@ -29,6 +30,7 @@ export const useLogout = () => {
       queryClient.removeQueries({ queryKey: shopKeys.all });
       queryClient.removeQueries({ queryKey: partnerKeys.all });
       queryClient.removeQueries({ queryKey: surveyKeys.all });
+      queryClient.removeQueries({ queryKey: galleryKeys.all });
       signOut();
       ability.update(defineAbilityFor(null).rules);
 

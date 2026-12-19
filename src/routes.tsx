@@ -52,6 +52,14 @@ const AppRoutes = (
     </Route>
 
     <Route
+      path="gallery"
+      lazy={async () => ({
+        Component: (await import("@/features/Gallery/pages/GalleryPage"))
+          .default,
+      })}
+    />
+
+    <Route
       path="survey"
       lazy={async () => ({
         Component: (await import("@/features/Survey/pages/SurveyPage")).default,

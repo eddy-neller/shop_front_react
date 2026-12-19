@@ -4,6 +4,7 @@ import {
   Eye,
   Globe,
   Handshake,
+  Images,
   Mail,
   PenLine,
   ShoppingBag,
@@ -32,6 +33,7 @@ export const TRAILING_NAV_ITEMS: readonly NavItem[] = [
 export const MODULE_NAV_ITEMS: readonly NavItem[] = [
   { to: "/guestbook", labelKey: "guestbook", icon: PenLine },
   { to: "/portfolio", labelKey: "portfolio", icon: Globe },
+  { to: "/gallery", labelKey: "gallery", icon: Images },
   { to: "/survey", labelKey: "survey", icon: ChartPie },
   { to: "/partner", labelKey: "partners", icon: Handshake },
 ];

@@ -6,6 +6,10 @@ import type { SignatureListParams } from "@/features/Guestbook/types/signature";
 import type { SiteListParams } from "@/features/Portfolio/types/site";
 import type { PartnerListParams } from "@/features/Partner/types/partner";
 import type { SurveyQuestionListParams } from "@/features/Survey/types/survey";
+import type {
+  GalleryCategoryListParams,
+  GalleryImageListParams,
+} from "@/features/Gallery/types/gallery";
 
 /**
  * Clés de requête centralisées pour TanStack Query
@@ -74,4 +78,19 @@ export const surveyKeys = {
     [...surveyKeys.viewer(userId), "questions", params] as const,
   question: (userId: string | undefined, id: string | undefined) =>
     [...surveyKeys.viewer(userId), "question", id] as const,
+} as const;
+
+// Indexées sur le lecteur : l'administrateur reçoit l'auteur de chaque image.
+export const galleryKeys = {
+  all: ["gallery"] as const,
+  viewer: (userId: string | undefined) =>
+    [...galleryKeys.all, "viewer", userId ?? null] as const,
+  categories: (userId: string | undefined, params: GalleryCategoryListParams) =>
+    [...galleryKeys.viewer(userId), "categories", params] as const,
+  category: (userId: string | undefined, id: string | undefined) =>
+    [...galleryKeys.viewer(userId), "category", id] as const,
+  images: (
+    userId: string | undefined,
+    params: GalleryImageListParams | undefined
+  ) => [...galleryKeys.viewer(userId), "images", params ?? null] as const,
 } as const;

@@ -15,9 +15,9 @@ shadcn), au rythme de leur migration côté back dans `service_community`.
       tomberaient sur identity. Retenu : `/api/community/...`, comme `/api/shop`.
       Tous les chemins ci-dessous en prennent le préfixe, et messagerie et
       contacts sortent de `/users/me`.
-- [ ] **Propriétaire du profil communautaire.** Le type `User` d'ici porte déjà
-      `citation`, `signature`, `userbarUrl`, `nbForumMessage`, `nbMessage*` :
-      identity les garde-t-il, ou community expose-t-il un profil par `userId` ?
+- [x] **Propriétaire du profil communautaire.** Le type `User` d'ici porte déjà
+      `citation`, `signature`, `userbarUrl`, `nbForumMessage`, `nbMessage*`.
+      Retenu (19/12/2026) : community les porte, dans un profil par `userId`.
 - [ ] **Domaines de `service_community`.** Le service n'a que son socle (shared
       kernel, CQRS, JWT, pagination, cache), aucun domaine métier : une feature
       ne migre côté front que lorsque ses endpoints existent.
@@ -47,14 +47,16 @@ Déjà présents ici : `Paginate`, `CategoryMenu`, `Spinner`, `LoadingButton`,
 
 ## Étape 1 : compléter User
 
-Prérequis de Mailbox, Contact, Forum et News. Manquant ici :
+À faire après Jukebox (décidé le 19/12/2026). Prérequis de Mailbox, Contact,
+Forum et News. Manquant ici :
 
 - [ ] `EditProfileForm` + `UserEditProfilePage` — `PATCH /users/me/update-profile`
 - [ ] `UserbarForm` + `UserUserbar` + `UserUserbarPage` — `POST /users/me/userbar`
 - [ ] `UserPublicProfilePage` — `GET /users/{id}` (déjà dans `lib/api/user.ts`)
 - [ ] Liste des destinataires — `GET /users/me/other-users` (Mailbox, Contact)
 
-Ces endpoints dépendent de la décision sur le propriétaire du profil.
+Ces endpoints sont ceux d'en_develop ; ceux du profil passent sous
+`/community`, qui porte le profil.
 
 ## Features, dans l'ordre
 
@@ -68,7 +70,7 @@ d'en_develop, à préfixer de `/community` (`httpClient` part de `/api`).
 | 2   | **Portfolio**               | 8 / 7 / 371    | `GET /sites`, `/sites/{id}`, `PATCH …/increment`                                                      | `Paginate`                                                          | La liste renvoie des sites partiels (`PartialSite`).                                                                      |
 | 3   | **Partner**                 | 12 / 10 / 717  | `GET`, `POST /partners`, `GET /partners/{id}`, `PATCH …/increment`                                    | `Paginate`, `AddItemButton`                                         | Premier `SubjectType` métier (`PARTNER`), route d'ajout protégée.                                                         |
 | 4   | **Survey**                  | 14 / 9 / 530   | `GET /survey/questions[/{id}]`, `GET /survey/answers`, `PATCH /survey/answers/{id}/increment`         | shadcn Chart (recharts)                                             | Tranché : shadcn Chart remplace chart.js.                                                                                 |
-| 5   | **Gallery**                 | 13 / 9 / 465   | `GET /gallery/categories[/{id}]`, `GET /gallery/images[/{id}]`, `PATCH …/increment`                   | `CategoryMenu`, lightGallery                                        | Licence lightGallery à vérifier (payante hors open source), sinon la remplacer.                                           |
+| 5   | **Gallery**                 | 13 / 9 / 465   | `GET /gallery/categories[/{id}]`, `GET /gallery/images[/{id}]`, `PATCH …/increment`                   | `CategoryMenu`, lightGallery                                        | lightGallery (payante hors open source) écartée ; une visionneuse viendra plus tard.                                      |
 | 6   | **Jukebox**                 | 12 / 9 / 440   | `GET /jukebox/categories[/{id}]`, `GET /jukebox/songs[/{id}]`, `PATCH …/increment`                    | `CategoryMenu`, react-audio-player                                  | Une balise `<audio>` native suffit.                                                                                       |
 | 7   | **News**                    | 16 / 15 / 1011 | `GET /news/articles[/{id}]`, CRUD `/news/comments`                                                    | `Paginate`, `UserAvatar`, `<Can>`                                   | Commentaires modifiables par leur auteur (`NEWS_COMMENT`).                                                                |
 | 8   | **Contact** (entre membres) | 12 / 12 / 865  | CRUD `/users/me/contacts`, `contacts_received`, `contacts_sent`, `contacts_received_count`            | `Paginate`                                                          | Données par utilisateur (clés sous `userKeys`), badge de compteur dans la navigation, `other-users`.                      |
@@ -101,7 +103,17 @@ utilisateur, et le Forum en dernier.
       demande 100 questions, le maximum d'une page de l'API. Cache isolé par
       compte (l'administrateur voit les questions non publiées), purgé à la
       déconnexion. L'administration des questions existe côté back, pas ici.
-- [ ] Gallery
+- [x] Gallery : menu des catégories (`CategoryMenu`, rendu générique) et
+      catégorie choisie gardée dans l'URL (`?cat=`), avec ses images, les plus
+      vues d'abord, paginées par 30 (`?page=`), le défaut de l'API. Sans
+      lightGallery ni visionneuse pour l'instant : une image s'ouvre en taille
+      réelle dans un nouvel onglet, ce qui compte une vue. Le back expose
+      `hasChildren` et `weight` dans ses listes pour le menu et les cartes
+      (`service_community`, MR !28). Pastille du
+      menu : les images de la catégorie même (`nbImage`), pas de sa branche.
+      Cache isolé par compte (l'administrateur reçoit l'auteur des images),
+      purgé à la déconnexion. Le dépôt et la gestion des images existent côté
+      back, pas ici.
 - [ ] Jukebox
 - [ ] News
 - [ ] Contact

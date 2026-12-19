@@ -1,0 +1,32 @@
+[
+  {
+    "id": "6788d25c-0ed4-496b-955c-02a14b724ca3",
+    "categoryId": "4e8c30c9-9dc9-4b8e-979a-21317ad5f3b4",
+    "imageUrl": "/uploads/images/community/gallery/e9c6c2899708b432e7f123d7008fa081.jpg",
+    "width": 1024,
+    "height": 768,
+    "weight": 285977,
+    "nbView": 2661,
+    "createdAt": "2026-07-04T21:28:09+02:00"
+  },
+  {
+    "id": "4ea3fcab-de12-411b-af84-25e69f5a2d00",
+    "categoryId": "4e8c30c9-9dc9-4b8e-979a-21317ad5f3b4",
+    "imageUrl": "/uploads/images/community/gallery/2cb2d8836e738ba2b399963b3c1b1bc2.jpg",
+    "width": 1024,
+    "height": 768,
+    "weight": 204800,
+    "nbView": 1870,
+    "createdAt": "2026-09-26T14:28:19+02:00"
+  },
+  {
+    "id": "72a053f8-5ee7-4842-a2f5-dc2d714addaf",
+    "categoryId": "4e8c30c9-9dc9-4b8e-979a-21317ad5f3b4",
+    "imageUrl": "/uploads/images/community/gallery/897340679349deca7df8a0d93fa69a96.jpg",
+    "width": 1024,
+    "height": 768,
+    "weight": 1,
+    "nbView": 1,
+    "createdAt": "2026-08-25T04:07:03+02:00"
+  }
+]

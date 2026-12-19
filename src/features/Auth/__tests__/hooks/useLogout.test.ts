@@ -1,4 +1,4 @@
-import { partnerKeys, surveyKeys } from "@/lib/utils/queryKeys";
+import { galleryKeys, partnerKeys, surveyKeys } from "@/lib/utils/queryKeys";
 import "@/lib/utils/tests/mocks/mockAuthHelper";
 import "@/lib/utils/tests/mocks/mockRouterHelper";
 import "@/lib/utils/tests/mocks/mockToastHelper";
@@ -48,6 +48,14 @@ describe("useLogout", () => {
     const { result, queryClient } = setup();
     const key = surveyKeys.question("admin-id", "question-id");
     queryClient.setQueryData(key, { published: false });
+    result.current.logout();
+    expect(queryClient.getQueryData(key)).toBeUndefined();
+  });
+
+  it("should purge the gallery data an administrator read", () => {
+    const { result, queryClient } = setup();
+    const key = galleryKeys.category("admin-id", "category-id");
+    queryClient.setQueryData(key, { id: "category-id" });
     result.current.logout();
     expect(queryClient.getQueryData(key)).toBeUndefined();
   });

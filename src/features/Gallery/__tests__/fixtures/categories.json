@@ -1,0 +1,32 @@
+[
+  {
+    "id": "4e8c30c9-9dc9-4b8e-979a-21317ad5f3b4",
+    "title": "Animaux",
+    "slug": "animaux",
+    "level": 0,
+    "nbImage": 3,
+    "nbImageTotal": 3,
+    "hasChildren": false,
+    "createdAt": "2024-08-14T03:21:14+02:00"
+  },
+  {
+    "id": "e82ee696-ca37-4816-b56d-28146601efc8",
+    "title": "Films",
+    "slug": "films",
+    "level": 0,
+    "nbImage": 0,
+    "nbImageTotal": 3,
+    "hasChildren": true,
+    "createdAt": "2024-04-08T20:36:04+02:00"
+  },
+  {
+    "id": "117f2f46-cf07-4208-8c0d-49f4a018fe6a",
+    "title": "Manga",
+    "slug": "manga",
+    "level": 0,
+    "nbImage": 3,
+    "nbImageTotal": 53,
+    "hasChildren": true,
+    "createdAt": "2025-05-01T13:58:41+02:00"
+  }
+]

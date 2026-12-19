@@ -1,0 +1,14 @@
+{
+  "id": "4e8c30c9-9dc9-4b8e-979a-21317ad5f3b4",
+  "title": "Animaux",
+  "slug": "animaux",
+  "description": "Photos of pets and wild animals.",
+  "level": 0,
+  "nbImage": 3,
+  "nbImageTotal": 3,
+  "hasChildren": false,
+  "ancestors": [],
+  "children": [],
+  "createdAt": "2024-08-14T03:21:14+02:00",
+  "updatedAt": "2024-08-14T03:21:14+02:00"
+}

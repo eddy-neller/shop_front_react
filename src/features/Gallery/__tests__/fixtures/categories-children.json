@@ -1,0 +1,24 @@
+[
+  {
+    "id": "eff3428a-30e2-4ddc-9ec9-cd20688158c2",
+    "title": "Akira",
+    "slug": "akira",
+    "parentId": "117f2f46-cf07-4208-8c0d-49f4a018fe6a",
+    "level": 1,
+    "nbImage": 3,
+    "nbImageTotal": 3,
+    "hasChildren": false,
+    "createdAt": "2025-03-12T05:27:42+01:00"
+  },
+  {
+    "id": "ea298b76-e932-456b-a1ef-c343a69b8d7b",
+    "title": "Albator",
+    "slug": "albator",
+    "parentId": "117f2f46-cf07-4208-8c0d-49f4a018fe6a",
+    "level": 1,
+    "nbImage": 3,
+    "nbImageTotal": 3,
+    "hasChildren": false,
+    "createdAt": "2024-01-20T17:10:33+01:00"
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "title": "Gallery",
+  "intro": "Browse the image categories and open a picture in full size.",
+  "helmet": {
+    "home": {
+      "title": "E.N Develop - Gallery",
+      "description": "This is the gallery home page"
+    }
+  },
+  "page": {
+    "selectCategory": "Please select a category to view images."
+  },
+  "errors": {
+    "loadCategories": "Error loading gallery categories.",
+    "loadData": "Error loading gallery data"
+  },
+  "category": {
+    "dotTitlePrefix": ".: ",
+    "description": "Description",
+    "imageCount_one": "{{count}} image",
+    "imageCount_other": "{{count}} images"
+  },
+  "images": {
+    "regionLabel": "Gallery images",
+    "empty": "No images in this category.",
+    "alt": "{{title}}, image {{number}}",
+    "open": "Open {{title}}, image {{number}} in full size (new tab)",
+    "size": "{{width}} × {{height}} ({{weight}})",
+    "views_one": "{{count}} view",
+    "views_other": "{{count}} views"
+  },
+  "pagination": {
+    "previous": "Previous",
+    "next": "Next"
+  }
+}
