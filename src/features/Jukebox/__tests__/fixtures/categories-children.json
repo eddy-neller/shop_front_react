@@ -7,6 +7,7 @@
     "level": 1,
     "nbSong": 3,
     "nbSongTotal": 5,
+    "nbChildren": 1,
     "hasChildren": true,
     "createdAt": "2023-11-08T14:10:21+01:00"
   },
@@ -18,6 +19,7 @@
     "level": 1,
     "nbSong": 0,
     "nbSongTotal": 0,
+    "nbChildren": 0,
     "hasChildren": false,
     "createdAt": "2024-01-17T20:31:08+01:00"
   }

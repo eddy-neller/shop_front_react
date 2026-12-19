@@ -19,7 +19,11 @@
     "title": "Categories",
     "treeAria": "Tree Category Menu",
     "expandAria": "Expand category {{id}}",
-    "selectAria": "Select category {{id}}"
+    "selectAria": "Select category {{id}}",
+    "childCount_one": "{{count}} subcategory",
+    "childCount_other": "{{count}} subcategories",
+    "branchCount_one": "{{count}} item in its subcategories",
+    "branchCount_other": "{{count}} items in its subcategories"
   },
   "categoryCard": {
     "dotTitlePrefix": ".: ",

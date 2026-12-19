@@ -19,7 +19,11 @@
     "title": "Catégories",
     "treeAria": "Arborescence des catégories",
     "expandAria": "Déplier la catégorie {{id}}",
-    "selectAria": "Sélectionner la catégorie {{id}}"
+    "selectAria": "Sélectionner la catégorie {{id}}",
+    "childCount_one": "{{count}} sous-catégorie",
+    "childCount_other": "{{count}} sous-catégories",
+    "branchCount_one": "{{count}} élément dans ses sous-catégories",
+    "branchCount_other": "{{count}} éléments dans ses sous-catégories"
   },
   "categoryCard": {
     "dotTitlePrefix": ".: ",

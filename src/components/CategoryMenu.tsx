@@ -14,29 +14,68 @@ import { useTranslation } from "react-i18next";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
-type CategoryNode = NodeModel<{ count: number }>;
+interface CategoryNodeData {
+  count: number;
+  // Pastilles d'une catégorie qui a des enfants, quand le module les fournit.
+  childCount?: number;
+  branchCount?: number;
+}
+
+type CategoryNode = NodeModel<CategoryNodeData>;
 
 // Config statique : la recréer à chaque rendu réinitialiserait le backend dnd.
 const dndBackendOptions = getBackendOptions();
 
-const toNode = (
-  category: BaseCategory,
+interface CategoryCounters<T extends BaseCategory> {
+  getCount: (category: T) => number;
+  getChildCount?: (category: T) => number;
+  getBranchCount?: (category: T) => number;
+}
+
+const toNode = <T extends BaseCategory>(
+  category: T,
   parent: CategoryNode["parent"],
-  count: number
+  { getCount, getChildCount, getBranchCount }: CategoryCounters<T>
 ): CategoryNode => ({
   id: category.id,
   text: truncate(coupeMot(category.title, 15), 25),
   parent,
   droppable: category.hasChildren,
-  data: { count },
+  data: {
+    count: getCount(category),
+    ...(category.hasChildren && {
+      childCount: getChildCount?.(category),
+      branchCount: getBranchCount?.(category),
+    }),
+  },
 });
+
+// Nombre d'une pastille, avec son sens pour un lecteur d'écran.
+const CountBadge = ({
+  count,
+  label,
+  variant,
+}: {
+  count: number;
+  label: string;
+  variant: "warning" | "success";
+}) => (
+  <Badge variant={variant} className="rounded-full" title={label}>
+    <span aria-hidden="true">{count}</span>
+    <span className="sr-only">{label}</span>
+  </Badge>
+);
 
 interface CategoryMenuProps<T extends BaseCategory> {
   readonly rawCategories: readonly T[];
   getCategoryChildren: (id: string) => Promise<T[]>;
-  // Nombre de la pastille (produits, images…). Stable, ou chaque rendu
-  // reconstruit l'arbre.
+  // Nombre de la pastille bleue (produits, images…). Stable, comme les deux
+  // suivants, ou chaque rendu reconstruit l'arbre.
   getCount: (category: T) => number;
+  // Pastille jaune, sur une catégorie qui a des enfants : ses sous-catégories.
+  getChildCount?: (category: T) => number;
+  // Pastille verte : les éléments rangés dans ses sous-catégories.
+  getBranchCount?: (category: T) => number;
   // Sélection détenue par le parent : le menu l'affiche et signale un clic.
   selectedCategoryId: string | null;
   onSelectCategory: (id: string) => void;
@@ -46,6 +85,8 @@ const CategoryMenu = <T extends BaseCategory>({
   rawCategories,
   getCategoryChildren,
   getCount,
+  getChildCount,
+  getBranchCount,
   selectedCategoryId,
   onSelectCategory,
 }: CategoryMenuProps<T>) => {
@@ -71,21 +112,24 @@ const CategoryMenu = <T extends BaseCategory>({
     setExpandedNodes(new Set());
   }
 
+  const counters = useMemo(
+    () => ({ getCount, getChildCount, getBranchCount }),
+    [getCount, getChildCount, getBranchCount]
+  );
+
   const tree = useMemo(
     () => [
-      ...rawCategories.map((category) =>
-        toNode(category, 0, getCount(category))
-      ),
+      ...rawCategories.map((category) => toNode(category, 0, counters)),
       ...loadedChildren,
     ],
-    [rawCategories, loadedChildren, getCount]
+    [rawCategories, loadedChildren, counters]
   );
 
   const loadChildrenMutation = useMutation({
     mutationFn: (parentId: string) => getCategoryChildren(parentId),
     onSuccess: (children: T[], parentId: string) => {
       const newChildren = children
-        .map((child) => toNode(child, parentId, getCount(child)))
+        .map((child) => toNode(child, parentId, counters))
         .sort((a, b) => a.text.localeCompare(b.text));
 
       setLoadedChildren((prev) => [
@@ -157,9 +201,29 @@ const CategoryMenu = <T extends BaseCategory>({
                       {node.text}
                     </button>
                   </div>
-                  <Badge variant="default" className="rounded-full">
-                    {node.data?.count}
-                  </Badge>
+                  <div className="flex shrink-0 items-center gap-1">
+                    {node.data?.childCount !== undefined && (
+                      <CountBadge
+                        count={node.data.childCount}
+                        label={t("categoryMenu.childCount", {
+                          count: node.data.childCount,
+                        })}
+                        variant="warning"
+                      />
+                    )}
+                    {node.data?.branchCount !== undefined && (
+                      <CountBadge
+                        count={node.data.branchCount}
+                        label={t("categoryMenu.branchCount", {
+                          count: node.data.branchCount,
+                        })}
+                        variant="success"
+                      />
+                    )}
+                    <Badge variant="default" className="rounded-full">
+                      {node.data?.count}
+                    </Badge>
+                  </div>
                 </div>
               </div>
             )}

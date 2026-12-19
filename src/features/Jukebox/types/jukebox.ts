@@ -17,6 +17,8 @@ export interface JukeboxCategorySummary extends BaseCategory {
   nbSong: number;
   // Morceaux de toute la branche, la catégorie comprise.
   nbSongTotal: number;
+  // Sous-catégories directes.
+  nbChildren: number;
   createdAt: string;
 }
 

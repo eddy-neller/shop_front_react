@@ -8,6 +8,10 @@ import type { JukeboxCategorySummary } from "@/features/Jukebox/types/jukebox";
 
 // Les morceaux rangés dans la catégorie même : ceux que sa page affiche.
 const countSongs = (category: JukeboxCategorySummary) => category.nbSong;
+const countChildren = (category: JukeboxCategorySummary) => category.nbChildren;
+// Les morceaux de ses sous-catégories, à toute profondeur.
+const countBranchSongs = (category: JukeboxCategorySummary) =>
+  category.nbSongTotal - category.nbSong;
 
 interface JukeboxMenuProps {
   // Sélection détenue par la page : le menu l'affiche et signale un clic.
@@ -32,6 +36,8 @@ export default function JukeboxMenu({
       rawCategories={categories}
       getCategoryChildren={getCategoryChildren}
       getCount={countSongs}
+      getChildCount={countChildren}
+      getBranchCount={countBranchSongs}
       selectedCategoryId={selectedCategoryId}
       onSelectCategory={onSelectCategory}
     />

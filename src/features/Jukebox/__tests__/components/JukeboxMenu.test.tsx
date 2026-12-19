@@ -1,4 +1,4 @@
-import { screen, waitFor } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderComponentQuery } from "@/lib/utils/tests/renderComponent";
 import { expectSpinnerWhileLoading } from "@/lib/utils/tests/base-tests";
@@ -69,6 +69,27 @@ describe("JukeboxMenu", () => {
     expect(screen.getByText("Electro").closest("div.flex")).toHaveTextContent(
       "0"
     );
+  });
+
+  it("should show the subcategories and their songs on a category that unfolds", () => {
+    setup();
+
+    // Rock : 1 morceau, 2 sous-catégories, 5 morceaux dans celles-ci.
+    const rock = screen.getByText("Rock").closest("div.flex");
+    expect(rock).not.toBeNull();
+    expect(
+      within(rock as HTMLElement).getByTitle("2 subcategories")
+    ).toHaveTextContent("2");
+    expect(
+      within(rock as HTMLElement).getByTitle("5 items in its subcategories")
+    ).toHaveTextContent("5");
+  });
+
+  it("should leave the subcategory badges out of a leaf category", () => {
+    setup();
+
+    const jazz = screen.getByText("Jazz").closest("div.flex") as HTMLElement;
+    expect(within(jazz).queryByTitle(/subcategor/)).not.toBeInTheDocument();
   });
 
   it("should only unfold the categories that have subcategories", () => {
