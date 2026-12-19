@@ -49,6 +49,17 @@ globalThis.ResizeObserver = class {
   disconnect() {}
 };
 
+// jsdom ne calcule aucune mise en page : getBoundingClientRect renvoie 0 × 0,
+// et recharts avertit d'un graphique de taille nulle. On donne une taille au
+// seul conteneur recharts ; les autres éléments gardent le comportement natif.
+const nativeGetBoundingClientRect = Element.prototype.getBoundingClientRect;
+Element.prototype.getBoundingClientRect = function (this: Element) {
+  if (this.classList.contains("recharts-responsive-container")) {
+    return new DOMRect(0, 0, 400, 400);
+  }
+  return nativeGetBoundingClientRect.call(this);
+};
+
 // Supprimer totalement le dump du DOM
 domConfigure({
   getElementError: (message) => {
