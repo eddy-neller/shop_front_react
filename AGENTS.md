@@ -360,8 +360,10 @@ through `VITE_API_URL` / `VITE_STATIC_URL` (directly or via `httpClient` /
   once per product card or cart line. Custom `Intl.DateTimeFormatOptions` are
   not a reliable cache key, so `formatDate` falls back to the native path when
   `options` is passed. An unparsable date returns `""`.
-- **`lib/utils/category-tree.ts`** — types/helpers for nested category trees
-  (used by `CategoryMenu`).
+- **`lib/utils/category-tree.ts`** — `BaseCategory`, the shape `CategoryMenu`
+  reads from any module's categories (`id`, `title`, `hasChildren`). The badge
+  count comes from the `getCount` prop (`nbProduct`, `nbImage`…): pass a
+  module-level function, an inline one rebuilds the tree on every render.
 - **`lib/utils/form.ts`** — shared form constants (`ADDON_W`, `PASSWORD_REGEX`).
 - **`lib/utils/typeGuards.ts`** — `isRecord` and `readStringField(value, key)`.
   Read any `unknown` / `any` value (API body, `location.state`, an event

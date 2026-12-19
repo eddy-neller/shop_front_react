@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import {
   getBackendOptions,
   MultiBackend,
@@ -9,8 +9,7 @@ import { DndProvider } from "react-dnd";
 import { coupeMot, truncate } from "@/lib/utils/helper";
 import { FaCaretDown, FaCaretRight, FaList } from "react-icons/fa";
 import { useMutation } from "@tanstack/react-query";
-import { CategoryTree } from "@/lib/utils/category-tree";
-import { extractData } from "@/lib/utils/category-tree";
+import type { BaseCategory } from "@/lib/utils/category-tree";
 import { useTranslation } from "react-i18next";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -21,33 +20,35 @@ type CategoryNode = NodeModel<{ count: number }>;
 const dndBackendOptions = getBackendOptions();
 
 const toNode = (
-  category: CategoryTree,
-  parent: CategoryNode["parent"]
-): CategoryNode => {
-  const { id, title, hasChildren, count } = extractData(category);
-  return {
-    id,
-    text: truncate(coupeMot(title, 15), 25),
-    parent,
-    droppable: hasChildren,
-    data: { count },
-  };
-};
+  category: BaseCategory,
+  parent: CategoryNode["parent"],
+  count: number
+): CategoryNode => ({
+  id: category.id,
+  text: truncate(coupeMot(category.title, 15), 25),
+  parent,
+  droppable: category.hasChildren,
+  data: { count },
+});
 
-interface CategoryMenuProps {
-  readonly rawCategories: readonly CategoryTree[];
-  getCategoryChildren: (id: string) => Promise<CategoryTree[]>;
+interface CategoryMenuProps<T extends BaseCategory> {
+  readonly rawCategories: readonly T[];
+  getCategoryChildren: (id: string) => Promise<T[]>;
+  // Nombre de la pastille (produits, images…). Stable, ou chaque rendu
+  // reconstruit l'arbre.
+  getCount: (category: T) => number;
   // Sélection détenue par le parent : le menu l'affiche et signale un clic.
   selectedCategoryId: string | null;
   onSelectCategory: (id: string) => void;
 }
 
-const CategoryMenu: React.FC<CategoryMenuProps> = ({
+const CategoryMenu = <T extends BaseCategory>({
   rawCategories,
   getCategoryChildren,
+  getCount,
   selectedCategoryId,
   onSelectCategory,
-}) => {
+}: CategoryMenuProps<T>) => {
   const { t } = useTranslation("common");
   // Seul vrai état : les sous-catégories chargées à la demande. Les racines se
   // calculent depuis la prop, à chaque rendu.
@@ -72,17 +73,19 @@ const CategoryMenu: React.FC<CategoryMenuProps> = ({
 
   const tree = useMemo(
     () => [
-      ...rawCategories.map((category) => toNode(category, 0)),
+      ...rawCategories.map((category) =>
+        toNode(category, 0, getCount(category))
+      ),
       ...loadedChildren,
     ],
-    [rawCategories, loadedChildren]
+    [rawCategories, loadedChildren, getCount]
   );
 
   const loadChildrenMutation = useMutation({
     mutationFn: (parentId: string) => getCategoryChildren(parentId),
-    onSuccess: (children: CategoryTree[], parentId: string) => {
+    onSuccess: (children: T[], parentId: string) => {
       const newChildren = children
-        .map((child) => toNode(child, parentId))
+        .map((child) => toNode(child, parentId, getCount(child)))
         .sort((a, b) => a.text.localeCompare(b.text));
 
       setLoadedChildren((prev) => [

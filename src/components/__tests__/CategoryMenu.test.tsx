@@ -5,12 +5,12 @@ import mockShopCategories from "@/features/Shop/__tests__/fixtures/categories.js
 import rawTranslatedCategories from "@/features/Shop/__tests__/fixtures/categories-fr.json";
 import rawChildCategories from "@/features/Shop/__tests__/fixtures/categories-children.json";
 import type { ShopCategory } from "@/features/Shop/types/catalog";
-import type { CategoryTree } from "@/lib/utils/category-tree";
 import { renderComponentQuery } from "@/lib/utils/tests/renderComponent";
 
 const mockRawCategories = vi.fn<() => ShopCategory[]>();
 const mockGetCategoryChildren = vi.fn();
 const onSelectCategory = vi.fn();
+const countProducts = (category: ShopCategory) => category.nbProduct;
 
 describe("CategoryMenu", () => {
   const shopCategories: ShopCategory[] = mockShopCategories;
@@ -27,6 +27,7 @@ describe("CategoryMenu", () => {
       <CategoryMenu
         rawCategories={mockRawCategories()}
         getCategoryChildren={mockGetCategoryChildren}
+        getCount={countProducts}
         selectedCategoryId={selectedCategoryId}
         onSelectCategory={onSelectCategory}
       />
@@ -77,7 +78,7 @@ describe("CategoryMenu", () => {
 
   it("loads and renders child categories when a category is expanded once", async () => {
     const parentCategory = shopCategories[0];
-    const childCategories = rawChildCategories as CategoryTree[];
+    const childCategories = rawChildCategories as ShopCategory[];
 
     mockGetCategoryChildren.mockResolvedValue(childCategories);
     setup();
@@ -141,6 +142,7 @@ describe("CategoryMenu", () => {
       <CategoryMenu
         rawCategories={shopCategories}
         getCategoryChildren={mockGetCategoryChildren}
+        getCount={countProducts}
         selectedCategoryId={null}
         onSelectCategory={onSelectCategory}
       />
@@ -163,6 +165,7 @@ describe("CategoryMenu", () => {
       <CategoryMenu
         rawCategories={translatedCategories}
         getCategoryChildren={mockGetCategoryChildren}
+        getCount={countProducts}
         selectedCategoryId={null}
         onSelectCategory={onSelectCategory}
       />
