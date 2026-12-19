@@ -55,8 +55,7 @@ section à jour.
   le merge de la base (étape 5), sauf demande contraire.
 - **Modifications de l'utilisateur** : un fichier suivi modifié que je n'ai pas touché est à
   livrer avec le reste — le lire, le signaler, lui prévoir un commit (à lui seul s'il s'agit d'un
-  autre changement). Seule exception : la ligne `.gstack/` que gstack ajoute à `.gitignore`, à ne
-  **jamais** committer.
+  autre changement).
 - Rien à livrer (ni changement, ni commit non poussé, ni MR ouverte) : le dire et s'arrêter.
 
 Noter ce que l'utilisateur a **déjà indexé** : c'est son découpage, il prime (étape 3).
@@ -105,8 +104,7 @@ même découpage compte (« ok pour les 3 commits »).
 Pour chaque commit validé, dans l'ordre :
 
 1. Indexer exactement ce qui est prévu : `git add -- <fichiers>`. Pour un fichier partiel
-   (`.gitignore` avec la ligne `.gstack/`, par exemple), `git add -p` est interactif et
-   indisponible : écrire le patch des hunks retenus et `git apply --cached <patch>` (le patch
+   (certains hunks seulement), `git add -p` est interactif et indisponible : écrire le patch des hunks retenus et `git apply --cached <patch>` (le patch
    dans le scratchpad, pas dans le dépôt).
 2. Contrôler avec `git diff --cached --stat` que l'index correspond au plan, ni plus ni moins.
 3. `git commit -F -` avec le message validé, terminé par la ligne d'attribution en vigueur dans la
@@ -118,8 +116,8 @@ Pour chaque commit validé, dans l'ordre :
 
 1. `git fetch -q -p` puis `git rev-list --count HEAD..origin/main`. Si `main` a avancé (le merge
    en avance rapide l'impose) :
-   - branche **jamais poussée** : `git -c rebase.autoStash=true rebase origin/main` — la ligne
-     `.gstack/` de `.gitignore` bloque un rebase simple (« You have unstaged changes ») ;
+   - branche **jamais poussée** : `git -c rebase.autoStash=true rebase origin/main` — une
+     modification locale non commitée bloque un rebase simple (« You have unstaged changes ») ;
      `autoStash` la met de côté et la remet ;
    - branche **déjà poussée** : le rebase impose un force-push → demander, sauf si le merge est
      autorisé (le rebase en fait alors partie, le dire), puis `git push --force-with-lease`.
@@ -233,8 +231,7 @@ courante a disparu du distant, suppression des branches `gone` **mergées** : `g
 signalée, jamais supprimée ; une branche sans amont mais contenue dans `main` est signalée
 (poussée avant que `git ps` ne pose l'amont).
 
-Les modifications locales suivent le changement de branche (la ligne `.gstack/` de `.gitignore`
-est toujours là) ; git refuse de lui-même ce qui les écraserait, et le script le montre. Un fichier
+Les modifications locales suivent le changement de branche ; git refuse de lui-même ce qui les écraserait, et le script le montre. Un fichier
 **non suivi** que `main` apporte bloquerait l'avance rapide : identique à `origin/main`, le script
 le retire et `main` le remet ; différent, il est gardé, et `main` n'avance pas.
 

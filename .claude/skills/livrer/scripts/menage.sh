@@ -4,9 +4,8 @@
 # Usage : menage.sh
 #
 # Ne supprime qu'une branche mergee : `git branch -d`, ou `-D` seulement apres avoir verifie
-# qu'elle est contenue dans main. Les modifications locales suivent : gstack garde en permanence
-# une ligne `.gstack/` non commitee dans .gitignore, et git refuse de lui-meme un changement de
-# branche ou une avance rapide qui ecraserait un fichier modifie.
+# qu'elle est contenue dans main. Les modifications locales suivent : git refuse de lui-meme un
+# changement de branche ou une avance rapide qui ecraserait un fichier modifie.
 set -uo pipefail
 
 cd "$(dirname "$0")/../../../.." || exit 1
