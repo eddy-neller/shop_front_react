@@ -30,7 +30,7 @@ export default function SongCard({ song, onListen }: SongCardProps) {
   return (
     <Card className="flex h-full flex-col">
       <CardHeader className="space-y-0 border-b p-4">
-        <h3 className="break-words">
+        <h3 className="wrap-break-word">
           {t("songs.dotTitlePrefix")}
           <b>{song.title}</b>
         </h3>

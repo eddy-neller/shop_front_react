@@ -11,7 +11,7 @@ export default function PartnerImage({ imageUrl, alt }: PartnerImageProps) {
   const { t } = useTranslation("partner");
   const src = resolveStaticUrl(imageUrl ?? undefined);
   return (
-    <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-md border bg-muted">
+    <div className="flex aspect-4/3 items-center justify-center overflow-hidden rounded-md border bg-muted">
       {src ? (
         <img
           src={src}

@@ -13,7 +13,7 @@ export default function BenefitItem({
   children,
 }: BenefitItemProps) {
   return (
-    <div className="flex gap-3 [&>svg]:mt-1 [&>svg]:h-5 [&>svg]:w-5 [&>svg]:flex-shrink-0">
+    <div className="flex gap-3 [&>svg]:mt-1 [&>svg]:h-5 [&>svg]:w-5 [&>svg]:shrink-0">
       {icon}
       <div>
         <div className="font-semibold mb-1">{title}</div>

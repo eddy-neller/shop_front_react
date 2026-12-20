@@ -71,7 +71,7 @@ export default function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/5 bg-gradient-to-b from-[rgba(8,9,11,0.98)] to-[rgba(8,9,11,0.94)] text-slate-200 backdrop-blur-md backdrop-saturate-150">
+    <header className="sticky top-0 z-50 border-b border-white/5 bg-linear-to-b from-[rgba(8,9,11,0.98)] to-[rgba(8,9,11,0.94)] text-slate-200 backdrop-blur-md backdrop-saturate-150">
       <nav
         aria-label={t("mainNavigation")}
         className="container mx-auto flex h-16 items-center gap-1 px-4"
@@ -82,7 +82,7 @@ export default function Header() {
         />
         <Link
           to="/"
-          className="mr-4 flex shrink-0 items-center gap-3 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="mr-4 flex shrink-0 items-center gap-3 rounded-xl focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           <img src={logo} alt={BRAND} className="h-10 w-auto" />
           <span
@@ -121,7 +121,7 @@ export default function Header() {
                   aria-pressed={isActive}
                   className={cn(
                     "inline-flex h-8 w-8 items-center justify-center rounded-full border transition-all duration-300",
-                    "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+                    "focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
                     isActive
                       ? "border-primary ring-2 ring-primary/40"
                       : "border-white/15 hover:border-white/40"

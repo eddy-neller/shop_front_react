@@ -153,7 +153,7 @@ export default function UserAddressesPage() {
           {isPending && <Spinner loading={isPending} fullscreen />}
 
           {isError && (
-            <Card className="border-0 shadow-sm">
+            <Card className="border-0 shadow-xs">
               <CardHeader>
                 <div className="flex items-center gap-2 text-destructive">
                   <AlertCircle className="h-5 w-5" />
@@ -165,7 +165,7 @@ export default function UserAddressesPage() {
           )}
 
           {!isPending && !isError && isEmpty && (
-            <Card className="border-0 shadow-sm">
+            <Card className="border-0 shadow-xs">
               <CardContent className="flex flex-col items-center px-6 py-12 text-center">
                 <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-blue-100">
                   <MapPin className="h-6 w-6 text-blue-600" />

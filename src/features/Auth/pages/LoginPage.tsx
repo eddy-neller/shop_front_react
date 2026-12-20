@@ -138,11 +138,11 @@ export default function LoginPage() {
 
           {/* Séparateur */}
           <div className="flex items-center my-6">
-            <div className="flex-grow border-t" />
+            <div className="grow border-t" />
             <div className="px-2 text-sm text-muted-foreground">
               {t("login.separator")}
             </div>
-            <div className="flex-grow border-t" />
+            <div className="grow border-t" />
           </div>
 
           <LoginForm />

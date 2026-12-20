@@ -34,7 +34,7 @@ export default function ModulesMenu({ items }: ModulesMenuProps) {
       <DropdownMenuContent
         align="start"
         sideOffset={8}
-        className="min-w-56 rounded-2xl border-white/10 bg-[#1a1c20]/[.98] p-2 text-slate-200 shadow-[0_16px_40px_rgba(0,0,0,0.28)]"
+        className="min-w-56 rounded-2xl border-white/10 bg-[#1a1c20]/98 p-2 text-slate-200 shadow-[0_16px_40px_rgba(0,0,0,0.28)]"
       >
         {items.map((item) => {
           const active = isPathActive(pathname, item.to);

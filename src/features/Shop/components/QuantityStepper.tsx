@@ -35,7 +35,7 @@ const QuantityStepper = ({
   return (
     <div
       className={cn(
-        "inline-flex h-10 items-stretch overflow-hidden rounded-md border border-input bg-background shadow-sm",
+        "inline-flex h-10 items-stretch overflow-hidden rounded-md border border-input bg-background shadow-xs",
         className
       )}
     >

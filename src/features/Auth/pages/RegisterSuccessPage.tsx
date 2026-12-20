@@ -65,7 +65,7 @@ export default function RegisterSuccessPage() {
 
           <div className="mt-6 mb-6 space-y-3">
             <div className="flex items-start gap-3">
-              <Mail className="mt-1 h-5 w-5 text-blue-600 flex-shrink-0" />
+              <Mail className="mt-1 h-5 w-5 text-blue-600 shrink-0" />
               <div>
                 <p className="text-sm">
                   <strong>{t("registerSuccess.steps.mail.title")}</strong>{" "}
@@ -74,7 +74,7 @@ export default function RegisterSuccessPage() {
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <Clock className="mt-1 h-5 w-5 text-blue-600 flex-shrink-0" />
+              <Clock className="mt-1 h-5 w-5 text-blue-600 shrink-0" />
               <div>
                 <p className="text-sm">
                   {t("registerSuccess.steps.expiry.prefix")}{" "}

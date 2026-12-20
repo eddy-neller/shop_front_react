@@ -47,7 +47,7 @@ const RoleSection = ({
   children,
   className,
 }: RoleSectionProps) => (
-  <Card className={cn("border-0 shadow-sm rounded-2xl", className)}>
+  <Card className={cn("border-0 shadow-xs rounded-2xl", className)}>
     <CardContent className="p-0 flex">
       <Accent color={accent} />
       <div className="p-6 w-full">
@@ -70,7 +70,7 @@ const RoleSection = ({
 
 const FeatureItem = ({ children }: { children: React.ReactNode }) => (
   <div className="flex items-start gap-2 py-1">
-    <CheckCircle2 className="h-4 w-4 mt-0.5 text-green-600 flex-shrink-0" />
+    <CheckCircle2 className="h-4 w-4 mt-0.5 text-green-600 shrink-0" />
     <span className="text-sm">{children}</span>
   </div>
 );
@@ -79,12 +79,12 @@ const HeaderCard = ({ username }: { username: string }) => {
   const { t } = useTranslation("user");
 
   return (
-    <Card className="border-0 shadow-sm rounded-2xl mb-4">
+    <Card className="border-0 shadow-xs rounded-2xl mb-4">
       <CardContent className="flex items-center p-6">
         <div className="mr-4 flex items-center justify-center rounded-full w-14 h-14 bg-blue-100">
           <UserIcon className="text-xl text-blue-600" />
         </div>
-        <div className="flex-grow">
+        <div className="grow">
           <h3 className="text-xl font-semibold mb-1">
             {t("dashboard.welcome", { username })}
           </h3>

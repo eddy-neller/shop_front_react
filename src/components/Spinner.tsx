@@ -42,14 +42,14 @@ const Spinner: React.FC<SpinnerProps> = ({
       aria-busy="true"
       className={cn(
         fullscreen
-          ? "fixed inset-0 z-[1080] grid place-items-center"
+          ? "fixed inset-0 z-1080 grid place-items-center"
           : "grid min-h-[40vh] place-items-center",
         className
       )}
     >
       {fullscreen && backdrop && (
         <div
-          className="absolute inset-0 bg-black/35 backdrop-blur-sm"
+          className="absolute inset-0 bg-black/35 backdrop-blur-xs"
           aria-hidden="true"
         />
       )}

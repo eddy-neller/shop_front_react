@@ -19,7 +19,7 @@ export default function SiteScreenshot({
   const { t } = useTranslation("portfolio");
   const src = resolveStaticUrl(imageUrl ?? undefined);
   const frame = cn(
-    "aspect-[4/3] w-full overflow-hidden rounded-md border bg-muted",
+    "aspect-4/3 w-full overflow-hidden rounded-md border bg-muted",
     className
   );
 

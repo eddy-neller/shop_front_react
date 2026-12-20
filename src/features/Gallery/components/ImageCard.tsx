@@ -33,7 +33,7 @@ export default function ImageCard({
           rel="noopener noreferrer"
           onClick={() => onView(image.id)}
           aria-label={t("images.open", { title, number })}
-          className="block rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="block rounded-md focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           <img
             src={src}
@@ -41,7 +41,7 @@ export default function ImageCard({
             width={image.width}
             height={image.height}
             loading="lazy"
-            className="aspect-[4/3] w-full rounded-md border bg-muted object-contain"
+            className="aspect-4/3 w-full rounded-md border bg-muted object-contain"
           />
         </a>
       </CardContent>

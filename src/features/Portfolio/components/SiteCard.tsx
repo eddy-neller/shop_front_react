@@ -13,11 +13,11 @@ export default function SiteCard({ site }: SiteCardProps) {
     <Card className="h-full overflow-hidden transition-shadow hover:shadow-md">
       <Link
         to={`/portfolio/${site.id}`}
-        className="block h-full rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        className="block h-full rounded-xl focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
         <CardContent className="space-y-3 p-4">
           <SiteScreenshot imageUrl={site.imageUrl} alt="" />
-          <h2 className="break-words font-semibold text-gray-900">
+          <h2 className="wrap-break-word font-semibold text-gray-900">
             {site.title}
           </h2>
         </CardContent>

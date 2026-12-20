@@ -7,7 +7,7 @@ const Hero = () => {
   const { t } = useTranslation("home");
 
   return (
-    <section className="bg-gradient-to-r from-blue-600 to-blue-800 py-20 text-white">
+    <section className="bg-linear-to-r from-blue-600 to-blue-800 py-20 text-white">
       <div className="container mx-auto px-4">
         <div className="mx-auto max-w-3xl text-center">
           <img src={logo} alt="" className="mx-auto mb-6 h-20 w-auto" />

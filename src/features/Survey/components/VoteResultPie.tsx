@@ -41,7 +41,7 @@ export default function VoteResultPie({ answers }: VoteResultPieProps) {
       {/* Le graphique se voit ; les lecteurs d'écran lisent la liste. */}
       <ChartContainer
         config={chartConfig}
-        className="mx-auto aspect-auto h-[28rem] w-full max-w-md"
+        className="mx-auto aspect-auto h-112 w-full max-w-md"
         aria-hidden="true"
       >
         <PieChart>

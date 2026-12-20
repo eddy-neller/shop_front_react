@@ -20,7 +20,7 @@ export default function DetailCard({
     <Card className="mx-auto max-w-4xl">
       <CardHeader className="flex-row flex-wrap items-center justify-between gap-4 space-y-0">
         <div className="min-w-0">
-          <Heading className="break-words text-3xl font-bold text-gray-900">
+          <Heading className="wrap-break-word text-3xl font-bold text-gray-900">
             {title}
           </Heading>
           <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">

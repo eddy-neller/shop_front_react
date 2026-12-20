@@ -22,7 +22,7 @@ export default function CategorySummaryCard({
   return (
     <Card role="region" aria-label={title}>
       <CardHeader className="flex-row items-center justify-between gap-3 space-y-0 border-b p-4">
-        <h2 className="min-w-0 break-words">
+        <h2 className="min-w-0 wrap-break-word">
           {t("categoryCard.dotTitlePrefix")}
           <b>{coupeMot(supRepLettre(title), 15)}</b>
         </h2>

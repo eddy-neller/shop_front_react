@@ -17,7 +17,7 @@ export default function SignatureCard({ signature }: SignatureCardProps) {
   const [expanded, setExpanded] = useState(false);
 
   // Les répétitions de lettres (« trooooop ») sont ramenées à une seule, comme
-  // sur en_develop ; les mots trop longs passent à la ligne via `break-words`.
+  // sur en_develop ; les mots trop longs passent à la ligne via `wrap-break-word`.
   const message = supRepLettre(signature.message);
   const isLong = message.length > MESSAGE_PREVIEW_LENGTH;
   const lang = i18n.language?.startsWith("fr") ? "fr" : "en";
@@ -25,7 +25,7 @@ export default function SignatureCard({ signature }: SignatureCardProps) {
   return (
     <Card>
       <CardHeader className="pb-3">
-        <p className="break-words text-sm text-muted-foreground">
+        <p className="wrap-break-word text-sm text-muted-foreground">
           {t("card.header", {
             author: supRepLettre(signature.auteur),
             relativeDate: diffForHumans(signature.createdAt, lang),
@@ -33,7 +33,7 @@ export default function SignatureCard({ signature }: SignatureCardProps) {
         </p>
       </CardHeader>
       <CardContent className="space-y-3">
-        <p className="whitespace-pre-line break-words">
+        <p className="whitespace-pre-line wrap-break-word">
           {expanded || !isLong
             ? message
             : truncate(message, MESSAGE_PREVIEW_LENGTH)}

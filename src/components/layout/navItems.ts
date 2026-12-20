@@ -49,7 +49,7 @@ export const isPathActive = (pathname: string, to: string) =>
 export const NAV_ITEM_CLASS = cn(
   "inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-3.5 text-[0.95rem] font-medium leading-none text-slate-200 transition-colors",
   "hover:bg-white/15 hover:text-white",
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+  "focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
   "aria-expanded:bg-white/15 aria-expanded:text-white",
   "data-[active=true]:bg-white/20 data-[active=true]:text-white"
 );

@@ -49,7 +49,7 @@ export default function SurveyMenu({
                     className={cn(
                       "flex w-full items-center justify-between gap-2 rounded-md px-3 py-2 text-left text-sm transition-colors",
                       "hover:bg-accent hover:text-accent-foreground",
-                      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                      "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
                       isActive &&
                         "bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground"
                     )}

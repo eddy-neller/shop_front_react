@@ -30,7 +30,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
     <Card className="flex h-full flex-col overflow-hidden">
       <Link
         to={`/products/${product.id}`}
-        className="flex aspect-[4/3] items-center justify-center bg-muted"
+        className="flex aspect-4/3 items-center justify-center bg-muted"
         aria-label={t("products.view", { title: product.title })}
       >
         {imageUrl ? (

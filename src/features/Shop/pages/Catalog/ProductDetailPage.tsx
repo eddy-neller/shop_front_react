@@ -64,7 +64,7 @@ const ProductDetailPage = () => {
           {t("detail.backToProducts")}
         </Button>
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(320px,420px)]">
-          <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-lg bg-muted">
+          <div className="flex aspect-4/3 items-center justify-center overflow-hidden rounded-lg bg-muted">
             {imageUrl ? (
               <img
                 src={imageUrl}

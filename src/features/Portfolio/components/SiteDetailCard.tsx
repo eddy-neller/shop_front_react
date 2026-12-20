@@ -56,17 +56,17 @@ export default function SiteDetailCard({ site }: SiteDetailCardProps) {
           <dt className="text-sm font-semibold text-gray-900">
             {t("card.role")}
           </dt>
-          <dd className="break-words text-gray-600">{site.role}</dd>
+          <dd className="wrap-break-word text-gray-600">{site.role}</dd>
         </div>
         <div>
           <dt className="text-sm font-semibold text-gray-900">
             {t("card.tech")}
           </dt>
-          <dd className="break-words text-gray-600">{site.technologie}</dd>
+          <dd className="wrap-break-word text-gray-600">{site.technologie}</dd>
         </div>
       </dl>
 
-      <p className="whitespace-pre-line break-words leading-relaxed text-gray-600">
+      <p className="whitespace-pre-line wrap-break-word leading-relaxed text-gray-600">
         {site.description}
       </p>
     </DetailCard>
