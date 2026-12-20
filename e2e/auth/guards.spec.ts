@@ -1,4 +1,5 @@
 import { makeJwt } from "@/lib/utils/tests/makeJwt";
+import { STORAGE_STATE } from "../support/env";
 import {
   expect,
   seedToken,
@@ -46,7 +47,7 @@ test.describe("protected pages", () => {
 });
 
 test.describe("stale tokens", () => {
-  test("should drop an expired token and leave the protected page", async ({
+  test("should drop a token expired before the visit, silently", async ({
     page,
     header,
   }) => {
@@ -56,6 +57,9 @@ test.describe("stale tokens", () => {
     await expect(page).toHaveURL("/login");
     await expect(header.guestMenu).toBeVisible();
     expect(await storedAuthKeys(page)).toEqual([]);
+    // Revenir le lendemain n'appelle pas de message.
+    await page.waitForLoadState("networkidle");
+    await expect(page.getByText("Session expirée")).toHaveCount(0);
   });
 
   test("should drop an expired token on a public page", async ({
@@ -70,14 +74,40 @@ test.describe("stale tokens", () => {
     expect(await storedAuthKeys(page)).toEqual([]);
   });
 
-  test("should drop a token the API rejects", async ({ page, header }) => {
+  test("should drop a token the API rejects and say so", async ({
+    page,
+    header,
+  }) => {
     // Lisible et non expiré, mais non signé par le back : l'API répond 401.
     await seedToken(page, makeJwt({ expiresIn: 3600 }));
     await page.goto("/user");
 
     await expect(page).toHaveURL("/login");
+    await expect(page.getByText("Session invalide")).toBeVisible();
     await expect(header.guestMenu).toBeVisible();
     expect(await storedAuthKeys(page)).toEqual([]);
+  });
+
+  test.describe("expiring during use", () => {
+    test.use({ storageState: STORAGE_STATE.member });
+
+    test("should announce the expired session and leave", async ({
+      page,
+      header,
+    }) => {
+      // Horloge de la page pilotée par le test : le vrai jeton (15 min)
+      // expire pour le front, le serveur l'accepte encore.
+      await page.clock.install();
+      await page.goto("/user");
+      await expect(header.userMenu).toBeVisible();
+
+      // Sans aucune action : le store prévient l'interface à l'exp du jeton.
+      await page.clock.fastForward("16:00");
+
+      await expect(page.getByText("Session expirée")).toBeVisible();
+      await expect(page).toHaveURL("/login");
+      expect(await storedAuthKeys(page)).toEqual([]);
+    });
   });
 });
 

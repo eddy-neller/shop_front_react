@@ -39,12 +39,14 @@ describe("RequireAuthOutlet", () => {
     expect(router.state.location.pathname).toBe("/login");
   });
 
-  it("should forget an expired token before redirecting", () => {
-    localStorage.setItem(AUTH_STORAGE_KEY, makeJwt({ expiresIn: -60 }));
+  it("should redirect on an expired token and leave it to MainLayout", () => {
+    const expired = makeJwt({ expiresIn: -60 });
+    localStorage.setItem(AUTH_STORAGE_KEY, expired);
 
     setup();
 
     expect(screen.getByText("Login page")).toBeInTheDocument();
-    expect(getAuthToken()).toBeNull();
+    // MainLayout le voit encore et annonce la session expirée.
+    expect(getAuthToken()).toBe(expired);
   });
 });

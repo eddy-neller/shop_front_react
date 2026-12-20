@@ -1,7 +1,9 @@
 import axios, { AxiosError, type InternalAxiosRequestConfig } from "axios";
-import { ERROR_CODES } from "@/lib/utils/errorCodes";
-import { getErrorMessage } from "@/lib/utils/apiErrorPayload";
-import { getAuthToken, signOut } from "@/lib/auth/authSession";
+import {
+  getAuthToken,
+  getStoredSession,
+  signOut,
+} from "@/lib/auth/authSession";
 
 const API_BASE_URL = import.meta.env.VITE_API_URL?.replace(/\/$/, "") || "";
 
@@ -47,17 +49,36 @@ const getAcceptLanguage = (): string => {
   }
 };
 
-const handleLogout = (reason?: string): void => {
-  window.dispatchEvent(
-    new CustomEvent("auth:logout", {
-      detail: { reason },
-    })
-  );
+// Le back ne dit pas pourquoi il refuse un jeton (seulement un message de
+// LexikJWT) : la raison se déduit du jeton envoyé. Marge d'horloge : un jeton
+// à moins de 30 s de son exp est tenu pour expiré.
+const EXPIRY_LEEWAY_MS = 30_000;
+
+const sentToken = (error: AxiosError): string | null => {
+  const header = error.config?.headers?.Authorization;
+  return typeof header === "string" && header.startsWith("Bearer ")
+    ? header.slice("Bearer ".length)
+    : null;
 };
 
-// 401 sans code connu : la session est fermée sans message, et l'interface
-// suit (redirection depuis une page réservée).
-const handleAuthError = (): void => {
+// Un 401 ne ferme la session que s'il vise le jeton encore en place : une
+// requête partie sans jeton, ou avec celui d'une session déjà remplacée
+// (autre onglet, autre compte), ne dit rien de la session courante.
+const endSessionOn401 = (error: AxiosError): void => {
+  const token = sentToken(error);
+  if (!token || token !== getAuthToken()) return;
+
+  const session = getStoredSession();
+  const expired =
+    !session || session.expiresAt - EXPIRY_LEEWAY_MS <= Date.now();
+
+  // L'écouteur (MainLayout) purge le cache, prévient et redirige ;
+  // signOut() ensuite au cas où aucun écouteur ne serait monté.
+  window.dispatchEvent(
+    new CustomEvent("auth:logout", {
+      detail: { reason: expired ? "expired" : "invalid" },
+    })
+  );
   signOut();
 };
 
@@ -97,35 +118,10 @@ httpClient.interceptors.response.use(
       return Promise.reject(error);
     }
 
-    const status = error?.response?.status;
-    const url = error?.config?.url;
-    const errorCode = getErrorMessage(error?.response?.data);
-
-    const isLoginEndpoint = url === "/login" || url?.endsWith("/login");
-    const isLogoutEndpoint =
-      url === "/token/invalidate" || url?.endsWith("/token/invalidate");
-
-    if (status === 401 && !isLoginEndpoint && !isLogoutEndpoint) {
-      if (errorCode) {
-        switch (errorCode) {
-          case ERROR_CODES.JWT.EXPIRED_TOKEN:
-            handleLogout("expired");
-            break;
-          case ERROR_CODES.JWT.INVALID_TOKEN:
-            handleLogout("invalid");
-            break;
-          case ERROR_CODES.JWT.MISSING_TOKEN:
-            handleLogout("missing");
-            break;
-          default:
-            handleAuthError();
-            break;
-        }
-      } else {
-        handleAuthError();
-      }
-    } else if (!error.response) {
-      handleLogout("others");
+    // Une erreur réseau ne dit rien de la session : elle reste ouverte.
+    const isLoginEndpoint = error.config?.url?.endsWith("/login") ?? false;
+    if (error.response?.status === 401 && !isLoginEndpoint) {
+      endSessionOn401(error);
     }
 
     return Promise.reject(error);

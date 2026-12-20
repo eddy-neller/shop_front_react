@@ -8,27 +8,13 @@ import { waitFor } from "@testing-library/react";
 import { renderHookTest } from "@/lib/utils/tests/renderHook";
 import { useLogin } from "@/features/Auth/hooks/useLogin";
 import { login } from "@/features/Auth/lib/api/auth";
-import { setupAuthLogoutListener } from "@/features/Auth/utils/authEventListener";
 import { vi, type Mock } from "vitest";
 
 vi.mock("@/features/Auth/lib/api/auth", () => ({
   login: vi.fn(),
 }));
 
-vi.mock("@/features/Auth/utils/authEventListener", () => ({
-  setupAuthLogoutListener: vi.fn(),
-}));
-
-vi.mock("@/features/Auth/hooks/useLogout", () => ({
-  useLogout: vi.fn(() => ({
-    logout: vi.fn(),
-    clearAndRedirect: mockClearAndRedirect,
-  })),
-}));
-
-const mockClearAndRedirect = vi.fn();
 const mockLogin = login as Mock;
-const mockSetupAuthLogoutListener = setupAuthLogoutListener as Mock;
 
 describe("useLogin", () => {
   const mockToken = "mock.jwt.token";
@@ -101,23 +87,6 @@ describe("useLogin", () => {
       });
     });
 
-    it("should setup auth logout listener after successful login", async () => {
-      mockLogin.mockResolvedValueOnce(mockLoginResponse);
-
-      const { result } = setup();
-
-      result.current.login({
-        email: "test@example.com",
-        password: "password123",
-      });
-
-      await waitFor(() => {
-        expect(mockSetupAuthLogoutListener).toHaveBeenCalledWith(
-          mockClearAndRedirect
-        );
-      });
-    });
-
     it("should not display error toast on successful login", async () => {
       mockLogin.mockResolvedValueOnce(mockLoginResponse);
 
@@ -171,8 +140,6 @@ describe("useLogin", () => {
             "Une erreur est survenue lors de la création de la session.",
         });
       });
-
-      expect(mockSetupAuthLogoutListener).not.toHaveBeenCalled();
     });
 
     it("should not navigate when login fails", async () => {
@@ -190,23 +157,6 @@ describe("useLogin", () => {
       });
 
       expect(navigate).not.toHaveBeenCalled();
-    });
-
-    it("should not setup auth logout listener when login fails", async () => {
-      mockLogin.mockRejectedValueOnce(new Error("Bad credentials"));
-
-      const { result } = setup();
-
-      result.current.login({
-        email: "test@example.com",
-        password: "wrongpassword",
-      });
-
-      await waitFor(() => {
-        expect(toast.error).toHaveBeenCalled();
-      });
-
-      expect(mockSetupAuthLogoutListener).not.toHaveBeenCalled();
     });
   });
 

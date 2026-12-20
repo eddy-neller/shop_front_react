@@ -18,8 +18,35 @@ export interface AuthSession {
 type Listener = () => void;
 
 const listeners = new Set<Listener>();
+let expiryTimer: ReturnType<typeof setTimeout> | undefined;
 
-const notify = () => listeners.forEach((listener) => listener());
+// setTimeout plafonne son délai à 2^31 - 1 ms (~24,8 jours).
+const MAX_TIMEOUT_MS = 2 ** 31 - 1;
+
+// Le jeton expire sans que rien ne change dans le stockage : un minuteur
+// prévient les lecteurs à son `exp`, pour que toute l'interface bascule au
+// même moment (en-tête, pages protégées, message de MainLayout).
+const scheduleExpiry = () => {
+  clearTimeout(expiryTimer);
+  expiryTimer = undefined;
+  if (listeners.size === 0) return;
+
+  const session = getStoredSession();
+  const delay = session ? session.expiresAt - Date.now() : 0;
+  if (delay > 0) {
+    expiryTimer = setTimeout(notify, Math.min(delay, MAX_TIMEOUT_MS));
+  }
+};
+
+const notify = () => {
+  scheduleExpiry();
+  listeners.forEach((listener) => listener());
+};
+
+// Une connexion ou une déconnexion dans un autre onglet arrive par `storage`.
+const onStorage = (event: StorageEvent) => {
+  if (event.key === null || event.key === AUTH_STORAGE_KEY) notify();
+};
 
 export const getAuthToken = (): string | null => {
   try {
@@ -73,17 +100,16 @@ export const getSession = (): AuthSession | null => {
 };
 
 export const subscribe = (listener: Listener) => {
-  // Une connexion ou une déconnexion dans un autre onglet arrive par `storage`.
-  const onStorage = (event: StorageEvent) => {
-    if (event.key === null || event.key === AUTH_STORAGE_KEY) listener();
-  };
-
+  if (listeners.size === 0) window.addEventListener("storage", onStorage);
   listeners.add(listener);
-  window.addEventListener("storage", onStorage);
+  scheduleExpiry();
 
   return () => {
     listeners.delete(listener);
-    window.removeEventListener("storage", onStorage);
+    if (listeners.size === 0) {
+      window.removeEventListener("storage", onStorage);
+      scheduleExpiry();
+    }
   };
 };
 

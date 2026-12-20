@@ -12,6 +12,10 @@ export default defineConfig([
       "dist",
       "node_modules",
       "build",
+      // Sorties de Playwright (ignorées par git)
+      "playwright-report",
+      "test-results",
+      "blob-report",
       "vite.config.ts",
       "vitest.config.ts",
     ],

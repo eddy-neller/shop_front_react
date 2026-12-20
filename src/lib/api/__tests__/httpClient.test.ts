@@ -6,7 +6,8 @@ import {
   type AxiosAdapter,
   type AxiosRequestConfig,
 } from "axios";
-import { ERROR_CODES } from "@/lib/utils/errorCodes";
+import { makeJwt } from "@/lib/utils/tests/makeJwt";
+import { readStringField } from "@/lib/utils/typeGuards";
 import httpClient from "@/lib/api/httpClient";
 import { AUTH_STORAGE_KEY, getAuthToken } from "@/lib/auth/authSession";
 
@@ -128,46 +129,83 @@ describe("httpClient", () => {
     }
   });
 
-  it("should still request logout for an expired token", async () => {
-    const onLogout = vi.fn();
-    window.addEventListener("auth:logout", onLogout);
-
-    try {
-      await expect(
-        httpClient.get("/community/partners", {
-          adapter: async (config) => {
-            throw new AxiosError(
-              "Unauthorized",
-              "ERR_BAD_REQUEST",
-              config,
-              null,
-              {
-                data: { message: ERROR_CODES.JWT.EXPIRED_TOKEN },
-                status: 401,
-                statusText: "Unauthorized",
-                headers: {},
-                config,
-              }
-            );
-          },
-        })
-      ).rejects.toBeInstanceOf(AxiosError);
-
-      expect(onLogout).toHaveBeenCalledWith(
-        expect.objectContaining({ detail: { reason: "expired" } })
-      );
-    } finally {
-      window.removeEventListener("auth:logout", onLogout);
-    }
-  });
-
-  it("should close the session on a 401 without a known code", async () => {
-    localStorage.setItem(AUTH_STORAGE_KEY, "jwt-token");
-    localStorage.setItem(`${AUTH_STORAGE_KEY}_state`, "{}");
-
-    await expect(
-      httpClient.get("/community/partners", {
+  describe("on a 401", () => {
+    // Répond 401 avec le corps que renvoie LexikJWT, sans code exploitable.
+    const reject401 = (url = "/community/partners") =>
+      httpClient.get(url, {
         adapter: async (config) => {
+          throw new AxiosError(
+            "Unauthorized",
+            "ERR_BAD_REQUEST",
+            config,
+            null,
+            {
+              data: { code: 401, message: "Invalid JWT Token" },
+              status: 401,
+              statusText: "Unauthorized",
+              headers: {},
+              config,
+            }
+          );
+        },
+      });
+
+    const onLogout = vi.fn<(event: Event) => void>();
+    beforeEach(() => {
+      window.addEventListener("auth:logout", onLogout);
+    });
+    afterEach(() => {
+      window.removeEventListener("auth:logout", onLogout);
+    });
+
+    const reasons = () =>
+      onLogout.mock.calls.map(([event]) =>
+        event instanceof CustomEvent
+          ? readStringField(event.detail, "reason")
+          : undefined
+      );
+
+    it("should end an expired session with the expired reason", async () => {
+      localStorage.setItem(AUTH_STORAGE_KEY, makeJwt({ expiresIn: -60 }));
+
+      await expect(reject401()).rejects.toBeInstanceOf(AxiosError);
+
+      expect(reasons()).toEqual(["expired"]);
+      expect(getAuthToken()).toBeNull();
+    });
+
+    it("should treat a token a few seconds from its exp as expired", async () => {
+      localStorage.setItem(AUTH_STORAGE_KEY, makeJwt({ expiresIn: 10 }));
+
+      await expect(reject401()).rejects.toBeInstanceOf(AxiosError);
+
+      expect(reasons()).toEqual(["expired"]);
+    });
+
+    it("should end a valid-looking session the API rejects as invalid", async () => {
+      localStorage.setItem(AUTH_STORAGE_KEY, makeJwt({ expiresIn: 3600 }));
+      localStorage.setItem(`${AUTH_STORAGE_KEY}_state`, "{}");
+
+      await expect(reject401()).rejects.toBeInstanceOf(AxiosError);
+
+      expect(reasons()).toEqual(["invalid"]);
+      expect(getAuthToken()).toBeNull();
+      expect(localStorage.getItem(`${AUTH_STORAGE_KEY}_state`)).toBeNull();
+    });
+
+    it("should leave a guest alone when a request without a token is refused", async () => {
+      await expect(reject401()).rejects.toBeInstanceOf(AxiosError);
+
+      expect(onLogout).not.toHaveBeenCalled();
+    });
+
+    it("should keep a newer session when an older request is refused", async () => {
+      localStorage.setItem(AUTH_STORAGE_KEY, makeJwt({ sub: "old" }));
+      const newer = makeJwt({ sub: "new" });
+      const request = httpClient.get("/community/partners", {
+        adapter: async (config) => {
+          // Un autre compte s'est connecté pendant la requête.
+          localStorage.setItem(AUTH_STORAGE_KEY, newer);
           throw new AxiosError(
             "Unauthorized",
             "ERR_BAD_REQUEST",
@@ -182,10 +220,42 @@ describe("httpClient", () => {
             }
           );
         },
-      })
-    ).rejects.toBeInstanceOf(AxiosError);
+      });
+      await expect(request).rejects.toBeInstanceOf(AxiosError);
 
-    expect(getAuthToken()).toBeNull();
-    expect(localStorage.getItem(`${AUTH_STORAGE_KEY}_state`)).toBeNull();
+      expect(onLogout).not.toHaveBeenCalled();
+      expect(getAuthToken()).toBe(newer);
+    });
+
+    it("should ignore a 401 from the login endpoint", async () => {
+      localStorage.setItem(AUTH_STORAGE_KEY, makeJwt());
+
+      await expect(reject401("/auth/login")).rejects.toBeInstanceOf(AxiosError);
+
+      expect(onLogout).not.toHaveBeenCalled();
+      expect(getAuthToken()).not.toBeNull();
+    });
+  });
+
+  it("should keep the session on a network error", async () => {
+    const token = makeJwt();
+    localStorage.setItem(AUTH_STORAGE_KEY, token);
+    const onLogout = vi.fn();
+    window.addEventListener("auth:logout", onLogout);
+
+    try {
+      await expect(
+        httpClient.get("/community/partners", {
+          adapter: async (config) => {
+            throw new AxiosError("Network Error", "ERR_NETWORK", config);
+          },
+        })
+      ).rejects.toBeInstanceOf(AxiosError);
+
+      expect(onLogout).not.toHaveBeenCalled();
+      expect(getAuthToken()).toBe(token);
+    } finally {
+      window.removeEventListener("auth:logout", onLogout);
+    }
   });
 });

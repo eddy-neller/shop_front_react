@@ -21,7 +21,6 @@ done
 
 ROOT="$(git rev-parse --show-toplevel 2>/dev/null)" || { echo "hors dépôt git" >&2; exit 2; }
 cd "$ROOT" || exit 2
-BACK="$ROOT/../back_php"
 GATEWAY="${CHECK_AUTH_GATEWAY:-http://localhost:20800}"
 AUTH_KEY="_auth_en_develop"
 
@@ -101,21 +100,6 @@ check_code() {
     result A-logout-listener PASS "écouteur auth:logout seulement via authEventListener.ts"
   else
     result A-logout-listener FAIL "écouteur posé à la main : $(tr '\n' ' ' <<<"$raw")"
-  fi
-
-  # Codes JWT attendus par httpClient : le back doit encore les émettre.
-  if [ ! -d "$BACK" ]; then
-    result A-error-codes SKIP "back_php absent à côté du front"
-  else
-    local missing=() code
-    for code in $(grep -oE '"JWT[A-Z0-9]+"' src/lib/utils/errorCodes.ts | tr -d '"'); do
-      grep -rqF --include='*.php' --exclude-dir=vendor --exclude-dir=var "$code" "$BACK" || missing+=("$code")
-    done
-    if [ ${#missing[@]} -eq 0 ]; then
-      result A-error-codes PASS "codes JWT de errorCodes.ts présents dans back_php"
-    else
-      result A-error-codes WARN "jamais émis par back_php : ${missing[*]} — tout 401 tombe dans « autre 401 » (déconnexion silencieuse, pas de message expiré/invalide)"
-    fi
   fi
 
   # Comptes et sessions de test hors dépôt.

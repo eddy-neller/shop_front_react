@@ -133,8 +133,7 @@ All routes share `MainLayout`. Three access tiers:
   `/login`, `/register` (+ `/success`, `/validation`, `/validation/success`),
   `/forgot-password` (+ `/success`, `/reset`).
 - **Auth-required** (`RequireAuthOutlet`, fallback `/login`): `/user`,
-  `/user/profile`, `/user/password`, `/user/avatar`. A stale token found there
-  is cleared without a toast before the redirect.
+  `/user/profile`, `/user/password`, `/user/avatar`.
 
 Both outlets follow the session as it changes (another tab, a 401): an open
 protected page redirects to `/login` the moment the session ends. On sign-in,
@@ -142,10 +141,10 @@ protected page redirects to `/login` the moment the session ends. On sign-in,
 before login (`state.from`, read by `readRequestedPath`), else to `/user`.
 
 `MainLayout` renders `<Hero />` only on `/`; other pages render the breadcrumb
-chain from `BreadcrumbContext`. It also mounts the Sonner `<Toaster />` and
-detects "stale token" state
-(`!isAuthenticated && getAuthToken()`), dispatching
-`auth:logout` with `reason: "expired"`.
+chain from `BreadcrumbContext`. It also mounts the Sonner `<Toaster />`, owns
+the app-wide `auth:logout` listener, and detects "stale token" state
+(`!isAuthenticated && getAuthToken()`), dispatching `auth:logout` with
+`reason: "expired"`.
 
 Pages that live below `/` should populate the breadcrumb on mount by calling
 `setBreadcrumbItems([...])` from `useBreadcrumb()`, using **translated** titles.
@@ -331,15 +330,16 @@ through `VITE_API_URL` / `VITE_STATIC_URL` (directly or via `httpClient` /
   (`getAuthToken()`) — only on requests to the API (`VITE_API_URL`), never on
   an absolute URL to another host or path — sets `Accept-Language` from `i18nextLng`
   (clamped to `fr` or `en`, falling back to browser language), strips
-  `Content-Type` for `FormData`. The response interceptor maps 401s to
-  `auth:logout` events using `ERROR_CODES.JWT.*` from
-  `lib/utils/errorCodes.ts` (synced with the backend's `InfoCodes.php`):
-  - `EXPIRED_TOKEN` → `reason: "expired"`
-  - `INVALID_TOKEN` → `reason: "invalid"`
-  - `MISSING_TOKEN` → `reason: "missing"`
-  - other 401 → silent `signOut()` (a protected page then redirects)
-  - network/no-response → `reason: "others"`
-  - `/login` and `/token/invalidate` are exempt (don't trigger auto-logout).
+  `Content-Type` for `FormData`. The backend's 401 body carries no usable
+  code (LexikJWT's default message only), so the response interceptor reads
+  the reason from the token the request carried, then dispatches
+  `auth:logout` and calls `signOut()`:
+  - token past its `exp` (30 s leeway) → `reason: "expired"`
+  - token still valid for the front → `reason: "invalid"`
+  - request sent without a token, or with a token that is no longer the
+    stored one (another tab, another account) → nothing: the current
+    session is not the one refused
+  - `/login` is exempt; a network error keeps the session.
 - **`lib/api/contact.ts`** — top-level (non-feature) API call.
 - **`lib/utils/queryKeys.ts`** — TanStack Query key factories. Add new keys
   here, never inline. Current: `userKeys.all | me() | detail(id) | others(id)`.
@@ -358,8 +358,6 @@ through `VITE_API_URL` / `VITE_STATIC_URL` (directly or via `httpClient` /
   `setError(violation.propertyPath, ...)`, plus toast-friendly messages for
   403/404/429/5xx/network errors. Canonical `onError` shape:
   `handleAxiosError(error, setError, true, defaultMessage)`.
-- **`lib/utils/errorCodes.ts`** — `ERROR_CODES.JWT.*` (synced with backend
-  `InfoCodes.php`). Extend here when the backend adds new code families.
 - **`lib/utils/url.ts`** — `resolveStaticUrl(path)` and `getStaticBaseUrl()`.
 - **`lib/utils/helper.ts`** — the single home for date/string/file-size
   formatters (`formatDate`, `formatPrice`, `diffForHumans`, `truncate`,
@@ -432,7 +430,8 @@ decoded or it has expired. CASL rules derive from that session.
   `features/Auth/hooks/useAuthSession.ts`: `useAuthSession()`,
   `useIsAuthenticated()`, `useAuthUser()`. They are built on
   `useSyncExternalStore`, so a sign-in or a sign-out re-renders every reader;
-  expiry is checked at each read. Outside React (axios, effects), call
+  expiry is checked at each read, and a timer notifies the readers when the
+  token reaches its `exp`. Outside React (axios, effects), call
   `getAuthToken()` / `getSession()`.
 - **Change it** only through `signIn(token)` (returns `false` when the token is
   unreadable or storage refuses it) and `signOut()` (also clears the
@@ -442,15 +441,20 @@ decoded or it has expired. CASL rules derive from that session.
   out in one tab is followed by the others.
 
 1. **Login** (`features/Auth/hooks/useLogin.ts`): POST `/login` →
-   `signIn(accessToken)` → `setupAuthLogoutListener(clearAndRedirect)` →
+   `signIn(accessToken)` →
    `navigate(requested page ?? "/user", { replace: true })`.
-2. **Auto-logout**: anywhere in the app, dispatch
+2. **Auto-logout** (a session that ends against the user's will): anywhere
+   in the app, dispatch
    `window.dispatchEvent(new CustomEvent("auth:logout", { detail: { reason } }))`.
-   The listener registered at login calls `clearAndRedirect(reason)` from
-   `useLogout`, which removes the listener, removes the per-user query
-   families, calls `signOut()`, shows a localized toast keyed by reason
-   (`expired` | `invalid` | `missing` | `others`), then
-   `navigate("/login", { replace: true })`.
+   `MainLayout` listens for the whole life of the app and calls
+   `clearAndRedirect(reason)` from `useLogout`, which removes the per-user
+   query families, calls `signOut()`, shows a warning toast for `expired`
+   ("Session expirée") or `invalid` ("Session invalide") — silent for any
+   other reason — then `navigate("/login", { replace: true })`.
+   - During use: a 401 (`httpClient`) or the token reaching its `exp` (the
+     store's timer, then `MainLayout`'s stale-token check) → toast + redirect.
+   - At startup: a token already expired is dropped by
+     `clearExpiredSession()` before the first render → no toast.
 3. **Listener lifecycle** is centralized in
    `features/Auth/utils/authEventListener.ts` (singleton: `setup`/`remove`/
    `isActive`; exposed as `setupAuthLogoutListener` /
@@ -1033,9 +1037,9 @@ PR / MR descriptions should include:
   `node_modules/`.
 - Only `VITE_`-prefixed variables reach the browser bundle. Anything sensitive
   must stay backend-side.
-- `src/lib/utils/errorCodes.ts` is a **frontend ↔ backend contract** mirrored
-  from `InfoCodes.php`. Keep it in sync; a desync silently breaks the JWT-driven
-  auto-logout reasons.
+- The front never relies on the backend's 401 message to tell an expired
+  token from a refused one: it reads its own token (see `httpClient`). Keep
+  it that way rather than matching LexikJWT's English messages.
 
 ## Migrating a Module from en_develop
 

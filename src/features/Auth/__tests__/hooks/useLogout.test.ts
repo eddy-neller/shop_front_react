@@ -12,15 +12,7 @@ import { navigate } from "@/lib/utils/tests/mocks/mockRouterHelper";
 import { signOut } from "@/lib/utils/tests/mocks/mockAuthHelper";
 import { renderHookTest } from "@/lib/utils/tests/renderHook";
 import { useLogout } from "@/features/Auth/hooks/useLogout";
-import { removeAuthLogoutListener } from "@/features/Auth/utils/authEventListener";
 import * as queryKeys from "@/lib/utils/queryKeys";
-import { vi, type Mock } from "vitest";
-
-vi.mock("@/features/Auth/utils/authEventListener", () => ({
-  removeAuthLogoutListener: vi.fn(),
-}));
-
-const mockRemoveAuthLogoutListener = removeAuthLogoutListener as Mock;
 
 describe("useLogout", () => {
   const setup = () => renderHookTest({ useHook: () => useLogout() });
@@ -117,17 +109,8 @@ describe("useLogout", () => {
 
     result.current.logout();
 
-    expect(mockRemoveAuthLogoutListener).toHaveBeenCalled();
     expect(signOut).toHaveBeenCalled();
     expect(navigate).toHaveBeenCalledWith("/login", { replace: true });
-  });
-
-  it("should call removeAuthLogoutListener when logout is called", () => {
-    const { result } = setup();
-
-    result.current.logout();
-
-    expect(mockRemoveAuthLogoutListener).toHaveBeenCalled();
   });
 
   it("should not display toast when logout is called manually without reason", () => {
@@ -141,85 +124,38 @@ describe("useLogout", () => {
     expect(toast.info).not.toHaveBeenCalled();
   });
 
-  it("should handle clearAndRedirect with 'expired' reason and display warning toast", () => {
-    const { result } = setup();
+  it.each([
+    [
+      "expired",
+      "Session expirée",
+      "Votre session a expiré. Veuillez vous reconnecter.",
+    ],
+    [
+      "invalid",
+      "Session invalide",
+      "Votre session n'est plus valide. Veuillez vous reconnecter.",
+    ],
+  ])(
+    "should warn about an %s session, then sign out and redirect",
+    (reason, title, description) => {
+      const { result } = setup();
 
-    result.current.clearAndRedirect("expired");
+      result.current.clearAndRedirect(reason);
 
-    expect(mockRemoveAuthLogoutListener).toHaveBeenCalled();
-    expect(toast.warning).toHaveBeenCalledWith("Session expirée", {
-      description: "Votre session a expiré. Veuillez vous reconnecter.",
-    });
-    expect(signOut).toHaveBeenCalled();
-    expect(navigate).toHaveBeenCalledWith("/login", { replace: true });
-  });
+      expect(toast.warning).toHaveBeenCalledWith(title, { description });
+      expect(signOut).toHaveBeenCalled();
+      expect(navigate).toHaveBeenCalledWith("/login", { replace: true });
+    }
+  );
 
-  it("should handle clearAndRedirect with 'invalid' reason and display error toast", () => {
-    const { result } = setup();
-
-    result.current.clearAndRedirect("invalid");
-
-    expect(mockRemoveAuthLogoutListener).toHaveBeenCalled();
-    expect(toast.error).toHaveBeenCalledWith("Session invalide", {
-      description:
-        "Votre token de session est invalide. Veuillez vous reconnecter.",
-    });
-    expect(signOut).toHaveBeenCalled();
-    expect(navigate).toHaveBeenCalledWith("/login", { replace: true });
-  });
-
-  it("should handle clearAndRedirect with 'missing' reason and display info toast", () => {
-    const { result } = setup();
-
-    result.current.clearAndRedirect("missing");
-
-    expect(mockRemoveAuthLogoutListener).toHaveBeenCalled();
-    expect(toast.info).toHaveBeenCalledWith("Authentification requise", {
-      description: "Veuillez vous connecter pour accéder à cette page.",
-    });
-    expect(signOut).toHaveBeenCalled();
-    expect(navigate).toHaveBeenCalledWith("/login", { replace: true });
-  });
-
-  it("should handle clearAndRedirect with unknown reason and display default error toast", () => {
+  it("should stay silent for an unknown reason", () => {
     const { result } = setup();
 
     result.current.clearAndRedirect("unknown_reason");
 
-    expect(mockRemoveAuthLogoutListener).toHaveBeenCalled();
-    expect(toast.error).toHaveBeenCalledWith("Accès non autorisé", {
-      description:
-        "Vous n'êtes pas autorisé à accéder à cette ressource. Veuillez vous reconnecter.",
-    });
-    expect(signOut).toHaveBeenCalled();
-    expect(navigate).toHaveBeenCalledWith("/login", { replace: true });
-  });
-
-  it("should fallback to 'others' for unrecognized reasons", () => {
-    const { result } = setup();
-
-    result.current.clearAndRedirect("some_random_reason");
-
-    expect(mockRemoveAuthLogoutListener).toHaveBeenCalled();
-    expect(toast.error).toHaveBeenCalledWith("Accès non autorisé", {
-      description:
-        "Vous n'êtes pas autorisé à accéder à cette ressource. Veuillez vous reconnecter.",
-    });
-    expect(signOut).toHaveBeenCalled();
-    expect(navigate).toHaveBeenCalledWith("/login", { replace: true });
-  });
-
-  it("should handle clearAndRedirect without reason and not display toast", () => {
-    const { result } = setup();
-
-    result.current.clearAndRedirect();
-
-    expect(mockRemoveAuthLogoutListener).toHaveBeenCalled();
-    expect(signOut).toHaveBeenCalled();
-    expect(toast.success).not.toHaveBeenCalled();
     expect(toast.warning).not.toHaveBeenCalled();
     expect(toast.error).not.toHaveBeenCalled();
-    expect(toast.info).not.toHaveBeenCalled();
+    expect(signOut).toHaveBeenCalled();
     expect(navigate).toHaveBeenCalledWith("/login", { replace: true });
   });
 

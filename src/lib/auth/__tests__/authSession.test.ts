@@ -129,6 +129,55 @@ describe("authSession", () => {
       expect(listener).toHaveBeenCalledTimes(2);
       unsubscribe();
     });
+
+    describe("expiry", () => {
+      beforeEach(() => {
+        vi.useFakeTimers();
+      });
+      afterEach(() => {
+        vi.useRealTimers();
+      });
+
+      it("should notify when the session expires", () => {
+        signIn(makeJwt({ expiresIn: 60 }));
+        const listener = vi.fn();
+        const unsubscribe = subscribe(listener);
+
+        vi.advanceTimersByTime(59_000);
+        expect(listener).not.toHaveBeenCalled();
+        expect(getSession()).not.toBeNull();
+
+        vi.advanceTimersByTime(1_000);
+        expect(listener).toHaveBeenCalledTimes(1);
+        expect(getSession()).toBeNull();
+        unsubscribe();
+      });
+
+      it("should follow the new token after a sign-in", () => {
+        signIn(makeJwt({ expiresIn: 60 }));
+        const listener = vi.fn();
+        const unsubscribe = subscribe(listener);
+
+        signIn(makeJwt({ expiresIn: 600 }));
+        listener.mockClear();
+        vi.advanceTimersByTime(60_000);
+
+        expect(listener).not.toHaveBeenCalled();
+        unsubscribe();
+      });
+
+      it("should leave no timer once nobody listens", () => {
+        signIn(makeJwt({ expiresIn: 60 }));
+        // jsdom programme lui-même l'émission de l'événement `storage`.
+        const before = vi.getTimerCount();
+
+        const unsubscribe = subscribe(vi.fn());
+        expect(vi.getTimerCount()).toBe(before + 1);
+        unsubscribe();
+
+        expect(vi.getTimerCount()).toBe(before);
+      });
+    });
   });
 
   describe("clearExpiredSession", () => {

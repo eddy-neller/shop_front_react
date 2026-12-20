@@ -1,6 +1,6 @@
 /**
- * Gestion centralisée de l'event listener pour les déconnexions automatiques
- * L'event listener est créé lors de la connexion et supprimé lors de la déconnexion
+ * Écouteur unique des fins de session subies (`auth:logout`), posé par
+ * MainLayout pour toute la durée de l'app.
  */
 
 import { readStringField } from "@/lib/utils/typeGuards";

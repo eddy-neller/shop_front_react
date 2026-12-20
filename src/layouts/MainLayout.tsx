@@ -18,6 +18,11 @@ import {
 } from "@/components/ui/breadcrumb";
 import { useBreadcrumbItems } from "@/contexts/BreadcrumbContext";
 import { getAuthToken } from "@/lib/auth/authSession";
+import { useLogout } from "@/features/Auth/hooks/useLogout";
+import {
+  removeAuthLogoutListener,
+  setupAuthLogoutListener,
+} from "@/features/Auth/utils/authEventListener";
 
 function MainLayout() {
   const location = useLocation();
@@ -27,6 +32,17 @@ function MainLayout() {
   const breadcrumbItems = useBreadcrumbItems();
   const { t } = useTranslation("common");
 
+  // Fins de session subies (401 dans httpClient, jeton expiré ci-dessous) :
+  // écoutées pour toute la durée de l'app, avant la vérification suivante.
+  const { clearAndRedirect } = useLogout();
+  useEffect(() => {
+    setupAuthLogoutListener(clearAndRedirect);
+    return () => removeAuthLogoutListener();
+  }, [clearAndRedirect]);
+
+  // Jeton expiré pendant l'utilisation : la session tombe au rendu suivant,
+  // le jeton est encore là. Au chargement, clearExpiredSession() (App.tsx)
+  // l'a déjà retiré : rien à signaler.
   useEffect(() => {
     if (!isAuthenticated && getAuthToken()) {
       window.dispatchEvent(

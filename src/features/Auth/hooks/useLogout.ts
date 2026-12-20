@@ -11,8 +11,21 @@ import {
 } from "@/lib/utils/queryKeys";
 import { useNavigate } from "react-router";
 import { toast } from "sonner";
-import { removeAuthLogoutListener } from "@/features/Auth/utils/authEventListener";
 import { signOut } from "@/lib/auth/authSession";
+
+// Fin de session subie : jeton expiré ou refusé par l'API.
+const LOGOUT_MESSAGES: Record<string, { title: string; description: string }> =
+  {
+    expired: {
+      title: "Session expirée",
+      description: "Votre session a expiré. Veuillez vous reconnecter.",
+    },
+    invalid: {
+      title: "Session invalide",
+      description:
+        "Votre session n'est plus valide. Veuillez vous reconnecter.",
+    },
+  };
 
 export const useLogout = () => {
   const queryClient = useQueryClient();
@@ -20,8 +33,6 @@ export const useLogout = () => {
 
   const clearAndRedirect = useCallback(
     (reason?: string) => {
-      removeAuthLogoutListener();
-
       queryClient.removeQueries({ queryKey: userKeys.all });
       queryClient.removeQueries({ queryKey: cartKeys.all });
       queryClient.removeQueries({ queryKey: shopKeys.all });
@@ -31,43 +42,11 @@ export const useLogout = () => {
       queryClient.removeQueries({ queryKey: jukeboxKeys.all });
       signOut();
 
-      if (reason) {
-        const logoutMessages: Record<
-          string,
-          {
-            type: "success" | "warning" | "error" | "info";
-            title: string;
-            message: string;
-          }
-        > = {
-          expired: {
-            type: "warning",
-            title: "Session expirée",
-            message: "Votre session a expiré. Veuillez vous reconnecter.",
-          },
-          invalid: {
-            type: "error",
-            title: "Session invalide",
-            message:
-              "Votre token de session est invalide. Veuillez vous reconnecter.",
-          },
-          missing: {
-            type: "info",
-            title: "Authentification requise",
-            message: "Veuillez vous connecter pour accéder à cette page.",
-          },
-          others: {
-            type: "error",
-            title: "Accès non autorisé",
-            message:
-              "Vous n'êtes pas autorisé à accéder à cette ressource. Veuillez vous reconnecter.",
-          },
-        };
-
-        const config = logoutMessages[reason] || logoutMessages.others;
-        toast[config.type](config.title, {
-          description: config.message,
-        });
+      // Raison posée par httpClient ou MainLayout ; une fermeture voulue
+      // (bouton de déconnexion) n'en a pas et reste silencieuse.
+      const message = reason ? LOGOUT_MESSAGES[reason] : undefined;
+      if (message) {
+        toast.warning(message.title, { description: message.description });
       }
 
       navigate("/login", { replace: true });

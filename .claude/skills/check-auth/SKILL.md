@@ -1,6 +1,6 @@
 ---
 name: check-auth
-description: Vérifie la sécurité de l'authentification du front React (dépôt en-shop/react) — tests unitaires de la session, accès au jeton réservé au store, points d'injection HTML (XSS), contrat des codes d'erreur JWT avec back_php, dépendances vulnérables, secrets et source maps dans le bundle de production, limite de connexion de la passerelle, puis la suite Playwright contre la vraie pile (pages protégées, jetons expirés ou refusés, déconnexion, changement de compte, onglets, portée du jeton). Rend un rapport PASS / FAIL / WARN / KNOWN. À utiliser dès que l'utilisateur demande de vérifier, auditer ou tester la sécurité de l'auth, de la session, du jeton, des routes protégées ou de la déconnexion côté front, avant de livrer un changement qui y touche, ou de « refaire le check auth », même sans nommer ce skill. Pas pour le back (son check-contrat couvre la signature et la validation des JWT), ni pour une revue de code générale.
+description: Vérifie la sécurité de l'authentification du front React (dépôt en-shop/react) — tests unitaires de la session, accès au jeton réservé au store, points d'injection HTML (XSS), dépendances vulnérables, secrets et source maps dans le bundle de production, limite de connexion de la passerelle, puis la suite Playwright contre la vraie pile (pages protégées, jetons expirés ou refusés et leur message, déconnexion, changement de compte, onglets, portée du jeton). Rend un rapport PASS / FAIL / WARN / KNOWN. À utiliser dès que l'utilisateur demande de vérifier, auditer ou tester la sécurité de l'auth, de la session, du jeton, des routes protégées ou de la déconnexion côté front, avant de livrer un changement qui y touche, ou de « refaire le check auth », même sans nommer ce skill. Pas pour le back (son check-contrat couvre la signature et la validation des JWT), ni pour une revue de code générale.
 ---
 
 # Vérifier la sécurité de l'authentification — front React
@@ -131,5 +131,5 @@ que quand son `FAIL` est devenu `PASS`.
 - **Nouvelle vérification hors navigateur** : une fonction dans le groupe concerné de
   `scripts/check-auth.sh`, un appel à `result <id> <statut> <détail>`, et sa ligne dans
   `references/checks.md`.
-- **Le back change** (codes d'erreur, révocation, cookie `httpOnly`) : relancer, puis mettre à
+- **Le back change** (révocation, cookie `httpOnly`, durée de vie du jeton) : relancer, puis mettre à
   jour les `KNOWN` et `WARN` concernés de `references/checks.md`.

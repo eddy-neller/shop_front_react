@@ -67,3 +67,8 @@ connecter.
   « several tabs » a l'API coupée (`page.route`), sinon une requête partie
   sans jeton le déconnecterait aussi et le test ne prouverait plus la synchro
   par l'événement `storage`.
+- Pour le temps qui passe (expiration du jeton), piloter l'horloge de la
+  page plutôt qu'attendre : `page.clock.install()` avant `goto`, puis
+  `page.clock.fastForward("16:00")`. Seul le navigateur avance : le serveur
+  accepte encore le jeton, ce qui isole le comportement du front (« expiring
+  during use » dans `guards.spec.ts`).
