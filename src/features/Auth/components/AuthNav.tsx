@@ -116,7 +116,7 @@ export default function AuthNav() {
                 </Link>
               </Button>
 
-              <div className="mt-3">
+              <div>
                 <Button
                   asChild
                   variant="default"

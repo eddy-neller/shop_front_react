@@ -87,7 +87,7 @@ export default function ResetPasswordRequestForm() {
         </Field>
       </FieldGroup>
 
-      <div className="flex justify-center mt-3">
+      <div className="flex justify-center">
         <LoadingButton
           variant="default"
           type="submit"

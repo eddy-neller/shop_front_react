@@ -30,9 +30,7 @@ export default function NotFoundPage() {
               <Search className="h-10 w-10 text-muted-foreground" />
             </div>
             <CardTitle className="text-4xl font-bold">404</CardTitle>
-            <CardDescription className="text-lg mt-2">
-              {t("title")}
-            </CardDescription>
+            <CardDescription className="text-lg">{t("title")}</CardDescription>
           </CardHeader>
           <CardContent>
             <p className="text-muted-foreground">{t("message")}</p>
