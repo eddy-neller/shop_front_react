@@ -28,6 +28,13 @@ export const userKeys = {
   others: (id: string) => [...userKeys.all, "others", id] as const,
 } as const;
 
+// Profil public tenu par service_community, par compte.
+export const memberKeys = {
+  all: ["member"] as const,
+  me: (userId: string | undefined) =>
+    [...memberKeys.all, "me", userId] as const,
+} as const;
+
 export const shopKeys = {
   all: ["shop"] as const,
   products: (params: ProductListParams) =>

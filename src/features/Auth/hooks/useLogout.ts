@@ -4,6 +4,7 @@ import {
   cartKeys,
   galleryKeys,
   jukeboxKeys,
+  memberKeys,
   partnerKeys,
   shopKeys,
   surveyKeys,
@@ -34,6 +35,7 @@ export const useLogout = () => {
   const clearAndRedirect = useCallback(
     (reason?: string) => {
       queryClient.removeQueries({ queryKey: userKeys.all });
+      queryClient.removeQueries({ queryKey: memberKeys.all });
       queryClient.removeQueries({ queryKey: cartKeys.all });
       queryClient.removeQueries({ queryKey: shopKeys.all });
       queryClient.removeQueries({ queryKey: partnerKeys.all });
