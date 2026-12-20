@@ -507,8 +507,7 @@ For password-related logic, **reuse `PASSWORD_REGEX` and constants from
 - **Sass** is reduced to `src/App.scss`, which loads `src/styles/_globals.scss`
   (only the `CategoryMenu` tree styles remain). Style with Tailwind; avoid
   adding new global CSS unless the styling is genuinely shared.
-- **Icons**: `lucide-react` (preferred, set as `iconLibrary` in
-  `components.json`) + `react-icons` for legacy.
+- **Icons**: `lucide-react` only (set as `iconLibrary` in `components.json`).
 - **Toasts**: `sonner` (`<Toaster />` in `MainLayout`).
 - **Dark mode**: class-based (`darkMode: ["class"]`) — `next-themes` is
   installed but not yet wired up.

@@ -7,7 +7,7 @@ import {
 } from "@minoru/react-dnd-treeview";
 import { DndProvider } from "react-dnd";
 import { coupeMot, truncate } from "@/lib/utils/helper";
-import { FaCaretDown, FaCaretRight, FaList } from "react-icons/fa";
+import { ChevronDown, ChevronRight, List } from "lucide-react";
 import { useMutation } from "@tanstack/react-query";
 import type { BaseCategory } from "@/lib/utils/category-tree";
 import { useTranslation } from "react-i18next";
@@ -151,7 +151,7 @@ const CategoryMenu = <T extends BaseCategory>({
   return (
     <Card>
       <CardHeader className="flex-row items-center gap-2 space-y-0 p-4">
-        <FaList className="shrink-0" aria-hidden="true" />
+        <List className="size-4 shrink-0" aria-hidden="true" />
         <b className="leading-none">{t("categoryMenu.title")}</b>
       </CardHeader>
       <CardContent className="py-2 pl-2 pr-4">
@@ -183,7 +183,11 @@ const CategoryMenu = <T extends BaseCategory>({
                     className="cursor-pointer border-0 bg-transparent p-0"
                     aria-label={t("categoryMenu.expandAria", { id: node.id })}
                   >
-                    {isOpen ? <FaCaretDown /> : <FaCaretRight />}
+                    {isOpen ? (
+                      <ChevronDown className="size-4" />
+                    ) : (
+                      <ChevronRight className="size-4" />
+                    )}
                   </button>
                 )}
                 <div className="flex w-full items-center justify-between pb-1">

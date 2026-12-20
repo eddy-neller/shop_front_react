@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { FaPlusSquare } from "react-icons/fa";
+import { SquarePlus } from "lucide-react";
 import useIsAuthenticated from "react-auth-kit/hooks/useIsAuthenticated";
 import { Can } from "@/contexts/AbilityContext";
 import { Action, SubjectType } from "@/lib/utils/ability";
@@ -29,7 +29,7 @@ const AddItemButton: React.FC<AddItemButtonProps> = ({
         <Can I={Action.CREATE} a={permission}>
           <Button asChild>
             <Link to={to}>
-              <FaPlusSquare />
+              <SquarePlus />
               {buttonText}
             </Link>
           </Button>
