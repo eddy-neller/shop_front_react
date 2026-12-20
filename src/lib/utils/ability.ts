@@ -3,6 +3,7 @@ import {
   MongoAbility,
   AbilityBuilder,
   createMongoAbility,
+  type ForcedSubject,
 } from "@casl/ability";
 
 // Utilisation d'enums pour les actions et les subjects
@@ -19,6 +20,7 @@ export enum SubjectType {
   MODERATOR_CONTENT = "ModeratorContent",
   MEMBER_CONTENT = "MemberContent",
   PARTNER = "Partner",
+  NEWS_COMMENT = "NewsComment",
 }
 
 // Définition d'interfaces pour chaque type de subject
@@ -34,9 +36,18 @@ export interface MemberContent {
   type: SubjectType.MEMBER_CONTENT;
 }
 
+// Commentaire d'actualité : son auteur le corrige et le supprime.
+export type NewsCommentSubject = ForcedSubject<SubjectType.NEWS_COMMENT> & {
+  member?: { userAccountId: string } | null;
+};
+
 // Type union pour tous les subjects
 export type AppSubject =
-  AdminContent | ModeratorContent | MemberContent | SubjectType; // On garde aussi les strings pour la compatibilité
+  | AdminContent
+  | ModeratorContent
+  | MemberContent
+  | NewsCommentSubject
+  | SubjectType; // On garde aussi les strings pour la compatibilité
 
 // Type pour l'ability
 export type AppAbility = MongoAbility<[Action, AppSubject]>;
@@ -68,14 +79,19 @@ type PermissionDefinition = (
 ) => void;
 
 const ROLE_PERMISSIONS: Record<Role, PermissionDefinition> = {
-  [Role.USER]: (can) => {
+  [Role.USER]: (can, user) => {
     can(Action.READ, SubjectType.MEMBER_CONTENT);
     can(Action.CREATE, SubjectType.MEMBER_CONTENT);
     can(Action.CREATE, SubjectType.PARTNER);
+    can(Action.CREATE, SubjectType.NEWS_COMMENT);
+    can([Action.UPDATE, Action.DELETE], SubjectType.NEWS_COMMENT, {
+      "member.userAccountId": user.id,
+    });
   },
   [Role.MODERATEUR]: (can) => {
     can(Action.READ, SubjectType.MODERATOR_CONTENT);
     can(Action.CREATE, SubjectType.MODERATOR_CONTENT);
+    can([Action.UPDATE, Action.DELETE], SubjectType.NEWS_COMMENT);
   },
   [Role.ADMIN]: (can) => {
     can(Action.READ, SubjectType.ADMIN_CONTENT);
