@@ -26,7 +26,7 @@ export default function VoteResultPie({ answers }: VoteResultPieProps) {
       `answer-${index}`,
       {
         label: answer.title,
-        color: `hsl(var(--chart-${(index % CHART_COLOR_COUNT) + 1}))`,
+        color: `var(--chart-${(index % CHART_COLOR_COUNT) + 1})`,
       },
     ])
   );

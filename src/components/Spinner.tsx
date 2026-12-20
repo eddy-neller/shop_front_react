@@ -25,7 +25,7 @@ const Spinner: React.FC<SpinnerProps> = ({
   fullscreen = false,
   message,
   size = 64,
-  color = "hsl(var(--primary))",
+  color = "var(--primary)",
   backdrop = true,
   className = "",
 }) => {
