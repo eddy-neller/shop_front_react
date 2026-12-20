@@ -95,7 +95,7 @@ Run a single test or a filtered subset:
 
 ```bash
 npx vitest run src/features/Auth/__tests__/hooks/useLogin.test.ts
-npx vitest run -t "should call signIn with correct auth"
+npx vitest run -t "should call signIn with the access token"
 ```
 
 ## Runtime Architecture
@@ -109,18 +109,18 @@ npx vitest run -t "should call signIn with correct auth"
 QueryClientProvider          // TanStack Query (one shared client)
 └─ HelmetProvider            // <head> management
    └─ BreadcrumbProvider     // global breadcrumb state
-      └─ AuthProvider        // react-auth-kit (store: name "_auth_en_develop", type "localstorage")
-         └─ AbilityProvider  // CASL ability derived from auth user
-            └─ RouterProvider
+      └─ AbilityProvider     // CASL ability derived from the auth session
+         └─ RouterProvider
 ```
 
 A `<Toaster />` from `sonner` is rendered inside `MainLayout`.
 
-The router (`createBrowserRouter`) and the auth store (`createStore`) are built
-**at module scope in `App.tsx`, never inside the component body**. They are
-session-lived singletons: rebuilding them on a render would unmount the whole
-app and hand `AuthProvider` a fresh store. The same rule applies to anything
-else that owns state outside React.
+The router (`createBrowserRouter`) is built **at module scope in `App.tsx`,
+never inside the component body**: rebuilding it on a render would unmount the
+whole app. The same rule applies to anything else that owns state outside
+React — the auth session lives in a module (`lib/auth/authSession.ts`), not in
+a provider. `App.tsx` also calls `clearExpiredSession()` at module scope, so a
+token that expired while the app was closed is dropped silently on startup.
 
 ### Routing (`src/routes.tsx`)
 
@@ -130,13 +130,19 @@ All routes share `MainLayout`. Three access tiers:
 - **Guest-only** (`GuestOnlyOutlet`, redirects authenticated users to `/user`):
   `/login`, `/register` (+ `/success`, `/validation`, `/validation/success`),
   `/forgot-password` (+ `/success`, `/reset`).
-- **Auth-required** (`@auth-kit/react-router/AuthOutlet`, fallback `/login`):
-  `/user`, `/user/profile`, `/user/password`, `/user/avatar`.
+- **Auth-required** (`RequireAuthOutlet`, fallback `/login`): `/user`,
+  `/user/profile`, `/user/password`, `/user/avatar`. A stale token found there
+  is cleared without a toast before the redirect.
+
+Both outlets follow the session as it changes (another tab, a 401): an open
+protected page redirects to `/login` the moment the session ends. On sign-in,
+`GuestOnlyOutlet` and `useLogin` both send the user to the page requested
+before login (`state.from`, read by `readRequestedPath`), else to `/user`.
 
 `MainLayout` renders `<Hero />` only on `/`; other pages render the breadcrumb
 chain from `BreadcrumbContext`. It also mounts the Sonner `<Toaster />` and
 detects "stale token" state
-(`!isAuthenticated && localStorage._auth_en_develop`), dispatching
+(`!isAuthenticated && getAuthToken()`), dispatching
 `auth:logout` with `reason: "expired"`.
 
 Pages that live below `/` should populate the breadcrumb on mount by calling
@@ -319,8 +325,8 @@ through `VITE_API_URL` / `VITE_STATIC_URL` (directly or via `httpClient` /
 ## Shared Infrastructure (`src/lib/`)
 
 - **`lib/api/httpClient.ts`** — single Axios instance. Reads `VITE_API_URL`,
-  injects `Authorization: Bearer <token>` from
-  `localStorage._auth_en_develop`, sets `Accept-Language` from `i18nextLng`
+  injects `Authorization: Bearer <token>` from the session store
+  (`getAuthToken()`), sets `Accept-Language` from `i18nextLng`
   (clamped to `fr` or `en`, falling back to browser language), strips
   `Content-Type` for `FormData`. The response interceptor maps 401s to
   `auth:logout` events using `ERROR_CODES.JWT.*` from
@@ -328,7 +334,7 @@ through `VITE_API_URL` / `VITE_STATIC_URL` (directly or via `httpClient` /
   - `EXPIRED_TOKEN` → `reason: "expired"`
   - `INVALID_TOKEN` → `reason: "invalid"`
   - `MISSING_TOKEN` → `reason: "missing"`
-  - other 401 → silent token cleanup
+  - other 401 → silent `signOut()` (a protected page then redirects)
   - network/no-response → `reason: "others"`
   - `/login` and `/token/invalidate` are exempt (don't trigger auto-logout).
 - **`lib/api/contact.ts`** — top-level (non-feature) API call.
@@ -341,9 +347,9 @@ through `VITE_API_URL` / `VITE_STATIC_URL` (directly or via `httpClient` /
   `ROLE_USER < ROLE_MODERATEUR < ROLE_ADMIN` with hierarchical inheritance.
   Subjects: `ADMIN_CONTENT`, `MODERATOR_CONTENT`, `MEMBER_CONTENT`. Use the
   `<Can I={Action.READ} a={SubjectType.X}>` component from
-  `contexts/AbilityContext.tsx` (and `Can not` for negation). On login,
-  `useLogin` calls `ability.update(defineAbilityFor(decoded).rules)`; on logout,
-  `useLogout` resets it.
+  `contexts/AbilityContext.tsx` (and `Can not` for negation).
+  `AbilityProvider` builds a new ability from the session user each time the
+  session changes; nothing updates it by hand.
 - **`lib/utils/axiosErrorHandler.ts`** — centralized form-error handler. Maps
   **422 violations** onto `react-hook-form` via
   `setError(violation.propertyPath, ...)`, plus toast-friendly messages for
@@ -390,7 +396,7 @@ appropriate, as `useMe` does with `useIsAuthenticated()`.
 (possibly as a different user) never serves the previous account's cache:
 
 1. **Per-user key** — include the account id in the query key
-   (`useAuthUser<AuthUser>()?.id`, e.g. `cartKeys.mine(userId)` /
+   (`useAuthUser()?.id`, e.g. `cartKeys.mine(userId)` /
    `shopKeys.addresses(userId)`) and gate with `enabled: !!userId`, *not* just
    `enabled: isAuthenticated`. This matters most for providers mounted **above
    the router** (e.g. `CartProvider` in `App.tsx`) that never unmount: an
@@ -410,19 +416,35 @@ helpers. Use `category-tree.ts` for nested category data used by `CategoryMenu`.
 
 ## Auth & Permissions
 
-Auth state lives in **two coordinated places** — `react-auth-kit`'s store and
-the JWT in `localStorage._auth_en_develop` — plus CASL ability rules.
+Auth state lives in **one place**: the session store
+`src/lib/auth/authSession.ts`. It keeps the JWT in
+`localStorage._auth_en_develop` (the key react-auth-kit used, so sessions open
+before the migration survive) and derives the session from it: `{ token, user:
+{ id, roles }, expiresAt }`, or `null` when there is no token, it cannot be
+decoded or it has expired. CASL rules derive from that session.
 
-1. **Login** (`features/Auth/hooks/useLogin.ts`): POST `/login` → decode JWT →
-   `signIn({ auth: { token, type: "Bearer" }, userState: { id, username, email, roles } })`
-   → `ability.update(defineAbilityFor(decoded).rules)` →
-   `setupAuthLogoutListener(clearAndRedirect)` → `navigate("/user", { replace: true })`.
+- **Read it** in React with the hooks of
+  `features/Auth/hooks/useAuthSession.ts`: `useAuthSession()`,
+  `useIsAuthenticated()`, `useAuthUser()`. They are built on
+  `useSyncExternalStore`, so a sign-in or a sign-out re-renders every reader;
+  expiry is checked at each read. Outside React (axios, effects), call
+  `getAuthToken()` / `getSession()`.
+- **Change it** only through `signIn(token)` (returns `false` when the token is
+  unreadable or storage refuses it) and `signOut()` (also clears the
+  `_type` / `_state` keys react-auth-kit left behind). Never write the
+  `localStorage` key directly.
+- **Cross-tab**: the store listens to the `storage` event, so signing in or
+  out in one tab is followed by the others.
+
+1. **Login** (`features/Auth/hooks/useLogin.ts`): POST `/login` →
+   `signIn(accessToken)` → `setupAuthLogoutListener(clearAndRedirect)` →
+   `navigate(requested page ?? "/user", { replace: true })`.
 2. **Auto-logout**: anywhere in the app, dispatch
    `window.dispatchEvent(new CustomEvent("auth:logout", { detail: { reason } }))`.
    The listener registered at login calls `clearAndRedirect(reason)` from
-   `useLogout`, which removes the listener, removes user queries
-   (`userKeys.all`), calls `signOut()`, resets ability, shows a localized toast
-   keyed by reason (`expired` | `invalid` | `missing` | `others`), then
+   `useLogout`, which removes the listener, removes the per-user query
+   families, calls `signOut()`, shows a localized toast keyed by reason
+   (`expired` | `invalid` | `missing` | `others`), then
    `navigate("/login", { replace: true })`.
 3. **Listener lifecycle** is centralized in
    `features/Auth/utils/authEventListener.ts` (singleton: `setup`/`remove`/
@@ -430,9 +452,6 @@ the JWT in `localStorage._auth_en_develop` — plus CASL ability rules.
    `removeAuthLogoutListener`). Don't add raw
    `window.addEventListener("auth:logout", ...)` calls — go through these
    helpers to avoid duplicates.
-4. **Token storage**: `react-auth-kit` writes `_auth_en_develop`,
-   `_auth_en_develop_type`, `_auth_en_develop_state` to `localStorage`.
-   `removeAuthToken()` clears all three.
 
 When extending auth, **prefer dispatching `auth:logout` events** over calling
 `useLogout` directly from non-React code (axios interceptors, the layout's
@@ -444,21 +463,13 @@ Actions: `READ`, `CREATE`, `UPDATE`, `DELETE`, `MODERATE`. Subjects:
 `Can` component and extend `ROLE_PERMISSIONS` when new (action, subject) pairs
 are added.
 
-**Always gate rendering with `<Can>`, never with `useAbility()`.** This is not a
-style preference — `useAbility()` will not re-render on a permission change:
-
-- `react-auth-kit`'s `AuthProvider` publishes a *stable* token object as its
-  context value and `useAuthUser()` merely reads a property off it, so signing
-  in or out re-renders nothing on its own.
-- `AbilityProvider` therefore keeps handing down the same `AppAbility` instance
-  for the whole session; `useLogin` / `useLogout` mutate that instance in place
-  via `ability.update(...)`, they do not replace it.
-- `<Can>` works because `@casl/react` subscribes to the instance's `updated`
-  event. A component reading `useAbility()` gets no such subscription and will
-  keep showing the previous role's UI until something else re-renders it.
-
-Reserve `useAbility()` for imperative, non-rendering use — `ability.update(...)`
-in the auth hooks, or a one-off `ability.can(...)` inside an event handler.
+**Gate rendering with `<Can>`.** `AbilityProvider` hands down a new
+`AppAbility` instance whenever the session changes (sign-in, sign-out, another
+account, another tab), so both `<Can>` and `useAbility()` see the current
+rules; `<Can>` keeps the rule declarative and next to the markup it guards.
+Reserve `useAbility()` for imperative use, such as a one-off `ability.can(...)`
+inside an event handler. Never call `ability.update(...)`: the ability is
+derived from the session, not kept in sync by hand.
 
 ## Forms & Validation
 
@@ -559,7 +570,7 @@ Pick the **smallest helper that fits**, never re-build providers manually:
 - **`renderPage(path, userType?, customUser?, initialState?)`**
   (`renderPage.tsx`) — renders the full app via
   `createMemoryRouter(AppRoutes)` with HelmetProvider + BreadcrumbProvider +
-  AbilityContext + QueryClientProvider + Suspense. Mocks `AuthOutlet` to a
+  AbilityContext + QueryClientProvider + Suspense. Mocks `RequireAuthOutlet` to a
   passthrough `<Outlet />` so protected pages render unconditionally. Use for
   **page integration tests**. It also returns the `router`: call
   `await act(() => router.navigate("/products/2"))` to change the URL while
@@ -587,8 +598,10 @@ Pick the **smallest helper that fits**, never re-build providers manually:
 Import them at the **top of the test file** to apply their `vi.mock(...)` side
 effects globally:
 
-- **`mockAuthHelper.ts`** — mocks all `react-auth-kit/hooks/*`. Exports
-  `signIn` / `signOut` spies (and the `useAuthUser` mock used by cross-account
+- **`mockAuthHelper.ts`** — mocks the session hooks
+  (`useAuthSession`, `useIsAuthenticated`, `useAuthUser`) and replaces the
+  store's `signIn` / `signOut` with spies, keeping its readers real. Exports
+  the `signIn` / `signOut` spies (and the `useAuthUser` mock used by cross-account
   leak tests).
 - **`mockRouterHelper.tsx`** — mocks `react-router`. Replaces `Link` /
   `NavLink` with an anchor that calls `preventDefault()` so jsdom doesn't
@@ -598,6 +611,13 @@ effects globally:
   `toast.{success,error,warning,info}` (preserves the rest of the module).
 - **`mockFunctionHelper.ts`** — mocks `@/lib/utils/helper.ts` formatters so
   date-driven snapshots stay stable.
+
+### Session Tokens (`src/lib/utils/tests/makeJwt.ts`)
+
+`makeJwt({ sub?, roles?, expiresIn? })` builds an unsigned JWT the session
+store can decode (`expiresIn` negative for an expired one). Use it when a test
+runs the real store instead of `mockAuthHelper` (`authSession.test.ts`,
+`RequireAuthOutlet.test.tsx`, `AbilityContext.test.tsx`).
 
 ### Axios Builders (`src/lib/utils/tests/axiosHelper.ts`)
 
@@ -894,7 +914,7 @@ assertions across files.
   rule in `ROLE_PERMISSIONS` inside `lib/utils/ability.ts` for a new (action,
   subject) pair. Subjects are role-keyed and inherited via `ROLE_HIERARCHY`.
 - **Adding a guarded route**: nest under
-  `<Route element={<AuthOutlet fallbackPath="/login" />}>` in `routes.tsx`. For
+  `<Route element={<RequireAuthOutlet fallbackPath="/login" />}>` in `routes.tsx`. For
   guest-only flows, use the local `<GuestOnlyOutlet fallbackPath="/user" />`.
 - **Adding a translated screen**: create `<ns>.json` files under the appropriate
   `locales/<lng>/`, register the namespace in `src/i18n.ts` (and the

@@ -36,7 +36,7 @@ l'URL d'API est injectée via les variables d'environnement, pas hardcodée dans
 - **React 18** + **Vite 7** pour une SPA performante et une DX rapide.
 - **TypeScript 5** avec configuration stricte.
 - **React Router 7** pour le routing public, invité et authentifié.
-- **React Auth Kit** pour l'authentification côté client.
+- Une **session d'authentification maison** (`useSyncExternalStore` + JWT en `localStorage`), synchronisée entre onglets.
 - **TanStack Query 5** pour les requêtes, le cache serveur et les états de chargement.
 - **Axios** avec client HTTP centralisé, intercepteurs, token JWT et gestion des erreurs 401.
 - **React Hook Form** + **Zod** + `@hookform/resolvers` pour des formulaires typés et validés.
