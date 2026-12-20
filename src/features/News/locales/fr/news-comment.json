@@ -33,6 +33,7 @@
     "posted": "Publié {{createdAt}}",
     "updated": "Mis à jour {{updatedAt}}",
     "unknownAuthor": "Ancien membre",
+    "anonymousAuthor": "Membre",
     "userbarAlt": "Userbar de {{username}}"
   },
   "form": {
@@ -44,8 +45,14 @@
       "max": "Le commentaire doit contenir au plus 1000 caractères"
     },
     "submit": {
-      "add": { "label": "Ajouter", "busy": "Ajout en cours…" },
-      "update": { "label": "Mettre à jour", "busy": "Mise à jour…" },
+      "add": {
+        "label": "Ajouter",
+        "busy": "Ajout en cours…"
+      },
+      "update": {
+        "label": "Mettre à jour",
+        "busy": "Mise à jour…"
+      },
       "preview": "Aperçu"
     }
   },
@@ -63,5 +70,7 @@
     "previewTitle": "Aperçu d'un commentaire",
     "previewDescription": "Votre commentaire apparaîtra ainsi sous l'article."
   },
-  "confirm": { "delete": "Êtes-vous sûr de vouloir supprimer ce commentaire ?" }
+  "confirm": {
+    "delete": "Êtes-vous sûr de vouloir supprimer ce commentaire ?"
+  }
 }

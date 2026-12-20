@@ -6,7 +6,9 @@
       "title": "E.N Develop - Actualités",
       "description": "Les dernières actualités d'E.N Develop."
     },
-    "detail": { "title": "E.N Develop - Actualités - {{title}}" }
+    "detail": {
+      "title": "E.N Develop - Actualités - {{title}}"
+    }
   },
   "errors": {
     "loadEntries": "Erreur lors du chargement des actualités.",
@@ -21,6 +23,7 @@
   "card": {
     "byAuthorAt": "Par <0>{{author}}</0>, {{createdAt}}",
     "unknownAuthor": "un ancien membre",
+    "anonymousAuthor": "un membre",
     "comments_one": "{{count}} commentaire",
     "comments_other": "{{count}} commentaires",
     "lastUpdated": "Dernière mise à jour {{updatedAt}}",

@@ -19,9 +19,9 @@ describe("CommentCard", () => {
     expect(screen.getByText(/^Updated/)).toBeInTheDocument();
   });
 
-  it("should name an author whose profile is unknown", () => {
+  it("should name an author whose profile has not arrived yet", () => {
     render(<CommentCard comment={commentFromUnknownAuthor} />);
-    expect(screen.getByText("Former member")).toBeInTheDocument();
+    expect(screen.getByText("Member")).toBeInTheDocument();
     expect(screen.queryByText(/^Updated/)).not.toBeInTheDocument();
     expect(screen.queryByRole("img")).not.toBeInTheDocument();
   });
@@ -33,5 +33,11 @@ describe("CommentCard", () => {
     expect(
       screen.getByRole("button", { name: "Do something" })
     ).toBeInTheDocument();
+  });
+
+  it("should name the author of a deleted account", () => {
+    render(<CommentCard comment={{ ...comment, member: null }} />);
+    expect(screen.getByText("Former member")).toBeInTheDocument();
+    expect(screen.queryByText("Carpe diem")).not.toBeInTheDocument();
   });
 });

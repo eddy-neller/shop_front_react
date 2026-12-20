@@ -6,7 +6,9 @@
       "title": "E.N Develop - News",
       "description": "The latest news of E.N Develop."
     },
-    "detail": { "title": "E.N Develop - News - {{title}}" }
+    "detail": {
+      "title": "E.N Develop - News - {{title}}"
+    }
   },
   "errors": {
     "loadEntries": "Error loading the news.",
@@ -21,6 +23,7 @@
   "card": {
     "byAuthorAt": "By <0>{{author}}</0>, {{createdAt}}",
     "unknownAuthor": "a former member",
+    "anonymousAuthor": "a member",
     "comments_one": "{{count}} comment",
     "comments_other": "{{count}} comments",
     "lastUpdated": "Last updated {{updatedAt}}",

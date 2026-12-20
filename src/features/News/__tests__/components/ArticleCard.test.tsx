@@ -36,6 +36,18 @@ describe("ArticleCard", () => {
       );
     });
 
+    it("should name an author whose username has not arrived yet", () => {
+      renderComponentQuery(
+        <ArticleCard
+          article={{
+            ...articleWithImage,
+            member: { userAccountId: "author-id", username: null },
+          }}
+        />
+      );
+      expect(screen.getByText("a member")).toBeInTheDocument();
+    });
+
     it("should name a deleted author and leave out a missing image", () => {
       const { container } = renderComponentQuery(
         <ArticleCard article={articleWithoutAuthor} />

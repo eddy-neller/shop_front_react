@@ -28,7 +28,10 @@ export default function CommentCard({
   const { t, i18n } = useTranslation("news-comment");
   const locale = i18n.language.startsWith("fr") ? "fr" : "en";
   const author = comment.member;
-  const username = author?.username ?? t("comment.unknownAuthor");
+  // Compte supprimé, ou profil pas encore arrivé dans le service.
+  const username = author
+    ? (author.username ?? t("comment.anonymousAuthor"))
+    : t("comment.unknownAuthor");
   const userbarUrl = resolveStaticUrl(author?.userbarUrl ?? undefined);
 
   return (

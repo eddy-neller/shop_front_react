@@ -52,7 +52,10 @@ export default function ArticleCard(props: ArticleCardProps) {
               i18nKey="card.byAuthorAt"
               components={{ 0: <span className="font-medium text-gray-700" /> }}
               values={{
-                author: article.member?.username ?? t("card.unknownAuthor"),
+                // Compte supprimé, ou pseudo pas encore arrivé dans le service.
+                author: article.member
+                  ? (article.member.username ?? t("card.anonymousAuthor"))
+                  : t("card.unknownAuthor"),
                 createdAt: diffForHumans(article.createdAt, locale),
               }}
             />
