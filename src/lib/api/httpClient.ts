@@ -1,6 +1,7 @@
 import axios, { AxiosError } from "axios";
 import { ERROR_CODES } from "@/lib/utils/errorCodes";
 import { getErrorMessage } from "@/lib/utils/apiErrorPayload";
+import { getAuthToken, signOut } from "@/lib/auth/authSession";
 
 const API_BASE_URL = import.meta.env.VITE_API_URL?.replace(/\/$/, "") || "";
 
@@ -9,35 +10,6 @@ if (!API_BASE_URL) {
     "⚠️ VITE_API_URL n'est pas définie. Veuillez configurer cette variable dans votre fichier .env"
   );
 }
-
-const AUTH_STORAGE_KEY = "_auth_en_develop";
-
-export const getAuthToken = (): string | null => {
-  try {
-    const token = localStorage.getItem(AUTH_STORAGE_KEY);
-    return token ? token.trim() : null;
-  } catch {
-    return null;
-  }
-};
-
-export const setAuthToken = (token: string): void => {
-  try {
-    localStorage.setItem(AUTH_STORAGE_KEY, token);
-  } catch {
-    // ignore
-  }
-};
-
-export const removeAuthToken = (): void => {
-  try {
-    localStorage.removeItem(AUTH_STORAGE_KEY);
-    localStorage.removeItem(`${AUTH_STORAGE_KEY}_type`);
-    localStorage.removeItem(`${AUTH_STORAGE_KEY}_state`);
-  } catch {
-    // ignore
-  }
-};
 
 const getAcceptLanguage = (): string => {
   try {
@@ -65,8 +37,10 @@ const handleLogout = (reason?: string): void => {
   );
 };
 
+// 401 sans code connu : la session est fermée sans message, et l'interface
+// suit (redirection depuis une page réservée).
 const handleAuthError = (): void => {
-  removeAuthToken();
+  signOut();
 };
 
 const httpClient = axios.create({

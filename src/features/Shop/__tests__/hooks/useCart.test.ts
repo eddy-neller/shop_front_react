@@ -1,6 +1,6 @@
 import "@/lib/utils/tests/mocks/mockAuthHelper";
 import { act, waitFor } from "@testing-library/react";
-import useAuthUser from "react-auth-kit/hooks/useAuthUser";
+import { useAuthUser } from "@/features/Auth/hooks/useAuthSession";
 import {
   useAddToCart,
   useCart,
@@ -73,10 +73,7 @@ describe("cart hooks", () => {
     result.current.mutate({ productId: "product-id", quantity: 1 });
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
-    expect(setQueryData).toHaveBeenCalledWith(
-      cartKey,
-      cart
-    );
+    expect(setQueryData).toHaveBeenCalledWith(cartKey, cart);
   });
 
   it("updates a line and updates the cart cache", async () => {
@@ -89,10 +86,7 @@ describe("cart hooks", () => {
     result.current.mutate({ productId: "product-id", quantity: 2 });
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
-    expect(setQueryData).toHaveBeenCalledWith(
-      cartKey,
-      cart
-    );
+    expect(setQueryData).toHaveBeenCalledWith(cartKey, cart);
   });
 
   it("invalidates the cart after removing a line", async () => {
@@ -138,7 +132,9 @@ describe("cart hooks", () => {
 
     expect(result.current.isMutating).toBe(false);
 
-    act(() => result.current.add.mutate({ productId: "product-id", quantity: 1 }));
+    act(() =>
+      result.current.add.mutate({ productId: "product-id", quantity: 1 })
+    );
     await waitFor(() => expect(result.current.isMutating).toBe(true));
 
     await act(async () => resolveAdd(cart));

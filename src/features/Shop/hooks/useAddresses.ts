@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import useAuthUser from "react-auth-kit/hooks/useAuthUser";
+import { useAuthUser } from "@/features/Auth/hooks/useAuthSession";
 import {
   createAddress,
   deleteAddress,
@@ -13,10 +13,9 @@ import type {
   ShopAddressCreatePayload,
   UpdateAddressVariables,
 } from "@/features/Shop/types/address";
-import type { AuthUser } from "@/features/User/types/user";
 import { shopKeys } from "@/lib/utils/queryKeys";
 
-const useUserId = () => useAuthUser<AuthUser | null>()?.id;
+const useUserId = () => useAuthUser()?.id;
 
 export const useAddresses = () => {
   const userId = useUserId();

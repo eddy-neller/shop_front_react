@@ -4,7 +4,7 @@ import { setLocation } from "@/lib/utils/tests/mocks/mockRouterHelper";
 import i18n from "@/i18n";
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import useIsAuthenticated from "react-auth-kit/hooks/useIsAuthenticated";
+import { useIsAuthenticated } from "@/features/Auth/hooks/useAuthSession";
 import Header from "@/components/layout/Header";
 import { renderComponentQuery } from "@/lib/utils/tests/renderComponent";
 import { Mock } from "vitest";

@@ -7,11 +7,8 @@ import {
   type AxiosRequestConfig,
 } from "axios";
 import { ERROR_CODES } from "@/lib/utils/errorCodes";
-import httpClient, {
-  getAuthToken,
-  removeAuthToken,
-  setAuthToken,
-} from "@/lib/api/httpClient";
+import httpClient from "@/lib/api/httpClient";
+import { AUTH_STORAGE_KEY, getAuthToken } from "@/lib/auth/authSession";
 
 const captureHeadersAdapter = (
   onConfig: (config: AxiosRequestConfig) => void
@@ -33,14 +30,8 @@ describe("httpClient", () => {
     localStorage.clear();
   });
 
-  it("reads the token from react-auth-kit storage", () => {
-    localStorage.setItem("_auth_en_develop", "jwt-token");
-
-    expect(getAuthToken()).toBe("jwt-token");
-  });
-
   it("sends the bearer token when a user is authenticated", async () => {
-    setAuthToken("jwt-token");
+    localStorage.setItem(AUTH_STORAGE_KEY, "jwt-token");
     let authorization: string | undefined;
 
     await httpClient.get("/users/me", {
@@ -56,7 +47,7 @@ describe("httpClient", () => {
   });
 
   it("should preserve the session when a query request is canceled", async () => {
-    setAuthToken("jwt-token");
+    localStorage.setItem(AUTH_STORAGE_KEY, "jwt-token");
     const onLogout = vi.fn();
     const controller = new AbortController();
     window.addEventListener("auth:logout", onLogout);
@@ -76,7 +67,7 @@ describe("httpClient", () => {
   });
 
   it("should preserve the session when an in-flight request is aborted", async () => {
-    setAuthToken("jwt-token");
+    localStorage.setItem(AUTH_STORAGE_KEY, "jwt-token");
     const onLogout = vi.fn();
     const controller = new AbortController();
     window.addEventListener("auth:logout", onLogout);
@@ -134,15 +125,31 @@ describe("httpClient", () => {
     }
   });
 
-  it("removes auth-kit storage keys when clearing the token", () => {
-    localStorage.setItem("_auth_en_develop", "jwt-token");
-    localStorage.setItem("_auth_en_develop_type", "Bearer");
-    localStorage.setItem("_auth_en_develop_state", JSON.stringify({ id: "1" }));
+  it("should close the session on a 401 without a known code", async () => {
+    localStorage.setItem(AUTH_STORAGE_KEY, "jwt-token");
+    localStorage.setItem(`${AUTH_STORAGE_KEY}_state`, "{}");
 
-    removeAuthToken();
+    await expect(
+      httpClient.get("/community/partners", {
+        adapter: async (config) => {
+          throw new AxiosError(
+            "Unauthorized",
+            "ERR_BAD_REQUEST",
+            config,
+            null,
+            {
+              data: {},
+              status: 401,
+              statusText: "Unauthorized",
+              headers: {},
+              config,
+            }
+          );
+        },
+      })
+    ).rejects.toBeInstanceOf(AxiosError);
 
-    expect(localStorage.getItem("_auth_en_develop")).toBeNull();
-    expect(localStorage.getItem("_auth_en_develop_type")).toBeNull();
-    expect(localStorage.getItem("_auth_en_develop_state")).toBeNull();
+    expect(getAuthToken()).toBeNull();
+    expect(localStorage.getItem(`${AUTH_STORAGE_KEY}_state`)).toBeNull();
   });
 });

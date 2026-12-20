@@ -5,7 +5,7 @@ import { getMe } from "@/features/User/lib/api/user";
 import rawUser from "@/features/User/__tests__/fixtures/user-admin.json";
 import { User } from "@/features/User/types/user";
 import { Mock, vi } from "vitest";
-import useIsAuthenticated from "react-auth-kit/hooks/useIsAuthenticated";
+import { useIsAuthenticated } from "@/features/Auth/hooks/useAuthSession";
 
 vi.mock("@/features/User/lib/api/user", () => ({
   getMe: vi.fn(),

@@ -3,7 +3,7 @@ import "@/lib/utils/tests/mocks/mockRouterHelper";
 import { screen } from "@testing-library/react";
 import AddItemButton from "@/features/Auth/components/AddItemButton";
 import { SubjectType } from "@/lib/utils/ability";
-import useIsAuthenticated from "react-auth-kit/hooks/useIsAuthenticated";
+import { useIsAuthenticated } from "@/features/Auth/hooks/useAuthSession";
 import { renderComponentAbility } from "@/lib/utils/tests/renderComponent";
 import { UserType } from "@/lib/utils/tests/userTypes";
 import { Mock } from "vitest";

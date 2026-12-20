@@ -1,6 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import useAuthUser from "react-auth-kit/hooks/useAuthUser";
-import type { AuthUser } from "@/features/User/types/user";
+import { useAuthUser } from "@/features/Auth/hooks/useAuthSession";
 import {
   getQuestion,
   getQuestions,
@@ -21,7 +20,7 @@ const QUESTION_LIST_PARAMS: SurveyQuestionListParams = {
 };
 
 export const useQuestions = () => {
-  const userId = useAuthUser<AuthUser>()?.id;
+  const userId = useAuthUser()?.id;
 
   return useQuery({
     queryKey: surveyKeys.questions(userId, QUESTION_LIST_PARAMS),
@@ -30,7 +29,7 @@ export const useQuestions = () => {
 };
 
 export const useQuestion = (id: string | undefined) => {
-  const userId = useAuthUser<AuthUser>()?.id;
+  const userId = useAuthUser()?.id;
 
   return useQuery({
     queryKey: surveyKeys.question(userId, id),

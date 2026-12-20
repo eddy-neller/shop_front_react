@@ -3,17 +3,10 @@ import { Route } from "react-router";
 import App from "@/App";
 import { vi } from "vitest";
 
-vi.mock("react-auth-kit/createStore", () => ({
-  default: vi.fn(() => ({})),
-}));
-vi.mock("react-auth-kit/hooks/useIsAuthenticated", () => ({
-  default: vi.fn(() => false),
-}));
-vi.mock("react-auth-kit/hooks/useAuthUser", () => ({
-  default: vi.fn(() => null),
-}));
-vi.mock("react-auth-kit/hooks/useSignOut", () => ({
-  default: vi.fn(() => vi.fn()),
+vi.mock("@/features/Auth/hooks/useAuthSession", () => ({
+  useAuthSession: vi.fn(() => null),
+  useIsAuthenticated: vi.fn(() => false),
+  useAuthUser: vi.fn(() => null),
 }));
 vi.mock("@tanstack/react-query", async () => {
   const actual = await vi.importActual("@tanstack/react-query");
@@ -40,21 +33,6 @@ vi.mock("@/contexts/BreadcrumbContext", () => ({
   useBreadcrumb: vi.fn(() => ({ setBreadcrumbItems: vi.fn() })),
   useBreadcrumbItems: vi.fn(() => []),
 }));
-vi.mock("react-auth-kit", () => {
-  const AuthContext = {
-    Provider: ({ children }: { children: React.ReactNode }) => (
-      <div data-testid="auth-provider">{children}</div>
-    ),
-    Consumer: null,
-  };
-
-  return {
-    default: ({ children }: { children: React.ReactNode }) => (
-      <AuthContext.Provider>{children}</AuthContext.Provider>
-    ),
-    AuthContext,
-  };
-});
 vi.mock("@/contexts/AbilityContext", () => ({
   AbilityProvider: ({ children }: { children: React.ReactNode }) => (
     <div data-testid="ability-provider">{children}</div>
@@ -92,7 +70,6 @@ describe("App", () => {
   it("should render without crashing", () => {
     setup();
 
-    expect(screen.getByTestId("auth-provider")).toBeInTheDocument();
     expect(screen.getByTestId("ability-provider")).toBeInTheDocument();
   });
 

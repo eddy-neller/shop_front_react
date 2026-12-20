@@ -25,7 +25,7 @@ import type {
   ShopAddressUpdatePayload,
 } from "@/features/Shop/types/address";
 import type { AuthUser } from "@/features/User/types/user";
-import useAuthUser from "react-auth-kit/hooks/useAuthUser";
+import { useAuthUser } from "@/features/Auth/hooks/useAuthSession";
 
 vi.mock("@/features/Shop/lib/api/addresses", () => ({
   getAddresses: vi.fn(),

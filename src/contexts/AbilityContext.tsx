@@ -1,8 +1,7 @@
 import { AppAbility, defineAbilityFor } from "@/lib/utils/ability";
 import { ReactNode, createContext, useContext, useMemo } from "react";
 import { createContextualCan } from "@casl/react";
-import useAuthUser from "react-auth-kit/hooks/useAuthUser";
-import { AuthUser } from "@/features/User/types/user";
+import { useAuthUser } from "@/features/Auth/hooks/useAuthSession";
 
 export const AbilityContext = createContext<AppAbility>(defineAbilityFor(null));
 AbilityContext.displayName = "AbilityContext";
@@ -21,7 +20,7 @@ interface AbilityProviderProps {
 }
 
 export const AbilityProvider = ({ children }: AbilityProviderProps) => {
-  const authUser = useAuthUser<AuthUser | null>();
+  const authUser = useAuthUser();
   const ability = useMemo(() => defineAbilityFor(authUser), [authUser]);
 
   return (

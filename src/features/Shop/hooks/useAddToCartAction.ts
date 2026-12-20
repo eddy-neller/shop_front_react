@@ -1,5 +1,5 @@
 import { useLocation, useNavigate } from "react-router";
-import useIsAuthenticated from "react-auth-kit/hooks/useIsAuthenticated";
+import { useIsAuthenticated } from "@/features/Auth/hooks/useAuthSession";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { useAddToCart } from "@/features/Shop/hooks/useCart";

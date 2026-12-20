@@ -1,6 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import useAuthUser from "react-auth-kit/hooks/useAuthUser";
-import type { AuthUser } from "@/features/User/types/user";
+import { useAuthUser } from "@/features/Auth/hooks/useAuthSession";
 import {
   CATEGORIES_PER_MENU,
   getCategories,
@@ -42,7 +41,7 @@ const songListParams = (
 
 // Les catégories racines du menu, par intitulé.
 export const useCategories = () => {
-  const userId = useAuthUser<AuthUser>()?.id;
+  const userId = useAuthUser()?.id;
 
   return useQuery({
     queryKey: jukeboxKeys.categories(userId, ROOT_CATEGORY_PARAMS),
@@ -51,7 +50,7 @@ export const useCategories = () => {
 };
 
 export const useCategory = (id: string | undefined) => {
-  const userId = useAuthUser<AuthUser>()?.id;
+  const userId = useAuthUser()?.id;
 
   return useQuery({
     queryKey: jukeboxKeys.category(userId, id),
@@ -64,7 +63,7 @@ export const useCategory = (id: string | undefined) => {
 };
 
 export const useSongs = (categoryId: string | undefined, page: number) => {
-  const userId = useAuthUser<AuthUser>()?.id;
+  const userId = useAuthUser()?.id;
   const params = songListParams(categoryId, page);
 
   return useQuery({
@@ -82,7 +81,7 @@ export const useSongs = (categoryId: string | undefined, page: number) => {
 // sur la page précédente s'arrêterait en pleine lecture.
 export const useSongListen = (categoryId: string, page: number) => {
   const queryClient = useQueryClient();
-  const userId = useAuthUser<AuthUser>()?.id;
+  const userId = useAuthUser()?.id;
 
   return useMutation({
     mutationFn: (id: string) => listenSong(id),

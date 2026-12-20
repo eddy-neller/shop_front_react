@@ -2,19 +2,18 @@ import { useMutation } from "@tanstack/react-query";
 import { useLocation, useNavigate } from "react-router";
 import { toast } from "sonner";
 import { jwtDecode } from "jwt-decode";
-import useSignIn from "react-auth-kit/hooks/useSignIn";
 import { useAbility } from "@/contexts/AbilityContext";
 import { defineAbilityFor } from "@/lib/utils/ability";
 import { login } from "@/features/Auth/lib/api/auth";
 import type { JwtPayload, LoginCredentials } from "@/features/Auth/types/auth";
 import { setupAuthLogoutListener } from "@/features/Auth/utils/authEventListener";
 import { useLogout } from "@/features/Auth/hooks/useLogout";
-import { readStringField } from "@/lib/utils/typeGuards";
+import { readRequestedPath } from "@/features/Auth/utils/requestedPath";
+import { signIn } from "@/lib/auth/authSession";
 
 export const useLogin = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const signIn = useSignIn();
   const ability = useAbility();
   const { clearAndRedirect } = useLogout();
 
@@ -25,16 +24,7 @@ export const useLogin = () => {
         const { accessToken } = response;
         const decoded: JwtPayload = jwtDecode(accessToken);
 
-        const isLogged = signIn({
-          auth: {
-            token: accessToken,
-            type: "Bearer",
-          },
-          userState: {
-            id: decoded.sub,
-            roles: decoded.roles,
-          },
-        });
+        const isLogged = signIn(accessToken);
 
         if (!isLogged) {
           throw new Error("signIn returned false (storage not written)");
@@ -45,9 +35,7 @@ export const useLogin = () => {
         );
         setupAuthLogoutListener(clearAndRedirect);
 
-        const requestedPath = readStringField(location.state, "from");
-
-        navigate(requestedPath?.startsWith("/") ? requestedPath : "/user", {
+        navigate(readRequestedPath(location.state) ?? "/user", {
           replace: true,
         });
       } catch {

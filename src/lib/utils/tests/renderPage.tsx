@@ -29,7 +29,7 @@ const queryClient = new QueryClient({
 });
 
 // Unlock protected pages
-vi.mock("@auth-kit/react-router/AuthOutlet", () => ({
+vi.mock("@/features/Auth/components/RequireAuthOutlet", () => ({
   default: () => {
     return <Outlet />;
   },

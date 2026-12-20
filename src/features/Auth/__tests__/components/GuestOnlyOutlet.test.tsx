@@ -1,7 +1,7 @@
 import "@/lib/utils/tests/mocks/mockAuthHelper";
 import { screen } from "@testing-library/react";
 import { renderComponentQuery } from "@/lib/utils/tests/renderComponent";
-import useIsAuthenticated from "react-auth-kit/hooks/useIsAuthenticated";
+import { useIsAuthenticated } from "@/features/Auth/hooks/useAuthSession";
 import GuestOnlyOutlet from "@/features/Auth/components/GuestOnlyOutlet";
 import { Mock, vi } from "vitest";
 
@@ -13,10 +13,12 @@ vi.mock("react-router", async () => {
     ...actual,
     Outlet: () => <div>Guest Content</div>,
     Navigate: ({ to }: { to: string }) => <div>Redirecting to {to}</div>,
+    useLocation: () => mockLocation,
   };
 });
 
 const mockUseIsAuthenticated = useIsAuthenticated as Mock;
+let mockLocation: { state: unknown } = { state: null };
 
 describe("GuestOnlyOutlet component", () => {
   describe("when user is not authenticated", () => {
@@ -42,6 +44,25 @@ describe("GuestOnlyOutlet component", () => {
   describe("when user is authenticated", () => {
     beforeEach(() => {
       mockUseIsAuthenticated.mockReturnValue(true);
+      mockLocation = { state: null };
+    });
+
+    it("redirects to the page requested before login", () => {
+      mockLocation = { state: { from: "/products?cat=42" } };
+
+      renderComponentQuery(<GuestOnlyOutlet />);
+
+      expect(
+        screen.getByText("Redirecting to /products?cat=42")
+      ).toBeInTheDocument();
+    });
+
+    it("ignores a requested page that is not an internal path", () => {
+      mockLocation = { state: { from: "https://example.com" } };
+
+      renderComponentQuery(<GuestOnlyOutlet />);
+
+      expect(screen.getByText("Redirecting to /user")).toBeInTheDocument();
     });
 
     it("redirects to default fallback path (/user) when authenticated", () => {

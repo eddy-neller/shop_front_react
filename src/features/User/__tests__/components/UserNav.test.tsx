@@ -4,7 +4,7 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { AuthUser } from "@/features/User/types/user";
 import UserNav from "@/features/User/components/UserNav";
-import useAuthUser from "react-auth-kit/hooks/useAuthUser";
+import { useAuthUser } from "@/features/Auth/hooks/useAuthSession";
 import { renderComponentQuery } from "@/lib/utils/tests/renderComponent";
 import { Mock, vi } from "vitest";
 
@@ -70,25 +70,22 @@ describe("UserNav", () => {
       [/addresses/i],
       [/avatar/i],
       [/password/i],
-    ])(
-      "closes user dropdown menu when clicking %s link",
-      async (linkName) => {
-        setup();
+    ])("closes user dropdown menu when clicking %s link", async (linkName) => {
+      setup();
 
-        const userDropdown = screen.getByRole("button", {
-          name: /user menu/i,
-        });
-        await userEvent.click(userDropdown);
+      const userDropdown = screen.getByRole("button", {
+        name: /user menu/i,
+      });
+      await userEvent.click(userDropdown);
 
-        expect(userDropdown).toHaveAttribute("aria-expanded", "true");
+      expect(userDropdown).toHaveAttribute("aria-expanded", "true");
 
-        await userEvent.click(screen.getByRole("link", { name: linkName }));
+      await userEvent.click(screen.getByRole("link", { name: linkName }));
 
-        await waitFor(() => {
-          expect(userDropdown).toHaveAttribute("aria-expanded", "false");
-        });
-      }
-    );
+      await waitFor(() => {
+        expect(userDropdown).toHaveAttribute("aria-expanded", "false");
+      });
+    });
 
     it("has proper ARIA attributes for user dropdowns", () => {
       setup();
@@ -103,9 +100,7 @@ describe("UserNav", () => {
     it("calls logout from the menu", async () => {
       setup();
 
-      await userEvent.click(
-        screen.getByRole("button", { name: /user menu/i })
-      );
+      await userEvent.click(screen.getByRole("button", { name: /user menu/i }));
       await userEvent.click(screen.getByRole("button", { name: /logout/i }));
 
       expect(logoutSpy).toHaveBeenCalled();

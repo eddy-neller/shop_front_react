@@ -1,6 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import useAuthUser from "react-auth-kit/hooks/useAuthUser";
-import type { AuthUser } from "@/features/User/types/user";
+import { useAuthUser } from "@/features/Auth/hooks/useAuthSession";
 import {
   addPartner,
   getPartner,
@@ -14,7 +13,7 @@ export const PARTNERS_PER_PAGE = 6;
 
 // La réponse publique varie aussi selon le compte : propositions et champs privés.
 export const usePartners = (page: number) => {
-  const userId = useAuthUser<AuthUser>()?.id;
+  const userId = useAuthUser()?.id;
   const params = {
     page,
     itemsPerPage: PARTNERS_PER_PAGE,
@@ -28,7 +27,7 @@ export const usePartners = (page: number) => {
 };
 
 export const usePartner = (id: string | undefined) => {
-  const userId = useAuthUser<AuthUser>()?.id;
+  const userId = useAuthUser()?.id;
 
   return useQuery({
     queryKey: partnerKeys.partner(userId, id),
@@ -42,7 +41,7 @@ export const usePartner = (id: string | undefined) => {
 
 export const useAddPartner = () => {
   const queryClient = useQueryClient();
-  const userId = useAuthUser<AuthUser>()?.id;
+  const userId = useAuthUser()?.id;
 
   return useMutation({
     mutationFn: (payload: PartnerCreatePayload) => addPartner(payload),

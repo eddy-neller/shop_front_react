@@ -1,7 +1,7 @@
 import "@/lib/utils/tests/mocks/mockAuthHelper";
 import { waitFor } from "@testing-library/react";
 import { QueryClient } from "@tanstack/react-query";
-import useAuthUser from "react-auth-kit/hooks/useAuthUser";
+import { useAuthUser } from "@/features/Auth/hooks/useAuthSession";
 import { renderHookTest } from "@/lib/utils/tests/renderHook";
 import rawQuestion from "@/features/Survey/__tests__/fixtures/question.json";
 import rawQuestions from "@/features/Survey/__tests__/fixtures/questions.json";
@@ -68,7 +68,10 @@ describe("useQuestions", () => {
     const client = new QueryClient({
       defaultOptions: { queries: { retry: false, staleTime: Infinity } },
     });
-    vi.mocked(useAuthUser).mockReturnValue({ id: "admin-id" });
+    vi.mocked(useAuthUser).mockReturnValue({
+      id: "admin-id",
+      roles: ["ROLE_USER"],
+    });
     vi.mocked(getQuestions).mockResolvedValueOnce(
       questions.map((item) => ({ ...item, published: true }))
     );
@@ -99,7 +102,10 @@ describe("useQuestion", () => {
   });
 
   it("should load a question under the reader's key", async () => {
-    vi.mocked(useAuthUser).mockReturnValue({ id: "user-a" });
+    vi.mocked(useAuthUser).mockReturnValue({
+      id: "user-a",
+      roles: ["ROLE_USER"],
+    });
     vi.mocked(getQuestion).mockResolvedValueOnce(question);
     const { result, queryClient } = setup();
 

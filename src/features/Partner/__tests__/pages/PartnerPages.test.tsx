@@ -1,8 +1,10 @@
 import "@/lib/utils/tests/mocks/mockAuthHelper";
 import { act, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import useAuthUser from "react-auth-kit/hooks/useAuthUser";
-import useIsAuthenticated from "react-auth-kit/hooks/useIsAuthenticated";
+import {
+  useAuthUser,
+  useIsAuthenticated,
+} from "@/features/Auth/hooks/useAuthSession";
 import { renderPage } from "@/lib/utils/tests/renderPage";
 import { makeAxiosError } from "@/lib/utils/tests/axiosHelper";
 import partner from "@/features/Partner/__tests__/fixtures/partner.json";
@@ -22,7 +24,9 @@ import {
 
 describe("Partner pages", () => {
   const setup = (path = "/partner", member = false) => {
-    vi.mocked(useAuthUser).mockReturnValue(member ? { id: "user-a" } : null);
+    vi.mocked(useAuthUser).mockReturnValue(
+      member ? { id: "user-a", roles: ["ROLE_USER"] } : null
+    );
     vi.mocked(useIsAuthenticated).mockReturnValue(member);
     return renderPage(path, member ? "UserMember" : undefined);
   };

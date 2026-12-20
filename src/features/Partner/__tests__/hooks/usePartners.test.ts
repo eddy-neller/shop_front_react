@@ -1,7 +1,7 @@
 import "@/lib/utils/tests/mocks/mockAuthHelper";
 import { waitFor } from "@testing-library/react";
 import { QueryClient } from "@tanstack/react-query";
-import useAuthUser from "react-auth-kit/hooks/useAuthUser";
+import { useAuthUser } from "@/features/Auth/hooks/useAuthSession";
 import { renderHookTest } from "@/lib/utils/tests/renderHook";
 import rawPartner from "@/features/Partner/__tests__/fixtures/partner.json";
 import rawPartners from "@/features/Partner/__tests__/fixtures/partners.json";
@@ -61,12 +61,18 @@ describe("usePartners", () => {
     const client = new QueryClient({
       defaultOptions: { queries: { retry: false, staleTime: Infinity } },
     });
-    vi.mocked(useAuthUser).mockReturnValue({ id: "user-a" });
+    vi.mocked(useAuthUser).mockReturnValue({
+      id: "user-a",
+      roles: ["ROLE_USER"],
+    });
     vi.mocked(getPartners).mockResolvedValueOnce(page);
     const first = setup(client);
     await waitFor(() => expect(first.result.current.isSuccess).toBe(true));
     first.unmount();
-    vi.mocked(useAuthUser).mockReturnValue({ id: "user-b" });
+    vi.mocked(useAuthUser).mockReturnValue({
+      id: "user-b",
+      roles: ["ROLE_USER"],
+    });
     vi.mocked(getPartners).mockResolvedValueOnce({ ...page, items: [] });
     const second = setup(client);
     expect(second.result.current.data).toBeUndefined();
@@ -85,7 +91,10 @@ describe("usePartner", () => {
     queryClient?: QueryClient
   ) => renderHookTest({ useHook: () => usePartner(id), queryClient });
   it("should load a detail under the account key", async () => {
-    vi.mocked(useAuthUser).mockReturnValue({ id: "user-a" });
+    vi.mocked(useAuthUser).mockReturnValue({
+      id: "user-a",
+      roles: ["ROLE_USER"],
+    });
     vi.mocked(getPartner).mockResolvedValueOnce(rawPartner);
     const { result, queryClient } = setup();
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
@@ -106,7 +115,10 @@ describe("usePartner", () => {
       ...rawPartner,
       published: false,
     });
-    vi.mocked(useAuthUser).mockReturnValue({ id: "user-b" });
+    vi.mocked(useAuthUser).mockReturnValue({
+      id: "user-b",
+      roles: ["ROLE_USER"],
+    });
     vi.mocked(getPartner).mockRejectedValueOnce(new Error("Not found"));
     const { result } = setup(rawPartner.id, client);
     expect(result.current.data).toBeUndefined();
@@ -118,7 +130,10 @@ describe("usePartner", () => {
 describe("useAddPartner", () => {
   const setup = () => renderHookTest({ useHook: () => useAddPartner() });
   it("should submit and refresh the current reader's lists", async () => {
-    vi.mocked(useAuthUser).mockReturnValue({ id: "user-a" });
+    vi.mocked(useAuthUser).mockReturnValue({
+      id: "user-a",
+      roles: ["ROLE_USER"],
+    });
     vi.mocked(addPartner).mockResolvedValueOnce(rawPartner);
     const { result, queryClient } = setup();
     const invalidate = vi.spyOn(queryClient, "invalidateQueries");

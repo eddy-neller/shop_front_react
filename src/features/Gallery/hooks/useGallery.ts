@@ -1,6 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import useAuthUser from "react-auth-kit/hooks/useAuthUser";
-import type { AuthUser } from "@/features/User/types/user";
+import { useAuthUser } from "@/features/Auth/hooks/useAuthSession";
 import {
   CATEGORIES_PER_MENU,
   getCategories,
@@ -25,7 +24,7 @@ const ROOT_CATEGORY_PARAMS: GalleryCategoryListParams = {
 
 // Les catégories racines du menu, par intitulé.
 export const useCategories = () => {
-  const userId = useAuthUser<AuthUser>()?.id;
+  const userId = useAuthUser()?.id;
 
   return useQuery({
     queryKey: galleryKeys.categories(userId, ROOT_CATEGORY_PARAMS),
@@ -34,7 +33,7 @@ export const useCategories = () => {
 };
 
 export const useCategory = (id: string | undefined) => {
-  const userId = useAuthUser<AuthUser>()?.id;
+  const userId = useAuthUser()?.id;
 
   return useQuery({
     queryKey: galleryKeys.category(userId, id),
@@ -48,7 +47,7 @@ export const useCategory = (id: string | undefined) => {
 
 // Page `page` (à partir de 1) des images d'une catégorie, les plus vues d'abord.
 export const useImages = (categoryId: string | undefined, page: number) => {
-  const userId = useAuthUser<AuthUser>()?.id;
+  const userId = useAuthUser()?.id;
   const params: GalleryImageListParams | undefined = categoryId
     ? {
         category: categoryId,

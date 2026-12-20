@@ -95,7 +95,7 @@ describe("useLogin", () => {
       });
     });
 
-    it("should call signIn with correct auth and userState", async () => {
+    it("should call signIn with the access token", async () => {
       mockLogin.mockResolvedValueOnce(mockLoginResponse);
       mockJwtDecode.mockReturnValueOnce(mockDecodedToken);
 
@@ -107,13 +107,7 @@ describe("useLogin", () => {
       });
 
       await waitFor(() => {
-        expect(signIn).toHaveBeenCalledWith({
-          auth: { token: mockToken, type: "Bearer" },
-          userState: {
-            id: mockDecodedToken.sub,
-            roles: mockDecodedToken.roles,
-          },
-        });
+        expect(signIn).toHaveBeenCalledWith(mockToken);
       });
     });
 
@@ -413,13 +407,10 @@ describe("useLogin", () => {
       });
 
       await waitFor(() => {
-        expect(signIn).toHaveBeenCalledWith(
-          expect.objectContaining({
-            userState: expect.objectContaining({
-              roles: ["ROLE_USER", "ROLE_ADMIN"],
-            }),
-          })
-        );
+        expect(mockDefineAbilityFor).toHaveBeenCalledWith({
+          id: adminToken.sub,
+          roles: adminToken.roles,
+        });
       });
     });
 

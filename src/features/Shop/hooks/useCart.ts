@@ -4,7 +4,7 @@ import {
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
-import useAuthUser from "react-auth-kit/hooks/useAuthUser";
+import { useAuthUser } from "@/features/Auth/hooks/useAuthSession";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import {
@@ -19,11 +19,10 @@ import type {
   Cart,
   UpdateCartLinePayload,
 } from "@/features/Shop/types/cart";
-import type { AuthUser } from "@/features/User/types/user";
 import { handleAxiosError } from "@/lib/utils/axiosErrorHandler";
 import { cartKeys } from "@/lib/utils/queryKeys";
 
-const useUserId = () => useAuthUser<AuthUser | null>()?.id;
+const useUserId = () => useAuthUser()?.id;
 const useCartKey = () => cartKeys.mine(useUserId());
 
 export const useCart = () => {

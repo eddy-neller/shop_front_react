@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { Toaster } from "@/components/ui/sonner";
-import useIsAuthenticated from "react-auth-kit/hooks/useIsAuthenticated";
+import { useIsAuthenticated } from "@/features/Auth/hooks/useAuthSession";
 import Hero from "@/components/home/Hero";
 import {
   Breadcrumb,
@@ -17,6 +17,7 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import { useBreadcrumbItems } from "@/contexts/BreadcrumbContext";
+import { getAuthToken } from "@/lib/auth/authSession";
 
 function MainLayout() {
   const location = useLocation();
@@ -27,7 +28,7 @@ function MainLayout() {
   const { t } = useTranslation("common");
 
   useEffect(() => {
-    if (!isAuthenticated && localStorage.getItem("_auth_en_develop")) {
+    if (!isAuthenticated && getAuthToken()) {
       window.dispatchEvent(
         new CustomEvent("auth:logout", {
           detail: { reason: "expired" },

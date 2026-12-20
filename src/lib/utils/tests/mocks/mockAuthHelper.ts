@@ -1,20 +1,21 @@
 import { vi } from "vitest";
 
-export const signIn = vi.fn();
-export const signOut = vi.fn();
+// Espions des fonctions qui ouvrent et ferment la session ; le reste du store
+// (lecture du jeton) reste réel.
+const { signIn, signOut } = vi.hoisted(() => ({
+  signIn: vi.fn(),
+  signOut: vi.fn(),
+}));
+export { signIn, signOut };
 
-vi.mock("react-auth-kit/hooks/useIsAuthenticated", () => ({
-  default: vi.fn(),
+vi.mock("@/features/Auth/hooks/useAuthSession", () => ({
+  useAuthSession: vi.fn(),
+  useAuthUser: vi.fn(),
+  useIsAuthenticated: vi.fn(),
 }));
-vi.mock("react-auth-kit/hooks/useAuthHeader", () => ({
-  default: vi.fn(),
-}));
-vi.mock("react-auth-kit/hooks/useAuthUser", () => ({
-  default: vi.fn(),
-}));
-vi.mock("react-auth-kit/hooks/useSignIn", () => ({
-  default: () => signIn,
-}));
-vi.mock("react-auth-kit/hooks/useSignOut", () => ({
-  default: () => signOut,
+
+vi.mock("@/lib/auth/authSession", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/auth/authSession")>()),
+  signIn,
+  signOut,
 }));

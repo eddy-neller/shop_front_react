@@ -1,17 +1,16 @@
 import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { useTranslation } from "react-i18next";
-import useAuthUser from "react-auth-kit/hooks/useAuthUser";
+import { useAuthUser } from "@/features/Auth/hooks/useAuthSession";
 import { useBreadcrumb } from "@/contexts/BreadcrumbContext";
 import PageHeader from "@/components/layout/PageHeader";
 import PageShell from "@/components/layout/PageShell";
 import PartnerAddForm from "@/features/Partner/components/PartnerAddForm";
-import type { AuthUser } from "@/features/User/types/user";
 import { Can } from "@/contexts/AbilityContext";
 import { Action, SubjectType } from "@/lib/utils/ability";
 
 export default function PartnerAddPage() {
-  const userId = useAuthUser<AuthUser>()?.id;
+  const userId = useAuthUser()?.id;
   const { t } = useTranslation("partner");
   const { setBreadcrumbItems } = useBreadcrumb();
 

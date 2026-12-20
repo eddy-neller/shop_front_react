@@ -1,5 +1,4 @@
 import { useCallback } from "react";
-import useSignOut from "react-auth-kit/hooks/useSignOut";
 import { useAbility } from "@/contexts/AbilityContext";
 import { defineAbilityFor } from "@/lib/utils/ability";
 import { useQueryClient } from "@tanstack/react-query";
@@ -15,9 +14,9 @@ import {
 import { useNavigate } from "react-router";
 import { toast } from "sonner";
 import { removeAuthLogoutListener } from "@/features/Auth/utils/authEventListener";
+import { signOut } from "@/lib/auth/authSession";
 
 export const useLogout = () => {
-  const signOut = useSignOut();
   const ability = useAbility();
   const queryClient = useQueryClient();
   const navigate = useNavigate();
@@ -77,7 +76,7 @@ export const useLogout = () => {
 
       navigate("/login", { replace: true });
     },
-    [ability, navigate, queryClient, signOut]
+    [ability, navigate, queryClient]
   );
 
   const logout = useCallback(() => {

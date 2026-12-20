@@ -1,7 +1,7 @@
 import "@/lib/utils/tests/mocks/mockAuthHelper";
 import { waitFor } from "@testing-library/react";
 import { QueryClient } from "@tanstack/react-query";
-import useAuthUser from "react-auth-kit/hooks/useAuthUser";
+import { useAuthUser } from "@/features/Auth/hooks/useAuthSession";
 import { renderHookTest } from "@/lib/utils/tests/renderHook";
 import rawCategories from "@/features/Jukebox/__tests__/fixtures/categories.json";
 import rawCategory from "@/features/Jukebox/__tests__/fixtures/category.json";
@@ -82,7 +82,10 @@ describe("useCategory", () => {
     renderHookTest({ useHook: () => useCategory(category.id) });
 
   it("should load a category under the reader's key", async () => {
-    vi.mocked(useAuthUser).mockReturnValue({ id: "user-a" });
+    vi.mocked(useAuthUser).mockReturnValue({
+      id: "user-a",
+      roles: ["ROLE_USER"],
+    });
     vi.mocked(getCategory).mockResolvedValueOnce(category);
     const { result, queryClient } = setup();
 
@@ -154,7 +157,10 @@ describe("useSongs", () => {
     const client = new QueryClient({
       defaultOptions: { queries: { retry: false, staleTime: Infinity } },
     });
-    vi.mocked(useAuthUser).mockReturnValue({ id: "admin-id" });
+    vi.mocked(useAuthUser).mockReturnValue({
+      id: "admin-id",
+      roles: ["ROLE_USER"],
+    });
     vi.mocked(getSongs).mockResolvedValueOnce({
       ...songPage,
       items: songs.map((song) => ({ ...song, userAccountId: "author-id" })),

@@ -1,5 +1,5 @@
 import { Link, NavLink, useLocation } from "react-router";
-import useIsAuthenticated from "react-auth-kit/hooks/useIsAuthenticated";
+import { useIsAuthenticated } from "@/features/Auth/hooks/useAuthSession";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import AuthNav from "@/features/Auth/components/AuthNav";

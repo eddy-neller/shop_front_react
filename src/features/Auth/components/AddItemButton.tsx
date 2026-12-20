@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router";
 import { SquarePlus } from "lucide-react";
-import useIsAuthenticated from "react-auth-kit/hooks/useIsAuthenticated";
+import { useIsAuthenticated } from "@/features/Auth/hooks/useAuthSession";
 import { Can } from "@/contexts/AbilityContext";
 import { Action, SubjectType } from "@/lib/utils/ability";
 import { useTranslation } from "react-i18next";

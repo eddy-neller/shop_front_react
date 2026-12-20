@@ -1,5 +1,5 @@
 import { Route } from "react-router";
-import AuthOutlet from "@auth-kit/react-router/AuthOutlet";
+import RequireAuthOutlet from "@/features/Auth/components/RequireAuthOutlet";
 import Spinner from "@/components/Spinner";
 import MainLayout from "@/layouts/MainLayout";
 import HomePage from "@/pages/HomePage";
@@ -90,7 +90,7 @@ const AppRoutes = (
           ).default,
         })}
       />
-      <Route element={<AuthOutlet fallbackPath="/login" />}>
+      <Route element={<RequireAuthOutlet fallbackPath="/login" />}>
         <Route
           path="add"
           lazy={async () => ({
@@ -119,7 +119,7 @@ const AppRoutes = (
       </Route>
     </Route>
 
-    <Route element={<AuthOutlet fallbackPath="/login" />}>
+    <Route element={<RequireAuthOutlet fallbackPath="/login" />}>
       <Route path="cart" element={<CartPage />} />
       <Route path="user">
         <Route index element={<UserHomePage />} />

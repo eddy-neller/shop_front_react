@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router";
-import useAuthUser from "react-auth-kit/hooks/useAuthUser";
+import { useAuthUser } from "@/features/Auth/hooks/useAuthSession";
 import {
   User,
   CreditCard,
@@ -18,12 +18,11 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { useLogout } from "@/features/Auth/hooks/useLogout";
 import { NAV_ITEM_CLASS } from "@/components/layout/navItems";
-import type { AuthUser } from "@/features/User/types/user";
 import { useTranslation } from "react-i18next";
 
 const UserNav = () => {
   const location = useLocation();
-  const authUser = useAuthUser<AuthUser | null>();
+  const authUser = useAuthUser();
   const { logout } = useLogout();
   const { t } = useTranslation("user");
   const [open, setOpen] = useState(false);
