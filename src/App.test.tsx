@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react";
-import { Route } from "react-router-dom";
+import { Route } from "react-router";
 import App from "@/App";
 import { vi } from "vitest";
 

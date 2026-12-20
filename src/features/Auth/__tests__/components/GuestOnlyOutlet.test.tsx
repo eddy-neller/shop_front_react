@@ -5,12 +5,10 @@ import useIsAuthenticated from "react-auth-kit/hooks/useIsAuthenticated";
 import GuestOnlyOutlet from "@/features/Auth/components/GuestOnlyOutlet";
 import { Mock, vi } from "vitest";
 
-// Mock Navigate et Outlet avant tout import de react-router-dom
-vi.mock("react-router-dom", async () => {
+// Mock Navigate et Outlet avant tout import de react-router
+vi.mock("react-router", async () => {
   const actual =
-    await vi.importActual<typeof import("react-router-dom")>(
-      "react-router-dom"
-    );
+    await vi.importActual<typeof import("react-router")>("react-router");
   return {
     ...actual,
     Outlet: () => <div>Guest Content</div>,

@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router";
 import ErrorLoadingCard from "@/components/ErrorLoadingCard";
 import Paginate from "@/components/Paginate";
 import Spinner from "@/components/Spinner";

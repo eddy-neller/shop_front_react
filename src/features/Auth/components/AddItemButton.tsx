@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { SquarePlus } from "lucide-react";
 import useIsAuthenticated from "react-auth-kit/hooks/useIsAuthenticated";
 import { Can } from "@/contexts/AbilityContext";

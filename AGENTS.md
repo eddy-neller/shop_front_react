@@ -586,7 +586,7 @@ effects globally:
 - **`mockAuthHelper.ts`** — mocks all `react-auth-kit/hooks/*`. Exports
   `signIn` / `signOut` spies (and the `useAuthUser` mock used by cross-account
   leak tests).
-- **`mockRouterHelper.tsx`** — mocks `react-router-dom`. Replaces `Link` /
+- **`mockRouterHelper.tsx`** — mocks `react-router`. Replaces `Link` /
   `NavLink` with an anchor that calls `preventDefault()` so jsdom doesn't
   navigate. Exports `navigate`, `location` (plus `setLocation(over)`), and
   `useSearchParams` (plus `setSearchParams(qs)`).

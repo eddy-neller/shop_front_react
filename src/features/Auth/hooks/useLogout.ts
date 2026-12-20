@@ -12,7 +12,7 @@ import {
   surveyKeys,
   userKeys,
 } from "@/lib/utils/queryKeys";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { toast } from "sonner";
 import { removeAuthLogoutListener } from "@/features/Auth/utils/authEventListener";
 

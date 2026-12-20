@@ -1,4 +1,4 @@
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router";
 import useIsAuthenticated from "react-auth-kit/hooks/useIsAuthenticated";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";

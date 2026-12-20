@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router";
 import Spinner from "@/components/Spinner";
 import CategoryCard from "@/features/Shop/components/Catalog/CategoryCard";
 import Products from "@/features/Shop/components/Catalog/Products";

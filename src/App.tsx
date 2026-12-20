@@ -1,8 +1,5 @@
-import {
-  createBrowserRouter,
-  createRoutesFromElements,
-  RouterProvider,
-} from "react-router-dom";
+import { createBrowserRouter, createRoutesFromElements } from "react-router";
+import { RouterProvider } from "react-router/dom";
 import createStore from "react-auth-kit/createStore";
 import AuthProvider from "react-auth-kit";
 import AppRoutes from "@/routes";

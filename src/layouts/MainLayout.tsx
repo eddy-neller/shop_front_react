@@ -1,4 +1,4 @@
-import { Link, Outlet, useLocation } from "react-router-dom";
+import { Link, Outlet, useLocation } from "react-router";
 import { Fragment, useEffect } from "react";
 import ScrollToTop from "@/components/layout/ScrollToTop";
 import { Helmet } from "react-helmet-async";

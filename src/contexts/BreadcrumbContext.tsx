@@ -1,5 +1,5 @@
 import { ReactNode, createContext, useContext, useMemo, useState } from "react";
-import { LinkProps } from "react-router-dom";
+import { LinkProps } from "react-router";
 
 interface BreadcrumbItemType {
   key: string;

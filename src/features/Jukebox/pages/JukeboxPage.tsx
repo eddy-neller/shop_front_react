@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { useTranslation } from "react-i18next";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router";
 import { useBreadcrumb } from "@/contexts/BreadcrumbContext";
 import CategoryBrowser from "@/components/category/CategoryBrowser";
 import PageHeader from "@/components/layout/PageHeader";

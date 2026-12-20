@@ -1,4 +1,4 @@
-import { Route } from "react-router-dom";
+import { Route } from "react-router";
 import AuthOutlet from "@auth-kit/react-router/AuthOutlet";
 import Spinner from "@/components/Spinner";
 import MainLayout from "@/layouts/MainLayout";

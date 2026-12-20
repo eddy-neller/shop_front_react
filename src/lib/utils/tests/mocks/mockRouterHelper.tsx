@@ -1,6 +1,6 @@
 import { vi } from "vitest";
 import type { ComponentPropsWithoutRef } from "react";
-import type { Location as RouterLocation, To } from "react-router-dom";
+import type { Location as RouterLocation, To } from "react-router";
 
 export const navigate = vi.fn();
 
@@ -30,11 +30,9 @@ export const setSearchParams = (searchParams: string) => {
   useSearchParams.mockReturnValue([new URLSearchParams(searchParams), vi.fn()]);
 };
 
-vi.mock("react-router-dom", async () => {
+vi.mock("react-router", async () => {
   const actual =
-    await vi.importActual<typeof import("react-router-dom")>(
-      "react-router-dom"
-    );
+    await vi.importActual<typeof import("react-router")>("react-router");
 
   const { forwardRef } = await vi.importActual<typeof import("react")>("react");
 

@@ -1,7 +1,7 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { Mail, Send } from "lucide-react";
 import LoadingButton from "@/components/LoadingButton";
 import { Input } from "@/components/ui/input";

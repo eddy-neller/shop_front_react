@@ -1,5 +1,5 @@
 import { Helmet } from "react-helmet-async";
-import { Outlet } from "react-router-dom";
+import { Outlet } from "react-router";
 import { useTranslation } from "react-i18next";
 import CatalogMenu from "@/features/Shop/components/Catalog/CatalogMenu";
 import { CatalogProvider } from "@/features/Shop/contexts/CatalogContext";

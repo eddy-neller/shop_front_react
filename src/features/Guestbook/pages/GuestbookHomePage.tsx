@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { PenLine } from "lucide-react";
 import { useBreadcrumb } from "@/contexts/BreadcrumbContext";
 import PageHeader from "@/components/layout/PageHeader";

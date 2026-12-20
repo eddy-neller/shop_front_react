@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { Helmet } from "react-helmet-async";
 import { UserPlus, Shield, CheckCircle, Zap } from "lucide-react";
 import { useTranslation } from "react-i18next";

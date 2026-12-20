@@ -2,12 +2,14 @@ import "@/lib/utils/tests/mocks/mockAuthHelper";
 import "@/i18n";
 import { Suspense } from "react";
 import { render } from "@testing-library/react";
+// RouterProvider de `react-router`, pas de `react-router/dom` : sous Vitest,
+// le second charge un autre exemplaire du routeur que celui des pages.
 import {
   createMemoryRouter,
   createRoutesFromElements,
   Outlet,
   RouterProvider,
-} from "react-router-dom";
+} from "react-router";
 import { HelmetProvider } from "react-helmet-async";
 import { BreadcrumbProvider } from "@/contexts/BreadcrumbContext";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
