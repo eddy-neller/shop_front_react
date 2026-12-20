@@ -6,6 +6,11 @@ import { navigate } from "@/lib/utils/tests/mocks/mockRouterHelper";
 import { signIn } from "@/lib/utils/tests/mocks/mockAuthHelper";
 import { waitFor } from "@testing-library/react";
 import { renderHookTest } from "@/lib/utils/tests/renderHook";
+import {
+  makeAxiosError,
+  makeRateLimitError429,
+} from "@/lib/utils/tests/axiosHelper";
+import { AxiosError } from "axios";
 import { useLogin } from "@/features/Auth/hooks/useLogin";
 import { login } from "@/features/Auth/lib/api/auth";
 import { vi, type Mock } from "vitest";
@@ -106,22 +111,92 @@ describe("useLogin", () => {
   });
 
   describe("Login errors", () => {
-    it("should display error toast when API returns an error", async () => {
-      mockLogin.mockRejectedValueOnce(new Error("Bad credentials"));
-
+    it.each([
+      [
+        401,
+        "Identifiants invalides",
+        "Vérifiez votre email et votre mot de passe.",
+      ],
+      [
+        403,
+        "Compte non activé",
+        "Activez votre compte avec le lien reçu par email avant de vous connecter.",
+      ],
+      [
+        423,
+        "Compte verrouillé",
+        "Votre compte est temporairement verrouillé. Réessayez plus tard.",
+      ],
+    ])("should explain a %i refusal", async (status, title, description) => {
+      mockLogin.mockRejectedValueOnce(
+        makeAxiosError(status, "Refused", { detail: "refused" })
+      );
       const { result } = setup();
 
       result.current.login({
         email: "test@example.com",
-        password: "wrongpassword",
+        password: "password123",
       });
 
       await waitFor(() => {
-        expect(toast.error).toHaveBeenCalledWith("Identifiants invalides", {
-          description: "Vérifiez votre email et votre mot de passe.",
-        });
+        expect(toast.error).toHaveBeenCalledWith(title, { description });
       });
     });
+
+    it("should not blame the credentials when the gateway limits sign-ins", async () => {
+      mockLogin.mockRejectedValueOnce(makeRateLimitError429());
+      const { result } = setup();
+
+      result.current.login({
+        email: "test@example.com",
+        password: "password123",
+      });
+
+      await waitFor(() => {
+        expect(toast.error).toHaveBeenCalledWith(
+          "Limite de requêtes atteinte",
+          {
+            description: "Trop de requêtes. Veuillez réessayer plus tard.",
+          }
+        );
+      });
+      expect(toast.error).not.toHaveBeenCalledWith(
+        "Identifiants invalides",
+        expect.anything()
+      );
+    });
+
+    it.each([
+      [
+        "a server error",
+        makeAxiosError(500, "Internal Server Error", {}),
+        "Erreur serveur",
+      ],
+      [
+        "a network error",
+        new AxiosError("Network Error", "ERR_NETWORK"),
+        "Erreur de connexion",
+      ],
+    ])(
+      "should not blame the credentials on %s",
+      async (_case, error, title) => {
+        mockLogin.mockRejectedValueOnce(error);
+        const { result } = setup();
+
+        result.current.login({
+          email: "test@example.com",
+          password: "password123",
+        });
+
+        await waitFor(() => {
+          expect(toast.error).toHaveBeenCalledWith(title, expect.anything());
+        });
+        expect(toast.error).not.toHaveBeenCalledWith(
+          "Identifiants invalides",
+          expect.anything()
+        );
+      }
+    );
 
     it("should display error toast when signIn returns false", async () => {
       mockLogin.mockResolvedValueOnce(mockLoginResponse);
