@@ -948,6 +948,11 @@ How to run, debug and write them: `e2e/README.md`.
   lint rules as `src/`.
 - Not run by the pre-commit hook nor by the CI (no stack there): run
   `npm run e2e` before delivering a change to auth, routing or the session.
+- **Agents**: the `/check-auth` skill (`.claude/skills/check-auth/`) runs the
+  whole auth security check — the Vitest auth suites, source and bundle scans,
+  `npm audit`, the gateway's login rate limit and this suite — and reports
+  PASS / FAIL / WARN / KNOWN, with the known gaps in its
+  `references/checks.md`.
 
 ## CI
 
