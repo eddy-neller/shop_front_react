@@ -1,6 +1,4 @@
 import { useCallback } from "react";
-import { useAbility } from "@/contexts/AbilityContext";
-import { defineAbilityFor } from "@/lib/utils/ability";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   cartKeys,
@@ -17,7 +15,6 @@ import { removeAuthLogoutListener } from "@/features/Auth/utils/authEventListene
 import { signOut } from "@/lib/auth/authSession";
 
 export const useLogout = () => {
-  const ability = useAbility();
   const queryClient = useQueryClient();
   const navigate = useNavigate();
 
@@ -33,7 +30,6 @@ export const useLogout = () => {
       queryClient.removeQueries({ queryKey: galleryKeys.all });
       queryClient.removeQueries({ queryKey: jukeboxKeys.all });
       signOut();
-      ability.update(defineAbilityFor(null).rules);
 
       if (reason) {
         const logoutMessages: Record<
@@ -76,7 +72,7 @@ export const useLogout = () => {
 
       navigate("/login", { replace: true });
     },
-    [ability, navigate, queryClient]
+    [navigate, queryClient]
   );
 
   const logout = useCallback(() => {

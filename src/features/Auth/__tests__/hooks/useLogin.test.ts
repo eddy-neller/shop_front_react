@@ -8,25 +8,11 @@ import { waitFor } from "@testing-library/react";
 import { renderHookTest } from "@/lib/utils/tests/renderHook";
 import { useLogin } from "@/features/Auth/hooks/useLogin";
 import { login } from "@/features/Auth/lib/api/auth";
-import { jwtDecode } from "jwt-decode";
-import { defineAbilityFor } from "@/lib/utils/ability";
 import { setupAuthLogoutListener } from "@/features/Auth/utils/authEventListener";
 import { vi, type Mock } from "vitest";
 
-vi.mock("@/contexts/AbilityContext", () => ({
-  useAbility: vi.fn(() => ({ update: updateAbilitySpy })),
-}));
-
-vi.mock("@/lib/utils/ability", () => ({
-  defineAbilityFor: vi.fn(),
-}));
-
 vi.mock("@/features/Auth/lib/api/auth", () => ({
   login: vi.fn(),
-}));
-
-vi.mock("jwt-decode", () => ({
-  jwtDecode: vi.fn(),
 }));
 
 vi.mock("@/features/Auth/utils/authEventListener", () => ({
@@ -40,27 +26,18 @@ vi.mock("@/features/Auth/hooks/useLogout", () => ({
   })),
 }));
 
-const updateAbilitySpy = vi.fn();
 const mockClearAndRedirect = vi.fn();
 const mockLogin = login as Mock;
-const mockJwtDecode = jwtDecode as Mock;
-const mockDefineAbilityFor = defineAbilityFor as Mock;
 const mockSetupAuthLogoutListener = setupAuthLogoutListener as Mock;
 
 describe("useLogin", () => {
   const mockToken = "mock.jwt.token";
-  const mockDecodedToken = {
-    sub: "user-123",
-    roles: ["ROLE_USER"],
-    exp: 1234567890,
-  };
   const mockLoginResponse = { accessToken: mockToken };
 
   const setup = () => renderHookTest({ useHook: () => useLogin() });
 
   beforeEach(() => {
     signIn.mockReturnValue(true);
-    mockDefineAbilityFor.mockReturnValue({ rules: [] });
   });
 
   describe("Initial state", () => {
@@ -78,7 +55,6 @@ describe("useLogin", () => {
   describe("Successful login", () => {
     it("should call the login API with provided credentials", async () => {
       mockLogin.mockResolvedValueOnce(mockLoginResponse);
-      mockJwtDecode.mockReturnValueOnce(mockDecodedToken);
 
       const { result } = setup();
 
@@ -97,7 +73,6 @@ describe("useLogin", () => {
 
     it("should call signIn with the access token", async () => {
       mockLogin.mockResolvedValueOnce(mockLoginResponse);
-      mockJwtDecode.mockReturnValueOnce(mockDecodedToken);
 
       const { result } = setup();
 
@@ -111,29 +86,8 @@ describe("useLogin", () => {
       });
     });
 
-    it("should update ability with decoded token rules", async () => {
-      mockLogin.mockResolvedValueOnce(mockLoginResponse);
-      mockJwtDecode.mockReturnValueOnce(mockDecodedToken);
-
-      const { result } = setup();
-
-      result.current.login({
-        email: "test@example.com",
-        password: "password123",
-      });
-
-      await waitFor(() => {
-        expect(mockDefineAbilityFor).toHaveBeenCalledWith({
-          id: mockDecodedToken.sub,
-          roles: mockDecodedToken.roles,
-        });
-        expect(updateAbilitySpy).toHaveBeenCalledWith([]);
-      });
-    });
-
     it("should navigate to /user with replace after successful login", async () => {
       mockLogin.mockResolvedValueOnce(mockLoginResponse);
-      mockJwtDecode.mockReturnValueOnce(mockDecodedToken);
 
       const { result } = setup();
 
@@ -149,7 +103,6 @@ describe("useLogin", () => {
 
     it("should setup auth logout listener after successful login", async () => {
       mockLogin.mockResolvedValueOnce(mockLoginResponse);
-      mockJwtDecode.mockReturnValueOnce(mockDecodedToken);
 
       const { result } = setup();
 
@@ -167,7 +120,6 @@ describe("useLogin", () => {
 
     it("should not display error toast on successful login", async () => {
       mockLogin.mockResolvedValueOnce(mockLoginResponse);
-      mockJwtDecode.mockReturnValueOnce(mockDecodedToken);
 
       const { result } = setup();
 
@@ -204,31 +156,7 @@ describe("useLogin", () => {
 
     it("should display error toast when signIn returns false", async () => {
       mockLogin.mockResolvedValueOnce(mockLoginResponse);
-      mockJwtDecode.mockReturnValueOnce(mockDecodedToken);
       signIn.mockReturnValueOnce(false);
-
-      const { result } = setup();
-
-      result.current.login({
-        email: "test@example.com",
-        password: "password123",
-      });
-
-      await waitFor(() => {
-        expect(toast.error).toHaveBeenCalledWith("Connexion impossible", {
-          description:
-            "Une erreur est survenue lors de la création de la session.",
-        });
-      });
-
-      expect(mockSetupAuthLogoutListener).not.toHaveBeenCalled();
-    });
-
-    it("should display error toast when JWT decode throws", async () => {
-      mockLogin.mockResolvedValueOnce(mockLoginResponse);
-      mockJwtDecode.mockImplementationOnce(() => {
-        throw new Error("Invalid token");
-      });
 
       const { result } = setup();
 
@@ -264,23 +192,6 @@ describe("useLogin", () => {
       expect(navigate).not.toHaveBeenCalled();
     });
 
-    it("should not update ability when login fails", async () => {
-      mockLogin.mockRejectedValueOnce(new Error("Bad credentials"));
-
-      const { result } = setup();
-
-      result.current.login({
-        email: "test@example.com",
-        password: "wrongpassword",
-      });
-
-      await waitFor(() => {
-        expect(toast.error).toHaveBeenCalled();
-      });
-
-      expect(updateAbilitySpy).not.toHaveBeenCalled();
-    });
-
     it("should not setup auth logout listener when login fails", async () => {
       mockLogin.mockRejectedValueOnce(new Error("Bad credentials"));
 
@@ -307,7 +218,6 @@ describe("useLogin", () => {
             setTimeout(() => resolve(mockLoginResponse), 100)
           )
       );
-      mockJwtDecode.mockReturnValueOnce(mockDecodedToken);
 
       const { result } = setup();
 
@@ -363,9 +273,6 @@ describe("useLogin", () => {
       mockLogin
         .mockResolvedValueOnce(mockLoginResponse)
         .mockResolvedValueOnce(mockLoginResponse);
-      mockJwtDecode
-        .mockReturnValueOnce(mockDecodedToken)
-        .mockReturnValueOnce(mockDecodedToken);
 
       const { result } = setup();
 
@@ -385,56 +292,6 @@ describe("useLogin", () => {
 
       await waitFor(() => {
         expect(mockLogin).toHaveBeenCalledTimes(2);
-      });
-    });
-  });
-
-  describe("Different user roles", () => {
-    it("should handle user with ROLE_ADMIN", async () => {
-      const adminToken = {
-        ...mockDecodedToken,
-        roles: ["ROLE_USER", "ROLE_ADMIN"],
-      };
-
-      mockLogin.mockResolvedValueOnce(mockLoginResponse);
-      mockJwtDecode.mockReturnValueOnce(adminToken);
-
-      const { result } = setup();
-
-      result.current.login({
-        email: "admin@example.com",
-        password: "password123",
-      });
-
-      await waitFor(() => {
-        expect(mockDefineAbilityFor).toHaveBeenCalledWith({
-          id: adminToken.sub,
-          roles: adminToken.roles,
-        });
-      });
-    });
-
-    it("should handle user with ROLE_MODERATEUR", async () => {
-      const modToken = {
-        ...mockDecodedToken,
-        roles: ["ROLE_USER", "ROLE_MODERATEUR"],
-      };
-
-      mockLogin.mockResolvedValueOnce(mockLoginResponse);
-      mockJwtDecode.mockReturnValueOnce(modToken);
-
-      const { result } = setup();
-
-      result.current.login({
-        email: "mod@example.com",
-        password: "password123",
-      });
-
-      await waitFor(() => {
-        expect(mockDefineAbilityFor).toHaveBeenCalledWith({
-          id: modToken.sub,
-          roles: modToken.roles,
-        });
       });
     });
   });

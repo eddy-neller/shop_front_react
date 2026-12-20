@@ -9,9 +9,8 @@ AbilityContext.displayName = "AbilityContext";
 export const Can = createContextualCan(AbilityContext.Consumer);
 
 /**
- * Ne renvoie que l'instance d'ability, dont l'identité ne change jamais.
- * Pour du rendu conditionnel, utiliser <Can /> : lui seul s'abonne aux
- * mises à jour de règles émises par ability.update().
+ * L'ability de la session courante. Pour du rendu conditionnel, préférer
+ * <Can /> ; réserver ce hook à un test ponctuel (ability.can(...)).
  */
 export const useAbility = () => useContext(AbilityContext);
 
@@ -20,6 +19,8 @@ interface AbilityProviderProps {
 }
 
 export const AbilityProvider = ({ children }: AbilityProviderProps) => {
+  // Une ability par session : se connecter, se déconnecter ou changer de
+  // compte (ici ou dans un autre onglet) la reconstruit.
   const authUser = useAuthUser();
   const ability = useMemo(() => defineAbilityFor(authUser), [authUser]);
 

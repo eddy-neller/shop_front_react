@@ -12,25 +12,13 @@ import { navigate } from "@/lib/utils/tests/mocks/mockRouterHelper";
 import { signOut } from "@/lib/utils/tests/mocks/mockAuthHelper";
 import { renderHookTest } from "@/lib/utils/tests/renderHook";
 import { useLogout } from "@/features/Auth/hooks/useLogout";
-import { defineAbilityFor } from "@/lib/utils/ability";
 import { removeAuthLogoutListener } from "@/features/Auth/utils/authEventListener";
 import { vi, type Mock } from "vitest";
-
-const updateAbilitySpy = vi.fn();
-
-vi.mock("@/contexts/AbilityContext", () => ({
-  useAbility: vi.fn(() => ({ update: updateAbilitySpy })),
-}));
-
-vi.mock("@/lib/utils/ability", () => ({
-  defineAbilityFor: vi.fn(),
-}));
 
 vi.mock("@/features/Auth/utils/authEventListener", () => ({
   removeAuthLogoutListener: vi.fn(),
 }));
 
-const mockDefineAbilityFor = defineAbilityFor as Mock;
 const mockRemoveAuthLogoutListener = removeAuthLogoutListener as Mock;
 
 describe("useLogout", () => {
@@ -38,7 +26,6 @@ describe("useLogout", () => {
 
   beforeEach(() => {
     signOut.mockReturnValue(true);
-    mockDefineAbilityFor.mockReturnValue({ rules: [] });
   });
 
   it("should purge private partner data on logout", () => {
@@ -87,15 +74,13 @@ describe("useLogout", () => {
     expect(typeof result.current.clearAndRedirect).toBe("function");
   });
 
-  it("should call signOut, update ability, remove queries and navigate when logout is called", () => {
+  it("should call signOut, remove queries and navigate when logout is called", () => {
     const { result } = setup();
 
     result.current.logout();
 
     expect(mockRemoveAuthLogoutListener).toHaveBeenCalled();
     expect(signOut).toHaveBeenCalled();
-    expect(mockDefineAbilityFor).toHaveBeenCalledWith(null);
-    expect(updateAbilitySpy).toHaveBeenCalledWith([]);
     expect(navigate).toHaveBeenCalledWith("/login", { replace: true });
   });
 
@@ -193,8 +178,6 @@ describe("useLogout", () => {
 
     expect(mockRemoveAuthLogoutListener).toHaveBeenCalled();
     expect(signOut).toHaveBeenCalled();
-    expect(mockDefineAbilityFor).toHaveBeenCalledWith(null);
-    expect(updateAbilitySpy).toHaveBeenCalledWith([]);
     expect(toast.success).not.toHaveBeenCalled();
     expect(toast.warning).not.toHaveBeenCalled();
     expect(toast.error).not.toHaveBeenCalled();
