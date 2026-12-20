@@ -29,9 +29,8 @@ Déjà présents ici : `Paginate`, `CategoryMenu`, `Spinner`, `LoadingButton`,
 (`/util/send-mail`), composants shadcn.
 
 - [ ] `ModerationActions` en version shadcn (Mailbox, Forum).
-- [ ] `SubjectType` `NEWS_COMMENT`, `FORUM_SUJET`, `FORUM_MESSAGE`, `PARTNER`
-      et leurs règles dans `src/lib/utils/ability.ts` (n'a que les 3 types
-      génériques).
+- [ ] `SubjectType` `FORUM_SUJET`, `FORUM_MESSAGE` et leurs règles dans
+      `src/lib/utils/ability.ts` (`PARTNER` et `NEWS_COMMENT` y sont).
 - [ ] Routes chargées à la demande (`React.lazy` par feature), pour ne pas
       alourdir le bundle du shop.
 - [ ] Namespaces i18n dans le résolveur et dans `ns` : `forum`,
@@ -126,7 +125,22 @@ utilisateur, et le Forum en dernier.
       par compte (l'administrateur reçoit l'auteur des morceaux), purgé à la
       déconnexion. Le dépôt et la gestion des morceaux existent côté back, pas
       ici.
-- [ ] News
+- [x] News : liste des articles publiés, les plus récents d'abord, paginée par
+      6 (`?page=`), et détail avec ses commentaires, du plus ancien au plus
+      récent, paginés par 6 (`?page=`) ; « N commentaires » mène à
+      `#comments`. Un membre ajoute un commentaire avec aperçu, le corrige et
+      le supprime ; un modérateur corrige et supprime tous les commentaires
+      (`NEWS_COMMENT`, condition sur `member.userAccountId`). L'auteur d'un
+      commentaire n'a ni avatar ni rôle, que service_community ne connaît pas :
+      ses initiales, sa citation, sa signature et sa userbar ; son pseudo ne
+      mène nulle part tant que le profil public n'existe pas (étape 1). Compte
+      supprimé : « ancien membre » ; pseudo pas encore arrivé par le bus :
+      « membre ». L'aperçu lit le profil communautaire du membre
+      (`GET /community/members/me`) sans l'attendre. Pas de commentaire sous
+      un article en attente. L'accueil montre les trois derniers articles.
+      Cache isolé par compte (auteur et administrateur voient les articles en
+      attente), purgé à la déconnexion. L'écriture des articles existe côté
+      back, pas ici.
 - [ ] Contact
 - [ ] Mailbox
 - [ ] Forum

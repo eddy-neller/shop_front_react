@@ -404,8 +404,9 @@ appropriate, as `useMe` does with `useIsAuthenticated()`.
    identity-less key reuses one account's cache for the next. Canonical
    examples: `useCart` (`features/Shop/hooks/useCart.ts`) and `useAddresses`.
 2. **Purge on logout** — `useLogout` (`features/Auth/hooks/useLogout.ts`)
-   removes every per-user key family (`userKeys`, `cartKeys`, `shopKeys`,
-   `partnerKeys`, `surveyKeys`, `galleryKeys`, `jukeboxKeys`). A **new** family
+   removes every per-user key family (`userKeys`, `memberKeys`, `cartKeys`,
+   `shopKeys`, `partnerKeys`, `surveyKeys`, `galleryKeys`, `jukeboxKeys`,
+   `newsKeys`). A **new** family
    whose factories take a `userId` must be added to its `removeQueries(...)`
    list: `useLogout.test.ts` finds such families in `queryKeys.ts` and fails
    when one is not purged.
