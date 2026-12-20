@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useNavigate } from "react-router";
 import { useMutation } from "@tanstack/react-query";
@@ -32,15 +32,16 @@ export default function RegisterForm() {
   const {
     register,
     handleSubmit,
-    watch,
+    control,
     setError,
     formState: { errors, isSubmitting },
   } = useForm<RegisterFormData>({
     resolver: zodResolver(createRegisterSchema(t)),
   });
 
-  const passwordWatch = watch("password");
-  const confirmPasswordWatch = watch("confirmPassword");
+  // useWatch plutôt que watch() : le React Compiler sait le mémoïser.
+  const passwordWatch = useWatch({ control, name: "password" });
+  const confirmPasswordWatch = useWatch({ control, name: "confirmPassword" });
 
   // Écart affiché pendant la saisie, calculé au rendu plutôt que recopié dans
   // les erreurs par un effet ; le schéma Zod reste seul juge à la soumission.

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
 import { useNavigate } from "react-router";
@@ -38,15 +38,19 @@ export default function ResetPasswordConfirmForm({
   const {
     register,
     handleSubmit,
-    watch,
+    control,
     setError,
     formState: { errors, isSubmitting },
   } = useForm<PasswordResetConfirmFormData>({
     resolver: zodResolver(createPasswordResetConfirmSchema(t)),
   });
 
-  const passwordWatch = watch("newPassword");
-  const confirmPasswordWatch = watch("confirmNewPassword");
+  // useWatch plutôt que watch() : le React Compiler sait le mémoïser.
+  const passwordWatch = useWatch({ control, name: "newPassword" });
+  const confirmPasswordWatch = useWatch({
+    control,
+    name: "confirmNewPassword",
+  });
 
   // Écart affiché pendant la saisie, calculé au rendu plutôt que recopié dans
   // les erreurs par un effet ; le schéma Zod reste seul juge à la soumission.

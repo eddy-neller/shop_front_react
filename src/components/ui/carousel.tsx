@@ -109,6 +109,8 @@ const Carousel = React.forwardRef<
         return
       }
 
+      // État initial lu dans Embla (système externe) au montage.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       onSelect(api)
       api.on("reInit", onSelect)
       api.on("select", onSelect)
