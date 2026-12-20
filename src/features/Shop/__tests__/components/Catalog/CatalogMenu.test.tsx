@@ -96,7 +96,7 @@ describe("CatalogMenu", () => {
       const category = screen.getByRole("button", {
         name: new RegExp(`select category ${categories[0].id}`, "i"),
       });
-      expect(category.closest(".custom-hover")).toHaveClass("active");
+      expect(category).toHaveAttribute("aria-current", "true");
     });
 
     it("should update the context when a category is clicked", async () => {

@@ -47,8 +47,7 @@ Use the existing feature-first layout.
   URL/static asset helpers, and error handling.
 - `src/contexts/`: app-level React contexts.
 - `src/locales/<lng>/`: global i18n JSON namespaces.
-- `src/styles/`, `src/index.css`, `src/App.scss`: Tailwind base and the
-  remaining Sass styles.
+- `src/index.css`: Tailwind base and the theme's CSS variables.
 - `public/` and `src/assets/`: static files and imported assets such as flags.
 
 Each feature in `src/features/<Name>/` is self-contained:
@@ -504,9 +503,8 @@ For password-related logic, **reuse `PASSWORD_REGEX` and constants from
   `muted`, `destructive`, …) map to `hsl(var(--token))` via
   `tailwind.config.ts`. Use the `cn()` helper when composing conditional
   Tailwind classes.
-- **Sass** is reduced to `src/App.scss`, which loads `src/styles/_globals.scss`
-  (only the `CategoryMenu` tree styles remain). Style with Tailwind; avoid
-  adding new global CSS unless the styling is genuinely shared.
+- **No Sass**: style with Tailwind classes; avoid adding global CSS to
+  `src/index.css` unless the styling is genuinely shared.
 - **Icons**: `lucide-react` only (set as `iconLibrary` in `components.json`).
 - **Toasts**: `sonner` (`<Toaster />` in `MainLayout`).
 - **Dark mode**: class-based (`darkMode: ["class"]`) — `next-themes` is

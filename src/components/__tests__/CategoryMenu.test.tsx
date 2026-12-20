@@ -72,8 +72,7 @@ describe("CategoryMenu", () => {
     const category = screen.getByRole("button", {
       name: regex,
     });
-    const parentElement = category.closest(".custom-hover");
-    expect(parentElement).toHaveClass("active");
+    expect(category).toHaveAttribute("aria-current", "true");
   });
 
   it("loads and renders child categories when a category is expanded once", async () => {

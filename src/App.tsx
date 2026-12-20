@@ -7,7 +7,6 @@ import createStore from "react-auth-kit/createStore";
 import AuthProvider from "react-auth-kit";
 import AppRoutes from "@/routes";
 import { AbilityProvider } from "@/contexts/AbilityContext";
-import "@/App.scss";
 import { HelmetProvider } from "react-helmet-async";
 import { BreadcrumbProvider } from "@/contexts/BreadcrumbContext";
 

@@ -7,6 +7,7 @@ import {
 } from "@minoru/react-dnd-treeview";
 import { DndProvider } from "react-dnd";
 import { coupeMot, truncate } from "@/lib/utils/helper";
+import { cn } from "@/lib/utils";
 import { ChevronDown, ChevronRight, List } from "lucide-react";
 import { useMutation } from "@tanstack/react-query";
 import type { BaseCategory } from "@/lib/utils/category-tree";
@@ -162,9 +163,6 @@ const CategoryMenu = <T extends BaseCategory>({
             rootId={0}
             sort
             onDrop={() => {}}
-            classes={{
-              container: "tree-list",
-            }}
             rootProps={{
               "aria-label": t("categoryMenu.treeAria"),
             }}
@@ -192,15 +190,20 @@ const CategoryMenu = <T extends BaseCategory>({
                 )}
                 <div className="flex w-full items-center justify-between pb-1">
                   <div
-                    className={`custom-hover${
-                      selectedCategoryId === node.id ? " active" : ""
-                    }`}
+                    className={cn(
+                      "rounded-[5px] hover:bg-[#0d6efd] hover:text-white",
+                      selectedCategoryId === node.id &&
+                        "bg-[#0d6efd] text-white"
+                    )}
                   >
                     <button
                       type="button"
                       onClick={() => onSelectCategory(String(node.id))}
                       className="mx-2 my-1 cursor-pointer border-0 bg-transparent p-0 text-left"
                       aria-label={t("categoryMenu.selectAria", { id: node.id })}
+                      aria-current={
+                        selectedCategoryId === node.id ? "true" : undefined
+                      }
                     >
                       {node.text}
                     </button>

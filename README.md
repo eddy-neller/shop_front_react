@@ -42,7 +42,7 @@ l'URL d'API est injectée via les variables d'environnement, pas hardcodée dans
 - **React Hook Form** + **Zod** + `@hookform/resolvers` pour des formulaires typés et validés.
 - **i18next** + `react-i18next` pour l'internationalisation FR/EN.
 - **CASL** pour préparer une gestion fine des permissions côté interface.
-- **Tailwind CSS 3**, **Sass**, **Radix UI**, **shadcn-style components** et **lucide-react** pour la couche UI.
+- **Tailwind CSS 3**, **Radix UI**, **shadcn-style components** et **lucide-react** pour la couche UI.
 - Outils qualité :
   - **Vitest** + **Testing Library** + **jsdom** pour les tests unitaires et composants.
   - **ESLint 9** avec règles React, Hooks, Refresh et TypeScript.
@@ -72,7 +72,7 @@ Le projet suit une organisation orientée “features” et couches partagées :
 - `src/lib/utils/` : helpers partagés : routes, formats, erreurs, permissions, arbres de catégories, tests utilities.
 - `src/schemas/` : schémas Zod transverses.
 - `src/locales/` et `src/features/*/locales/` : traductions globales et traductions propres aux features.
-- `src/styles/` et `src/index.css` : styles globaux, variables Sass, mixins et composants.
+- `src/index.css` : base Tailwind et variables CSS du thème.
 - `src/**/__tests__/` : tests proches du code testé, organisés par feature, page, hook ou composant.
 
 **Décision technique (en clair)** :  
