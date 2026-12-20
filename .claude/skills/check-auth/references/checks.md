@@ -30,11 +30,20 @@ viennent des fichiers de `e2e/` (`auth/guards.spec.ts` → `A-e2e-guards`, le se
   La parade complète serait un cookie `httpOnly` posé par le back, ce qui change le contrat
   d'authentification des trois services. En attendant, `A-xss-sinks`, `A-npm-audit` et une CSP
   à l'hébergement (`A-csp`) limitent le risque.
-- **Pas de révocation à la déconnexion** (`A-logout-revocation`). Le back ne propose aucune
-  route de révocation : un jeton copié avant la déconnexion reste valide jusqu'à son `exp`
-  (15 min). Le claim `auth_version` des jetons suggère que le back sait invalider tous les
-  jetons d'un compte (à vérifier dans `service_identity`) ; une déconnexion « partout » pourrait
-  s'appuyer dessus.
+- **Pas de révocation à la déconnexion** (`A-logout-revocation`). La déconnexion du front est
+  locale : un jeton d'accès copié avant reste valide jusqu'à son `exp` (15 min). Le back sait
+  pourtant révoquer :
+  - `POST /api/auth/token/invalidate` supprime un refresh token ; le front ne l'appelle pas,
+    puisqu'il jette le refresh token reçu à la connexion (pas de renouvellement : la session
+    dure 15 min) ;
+  - une réauthentification exigée (hors simple changement de rôles) supprime tous les refresh
+    tokens du compte et fait tourner son `auth_version` : ses jetons d'accès sont refusés à
+    l'instant, mais par `service_identity` seulement, `service_shop` et `service_community` ne
+    lisant pas ce claim. Le front affiche alors « Session invalide ».
+
+  Le renouvellement et la révocation à la déconnexion sont prévus sur une branche
+  `feat/refresh-token`, une fois choisi où garder le refresh token (30 jours en
+  `localStorage` ou cookie `httpOnly` posé par le back).
 
 ## Non couvert
 

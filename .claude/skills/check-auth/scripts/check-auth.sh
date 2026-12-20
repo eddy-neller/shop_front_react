@@ -124,7 +124,7 @@ check_code() {
       console.log(`jeton valable ${Math.round((p.exp - p.iat) / 60)} min`);
     ' "$ROOT/e2e/.auth/member.json" "$AUTH_KEY" 2>/dev/null || echo "durée illisible")
   fi
-  result A-logout-revocation KNOWN "déconnexion locale seulement, sans révocation côté back : un jeton copié reste valide jusqu'à son exp ($ttl)"
+  result A-logout-revocation KNOWN "déconnexion locale seulement (refresh token ni gardé ni révoqué par le front) : un jeton copié reste valide jusqu'à son exp ($ttl)"
 }
 
 # ---------------------------------------------------------------- deps
