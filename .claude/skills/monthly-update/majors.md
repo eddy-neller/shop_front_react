@@ -7,8 +7,8 @@ le mettre à jour dans le commit de la majeure appliquée, ou dans un commit à
 part si aucune ne l'est.
 
 Sources : notes de version et guides de migration officiels, et
-`npm view <paquet>@<version> peerDependencies engines`. Non vérifié : Sass,
-PostCSS, alias et proxy sous Vite 8 (non cités dans le guide) ; React Router 8
+`npm view <paquet>@<version> peerDependencies engines`. Non vérifié : PostCSS,
+alias et proxy sous Vite 8 (non cités dans le guide) ; React Router 8
 en partie d'après un résumé du changelog.
 
 ## Applicables (ordre conseillé)
@@ -23,7 +23,7 @@ en partie d'après un résumé du changelog.
 | 6 | `i18next`, `react-i18next` | 26.7 → 27.2 ; 17.1 → 18.0 | `fallbackLng` par défaut à `false` (fixé à `"en"` dans `src/i18n.ts`) ; `returnEmptyString` à `false` ; `<Trans>` décode toujours les entités (1 usage : `RegisterActivationEmailResendForm`) ; un mock d'i18n doit fournir `on`/`off` ; `strictInterpolationChecks` seulement avec des types de clés déclarés (aucun trouvé). | Node ≥ 22. Monter les deux ensemble. | faible à moyen |
 | 7 | `@casl/ability`, `@casl/react` | 6.8 → 7.1 ; 6.0 → 7.1 | `createContextualCan` remplacé par `<AbilityProvider>` de CASL, `useAbility` sans contexte : **réécrire `src/contexts/AbilityContext.tsx`** (mêmes noms `AbilityProvider` / `useAbility`) et revérifier que `<Can>` suit `ability.update()` (cf. `AGENTS.md`). 7.1.1 impose la validation du type de sujet (sécurité). `createMongoAbility` / `AbilityBuilder` inchangés. | aucun | moyen |
 | 8 | `react-helmet-async` | 2.0 → 3.2 | Sous React 18, comportement 2.x conservé, mais 3.1/3.2 changent le moment de montage et certains attributs (tests de titre, 22 fichiers avec `<Helmet>`). Les gros changements ne concernent que React 19. | aucun | faible |
-| 9 | `tailwindcss` | 3.4 → 4.3 | Config en CSS (`@import "tailwindcss"`), plugin `@tailwindcss/postcss` ou `@tailwindcss/vite` ; `tailwindcss-animate` → `tw-animate-css` ; variables shadcn dans `@theme inline` ; renommages (`shadow-sm`→`shadow-xs`, `ring`→`ring-3`, `outline-none`→`outline-hidden`) ; bordure par défaut `currentColor` ; Sass non supporté dans les fichiers traités par Tailwind. Outil : `npx @tailwindcss/upgrade`. MR à part, avec vérification visuelle. | Navigateurs : Safari 16.4+, Chrome 111+, Firefox 128+. | lourd |
+| 9 | `tailwindcss` | 3.4 → 4.3 | Config en CSS (`@import "tailwindcss"`), plugin `@tailwindcss/postcss` ou `@tailwindcss/vite` ; `tailwindcss-animate` → `tw-animate-css` ; variables shadcn dans `@theme inline` ; renommages (`shadow-sm`→`shadow-xs`, `ring`→`ring-3`, `outline-none`→`outline-hidden`) ; bordure par défaut `currentColor`. Outil : `npx @tailwindcss/upgrade`. MR à part, avec vérification visuelle. | Navigateurs : Safari 16.4+, Chrome 111+, Firefox 128+. | lourd |
 
 ## Bloquées
 
@@ -32,7 +32,7 @@ en partie d'après un résumé du changelog.
 | 10 | `eslint`, `@eslint/js` | 9.39 → 10.16 | `eslint-plugin-react` 7.37.5 (dernière version) : peer `eslint` ≤ ^9.7, l'installation échouera sur un conflit de peers (`ERESOLVE`). Sinon effort faible (3 règles ajoutées à `recommended`, suivi du JSX dans `no-unused-vars`). | Attendre une version du plugin, ou le remplacer. |
 | 11 | `typescript` | 5.9 → 7.0 | `typescript-eslint` n'accepte que TS `<6.1.0`. TS 7 (natif, Go) n'a pas d'API JS avant 7.1. | Passer en **6.0.x** (accepté) ; le `tsconfig` n'utilise aucune option retirée. |
 | 12 | `react`, `react-dom`, `@types/react`, `@types/react-dom` | 18.3 → 19.3 | `react-auth-kit` 3.1.3 et `@auth-kit/react-router` 3.1.3 : peer `react` ≤ ^18 ; la v4 (React 19) n'existe qu'en alpha. Les autres bibliothèques React acceptent déjà 19. Code : 12 `forwardRef` (encore supportés), `createRoot` déjà en place. | Attendre une version stable de `react-auth-kit`, ou changer de bibliothèque d'authentification (lourd). |
-| 13 | `react-router` | 7.18 → 8.5 | Exige React ≥ 19.2.7 (n° 12) et Node ≥ 22.22. `react-router-dom` supprimé : 44 imports, `mockRouterHelper.tsx`, `RouterProvider` depuis `react-router/dom`. ESM uniquement. | Après le n° 12. Effort moyen. |
+| 13 | `react-router` | 7.18 → 8.5 | Exige React ≥ 19.2.7 (n° 12) et Node ≥ 22.22. `react-router-dom` supprimé : déjà fait (imports depuis `react-router`, `RouterProvider` depuis `react-router/dom` dans `App.tsx`). ESM uniquement. | Après le n° 12. Effort moyen. |
 
 ## Déconseillé
 
