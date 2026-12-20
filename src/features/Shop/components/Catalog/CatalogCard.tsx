@@ -34,7 +34,7 @@ export default function CatalogCard({ selectedCategoryId }: CatalogCardProps) {
     });
   };
 
-  if (isPending) return <Spinner loading={isPending} />;
+  if (isPending) return <Spinner loading={isPending} fullscreen />;
   if (isError || !category.data || !products.data) {
     return <ErrorLoadingCard message={t("errors.loadData")} />;
   }

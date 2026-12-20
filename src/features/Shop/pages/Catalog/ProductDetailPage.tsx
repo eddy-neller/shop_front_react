@@ -37,7 +37,7 @@ const ProductDetailPage = () => {
     ]);
   }, [product?.title, setBreadcrumbItems, t]);
 
-  if (isPending) return <Spinner loading={isPending} />;
+  if (isPending) return <Spinner loading={isPending} fullscreen />;
   if (isError || !product) {
     return <ErrorLoadingCard message={t("errors.loadProduct")} />;
   }

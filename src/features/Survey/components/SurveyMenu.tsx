@@ -21,7 +21,7 @@ export default function SurveyMenu({
   const { t } = useTranslation("survey");
   const { data: questions, isPending, isError } = useQuestions();
 
-  if (isPending) return <Spinner loading={isPending} />;
+  if (isPending) return <Spinner loading={isPending} fullscreen />;
   if (isError) return <ErrorLoadingCard message={t("errors.loadEntries")} />;
 
   return (

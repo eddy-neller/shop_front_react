@@ -26,7 +26,7 @@ export default function GalleryMenu({
   const { t } = useTranslation("gallery");
   const { data: categories, isPending, isError } = useCategories();
 
-  if (isPending) return <Spinner loading={isPending} />;
+  if (isPending) return <Spinner loading={isPending} fullscreen />;
   if (isError) {
     return <ErrorLoadingCard message={t("errors.loadCategories")} />;
   }

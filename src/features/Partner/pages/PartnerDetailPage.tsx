@@ -29,7 +29,7 @@ export default function PartnerDetailPage() {
     ]);
   }, [partnerTitle, setBreadcrumbItems, t]);
 
-  if (isPending) return <Spinner loading={isPending} />;
+  if (isPending) return <Spinner loading={isPending} fullscreen />;
   if (isError) {
     return (
       <PageShell className="py-8">

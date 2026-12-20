@@ -31,7 +31,7 @@ const CartPage = () => {
   }, [setBreadcrumbItems, t]);
 
   if (isLoading) {
-    return <Spinner loading />;
+    return <Spinner loading fullscreen />;
   }
 
   return (

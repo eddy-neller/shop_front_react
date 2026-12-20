@@ -26,7 +26,8 @@ export default function JukeboxCard({
   const songs = useSongs(categoryId, page);
   const songListen = useSongListen(categoryId, page);
 
-  if (category.isPending || songs.isPending) return <Spinner loading />;
+  if (category.isPending || songs.isPending)
+    return <Spinner loading fullscreen />;
   if (category.isError || songs.isError) {
     return <ErrorLoadingCard message={t("errors.loadData")} />;
   }

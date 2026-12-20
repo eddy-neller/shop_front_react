@@ -26,7 +26,8 @@ export default function GalleryCard({
   const images = useImages(categoryId, page);
   const imageView = useImageView();
 
-  if (category.isPending || images.isPending) return <Spinner loading />;
+  if (category.isPending || images.isPending)
+    return <Spinner loading fullscreen />;
   if (category.isError || images.isError) {
     return <ErrorLoadingCard message={t("errors.loadData")} />;
   }

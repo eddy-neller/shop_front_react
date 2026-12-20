@@ -34,7 +34,7 @@ export default function SurveyQuestionCard({
     });
   };
 
-  if (isPending) return <Spinner loading={isPending} />;
+  if (isPending) return <Spinner loading={isPending} fullscreen />;
   if (isError) return <ErrorLoadingCard message={t("errors.notFound")} />;
 
   const answers = question.answers.map((answer) => ({

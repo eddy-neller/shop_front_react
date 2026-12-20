@@ -28,7 +28,7 @@ export default function SignatureList() {
     });
   };
 
-  if (isPending) return <Spinner loading={isPending} />;
+  if (isPending) return <Spinner loading={isPending} fullscreen />;
   if (isError) return <ErrorLoadingCard message={t("errors.loadEntries")} />;
 
   if (data.items.length === 0) {
