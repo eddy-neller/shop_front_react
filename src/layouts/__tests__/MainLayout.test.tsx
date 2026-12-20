@@ -7,6 +7,14 @@ import i18n from "@/i18n";
 import { renderPage } from "@/lib/utils/tests/renderPage";
 import { useIsAuthenticated } from "@/features/Auth/hooks/useAuthSession";
 import { AUTH_STORAGE_KEY } from "@/lib/auth/authSession";
+// L'accueil charge les dernières actualités.
+vi.mock("@/features/News/lib/api/articles", () => ({
+  getArticles: vi.fn().mockResolvedValue({
+    items: [],
+    totalItems: 0,
+    totalPages: 1,
+  }),
+}));
 
 describe("MainLayout", () => {
   const findBreadcrumb = async () =>

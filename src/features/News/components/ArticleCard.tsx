@@ -11,7 +11,12 @@ import { resolveStaticUrl } from "@/lib/utils/url";
 import { isEdited } from "@/features/News/utils/isEdited";
 
 type ArticleCardProps =
-  | { readonly article: NewsArticleSummary; readonly isDetail?: false }
+  | {
+      readonly article: NewsArticleSummary;
+      readonly isDetail?: false;
+      // h3 sous une section déjà titrée (l'accueil).
+      readonly headingLevel?: "h2" | "h3";
+    }
   | { readonly article: NewsArticle; readonly isDetail: true };
 
 // Carte d'un article, dans la liste (liens vers le détail) ou en détail (avec
@@ -20,7 +25,7 @@ export default function ArticleCard(props: ArticleCardProps) {
   const { article } = props;
   const { t, i18n } = useTranslation("news");
   const locale = i18n.language.startsWith("fr") ? "fr" : "en";
-  const Heading = props.isDetail ? "h1" : "h2";
+  const Heading = props.isDetail ? "h1" : (props.headingLevel ?? "h2");
   const imageUrl = resolveStaticUrl(article.imageUrl ?? undefined);
   const detailPath = `/news/${article.id}`;
   const comments = t("card.comments", { count: article.nbComment });

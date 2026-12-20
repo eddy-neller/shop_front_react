@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import HomeCard from "@/components/home/HomeCard";
 import { selectHomeCards } from "@/components/home/homeCards";
 import { MODULE_NAV_ITEMS } from "@/components/layout/navItems";
+import LatestNews from "@/features/News/components/LatestNews";
 
 // Le bandeau (Hero) est rendu par MainLayout sur « / ».
 export default function HomePage() {
@@ -28,6 +29,8 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+
+      <LatestNews />
     </>
   );
 }
