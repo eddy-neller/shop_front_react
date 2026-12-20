@@ -84,6 +84,8 @@ npm run test         # Vitest watch mode
 npm run test:ci      # Vitest single run (used by the pre-commit hook)
 npm run test:cov     # Coverage HTML report → coverage/
 npm run test-ui      # Vitest UI
+npm run e2e          # Playwright end-to-end suite (needs the back_php stack)
+npm run e2e:ui       # Playwright UI mode
 npm run prepare      # Initialize Husky (auto-run on install)
 ```
 
@@ -923,6 +925,29 @@ assertions across files.
   `locales/<lng>/`, register the namespace in `src/i18n.ts` (and the
   `resourcesToBackend` routing if outside `src/locales/`), then
   `useTranslation("<ns>")` in the component.
+
+## End-to-end Tests (Playwright)
+
+`e2e/` drives a real Chromium against the Vite dev server (port 4300) and the
+running `back_php` stack. It covers what jsdom and mocked APIs cannot: the
+auth session in a real browser, several tabs, real API and gateway answers.
+How to run, debug and write them: `e2e/README.md`.
+
+- Accounts come from `.env.e2e` (git-ignored, template `.env.e2e.dist`):
+  never commit credentials.
+- The `setup` project checks the stack and saves one session per role in
+  `e2e/.auth/` (git-ignored); tests reuse it with
+  `test.use({ storageState: STORAGE_STATE.member })` instead of signing in.
+- The gateway allows 10 sign-ins a minute: only tests about the login form
+  itself go through it, via `submitLoginForm` / `submitCredentials`, which
+  wait out a 429.
+- Import `test` and `expect` from `e2e/support/fixtures.ts`, not from
+  `@playwright/test`, to get the shared fixtures.
+- Titles in English, comments in French, as in the Vitest suite. `e2e/` has
+  its own `tsconfig.json` (checked by `npm run typecheck`) and the same typed
+  lint rules as `src/`.
+- Not run by the pre-commit hook nor by the CI (no stack there): run
+  `npm run e2e` before delivering a change to auth, routing or the session.
 
 ## CI
 

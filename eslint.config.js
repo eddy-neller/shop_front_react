@@ -46,7 +46,7 @@ export default defineConfig([
   {
     // Règles typées : détectent aussi les `any` implicites (ex. `instanceof`
     // sur une classe générique) et les casts inutiles
-    files: ["src/**/*.{ts,tsx}"],
+    files: ["src/**/*.{ts,tsx}", "e2e/**/*.ts", "playwright.config.ts"],
     languageOptions: {
       parserOptions: {
         projectService: true,

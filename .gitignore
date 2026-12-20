@@ -31,3 +31,10 @@ coverage/*
 .claude/*
 !.claude/skills/
 .gstack/
+
+# Playwright (tests e2e)
+/test-results/
+/playwright-report/
+/blob-report/
+/e2e/.auth/
+.env.e2e
