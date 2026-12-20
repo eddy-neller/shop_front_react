@@ -1,4 +1,4 @@
-import { screen, waitFor } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderComponentQuery } from "@/lib/utils/tests/renderComponent";
 import { expectSpinnerWhileLoading } from "@/lib/utils/tests/base-tests";
@@ -69,6 +69,26 @@ describe("GalleryMenu", () => {
     expect(screen.getByText("Films").closest("div.flex")).toHaveTextContent(
       "0"
     );
+  });
+
+  it("should show the subcategories and their images on a category that unfolds", () => {
+    setup();
+
+    // Manga : 3 images, 2 sous-catégories, 50 images dans celles-ci.
+    const manga = screen.getByText("Manga").closest("div.flex") as HTMLElement;
+    expect(within(manga).getByTitle("2 subcategories")).toHaveTextContent("2");
+    expect(
+      within(manga).getByTitle("50 items in its subcategories")
+    ).toHaveTextContent("50");
+  });
+
+  it("should leave the subcategory badges out of a leaf category", () => {
+    setup();
+
+    const animaux = screen
+      .getByText("Animaux")
+      .closest("div.flex") as HTMLElement;
+    expect(within(animaux).queryByTitle(/subcategor/)).not.toBeInTheDocument();
   });
 
   it("should only unfold the categories that have subcategories", () => {

@@ -6,6 +6,7 @@
     "level": 0,
     "nbImage": 3,
     "nbImageTotal": 3,
+    "nbChildren": 0,
     "hasChildren": false,
     "createdAt": "2024-08-14T03:21:14+02:00"
   },
@@ -16,6 +17,7 @@
     "level": 0,
     "nbImage": 0,
     "nbImageTotal": 3,
+    "nbChildren": 1,
     "hasChildren": true,
     "createdAt": "2024-04-08T20:36:04+02:00"
   },
@@ -26,6 +28,7 @@
     "level": 0,
     "nbImage": 3,
     "nbImageTotal": 53,
+    "nbChildren": 2,
     "hasChildren": true,
     "createdAt": "2025-05-01T13:58:41+02:00"
   }

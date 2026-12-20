@@ -17,6 +17,8 @@ export interface GalleryCategorySummary extends BaseCategory {
   nbImage: number;
   // Images de toute la branche, la catégorie comprise.
   nbImageTotal: number;
+  // Sous-catégories directes.
+  nbChildren: number;
   createdAt: string;
 }
 

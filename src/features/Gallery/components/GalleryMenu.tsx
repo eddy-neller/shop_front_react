@@ -8,6 +8,10 @@ import type { GalleryCategorySummary } from "@/features/Gallery/types/gallery";
 
 // Les images rangées dans la catégorie même : celles que sa page affiche.
 const countImages = (category: GalleryCategorySummary) => category.nbImage;
+const countChildren = (category: GalleryCategorySummary) => category.nbChildren;
+// Les images de ses sous-catégories, à toute profondeur.
+const countBranchImages = (category: GalleryCategorySummary) =>
+  category.nbImageTotal - category.nbImage;
 
 interface GalleryMenuProps {
   // Sélection détenue par la page : le menu l'affiche et signale un clic.
@@ -32,6 +36,8 @@ export default function GalleryMenu({
       rawCategories={categories}
       getCategoryChildren={getCategoryChildren}
       getCount={countImages}
+      getChildCount={countChildren}
+      getBranchCount={countBranchImages}
       selectedCategoryId={selectedCategoryId}
       onSelectCategory={onSelectCategory}
     />
