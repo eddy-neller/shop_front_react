@@ -27,7 +27,8 @@ export default function CommentAddEditPage() {
     isError: isArticleError,
   } = useArticle(id);
   const comment = useComment(commentId);
-  // Le profil n'illustre que l'aperçu d'un nouveau commentaire : son échec ne bloque pas.
+  // Le profil n'illustre que l'aperçu d'un nouveau commentaire : le formulaire
+  // ne l'attend pas, et s'en passe s'il manque (membre pas encore provisionné).
   const member = useMyMember();
   const articleTitle = article?.title;
   const action = isEditing ? t("addEdit.actionEdit") : t("addEdit.actionAdd");
@@ -51,11 +52,7 @@ export default function CommentAddEditPage() {
     ]);
   }, [articleTitle, id, pageTitle, setBreadcrumbItems, t]);
 
-  if (
-    isArticlePending ||
-    (isEditing && comment.isLoading) ||
-    (!isEditing && member.isLoading)
-  ) {
+  if (isArticlePending || (isEditing && comment.isLoading)) {
     return <Spinner loading fullscreen />;
   }
 
