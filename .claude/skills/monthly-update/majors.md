@@ -15,7 +15,6 @@ en partie d'après un résumé du changelog.
 
 | # | Groupe | Actuel → cible | Ce qui casse, appliqué au projet | Prérequis | Effort |
 |---|---|---|---|---|---|
-| 1 | `vitest`, `@vitest/coverage-v8`, `@vitest/ui`, `@testing-library/jest-dom` | 4.1 → 5.1 ; jest-dom 7 → 8 | `clearMocks: true` par défaut (`setupTests` fait déjà `vi.clearAllMocks()`) ; une assertion async non attendue (`resolves`/`rejects`) fait échouer le test ; `vi.mock` hors du niveau racine lève une erreur (aucun cas trouvé) ; `@vitest/ui` demande un jeton (`?token=`). | Node ≥ 22.12. jest-dom 8 exige vitest 5. | faible |
 | 2 | `jsdom` | 29.1 → 31.2 | Nouveau moteur CSS : styles calculés et sérialisation peuvent différer. Moteur canvas changé (non utilisé). | Node ^24.15 (hôte et `node:24-slim` OK). | faible |
 | 3 | `vite`, `@vitejs/plugin-react` | 7.3 → 8.4 ; 5.2 → 6.3 | Rolldown + Oxc remplacent esbuild/Rollup ; minification Oxc + Lightning CSS ; cible de build Chrome 111 / Safari 16.4. plugin-react 6 retire Babel (option non utilisée). | plugin-react 6 exige vite 8 ; vite peut monter seul d'abord. | moyen |
 | 6 | `i18next`, `react-i18next` | 26.7 → 27.2 ; 17.1 → 18.0 | `fallbackLng` par défaut à `false` (fixé à `"en"` dans `src/i18n.ts`) ; `returnEmptyString` à `false` ; `<Trans>` décode toujours les entités (1 usage : `RegisterActivationEmailResendForm`) ; un mock d'i18n doit fournir `on`/`off` ; `strictInterpolationChecks` seulement avec des types de clés déclarés (aucun trouvé). | Node ≥ 22. Monter les deux ensemble. | faible à moyen |
