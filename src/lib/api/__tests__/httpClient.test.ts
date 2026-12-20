@@ -1,4 +1,4 @@
-import { describe, expect, it, afterEach, vi } from "vitest";
+import { describe, expect, it, afterEach, beforeEach, vi } from "vitest";
 import {
   AxiosError,
   AxiosHeaders,
@@ -44,6 +44,42 @@ describe("httpClient", () => {
     });
 
     expect(authorization).toBe("Bearer jwt-token");
+  });
+
+  describe("bearer token scope", () => {
+    const authorizationFor = async (url: string) => {
+      let authorization: string | undefined;
+
+      await httpClient.get(url, {
+        adapter: captureHeadersAdapter((config) => {
+          authorization =
+            config.headers instanceof AxiosHeaders
+              ? config.headers.get("Authorization")?.toString()
+              : config.headers?.Authorization?.toString();
+        }),
+      });
+
+      return authorization;
+    };
+
+    beforeEach(() => {
+      localStorage.setItem(AUTH_STORAGE_KEY, "jwt-token");
+    });
+
+    it("should send the token to an absolute URL of the API", async () => {
+      const url = `${window.location.origin}/api/users/me`;
+
+      expect(await authorizationFor(url)).toBe("Bearer jwt-token");
+    });
+
+    it.each([
+      "https://cdn.example.com/api/file.png",
+      "//cdn.example.com/api/file.png",
+      `${window.location.origin}/uploads/avatar.png`,
+      `${window.location.origin}/apikeys`,
+    ])("should not send the token to %s", async (url) => {
+      expect(await authorizationFor(url)).toBeUndefined();
+    });
   });
 
   it("should preserve the session when a query request is canceled", async () => {

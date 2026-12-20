@@ -13,6 +13,7 @@ import { signOut } from "@/lib/utils/tests/mocks/mockAuthHelper";
 import { renderHookTest } from "@/lib/utils/tests/renderHook";
 import { useLogout } from "@/features/Auth/hooks/useLogout";
 import { removeAuthLogoutListener } from "@/features/Auth/utils/authEventListener";
+import * as queryKeys from "@/lib/utils/queryKeys";
 import { vi, type Mock } from "vitest";
 
 vi.mock("@/features/Auth/utils/authEventListener", () => ({
@@ -27,6 +28,43 @@ describe("useLogout", () => {
   beforeEach(() => {
     signOut.mockReturnValue(true);
   });
+
+  // Une famille dont une clé prend `userId` porte des données d'un compte ;
+  // userKeys aussi (`me()`), sans paramètre. Une nouvelle famille de ce genre
+  // oubliée dans useLogout ferait échouer ce test.
+  const userScopedFamilies = Object.entries(queryKeys).filter(
+    ([name, family]) =>
+      name === "userKeys" ||
+      Object.values(family as Record<string, unknown>).some(
+        (factory) =>
+          typeof factory === "function" &&
+          /^\(?\s*userId\b/.test(Function.prototype.toString.call(factory))
+      )
+  );
+
+  it("should find the user-scoped key families", () => {
+    expect(userScopedFamilies.map(([name]) => name)).toEqual(
+      expect.arrayContaining([
+        "userKeys",
+        "cartKeys",
+        "shopKeys",
+        "partnerKeys",
+      ])
+    );
+  });
+
+  it.each(userScopedFamilies)(
+    "should purge every %s query on logout",
+    (_name, family) => {
+      const { result, queryClient } = setup();
+      const key = [...family.all, "probe"];
+      queryClient.setQueryData(key, { private: true });
+
+      result.current.logout();
+
+      expect(queryClient.getQueryData(key)).toBeUndefined();
+    }
+  );
 
   it("should purge private partner data on logout", () => {
     const { result, queryClient } = setup();

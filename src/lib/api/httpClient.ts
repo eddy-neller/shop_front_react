@@ -1,4 +1,4 @@
-import axios, { AxiosError } from "axios";
+import axios, { AxiosError, type InternalAxiosRequestConfig } from "axios";
 import { ERROR_CODES } from "@/lib/utils/errorCodes";
 import { getErrorMessage } from "@/lib/utils/apiErrorPayload";
 import { getAuthToken, signOut } from "@/lib/auth/authSession";
@@ -10,6 +10,24 @@ if (!API_BASE_URL) {
     "⚠️ VITE_API_URL n'est pas définie. Veuillez configurer cette variable dans votre fichier .env"
   );
 }
+
+// Le jeton ne part que vers l'API : une URL absolue vers un autre hôte (CDN,
+// service tiers) passée par httpClient ne doit pas le recevoir.
+const isApiRequest = (config: InternalAxiosRequestConfig): boolean => {
+  try {
+    const origin = window.location.origin;
+    const api = new URL(API_BASE_URL || "/", origin);
+    const target = new URL(axios.getUri(config), origin);
+    const apiPath = api.pathname.replace(/\/$/, "");
+
+    return (
+      target.origin === api.origin &&
+      (target.pathname === apiPath || target.pathname.startsWith(`${apiPath}/`))
+    );
+  } catch {
+    return false;
+  }
+};
 
 const getAcceptLanguage = (): string => {
   try {
@@ -54,7 +72,7 @@ const httpClient = axios.create({
 httpClient.interceptors.request.use(
   (config) => {
     const token = getAuthToken();
-    if (token) {
+    if (token && isApiRequest(config)) {
       config.headers.Authorization = `Bearer ${token}`;
     }
 

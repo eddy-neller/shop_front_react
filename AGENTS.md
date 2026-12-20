@@ -326,7 +326,8 @@ through `VITE_API_URL` / `VITE_STATIC_URL` (directly or via `httpClient` /
 
 - **`lib/api/httpClient.ts`** — single Axios instance. Reads `VITE_API_URL`,
   injects `Authorization: Bearer <token>` from the session store
-  (`getAuthToken()`), sets `Accept-Language` from `i18nextLng`
+  (`getAuthToken()`) — only on requests to the API (`VITE_API_URL`), never on
+  an absolute URL to another host or path — sets `Accept-Language` from `i18nextLng`
   (clamped to `fr` or `en`, falling back to browser language), strips
   `Content-Type` for `FormData`. The response interceptor maps 401s to
   `auth:logout` events using `ERROR_CODES.JWT.*` from
@@ -403,9 +404,11 @@ appropriate, as `useMe` does with `useIsAuthenticated()`.
    identity-less key reuses one account's cache for the next. Canonical
    examples: `useCart` (`features/Shop/hooks/useCart.ts`) and `useAddresses`.
 2. **Purge on logout** — `useLogout` (`features/Auth/hooks/useLogout.ts`)
-   removes `userKeys.all`, `cartKeys.all`, and `shopKeys.all`. Any **new**
-   per-user key family outside the shop subtree must be added to its
-   `removeQueries(...)` list.
+   removes every per-user key family (`userKeys`, `cartKeys`, `shopKeys`,
+   `partnerKeys`, `surveyKeys`, `galleryKeys`, `jukeboxKeys`). A **new** family
+   whose factories take a `userId` must be added to its `removeQueries(...)`
+   list: `useLogout.test.ts` finds such families in `queryKeys.ts` and fails
+   when one is not purged.
 
 Use `handleAxiosError(error, setError, true, defaultMessage)` in mutation error
 handlers. It maps 422 `violations` onto `react-hook-form`, handles 403, 404,
