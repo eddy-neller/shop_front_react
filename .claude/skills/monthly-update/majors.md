@@ -21,7 +21,6 @@ en partie d'après un résumé du changelog.
 | 5 | `@hookform/resolvers` | 5.9 → 7.0 | v6 et v7 ne cassent que les résolveurs Effect et TypeBox. Rien pour `zodResolver` ; 7.0.7 corrige la surcharge Zod 4. | aucun | faible |
 | 6 | `i18next`, `react-i18next` | 26.7 → 27.2 ; 17.1 → 18.0 | `fallbackLng` par défaut à `false` (fixé à `"en"` dans `src/i18n.ts`) ; `returnEmptyString` à `false` ; `<Trans>` décode toujours les entités (1 usage : `RegisterActivationEmailResendForm`) ; un mock d'i18n doit fournir `on`/`off` ; `strictInterpolationChecks` seulement avec des types de clés déclarés (aucun trouvé). | Node ≥ 22. Monter les deux ensemble. | faible à moyen |
 | 7 | `@casl/ability`, `@casl/react` | 6.8 → 7.1 ; 6.0 → 7.1 | `createContextualCan` remplacé par `<AbilityProvider>` de CASL, `useAbility` sans contexte : **réécrire `src/contexts/AbilityContext.tsx`** (mêmes noms `AbilityProvider` / `useAbility`) et revérifier que `<Can>` suit la session (une ability par session, cf. `AGENTS.md`). 7.1.1 impose la validation du type de sujet (sécurité). `createMongoAbility` / `AbilityBuilder` inchangés. | aucun | moyen |
-| 13 | `react-router` | 7.18 → 8.5 | Débloqué : React 19.3 monté le 2026-12-20 (exigé ≥ 19.2.7). Node ≥ 22.22 (`.nvmrc` : 24). `react-router-dom` supprimé : déjà fait (imports depuis `react-router`, `RouterProvider` depuis `react-router/dom` dans `App.tsx`). ESM uniquement. Lire le guide de migration 7 → 8 avant de monter. | aucun | moyen |
 
 ## Bloquées
 
