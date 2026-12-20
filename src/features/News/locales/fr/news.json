@@ -1,0 +1,34 @@
+{
+  "title": "Actualités",
+  "intro": "Les dernières actualités d'E.N Develop, des plus récentes aux plus anciennes. Les membres peuvent commenter chaque article.",
+  "helmet": {
+    "home": {
+      "title": "E.N Develop - Actualités",
+      "description": "Les dernières actualités d'E.N Develop."
+    },
+    "detail": { "title": "E.N Develop - Actualités - {{title}}" }
+  },
+  "errors": {
+    "loadEntries": "Erreur lors du chargement des actualités.",
+    "loadArticle": "Erreur lors du chargement de l'article."
+  },
+  "list": {
+    "label": "Articles d'actualité",
+    "empty": "Aucune actualité pour le moment.",
+    "previous": "Précédent",
+    "next": "Suivant"
+  },
+  "card": {
+    "byAuthorAt": "Par <0>{{author}}</0>, {{createdAt}}",
+    "unknownAuthor": "un ancien membre",
+    "comments_one": "{{count}} commentaire",
+    "comments_other": "{{count}} commentaires",
+    "lastUpdated": "Dernière mise à jour {{updatedAt}}",
+    "pending": "En attente de publication"
+  },
+  "home": {
+    "text": "Suivez la vie du site : nouveaux modules, évolutions et annonces, avec les commentaires des membres.",
+    "cta": "Voir toutes les actualités »",
+    "latest": "Dernières actualités"
+  }
+}

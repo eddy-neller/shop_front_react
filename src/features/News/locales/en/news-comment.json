@@ -1,0 +1,67 @@
+{
+  "title": "News",
+  "errors": {
+    "loadComments": "Error loading the comments.",
+    "loadComment": "Error loading the comment.",
+    "loadArticle": "Error loading the article."
+  },
+  "actions": {
+    "addComment": {
+      "button": "Add a comment",
+      "message": "to add a comment"
+    },
+    "edit": "Edit the comment",
+    "delete": "Delete the comment"
+  },
+  "addEdit": {
+    "breadcrumbAdd": "Add a comment",
+    "breadcrumbEdit": "Edit a comment",
+    "helmetTitle": "E.N Develop - {{article}} - {{action}} a comment",
+    "helmetDescription": "{{action}} a comment",
+    "actionAdd": "Add",
+    "actionEdit": "Edit"
+  },
+  "comments": {
+    "label": "Comments",
+    "author": "Author",
+    "header": "Comments",
+    "empty": "No comments yet.",
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "comment": {
+    "posted": "Posted {{createdAt}}",
+    "updated": "Updated {{updatedAt}}",
+    "unknownAuthor": "Former member",
+    "userbarAlt": "Userbar of {{username}}"
+  },
+  "form": {
+    "comment": {
+      "label": "Your comment",
+      "placeholder": "Comment",
+      "required": "Comment is required",
+      "min": "Comment must be at least 5 characters",
+      "max": "Comment must be at most 1000 characters"
+    },
+    "submit": {
+      "add": { "label": "Add", "busy": "Adding…" },
+      "update": { "label": "Update", "busy": "Updating…" },
+      "preview": "Preview"
+    }
+  },
+  "toast": {
+    "addSuccess": "Comment added successfully!",
+    "updateSuccess": "Comment updated successfully!",
+    "deleteSuccess": "Comment deleted successfully!"
+  },
+  "error": {
+    "add": "An error occurred while adding the comment.",
+    "update": "An error occurred while updating the comment.",
+    "delete": "An error occurred while deleting the comment."
+  },
+  "modal": {
+    "previewTitle": "Preview a comment",
+    "previewDescription": "This is how your comment will appear under the article."
+  },
+  "confirm": { "delete": "Are you sure you want to delete this comment?" }
+}

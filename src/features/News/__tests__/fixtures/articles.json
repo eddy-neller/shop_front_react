@@ -1,0 +1,21 @@
+[
+  {
+    "id": "0e7f6d7a-1c3b-4f5e-9a2b-111111111111",
+    "title": "Welcome to the news",
+    "slug": "welcome-to-the-news",
+    "nbComment": 2,
+    "imageUrl": "/uploads/images/community/news/welcome.jpg",
+    "member": {
+      "userAccountId": "84832365-5c21-4405-bc18-a1f6c528348c",
+      "username": "marine"
+    },
+    "createdAt": "2026-12-10T09:00:00+00:00"
+  },
+  {
+    "id": "0e7f6d7a-1c3b-4f5e-9a2b-222222222222",
+    "title": "The forum is coming",
+    "slug": "the-forum-is-coming",
+    "nbComment": 1,
+    "createdAt": "2026-12-01T09:00:00+00:00"
+  }
+]

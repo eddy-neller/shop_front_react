@@ -14,6 +14,10 @@ import type {
   JukeboxCategoryListParams,
   JukeboxSongListParams,
 } from "@/features/Jukebox/types/jukebox";
+import type {
+  NewsArticleListParams,
+  NewsCommentListParams,
+} from "@/features/News/types/news";
 
 /**
  * Clés de requête centralisées pour TanStack Query
@@ -119,4 +123,20 @@ export const jukeboxKeys = {
     userId: string | undefined,
     params: JukeboxSongListParams | undefined
   ) => [...jukeboxKeys.viewer(userId), "songs", params ?? null] as const,
+} as const;
+
+// Indexées sur le lecteur : l'auteur et l'administrateur voient les articles en
+// attente, leur statut et leurs traductions.
+export const newsKeys = {
+  all: ["news"] as const,
+  viewer: (userId: string | undefined) =>
+    [...newsKeys.all, "viewer", userId ?? null] as const,
+  articles: (userId: string | undefined, params: NewsArticleListParams) =>
+    [...newsKeys.viewer(userId), "articles", params] as const,
+  article: (userId: string | undefined, id: string | undefined) =>
+    [...newsKeys.viewer(userId), "article", id] as const,
+  comments: (userId: string | undefined, params: NewsCommentListParams) =>
+    [...newsKeys.viewer(userId), "comments", params] as const,
+  comment: (userId: string | undefined, id: string | undefined) =>
+    [...newsKeys.viewer(userId), "comment", id] as const,
 } as const;

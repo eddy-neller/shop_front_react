@@ -7,6 +7,7 @@ import {
   Images,
   Mail,
   Music,
+  Newspaper,
   PenLine,
   ShoppingBag,
 } from "lucide-react";
@@ -32,6 +33,7 @@ export const TRAILING_NAV_ITEMS: readonly NavItem[] = [
 // Modules communautaires d'en_develop, ajoutés au fil de leur migration
 // (docs/migration-community.md). Le menu reste masqué tant que la liste est vide.
 export const MODULE_NAV_ITEMS: readonly NavItem[] = [
+  { to: "/news", labelKey: "news", icon: Newspaper },
   { to: "/guestbook", labelKey: "guestbook", icon: PenLine },
   { to: "/portfolio", labelKey: "portfolio", icon: Globe },
   { to: "/gallery", labelKey: "gallery", icon: Images },

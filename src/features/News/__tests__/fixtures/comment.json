@@ -1,0 +1,14 @@
+{
+  "id": "5a1b2c3d-4e5f-4a6b-8c7d-111111111111",
+  "articleId": "0e7f6d7a-1c3b-4f5e-9a2b-111111111111",
+  "content": "Great news, thank you!",
+  "member": {
+    "userAccountId": "d7d1d486-2a9c-41f9-8d87-4c39134bc307",
+    "username": "anna",
+    "quote": "Carpe diem",
+    "signature": "Anna, from Lyon",
+    "userbarUrl": "/uploads/images/community/userbars/anna.png"
+  },
+  "createdAt": "2026-12-11T09:00:00+00:00",
+  "updatedAt": "2026-12-11T10:00:00+00:00"
+}

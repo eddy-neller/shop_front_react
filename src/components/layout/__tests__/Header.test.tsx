@@ -83,6 +83,7 @@ describe("Header", () => {
       "/about",
       "/products",
       "/contact",
+      "/news",
       "/guestbook",
       "/portfolio",
       "/gallery",

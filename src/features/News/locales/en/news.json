@@ -1,0 +1,34 @@
+{
+  "title": "News",
+  "intro": "The latest news of E.N Develop, the most recent first. Members can comment on each article.",
+  "helmet": {
+    "home": {
+      "title": "E.N Develop - News",
+      "description": "The latest news of E.N Develop."
+    },
+    "detail": { "title": "E.N Develop - News - {{title}}" }
+  },
+  "errors": {
+    "loadEntries": "Error loading the news.",
+    "loadArticle": "Error loading the article."
+  },
+  "list": {
+    "label": "News articles",
+    "empty": "No news yet.",
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "card": {
+    "byAuthorAt": "By <0>{{author}}</0>, {{createdAt}}",
+    "unknownAuthor": "a former member",
+    "comments_one": "{{count}} comment",
+    "comments_other": "{{count}} comments",
+    "lastUpdated": "Last updated {{updatedAt}}",
+    "pending": "Awaiting publication"
+  },
+  "home": {
+    "text": "Follow the life of the site: new modules, changes and announcements, with the comments of the members.",
+    "cta": "See all news »",
+    "latest": "Latest news"
+  }
+}

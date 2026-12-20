@@ -5,6 +5,7 @@ import {
   galleryKeys,
   jukeboxKeys,
   memberKeys,
+  newsKeys,
   partnerKeys,
   shopKeys,
   surveyKeys,
@@ -42,6 +43,7 @@ export const useLogout = () => {
       queryClient.removeQueries({ queryKey: surveyKeys.all });
       queryClient.removeQueries({ queryKey: galleryKeys.all });
       queryClient.removeQueries({ queryKey: jukeboxKeys.all });
+      queryClient.removeQueries({ queryKey: newsKeys.all });
       signOut();
 
       // Raison posée par httpClient ou MainLayout ; une fermeture voulue

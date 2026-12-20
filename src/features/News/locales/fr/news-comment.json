@@ -1,0 +1,67 @@
+{
+  "title": "Actualités",
+  "errors": {
+    "loadComments": "Erreur lors du chargement des commentaires.",
+    "loadComment": "Erreur lors du chargement du commentaire.",
+    "loadArticle": "Erreur lors du chargement de l'article."
+  },
+  "actions": {
+    "addComment": {
+      "button": "Ajouter un commentaire",
+      "message": "pour ajouter un commentaire"
+    },
+    "edit": "Modifier le commentaire",
+    "delete": "Supprimer le commentaire"
+  },
+  "addEdit": {
+    "breadcrumbAdd": "Ajouter un commentaire",
+    "breadcrumbEdit": "Modifier un commentaire",
+    "helmetTitle": "E.N Develop - {{article}} - {{action}} un commentaire",
+    "helmetDescription": "{{action}} un commentaire",
+    "actionAdd": "Ajouter",
+    "actionEdit": "Modifier"
+  },
+  "comments": {
+    "label": "Commentaires",
+    "author": "Auteur",
+    "header": "Commentaires",
+    "empty": "Aucun commentaire pour le moment.",
+    "previous": "Précédent",
+    "next": "Suivant"
+  },
+  "comment": {
+    "posted": "Publié {{createdAt}}",
+    "updated": "Mis à jour {{updatedAt}}",
+    "unknownAuthor": "Ancien membre",
+    "userbarAlt": "Userbar de {{username}}"
+  },
+  "form": {
+    "comment": {
+      "label": "Votre commentaire",
+      "placeholder": "Commentaire",
+      "required": "Le commentaire est obligatoire",
+      "min": "Le commentaire doit contenir au moins 5 caractères",
+      "max": "Le commentaire doit contenir au plus 1000 caractères"
+    },
+    "submit": {
+      "add": { "label": "Ajouter", "busy": "Ajout en cours…" },
+      "update": { "label": "Mettre à jour", "busy": "Mise à jour…" },
+      "preview": "Aperçu"
+    }
+  },
+  "toast": {
+    "addSuccess": "Commentaire ajouté avec succès !",
+    "updateSuccess": "Commentaire mis à jour avec succès !",
+    "deleteSuccess": "Commentaire supprimé avec succès !"
+  },
+  "error": {
+    "add": "Une erreur est survenue lors de l'ajout du commentaire.",
+    "update": "Une erreur est survenue lors de la mise à jour du commentaire.",
+    "delete": "Une erreur est survenue lors de la suppression du commentaire."
+  },
+  "modal": {
+    "previewTitle": "Aperçu d'un commentaire",
+    "previewDescription": "Votre commentaire apparaîtra ainsi sous l'article."
+  },
+  "confirm": { "delete": "Êtes-vous sûr de vouloir supprimer ce commentaire ?" }
+}

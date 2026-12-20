@@ -1,0 +1,18 @@
+{
+  "id": "0e7f6d7a-1c3b-4f5e-9a2b-333333333333",
+  "title": "Winter sale",
+  "slug": "winter-sale",
+  "content": "Prices drop next week.",
+  "nbComment": 0,
+  "member": {
+    "userAccountId": "84832365-5c21-4405-bc18-a1f6c528348c",
+    "username": "marine"
+  },
+  "published": false,
+  "translations": {
+    "title": { "en": "Winter sale" },
+    "content": { "en": "Prices drop next week." }
+  },
+  "createdAt": "2026-12-15T09:00:00+00:00",
+  "updatedAt": "2026-12-15T09:00:00+00:00"
+}

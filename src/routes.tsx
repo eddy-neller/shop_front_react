@@ -74,6 +74,41 @@ const AppRoutes = (
       })}
     />
 
+    <Route path="news">
+      <Route
+        index
+        lazy={async () => ({
+          Component: (await import("@/features/News/pages/NewsHomePage"))
+            .default,
+        })}
+      />
+      <Route
+        path=":id"
+        lazy={async () => ({
+          Component: (await import("@/features/News/pages/ArticleDetailPage"))
+            .default,
+        })}
+      />
+      <Route element={<RequireAuthOutlet fallbackPath="/login" />}>
+        <Route
+          path=":id/add"
+          lazy={async () => ({
+            Component: (
+              await import("@/features/News/pages/CommentAddEditPage")
+            ).default,
+          })}
+        />
+        <Route
+          path=":id/edit/:commentId"
+          lazy={async () => ({
+            Component: (
+              await import("@/features/News/pages/CommentAddEditPage")
+            ).default,
+          })}
+        />
+      </Route>
+    </Route>
+
     <Route path="partner">
       <Route
         index
