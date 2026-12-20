@@ -12,7 +12,6 @@ export default defineConfig([
       "dist",
       "node_modules",
       "build",
-      "tailwind.config.ts",
       "vite.config.ts",
       "vitest.config.ts",
     ],

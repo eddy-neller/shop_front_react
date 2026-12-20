@@ -499,16 +499,20 @@ For password-related logic, **reuse `PASSWORD_REGEX` and constants from
 
 - **shadcn-ui** ("new-york" style, base color `neutral`, no RSC) — generated
   components live in `src/components/ui/`, configured in `components.json`. CSS
-  variables are defined in `src/index.css`; Tailwind's color tokens (`primary`,
-  `muted`, `destructive`, …) map to `hsl(var(--token))` via
-  `tailwind.config.ts`. Use the `cn()` helper when composing conditional
+  variables are defined in `src/index.css`: `:root` holds full `hsl(...)`
+  colors and `@theme inline` maps them to Tailwind's color tokens (`primary`,
+  `muted`, `destructive`, …). Tailwind 4 has no config file: theme changes go
+  in `src/index.css`. Use the `cn()` helper when composing conditional
   Tailwind classes.
+- **Tailwind 4 spacing**: `space-x/y-*` sets the margin on the *end* of each
+  child but the last, so a child's own margin in the same axis overrides or
+  adds to it. Prefer `flex` / `grid` with `gap-*` for new layouts.
 - **No Sass**: style with Tailwind classes; avoid adding global CSS to
   `src/index.css` unless the styling is genuinely shared.
 - **Icons**: `lucide-react` only (set as `iconLibrary` in `components.json`).
 - **Toasts**: `sonner` (`<Toaster />` in `MainLayout`).
-- **Dark mode**: class-based (`darkMode: ["class"]`) — `next-themes` is
-  installed but not yet wired up.
+- **Dark mode**: class-based (`@custom-variant dark` in `src/index.css`) —
+  `next-themes` is installed but not yet wired up.
 
 **Accessibility expectations** (enforced by review, not by lint):
 

@@ -42,7 +42,7 @@ l'URL d'API est injectée via les variables d'environnement, pas hardcodée dans
 - **React Hook Form** + **Zod** + `@hookform/resolvers` pour des formulaires typés et validés.
 - **i18next** + `react-i18next` pour l'internationalisation FR/EN.
 - **CASL** pour préparer une gestion fine des permissions côté interface.
-- **Tailwind CSS 3**, **Radix UI**, **shadcn-style components** et **lucide-react** pour la couche UI.
+- **Tailwind CSS 4**, **Radix UI**, **shadcn-style components** et **lucide-react** pour la couche UI.
 - Outils qualité :
   - **Vitest** + **Testing Library** + **jsdom** pour les tests unitaires et composants.
   - **ESLint 9** avec règles React, Hooks, Refresh et TypeScript.
