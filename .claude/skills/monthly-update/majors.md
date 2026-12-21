@@ -24,4 +24,4 @@ Aucune : toutes ont été appliquées.
 
 | # | Paquet | Actuel → cible | Raison |
 |---|---|---|---|
-| 14 | `@types/node` | 25.9 → 26.6 | Le projet tourne sous Node 24 (`.nvmrc`) : aligner plutôt sur `@types/node@^24`. |
+| 14 | `@types/node` | 24.19 → 26.6 | Aligné sur Node 24 (`.nvmrc`, image CI `node:24-slim`) : les types d'une version plus récente décrivent des API absentes de Node 24. Ne le monter qu'avec Node, les trois ensemble. |
