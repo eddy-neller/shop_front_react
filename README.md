@@ -33,7 +33,7 @@ l'URL d'API est injectée via les variables d'environnement, pas hardcodée dans
 
 ## 🛠️ Stack technique & outils
 
-- **React 18** + **Vite 7** pour une SPA performante et une DX rapide.
+- **React 18** + **Vite 8** pour une SPA performante et une DX rapide.
 - **TypeScript 5** avec configuration stricte.
 - **React Router 7** pour le routing public, invité et authentifié.
 - Une **session d'authentification maison** (`useSyncExternalStore` + JWT en `localStorage`), synchronisée entre onglets.
@@ -98,7 +98,7 @@ Ces points sont volontairement visibles dans le code : ils montrent une capacit�
 
 ### Prérequis
 
-- **Node.js 20.19+** recommandé pour Vite 7.
+- **Node.js 24** (version de `.nvmrc`) : Vite 8 accepte 20.19+, mais jsdom 31 (tests) exige 24.15+.
 - **npm**
 - **Git**
 

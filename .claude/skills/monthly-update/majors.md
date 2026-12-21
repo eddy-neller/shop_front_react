@@ -7,15 +7,13 @@ le mettre à jour dans le commit de la majeure appliquée, ou dans un commit à
 part si aucune ne l'est.
 
 Sources : notes de version et guides de migration officiels, et
-`npm view <paquet>@<version> peerDependencies engines`. Non vérifié : PostCSS,
-alias et proxy sous Vite 8 (non cités dans le guide) ; React Router 8
+`npm view <paquet>@<version> peerDependencies engines`. Non vérifié : React Router 8
 en partie d'après un résumé du changelog.
 
 ## Applicables (ordre conseillé)
 
-| # | Groupe | Actuel → cible | Ce qui casse, appliqué au projet | Prérequis | Effort |
-|---|---|---|---|---|---|
-| 3 | `vite`, `@vitejs/plugin-react` | 7.3 → 8.4 ; 5.2 → 6.3 | Rolldown + Oxc remplacent esbuild/Rollup ; minification Oxc + Lightning CSS ; cible de build Chrome 111 / Safari 16.4. plugin-react 6 retire Babel (option non utilisée). | plugin-react 6 exige vite 8 ; vite peut monter seul d'abord. | moyen |
+Aucune : toutes ont été appliquées. TypeScript 6.0 reste possible (voir
+« Bloquées », n° 11).
 
 ## Bloquées
 

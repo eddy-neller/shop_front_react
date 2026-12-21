@@ -1,6 +1,5 @@
 import { render, screen } from "@testing-library/react";
 import { Route } from "react-router";
-import App from "@/App";
 import { vi } from "vitest";
 
 vi.mock("@/features/Auth/hooks/useAuthSession", () => ({
@@ -56,6 +55,12 @@ vi.mock("@/routes", () => ({
     </Route>
   ),
 }));
+
+// Import dynamique : App construit le routeur au chargement, ce qui lance la
+// fabrique du mock de @/routes. Importé en tête, App la lance avant que l'import
+// du runtime JSX (ajouté après les nôtres par la transformation Oxc) ne soit
+// initialisé.
+const { default: App } = await import("@/App");
 
 describe("App", () => {
   const setup = () => {
