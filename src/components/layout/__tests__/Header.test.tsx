@@ -93,6 +93,17 @@ describe("Header", () => {
     ]);
   });
 
+  it("should place the theme toggle before the sign in menu", () => {
+    setup();
+
+    const toggle = screen.getByRole("button", { name: /switch to dark mode/i });
+    const signIn = screen.getByRole("button", { name: /sign in \/ sign up/i });
+
+    expect(
+      toggle.compareDocumentPosition(signIn) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+  });
+
   it("does not change language when selecting the current language", async () => {
     const user = userEvent.setup();
     const { queryClient } = setup();

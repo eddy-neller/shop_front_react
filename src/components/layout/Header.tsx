@@ -7,6 +7,7 @@ import UserNav from "@/features/User/components/UserNav";
 import CartBadge from "@/features/Shop/components/Cart/CartBadge";
 import ModulesMenu from "@/components/layout/ModulesMenu";
 import MobileNav from "@/components/layout/MobileNav";
+import ThemeToggle from "@/components/layout/ThemeToggle";
 import {
   isPathActive,
   LEADING_NAV_ITEMS,
@@ -102,6 +103,7 @@ export default function Header() {
         </div>
 
         <div className="ml-auto flex items-center gap-1">
+          <ThemeToggle />
           {isAuthenticated && <CartBadge />}
           {isAuthenticated ? <UserNav /> : <AuthNav />}
           <div

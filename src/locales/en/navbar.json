@@ -5,6 +5,8 @@
   "languageSwitcher": "Language switcher",
   "switchToEnglish": "Switch to English",
   "switchToFrench": "Switch to French",
+  "switchToDarkMode": "Switch to dark mode",
+  "switchToLightMode": "Switch to light mode",
   "mainNavigation": "Main navigation",
   "mobileNavigation": "Mobile navigation",
   "modules": "Modules",
