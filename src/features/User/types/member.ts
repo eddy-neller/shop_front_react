@@ -14,3 +14,14 @@ export interface CommunityMember {
   createdAt: string;
   updatedAt: string;
 }
+
+// Corps de `PATCH /community/members/me`. Un champ absent reste tel quel, une
+// chaîne vide l'efface.
+export interface CommunityMemberProfileUpdatePayload {
+  city?: string;
+  hobbies?: string;
+  job?: string;
+  quote?: string;
+  signature?: string;
+  website?: string;
+}

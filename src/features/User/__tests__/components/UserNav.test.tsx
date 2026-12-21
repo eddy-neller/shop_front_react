@@ -56,7 +56,8 @@ describe("UserNav", () => {
 
       await waitFor(() => {
         expect(screen.getByText(/dashboard/i)).toBeInTheDocument();
-        expect(screen.getByText(/profile/i)).toBeInTheDocument();
+        expect(screen.getByText(/^profile$/i)).toBeInTheDocument();
+        expect(screen.getByText(/edit profile/i)).toBeInTheDocument();
         expect(screen.getByText(/addresses/i)).toBeInTheDocument();
         expect(screen.getByText(/avatar/i)).toBeInTheDocument();
         expect(screen.getByText(/password/i)).toBeInTheDocument();
@@ -66,7 +67,8 @@ describe("UserNav", () => {
 
     it.each([
       [/dashboard/i],
-      [/profile/i],
+      [/^profile$/i],
+      [/edit profile/i],
       [/addresses/i],
       [/avatar/i],
       [/password/i],

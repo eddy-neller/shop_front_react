@@ -13,6 +13,19 @@ describe("UserDashboard", () => {
     renderComponentAbility(<UserDashboard user={user} />, typeUser);
   };
 
+  it("should link to the profile and to its edition", () => {
+    setup("UserMember");
+
+    expect(screen.getByRole("link", { name: /view profile/i })).toHaveAttribute(
+      "href",
+      "/user/profile"
+    );
+    expect(screen.getByRole("link", { name: /edit profile/i })).toHaveAttribute(
+      "href",
+      "/user/edit-profile"
+    );
+  });
+
   it("renders admin content for admin", () => {
     setup("UserAdmin");
 

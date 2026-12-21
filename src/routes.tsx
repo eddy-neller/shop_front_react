@@ -17,6 +17,7 @@ import ForgotPasswordSuccessPage from "@/features/Auth/pages/ForgotPasswordSucce
 import ResetPasswordPage from "@/features/Auth/pages/ResetPasswordPage";
 import UserHomePage from "@/features/User/pages/UserHomePage";
 import UserProfilePage from "@/features/User/pages/UserProfilePage";
+import UserEditProfilePage from "@/features/User/pages/UserEditProfilePage";
 import UserEditPasswordPage from "@/features/User/pages/UserEditPasswordPage";
 import UserAvatarPage from "@/features/User/pages/UserAvatarPage";
 import CatalogLayout from "@/features/Shop/layouts/CatalogLayout";
@@ -159,6 +160,7 @@ const AppRoutes = (
       <Route path="user">
         <Route index element={<UserHomePage />} />
         <Route path="profile" element={<UserProfilePage />} />
+        <Route path="edit-profile" element={<UserEditProfilePage />} />
         <Route path="password" element={<UserEditPasswordPage />} />
         <Route path="avatar" element={<UserAvatarPage />} />
         <Route path="addresses" element={<UserAddressesPage />} />

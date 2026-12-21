@@ -8,6 +8,10 @@
       "title": "E.N Develop - User Profile",
       "description": "My Profile"
     },
+    "editProfile": {
+      "title": "E.N Develop - User Edit Profile",
+      "description": "Edit Profile"
+    },
     "editPassword": {
       "title": "E.N Develop - User Edit Password",
       "description": "Edit Password"
@@ -17,6 +21,7 @@
   "breadcrumb": {
     "dashboard": "Dashboard",
     "profile": "My Profile",
+    "editProfile": "Edit Profile",
     "editPassword": "Edit Password",
     "avatar": "Avatar"
   },
@@ -30,6 +35,7 @@
     "welcomeBack": "Good to see you again",
     "fallbackUsername": "User",
     "showProfile": "View profile",
+    "editProfile": "Edit profile",
     "admin": {
       "title": "Administrator",
       "text": "You have access to all administrative features on the site."
@@ -73,6 +79,54 @@
     "p2": "Last point, if the image contains content that may be deemed offensive or inappropriate for visitors, the administrator reserves the right to remove the avatar."
   },
   "forms": {
+    "editProfile": {
+      "intro": "This information appears on your public profile. Empty a field to remove it.",
+      "city": {
+        "label": "City",
+        "placeholder": "City",
+        "min": "City must be at least 2 characters",
+        "max": "City must be at most 30 characters"
+      },
+      "hobbies": {
+        "label": "Hobbies",
+        "placeholder": "Hobbies",
+        "min": "Hobbies must be at least 2 characters",
+        "max": "Hobbies must be at most 200 characters"
+      },
+      "job": {
+        "label": "Job",
+        "placeholder": "Job",
+        "min": "Job must be at least 2 characters",
+        "max": "Job must be at most 80 characters"
+      },
+      "quote": {
+        "label": "Quote",
+        "placeholder": "Quote",
+        "min": "Quote must be at least 2 characters",
+        "max": "Quote must be at most 60 characters"
+      },
+      "website": {
+        "label": "Website",
+        "placeholder": "Website",
+        "invalid": "Enter an http or https address",
+        "max": "Website must be at most 100 characters",
+        "hint": "(ex: https://www.en-develop.fr)"
+      },
+      "signature": {
+        "label": "Signature",
+        "placeholder": "Signature",
+        "min": "Signature must be at least 2 characters",
+        "max": "Signature must be at most 150 characters"
+      },
+      "submit": {
+        "label": "Change profile",
+        "busy": "Changing…"
+      },
+      "toast": {
+        "success": "Profile updated successfully!",
+        "error": "An error occurred while updating your profile."
+      }
+    },
     "editPassword": {
       "intro": "To update your password, fill out the fields below. Make sure to use a strong new password.",
       "current": {
@@ -126,6 +180,7 @@
     "menu": "User menu",
     "dashboard": "Dashboard",
     "profile": "Profile",
+    "editProfile": "Edit profile",
     "addresses": "Addresses",
     "avatar": "Avatar",
     "password": "Password",

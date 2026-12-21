@@ -9,6 +9,7 @@ import {
   LogOut,
   ChevronDown,
   MapPin,
+  UserPen,
 } from "lucide-react";
 import {
   Popover,
@@ -32,6 +33,7 @@ const UserNav = () => {
   const USER_PATHS = [
     "/user",
     "/user/profile",
+    "/user/edit-profile",
     "/user/avatar",
     "/user/password",
     "/user/addresses",
@@ -77,6 +79,14 @@ const UserNav = () => {
             >
               <CreditCard className="h-4 w-4" />
               {t("userNav.profile")}
+            </Link>
+            <Link
+              to="/user/edit-profile"
+              onClick={() => setOpen(false)}
+              className="flex items-center gap-2 px-2 py-1.5 text-sm rounded-sm hover:bg-accent transition-colors"
+            >
+              <UserPen className="h-4 w-4" />
+              {t("userNav.editProfile")}
             </Link>
             <Link
               to="/user/addresses"

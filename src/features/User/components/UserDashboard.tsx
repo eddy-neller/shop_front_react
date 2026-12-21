@@ -5,6 +5,7 @@ import {
   User as UserIcon,
   CheckCircle2,
   Eye,
+  UserPen,
 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -92,11 +93,17 @@ const HeaderCard = ({ username }: { username: string }) => {
             {t("dashboard.welcomeBack")}
           </div>
         </div>
-        <div>
+        <div className="flex flex-wrap justify-end gap-2">
           <Button asChild variant="outline" className="gap-2">
             <Link to="/user/profile">
               <Eye className="h-4 w-4" />
               {t("dashboard.showProfile")}
+            </Link>
+          </Button>
+          <Button asChild variant="outline" className="gap-2">
+            <Link to="/user/edit-profile">
+              <UserPen className="h-4 w-4" />
+              {t("dashboard.editProfile")}
             </Link>
           </Button>
         </div>

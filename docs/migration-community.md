@@ -49,7 +49,13 @@ Déjà présents ici : `Paginate`, `CategoryMenu`, `Spinner`, `LoadingButton`,
 À faire après Jukebox (décidé le 19/12/2026). Prérequis de Mailbox, Contact,
 Forum et News. Manquant ici :
 
-- [ ] `EditProfileForm` + `UserEditProfilePage` — `PATCH /users/me/update-profile`
+- [x] `EditProfileForm` + `UserEditProfilePage` — `PATCH /community/members/me`,
+      sur `/user/edit-profile` (menu utilisateur et tableau de bord). Ville,
+      passions, travail, citation, site web (http ou https) et signature, aux
+      bornes du back ; un champ vidé efface la valeur. Sans le mot de passe
+      actuel ni la date de naissance d'en_develop : le back ne les demande
+      plus (date retirée du profil public le 14/12/2026). La fiche
+      `/user/profile` n'affiche pas encore ces champs.
 - [ ] `UserbarForm` + `UserUserbar` + `UserUserbarPage` — `POST /users/me/userbar`
 - [ ] `UserPublicProfilePage` — `GET /users/{id}` (déjà dans `lib/api/user.ts`)
 - [ ] Liste des destinataires — `GET /users/me/other-users` (Mailbox, Contact)

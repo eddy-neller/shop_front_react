@@ -5,6 +5,10 @@
       "description": "Tableau de bord utilisateur"
     },
     "profile": { "title": "E.N Develop - Profil", "description": "Mon profil" },
+    "editProfile": {
+      "title": "E.N Develop - Modifier le profil",
+      "description": "Modifier le profil"
+    },
     "editPassword": {
       "title": "E.N Develop - Modifier le mot de passe",
       "description": "Modifier le mot de passe"
@@ -14,6 +18,7 @@
   "breadcrumb": {
     "dashboard": "Tableau de bord",
     "profile": "Mon profil",
+    "editProfile": "Modifier le profil",
     "editPassword": "Modifier le mot de passe",
     "avatar": "Avatar"
   },
@@ -27,6 +32,7 @@
     "welcomeBack": "Content de vous revoir",
     "fallbackUsername": "Utilisateur",
     "showProfile": "Voir le profil",
+    "editProfile": "Modifier le profil",
     "admin": {
       "title": "Administrateur",
       "text": "Vous avez accès à toutes les fonctionnalités administratives du site."
@@ -70,6 +76,54 @@
     "p2": "Dernier point, si l'image contient un contenu pouvant être jugé offensant ou inapproprié pour les visiteurs, l'administrateur se réserve le droit de supprimer l'avatar."
   },
   "forms": {
+    "editProfile": {
+      "intro": "Ces informations figurent sur votre profil public. Videz un champ pour l'en retirer.",
+      "city": {
+        "label": "Ville",
+        "placeholder": "Ville",
+        "min": "La ville doit contenir au moins 2 caractères",
+        "max": "La ville doit contenir au plus 30 caractères"
+      },
+      "hobbies": {
+        "label": "Passions",
+        "placeholder": "Passions",
+        "min": "Les passions doivent contenir au moins 2 caractères",
+        "max": "Les passions doivent contenir au plus 200 caractères"
+      },
+      "job": {
+        "label": "Travail",
+        "placeholder": "Travail",
+        "min": "Le travail doit contenir au moins 2 caractères",
+        "max": "Le travail doit contenir au plus 80 caractères"
+      },
+      "quote": {
+        "label": "Citation",
+        "placeholder": "Citation",
+        "min": "La citation doit contenir au moins 2 caractères",
+        "max": "La citation doit contenir au plus 60 caractères"
+      },
+      "website": {
+        "label": "Site web",
+        "placeholder": "Site web",
+        "invalid": "Saisissez une adresse en http ou https",
+        "max": "Le site web doit contenir au plus 100 caractères",
+        "hint": "(ex : https://www.en-develop.fr)"
+      },
+      "signature": {
+        "label": "Signature",
+        "placeholder": "Signature",
+        "min": "La signature doit contenir au moins 2 caractères",
+        "max": "La signature doit contenir au plus 150 caractères"
+      },
+      "submit": {
+        "label": "Modifier le profil",
+        "busy": "Modification…"
+      },
+      "toast": {
+        "success": "Profil modifié avec succès !",
+        "error": "Une erreur est survenue lors de la mise à jour de votre profil."
+      }
+    },
     "editPassword": {
       "intro": "Pour mettre à jour votre mot de passe, remplissez les champs ci-dessous. Utilisez un nouveau mot de passe fort.",
       "current": {
@@ -126,6 +180,7 @@
     "menuAria": "Menu utilisateur",
     "dashboard": "Tableau de bord",
     "profile": "Profil",
+    "editProfile": "Modifier le profil",
     "addresses": "Adresses",
     "avatar": "Avatar",
     "password": "Mot de passe",
