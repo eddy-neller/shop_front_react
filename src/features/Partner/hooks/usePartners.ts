@@ -11,13 +11,15 @@ import { partnerKeys } from "@/lib/utils/queryKeys";
 
 export const PARTNERS_PER_PAGE = 6;
 
-// La réponse publique varie aussi selon le compte : propositions et champs privés.
+// Partenaires publiés seulement, même pour leur propriétaire ou l'administrateur ;
+// la réponse varie encore selon le compte (champs privés).
 export const usePartners = (page: number) => {
   const userId = useAuthUser()?.id;
   const params = {
     page,
     itemsPerPage: PARTNERS_PER_PAGE,
     order: { nbClic: "desc" as const },
+    published: true,
   };
 
   return useQuery({

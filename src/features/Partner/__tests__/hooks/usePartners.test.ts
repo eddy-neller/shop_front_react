@@ -38,7 +38,7 @@ describe("usePartners", () => {
   beforeEach(() => {
     vi.mocked(useAuthUser).mockReturnValue(null);
   });
-  it("should fetch anonymously under the public key", async () => {
+  it("should fetch published partners anonymously under the public key", async () => {
     vi.mocked(getPartners).mockResolvedValueOnce(page);
     const { result, queryClient } = setup();
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
@@ -46,6 +46,7 @@ describe("usePartners", () => {
       page: 2,
       itemsPerPage: 6,
       order: { nbClic: "desc" as const },
+      published: true,
     };
     expect(getPartners).toHaveBeenCalledWith(params, expect.any(AbortSignal));
     expect(
