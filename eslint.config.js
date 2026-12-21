@@ -2,7 +2,7 @@ import { defineConfig } from "eslint/config";
 import js from "@eslint/js";
 import globals from "globals";
 import tseslint from "typescript-eslint";
-import pluginReact from "eslint-plugin-react";
+import eslintReact from "@eslint-react/eslint-plugin";
 import pluginReactHooks from "eslint-plugin-react-hooks";
 
 export default defineConfig([
@@ -24,7 +24,7 @@ export default defineConfig([
   tseslint.configs.recommended,
   {
     files: ["**/*.{js,mjs,cjs,ts,jsx,tsx}"],
-    plugins: { js, react: pluginReact, "react-hooks": pluginReactHooks },
+    plugins: { js, "react-hooks": pluginReactHooks },
     languageOptions: {
       globals: globals.browser,
       parserOptions: {
@@ -33,13 +33,7 @@ export default defineConfig([
         ecmaFeatures: { jsx: true },
       },
     },
-    settings: {
-      react: {
-        version: "detect",
-      },
-    },
     rules: {
-      "react/react-in-jsx-scope": "off",
       // Règles recommandées du plugin, qui suivent ses montées de version.
       // `exhaustive-deps` passe en erreur : un warning ne bloquerait ni le
       // hook pre-commit ni la CI.
@@ -75,6 +69,38 @@ export default defineConfig([
         "error",
         { props: true, ignorePropertyModificationsFor: ["config"] },
       ],
+    },
+  },
+  {
+    // Règles React d'ESLint React, typées (`no-leaked-conditional-rendering`
+    // lit le type de la condition). Les règles des hooks restent celles du
+    // plugin officiel `react-hooks` : leurs copies sont coupées ici pour ne
+    // pas signaler deux fois la même erreur.
+    files: ["src/**/*.{ts,tsx}"],
+    extends: [eslintReact.configs["recommended-type-checked"]],
+    rules: {
+      "@eslint-react/error-boundaries": "off",
+      "@eslint-react/exhaustive-deps": "off",
+      "@eslint-react/purity": "off",
+      "@eslint-react/rules-of-hooks": "off",
+      "@eslint-react/set-state-in-effect": "off",
+      "@eslint-react/set-state-in-render": "off",
+      "@eslint-react/static-components": "off",
+      "@eslint-react/unsupported-syntax": "off",
+      "@eslint-react/use-memo": "off",
+    },
+  },
+  {
+    // Composants générés par la CLI shadcn : on ne les retouche pas pour des
+    // idiomes React 19 ou des cas qu'ils gèrent eux-mêmes (clés d'index sur
+    // des listes figées, style injecté par le graphique).
+    files: ["src/components/ui/**/*.tsx"],
+    rules: {
+      "@eslint-react/dom-no-dangerously-set-innerhtml": "off",
+      "@eslint-react/no-array-index-key": "off",
+      "@eslint-react/no-context-provider": "off",
+      "@eslint-react/no-leaked-conditional-rendering": "off",
+      "@eslint-react/no-use-context": "off",
     },
   },
   {

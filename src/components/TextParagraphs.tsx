@@ -11,6 +11,9 @@ export default function TextParagraphs({ text }: TextParagraphsProps) {
   return (
     <>
       {paragraphs.map((paragraph, index) => (
+        // Liste figée, jamais réordonnée, et deux paragraphes peuvent être
+        // identiques : la position est la seule clé stable.
+        // eslint-disable-next-line @eslint-react/no-array-index-key
         <p key={index}>{paragraph}</p>
       ))}
     </>

@@ -1,10 +1,4 @@
-import {
-  createContext,
-  ReactNode,
-  useCallback,
-  useContext,
-  useMemo,
-} from "react";
+import { createContext, ReactNode, use, useCallback, useMemo } from "react";
 import { useSearchParams } from "react-router";
 
 export interface CategoryContextValue {
@@ -50,13 +44,11 @@ export const CatalogProvider = ({ children }: CatalogProviderProps) => {
     [selectedCategoryId, setSelectedCategoryId]
   );
 
-  return (
-    <CatalogContext.Provider value={value}>{children}</CatalogContext.Provider>
-  );
+  return <CatalogContext value={value}>{children}</CatalogContext>;
 };
 
 export const useCatalogContext = (): CategoryContextValue => {
-  const context = useContext(CatalogContext);
+  const context = use(CatalogContext);
   if (!context) {
     throw new Error("useCatalogContext must be used within a CatalogProvider");
   }

@@ -100,8 +100,8 @@ const CategoryMenu = <T extends BaseCategory>({
   // les catégories ouvertes. Les nœuds se calculent à chaque rendu.
   const [loadedChildren, setLoadedChildren] = useState<
     ReadonlyMap<string, readonly T[]>
-  >(new Map());
-  const [openIds, setOpenIds] = useState<ReadonlySet<string>>(new Set());
+  >(() => new Map());
+  const [openIds, setOpenIds] = useState<ReadonlySet<string>>(() => new Set());
 
   // Nouvelle liste (ex. changement de langue) : les sous-catégories chargées
   // sont périmées et l'arbre se referme. Ajustement pendant le rendu plutôt

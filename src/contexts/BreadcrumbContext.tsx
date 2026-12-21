@@ -1,4 +1,4 @@
-import { ReactNode, createContext, useContext, useMemo, useState } from "react";
+import { ReactNode, createContext, use, useMemo, useState } from "react";
 import { LinkProps } from "react-router";
 
 interface BreadcrumbItemType {
@@ -30,7 +30,7 @@ BreadcrumbActionsContext.displayName = "BreadcrumbActionsContext";
 
 /** Écriture du fil d'Ariane. Identité stable : ne provoque aucun re-render. */
 export const useBreadcrumb = () => {
-  const ctx = useContext(BreadcrumbActionsContext);
+  const ctx = use(BreadcrumbActionsContext);
   if (!ctx)
     throw new Error("useBreadcrumb must be used within a BreadcrumbProvider");
   return ctx;
@@ -38,7 +38,7 @@ export const useBreadcrumb = () => {
 
 /** Lecture du fil d'Ariane. Réservé au layout qui l'affiche. */
 export const useBreadcrumbItems = () => {
-  const ctx = useContext(BreadcrumbItemsContext);
+  const ctx = use(BreadcrumbItemsContext);
   if (!ctx)
     throw new Error(
       "useBreadcrumbItems must be used within a BreadcrumbProvider"
@@ -61,10 +61,10 @@ export const BreadcrumbProvider: React.FC<BreadcrumbProviderProps> = ({
   const actions = useMemo(() => ({ setBreadcrumbItems }), []);
 
   return (
-    <BreadcrumbActionsContext.Provider value={actions}>
-      <BreadcrumbItemsContext.Provider value={breadcrumbItems}>
+    <BreadcrumbActionsContext value={actions}>
+      <BreadcrumbItemsContext value={breadcrumbItems}>
         {children}
-      </BreadcrumbItemsContext.Provider>
-    </BreadcrumbActionsContext.Provider>
+      </BreadcrumbItemsContext>
+    </BreadcrumbActionsContext>
   );
 };

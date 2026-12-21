@@ -200,8 +200,13 @@ through `VITE_API_URL` / `VITE_STATIC_URL` (directly or via `httpClient` /
   parameters — prefix unused args with `_` only when truly intentional. Prefer
   explicit types at API boundaries, form payloads, and reusable utilities.
 - **ESLint flat config** (`eslint.config.js`): JS recommended + TypeScript
-  ESLint recommended + React + React Hooks. `react/react-in-jsx-scope` is off
-  (JSX runtime is `react-jsx`). Vite/Vitest/Tailwind config files are ignored.
+  ESLint recommended + React Hooks (the official plugin, owner of every hook
+  rule) + ESLint React (`@eslint-react/eslint-plugin`,
+  `recommended-type-checked`, on `src/`). ESLint React ships copies of the
+  hook rules: they are turned off so an error is reported once. The shadcn
+  primitives in `src/components/ui/` skip its React 19 idiom rules
+  (`use` over `useContext`, `<Context>` as provider) rather than being
+  edited. Vite/Vitest/Tailwind config files are ignored.
 - **Props are read-only**: `no-param-reassign` (`props: true`) forbids
   reassigning a parameter or writing to its properties, so a component never
   mutates what it receives — the parent produces the new value. Only `config`

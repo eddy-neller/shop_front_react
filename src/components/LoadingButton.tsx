@@ -36,9 +36,9 @@ const LoadingButton = ({
         </>
       ) : (
         <>
-          {icon && (
+          {icon ? (
             <span className="mr-2 inline-flex items-center">{icon}</span>
-          )}
+          ) : null}
           {label}
         </>
       )}
