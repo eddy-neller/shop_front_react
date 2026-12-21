@@ -15,6 +15,10 @@ const PROTECTED_PAGES = [
   "/user/avatar",
   "/user/addresses",
   "/cart",
+  // Formulaire de commentaire d'une actualité : l'identifiant importe peu,
+  // le garde redirige avant de charger l'article.
+  "/news/any-article/add",
+  "/news/any-article/edit/any-comment",
 ];
 
 test.describe("protected pages", () => {
@@ -33,7 +37,9 @@ test.describe("protected pages", () => {
     const privateCalls: string[] = [];
     page.on("request", (request) => {
       const { pathname } = new URL(request.url());
-      if (/^\/api\/(users\/me|shop\/me)\b/.test(pathname)) {
+      if (
+        /^\/api\/(users\/me|shop\/me|community\/members\/me)\b/.test(pathname)
+      ) {
         privateCalls.push(pathname);
       }
     });
