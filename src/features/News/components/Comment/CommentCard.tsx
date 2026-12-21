@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
 import { Separator } from "@/components/ui/separator";
 import UserAvatar from "@/features/User/components/UserAvatar";
@@ -44,7 +45,16 @@ export default function CommentCard({
       <div className="flex flex-row items-center gap-3 md:flex-col md:items-start">
         <div className="min-w-0">
           <p className="wrap-break-word font-semibold text-primary">
-            {username}
+            {author ? (
+              <Link
+                to={`/public-profile/${author.userAccountId}`}
+                className="hover:underline"
+              >
+                {username}
+              </Link>
+            ) : (
+              username
+            )}
           </p>
           {author?.quote && (
             <p className="wrap-break-word text-xs text-muted-foreground">

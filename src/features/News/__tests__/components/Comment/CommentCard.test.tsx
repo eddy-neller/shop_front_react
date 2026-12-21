@@ -1,3 +1,4 @@
+import "@/lib/utils/tests/mocks/mockRouterHelper";
 import { render, screen } from "@testing-library/react";
 import rawComments from "@/features/News/__tests__/fixtures/comments.json";
 import type { NewsComment } from "@/features/News/types/news";
@@ -9,7 +10,10 @@ describe("CommentCard", () => {
   it("should show the comment and its author's public profile", () => {
     render(<CommentCard comment={comment} />);
     expect(screen.getByText(comment.content)).toBeInTheDocument();
-    expect(screen.getByText("anna")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "anna" })).toHaveAttribute(
+      "href",
+      `/public-profile/${comment.member?.userAccountId}`
+    );
     expect(screen.getByText("Carpe diem")).toBeInTheDocument();
     expect(screen.getByText("Anna, from Lyon")).toBeInTheDocument();
     expect(
@@ -21,7 +25,10 @@ describe("CommentCard", () => {
 
   it("should name an author whose profile has not arrived yet", () => {
     render(<CommentCard comment={commentFromUnknownAuthor} />);
-    expect(screen.getByText("Member")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Member" })).toHaveAttribute(
+      "href",
+      `/public-profile/${commentFromUnknownAuthor.member?.userAccountId}`
+    );
     expect(screen.queryByText(/^Updated/)).not.toBeInTheDocument();
     expect(screen.queryByRole("img")).not.toBeInTheDocument();
   });
@@ -38,6 +45,7 @@ describe("CommentCard", () => {
   it("should name the author of a deleted account", () => {
     render(<CommentCard comment={{ ...comment, member: null }} />);
     expect(screen.getByText("Former member")).toBeInTheDocument();
+    expect(screen.queryByRole("link")).not.toBeInTheDocument();
     expect(screen.queryByText("Carpe diem")).not.toBeInTheDocument();
   });
 });

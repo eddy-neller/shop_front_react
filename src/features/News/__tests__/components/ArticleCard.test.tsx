@@ -29,7 +29,10 @@ describe("ArticleCard", () => {
         "href",
         `/news/${articleWithImage.id}#comments`
       );
-      expect(screen.getByText("marine")).toBeInTheDocument();
+      expect(screen.getByRole("link", { name: "marine" })).toHaveAttribute(
+        "href",
+        `/public-profile/${articleWithImage.member?.userAccountId}`
+      );
       expect(container.querySelector("img")).toHaveAttribute(
         "src",
         articleWithImage.imageUrl
@@ -45,14 +48,17 @@ describe("ArticleCard", () => {
           }}
         />
       );
-      expect(screen.getByText("a member")).toBeInTheDocument();
+      expect(screen.getByRole("link", { name: "a member" })).toHaveAttribute(
+        "href",
+        "/public-profile/author-id"
+      );
     });
 
     it("should name a deleted author and leave out a missing image", () => {
       const { container } = renderComponentQuery(
         <ArticleCard article={articleWithoutAuthor} />
       );
-      expect(screen.getByText("a former member")).toBeInTheDocument();
+      expect(screen.getByText("a former member")).not.toHaveAttribute("href");
       expect(screen.getByText("1 comment")).toBeInTheDocument();
       expect(container.querySelector("img")).toBeNull();
     });

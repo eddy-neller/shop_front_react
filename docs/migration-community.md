@@ -153,9 +153,9 @@ utilisateur, et le Forum en dernier.
       le supprime ; un modérateur corrige et supprime tous les commentaires
       (`NEWS_COMMENT`, condition sur `member.userAccountId`). L'auteur d'un
       commentaire n'a ni avatar ni rôle, que service_community ne connaît pas :
-      ses initiales, sa citation, sa signature et sa userbar ; son pseudo ne
-      mène nulle part tant que le profil public n'existe pas (étape 1). Compte
-      supprimé : « ancien membre » ; pseudo pas encore arrivé par le bus :
+      ses initiales, sa citation, sa signature et sa userbar ; son pseudo, comme
+      celui de l'auteur d'un article, mène à son profil public. Compte
+      supprimé : « ancien membre », sans lien ; pseudo pas encore arrivé par le bus :
       « membre ». L'aperçu lit le profil communautaire du membre
       (`GET /community/members/me`) sans l'attendre. Pas de commentaire sous
       un article en attente. L'accueil montre les trois derniers articles.

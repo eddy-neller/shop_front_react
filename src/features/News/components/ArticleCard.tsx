@@ -56,7 +56,15 @@ export default function ArticleCard(props: ArticleCardProps) {
               t={t}
               i18nKey="card.byAuthorAt"
               components={{
-                0: <span className="font-medium text-muted-foreground" />,
+                // Le pseudo mène au profil public, sauf compte supprimé.
+                0: article.member ? (
+                  <Link
+                    to={`/public-profile/${article.member.userAccountId}`}
+                    className="font-medium text-muted-foreground hover:underline"
+                  />
+                ) : (
+                  <span className="font-medium text-muted-foreground" />
+                ),
               }}
               values={{
                 // Compte supprimé, ou pseudo pas encore arrivé dans le service.
