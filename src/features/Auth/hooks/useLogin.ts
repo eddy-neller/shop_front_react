@@ -34,22 +34,28 @@ export const useLogin = () => {
   const mutation = useMutation({
     mutationFn: (data: LoginCredentials) => login(data),
     onSuccess: (response) => {
-      try {
-        // Jeton illisible ou stockage refusé : pas de session.
-        if (!signIn(response.accessToken)) {
-          throw new Error("signIn returned false (no session stored)");
-        }
-
-        // Les droits suivent la session (AbilityProvider), les fins de
-        // session subies sont écoutées par MainLayout.
-        navigate(readRequestedPath(location.state) ?? "/user", {
-          replace: true,
-        });
-      } catch {
+      const sessionFailed = () =>
         toast.error("Connexion impossible", {
           description:
             "Une erreur est survenue lors de la création de la session.",
         });
+
+      // Les droits suivent la session (AbilityProvider), les fins de session
+      // subies sont écoutées par MainLayout.
+      const target = readRequestedPath(location.state) ?? "/user";
+
+      // Ni `throw` ni `??` dans le `try` : le React Compiler ne sait pas les
+      // compiler et laisserait ce hook sans mémoïsation.
+      try {
+        // Jeton illisible ou stockage refusé : pas de session.
+        if (!signIn(response.accessToken)) {
+          sessionFailed();
+          return;
+        }
+
+        navigate(target, { replace: true });
+      } catch {
+        sessionFailed();
       }
     },
     onError: (error) => {
