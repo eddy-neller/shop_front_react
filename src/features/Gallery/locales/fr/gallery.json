@@ -1,31 +1,56 @@
 {
   "title": "Galerie",
-  "intro": "Parcourez les catégories d'images et ouvrez une photo en taille réelle.",
+  "eyebrow": "Communauté",
+  "intro": "Des images classées par thème, les plus vues en tête. Choisissez une catégorie, puis ouvrez une image en taille réelle.",
   "helmet": {
     "home": {
       "title": "E.N Develop - Galerie d'images",
-      "description": "Page d'accueil de la galerie d'images"
+      "description": "Parcourez la galerie d'images d'E.N Develop, classée par thème, les images les plus vues en tête."
     }
   },
-  "page": {
-    "selectCategory": "Veuillez sélectionner une catégorie pour voir les images."
+  "stats": {
+    "label": "La galerie en chiffres",
+    "categories_one": "catégorie",
+    "categories_other": "catégories",
+    "images_one": "image",
+    "images_other": "images"
   },
+  "nav": {
+    "label": "Catégories de la galerie",
+    "all": "Toutes"
+  },
+  "home": {
+    "title": "Explorer par catégorie",
+    "subtitle": "Chaque catégorie s'ouvre sur ses images les plus vues."
+  },
+  "loading": "Chargement de la galerie…",
   "errors": {
     "loadCategories": "Erreur lors du chargement des catégories de la galerie.",
     "loadData": "Erreur lors du chargement des données de la galerie"
   },
   "category": {
+    "trailLabel": "Catégories parentes",
     "imageCount_one": "{{count}} image",
-    "imageCount_other": "{{count}} images"
+    "imageCount_other": "{{count}} images",
+    "childCount_one": "{{count}} sous-catégorie",
+    "childCount_other": "{{count}} sous-catégories",
+    "branchCount_one": "{{count}} au total",
+    "branchCount_other": "{{count}} au total",
+    "subcategories": "Sous-catégories",
+    "subcategoriesHint": "Explorez ce thème plus en détail.",
+    "images": "Images",
+    "sortedBy": "Les plus vues d'abord"
   },
   "images": {
-    "regionLabel": "Images de la galerie",
-    "empty": "Aucune image dans cette catégorie.",
+    "listLabel": "Images de {{title}}",
+    "empty": "Pas encore d'image ici.",
+    "emptyHint": "Revenez bientôt, ou parcourez une autre catégorie.",
     "alt": "{{title}}, image {{number}}",
     "open": "Ouvrir {{title}}, image {{number}} en taille réelle (nouvel onglet)",
     "size": "{{width}} × {{height}} ({{weight}})",
     "views_one": "{{count}} vue",
-    "views_other": "{{count}} vues"
+    "views_other": "{{count}} vues",
+    "mostViewed": "La plus vue"
   },
   "pagination": {
     "previous": "Précédent",

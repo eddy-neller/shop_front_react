@@ -9,6 +9,7 @@ import {
 } from "@/features/Gallery/lib/api/gallery";
 import type {
   GalleryCategoryListParams,
+  GalleryImage,
   GalleryImageListParams,
 } from "@/features/Gallery/types/gallery";
 import { galleryKeys } from "@/lib/utils/queryKeys";
@@ -29,6 +30,21 @@ export const useCategories = () => {
   return useQuery({
     queryKey: galleryKeys.categories(userId, ROOT_CATEGORY_PARAMS),
     queryFn: ({ signal }) => getCategories(ROOT_CATEGORY_PARAMS, signal),
+  });
+};
+
+// Sous-catégories directes d'une catégorie, par intitulé.
+export const useSubcategories = (parentId: string) => {
+  const userId = useAuthUser()?.id;
+  const params: GalleryCategoryListParams = {
+    parent: parentId,
+    itemsPerPage: CATEGORIES_PER_MENU,
+    order: { title: "asc" },
+  };
+
+  return useQuery({
+    queryKey: galleryKeys.categories(userId, params),
+    queryFn: ({ signal }) => getCategories(params, signal),
   });
 };
 
@@ -64,6 +80,31 @@ export const useImages = (categoryId: string | undefined, page: number) => {
       return getImages(params, signal);
     },
     enabled: !!params,
+  });
+};
+
+// Couverture d'une catégorie : son image la plus vue. Sans id (catégorie sans
+// image propre), rien n'est demandé.
+export const useCategoryCover = (categoryId: string | undefined) => {
+  const userId = useAuthUser()?.id;
+  const params: GalleryImageListParams | undefined = categoryId
+    ? {
+        category: categoryId,
+        page: 1,
+        itemsPerPage: 1,
+        order: { nbView: "desc" },
+      }
+    : undefined;
+
+  return useQuery({
+    queryKey: galleryKeys.images(userId, params),
+    queryFn: ({ signal }) => {
+      if (!params) throw new Error("ID not found.");
+      return getImages(params, signal);
+    },
+    enabled: !!params,
+    // Une catégorie sans image renvoie une page vide.
+    select: (result): GalleryImage | undefined => result.items[0],
   });
 };
 

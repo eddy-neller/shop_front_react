@@ -2,15 +2,22 @@ import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router";
-import { useBreadcrumb } from "@/contexts/BreadcrumbContext";
-import CategoryBrowser from "@/components/category/CategoryBrowser";
-import PageHeader from "@/components/layout/PageHeader";
+import ErrorLoadingCard from "@/components/ErrorLoadingCard";
 import PageShell from "@/components/layout/PageShell";
+import { useBreadcrumb } from "@/contexts/BreadcrumbContext";
 import GalleryCard from "@/features/Gallery/components/GalleryCard";
-import GalleryMenu from "@/features/Gallery/components/GalleryMenu";
+import GalleryCategoryGrid from "@/features/Gallery/components/GalleryCategoryGrid";
+import GalleryCategoryNav from "@/features/Gallery/components/GalleryCategoryNav";
+import GalleryHeader from "@/features/Gallery/components/GalleryHeader";
+import GallerySection from "@/features/Gallery/components/GallerySection";
+import GallerySkeleton from "@/features/Gallery/components/GallerySkeleton";
+import {
+  useCategories,
+  useCategory,
+} from "@/features/Gallery/hooks/useGallery";
 
 // La catégorie choisie et la page de ses images vivent dans l'URL
-// (`?cat=<id>&page=<n>`).
+// (`?cat=<id>&page=<n>`) : les tuiles et les pastilles sont des liens.
 export default function GalleryPage() {
   const { t } = useTranslation("gallery");
   const { setBreadcrumbItems } = useBreadcrumb();
@@ -19,19 +26,16 @@ export default function GalleryPage() {
   const parsedPage = Number(searchParams.get("page"));
   const page = Number.isInteger(parsedPage) && parsedPage > 0 ? parsedPage : 1;
 
+  const categories = useCategories();
+  // Même requête que la vue de la catégorie : elle situe sa racine.
+  const selectedCategory = useCategory(selectedCategoryId ?? undefined);
+  const activeRootId = selectedCategoryId
+    ? (selectedCategory.data?.ancestors[0]?.id ?? selectedCategoryId)
+    : null;
+
   useEffect(() => {
     setBreadcrumbItems([{ key: "gallery", title: t("title"), active: true }]);
   }, [setBreadcrumbItems, t]);
-
-  // Une autre catégorie repart de sa première page.
-  const handleSelectCategory = (id: string) => {
-    setSearchParams((params) => {
-      const nextParams = new URLSearchParams(params);
-      nextParams.set("cat", id);
-      nextParams.delete("page");
-      return nextParams;
-    });
-  };
 
   const handlePageChange = (nextPage: number) => {
     setSearchParams((params) => {
@@ -47,6 +51,32 @@ export default function GalleryPage() {
     });
   };
 
+  const renderContent = () => {
+    if (selectedCategoryId) {
+      return (
+        <GalleryCard
+          categoryId={selectedCategoryId}
+          page={page}
+          onPageChange={handlePageChange}
+        />
+      );
+    }
+    if (categories.isPending) return <GallerySkeleton />;
+    if (categories.isError) {
+      return <ErrorLoadingCard message={t("errors.loadCategories")} />;
+    }
+
+    return (
+      <GallerySection
+        level={2}
+        title={t("home.title")}
+        description={t("home.subtitle")}
+      >
+        <GalleryCategoryGrid categories={categories.data} />
+      </GallerySection>
+    );
+  };
+
   return (
     <>
       <Helmet>
@@ -54,30 +84,17 @@ export default function GalleryPage() {
         <meta name="description" content={t("helmet.home.description")} />
       </Helmet>
 
-      <PageShell>
-        <div className="mx-auto max-w-3xl">
-          <PageHeader title={t("title")}>{t("intro")}</PageHeader>
-        </div>
-        <CategoryBrowser
-          menu={
-            <GalleryMenu
-              selectedCategoryId={selectedCategoryId}
-              onSelectCategory={handleSelectCategory}
+      <PageShell className="pt-10 pb-16">
+        <div className="flex flex-col gap-8">
+          <GalleryHeader categories={categories.data} />
+          {categories.isSuccess && (
+            <GalleryCategoryNav
+              categories={categories.data}
+              activeId={activeRootId}
             />
-          }
-        >
-          {selectedCategoryId ? (
-            <GalleryCard
-              categoryId={selectedCategoryId}
-              page={page}
-              onPageChange={handlePageChange}
-            />
-          ) : (
-            <p className="py-8 text-center text-lg text-muted-foreground">
-              {t("page.selectCategory")}
-            </p>
           )}
-        </CategoryBrowser>
+          {renderContent()}
+        </div>
       </PageShell>
     </>
   );

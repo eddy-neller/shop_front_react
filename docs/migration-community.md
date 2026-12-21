@@ -139,6 +139,11 @@ utilisateur, et le Forum en dernier.
       Cache isolé par compte (l'administrateur reçoit l'auteur des images),
       purgé à la déconnexion. Le dépôt et la gestion des images existent côté
       back, pas ici.
+      Refonte visuelle demandée (2026-12-21), qui remplace le menu en arbre :
+      catégories racines en tuiles illustrées par leur image la plus vue et
+      en pastilles au-dessus du contenu ; une catégorie montre ses parents,
+      ses sous-catégories en tuiles, puis ses images en grille « bento » (la
+      plus vue en grand sur la première page).
 - [x] Jukebox : même page que Gallery (menu, catégorie dans `?cat=`, morceaux
       les plus écoutés d'abord, paginés par 30 dans `?page=`), dont les cadres
       sont désormais partagés (`components/category/`). Une balise `<audio>`

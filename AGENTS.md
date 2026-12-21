@@ -35,8 +35,8 @@ Use the existing feature-first layout.
   adjusts the spacing only when a page needs another one.
 - `src/components/layout/PageHeader.tsx`: the centered `h1` + tagline of the
   public pages (`<PageHeader title={…}>tagline</PageHeader>`).
-- `src/components/category/`: frames of the category modules (Gallery,
-  Jukebox) — `CategoryBrowser` (category menu in a `menu` slot, the chosen
+- `src/components/category/`: frames of the category modules (Jukebox; the
+  Gallery has its own tile-based layout) — `CategoryBrowser` (category menu in a `menu` slot, the chosen
   category as `children`) and `CategorySummaryCard` (title, description and a
   `count` badge slot).
 - `src/features/Auth/components/Layout/`: Auth page containers —

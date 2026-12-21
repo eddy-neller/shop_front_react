@@ -11,7 +11,7 @@ import type {
   GalleryImageListParams,
 } from "@/features/Gallery/types/gallery";
 
-// Une page de l'API au plus : le menu ne pagine pas.
+// Une page de l'API au plus : les listes de catégories ne paginent pas.
 export const CATEGORIES_PER_MENU = 100;
 
 export const getCategories = async (
@@ -25,16 +25,6 @@ export const getCategories = async (
 
   return response.data;
 };
-
-// Sous-catégories directes, chargées quand le menu déplie leur parent.
-export const getCategoryChildren = (
-  parentId: string
-): Promise<GalleryCategorySummary[]> =>
-  getCategories({
-    parent: parentId,
-    itemsPerPage: CATEGORIES_PER_MENU,
-    order: { title: "asc" },
-  });
 
 export const getCategory = async (
   id: string,

@@ -10,9 +10,15 @@ const images = rawImages as GalleryImage[];
 
 describe("ImageCard", () => {
   const onView = vi.fn();
-  const setup = (image: GalleryImage = images[0]) =>
+  const setup = (image: GalleryImage = images[0], featured = false) =>
     renderComponentQuery(
-      <ImageCard image={image} title="Animaux" number={4} onView={onView} />
+      <ImageCard
+        image={image}
+        title="Animaux"
+        number={4}
+        featured={featured}
+        onView={onView}
+      />
     );
 
   it("should link to the full-size image in a new tab", () => {
@@ -36,6 +42,30 @@ describe("ImageCard", () => {
       screen.getByText(`1024 × 768 (${formatFileSize(images[0].weight)})`)
     ).toBeInTheDocument();
     expect(screen.getByText("2661 views")).toBeInTheDocument();
+  });
+
+  it("should keep the size and the views out of the link name", () => {
+    setup();
+
+    const figure = screen.getByRole("figure");
+    expect(figure).toHaveTextContent("2661 views");
+    expect(
+      screen.getByRole("link", {
+        name: "Open Animaux, image 4 in full size (new tab)",
+      })
+    ).not.toHaveTextContent("2661 views");
+  });
+
+  it("should flag the featured image as the most viewed", () => {
+    setup(images[0], true);
+
+    expect(screen.getByText("Most viewed")).toBeInTheDocument();
+  });
+
+  it("should not flag a regular image", () => {
+    setup();
+
+    expect(screen.queryByText("Most viewed")).not.toBeInTheDocument();
   });
 
   it("should count a view when the image is opened", async () => {

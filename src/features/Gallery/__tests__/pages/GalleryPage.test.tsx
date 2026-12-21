@@ -4,7 +4,10 @@ import userEvent from "@testing-library/user-event";
 import { renderPage } from "@/lib/utils/tests/renderPage";
 import { makeAxiosError } from "@/lib/utils/tests/axiosHelper";
 import rawCategories from "@/features/Gallery/__tests__/fixtures/categories.json";
+import rawChildren from "@/features/Gallery/__tests__/fixtures/categories-children.json";
 import rawCategory from "@/features/Gallery/__tests__/fixtures/category.json";
+import rawChild from "@/features/Gallery/__tests__/fixtures/category-child.json";
+import rawParent from "@/features/Gallery/__tests__/fixtures/category-parent.json";
 import rawImages from "@/features/Gallery/__tests__/fixtures/images.json";
 import type {
   GalleryCategory,
@@ -14,7 +17,6 @@ import type {
 vi.mock("@/features/Gallery/lib/api/gallery", () => ({
   CATEGORIES_PER_MENU: 100,
   getCategories: vi.fn(),
-  getCategoryChildren: vi.fn(),
   getCategory: vi.fn(),
   getImages: vi.fn(),
   viewImage: vi.fn(),
@@ -27,27 +29,47 @@ import {
 } from "@/features/Gallery/lib/api/gallery";
 
 const categories = rawCategories as GalleryCategorySummary[];
+const children = rawChildren as GalleryCategorySummary[];
 const category = rawCategory as GalleryCategory;
+const child = rawChild as GalleryCategory;
+const parent = rawParent as GalleryCategory;
 const images = rawImages as GalleryImage[];
 const mangaId = categories[2].id;
 
 describe("GalleryPage", () => {
   const setup = (path = "/gallery") => renderPage(path);
 
-  const selectButton = async (id: string) =>
-    screen.findByRole("button", { name: `Select category ${id}` });
+  const nav = () =>
+    screen.findByRole("navigation", { name: "Gallery categories" });
 
-  const lastImagePage = () => vi.mocked(getImages).mock.lastCall?.[0].page;
+  // Les pages d'images, hors couvertures (une seule image chacune).
+  const imagePageCalls = () =>
+    vi
+      .mocked(getImages)
+      .mock.calls.map(([params]) => params)
+      .filter((params) => params.itemsPerPage === 30);
+  const lastImagePage = () => {
+    const calls = imagePageCalls();
+    return calls[calls.length - 1]?.page;
+  };
 
   beforeEach(() => {
-    vi.mocked(getCategories).mockResolvedValue(categories);
-    vi.mocked(getCategory).mockImplementation((id) =>
-      Promise.resolve(
-        id === mangaId
-          ? { ...category, id: mangaId, title: "Manga", description: undefined }
-          : category
-      )
+    vi.mocked(getCategories).mockImplementation((params) =>
+      Promise.resolve(params.parent ? children : categories)
     );
+    vi.mocked(getCategory).mockImplementation((id) => {
+      if (id === mangaId) {
+        return Promise.resolve({
+          ...category,
+          id: mangaId,
+          title: "Manga",
+          description: undefined,
+        });
+      }
+      if (id === parent.id) return Promise.resolve(parent);
+      if (id === child.id) return Promise.resolve(child);
+      return Promise.resolve(category);
+    });
     vi.mocked(getImages).mockResolvedValue({
       items: images,
       totalItems: 33,
@@ -69,15 +91,29 @@ describe("GalleryPage", () => {
     ).toHaveAttribute("aria-current", "page");
   });
 
-  it("should invite the visitor to pick a category from the menu", async () => {
+  it("should open on a tile per root category", async () => {
     setup();
 
+    const home = await screen.findByRole("region", {
+      name: "Explore by category",
+    });
+    expect(within(home).getAllByRole("link")).toHaveLength(categories.length);
     expect(
-      await screen.findByText("Please select a category to view images.")
+      within(home).getByRole("link", { name: "Animaux 3 images" })
     ).toBeInTheDocument();
-    expect(await selectButton(category.id)).toBeInTheDocument();
+    expect(
+      within(await nav()).getByRole("link", { name: "All" })
+    ).toHaveAttribute("aria-current", "page");
     expect(getCategory).not.toHaveBeenCalled();
-    expect(getImages).not.toHaveBeenCalled();
+    expect(imagePageCalls()).toHaveLength(0);
+  });
+
+  it("should show the gallery figures", async () => {
+    setup();
+
+    const figures = await screen.findAllByRole("definition");
+    expect(figures[0]).toHaveTextContent("3");
+    expect(figures[1]).toHaveTextContent("59");
   });
 
   it("should show an error when the categories cannot load", async () => {
@@ -91,21 +127,27 @@ describe("GalleryPage", () => {
     ).toBeInTheDocument();
   });
 
-  it("should open the category picked in the menu and keep it in the URL", async () => {
+  it("should open the category picked on the home and keep it in the URL", async () => {
     const user = userEvent.setup();
     const { router } = setup();
 
-    await user.click(await selectButton(category.id));
+    const home = await screen.findByRole("region", {
+      name: "Explore by category",
+    });
+    await user.click(within(home).getByRole("link", { name: /^Animaux/ }));
 
     expect(
-      await screen.findByRole("heading", { level: 2, name: ".: Animaux" })
+      await screen.findByRole("heading", { level: 2, name: "Animaux" })
     ).toBeInTheDocument();
     expect(
       within(
-        screen.getByRole("region", { name: "Gallery images" })
+        screen.getByRole("list", { name: "Images of Animaux" })
       ).getAllByRole("img")
     ).toHaveLength(3);
     expect(router.state.location.search).toBe(`?cat=${category.id}`);
+    expect(
+      within(await nav()).getByRole("link", { name: /^Animaux/ })
+    ).toHaveAttribute("aria-current", "page");
   });
 
   it("should open the category and the page named in the URL", async () => {
@@ -138,14 +180,62 @@ describe("GalleryPage", () => {
     );
     await waitFor(() => expect(lastImagePage()).toBe(2));
 
-    await user.click(await selectButton(mangaId));
+    await user.click(within(await nav()).getByRole("link", { name: /^Manga/ }));
     await waitFor(() =>
       expect(router.state.location.search).toBe(`?cat=${mangaId}`)
     );
     expect(
-      await screen.findByRole("heading", { level: 2, name: ".: Manga" })
+      await screen.findByRole("heading", { level: 2, name: "Manga" })
     ).toBeInTheDocument();
     expect(lastImagePage()).toBe(1);
+  });
+
+  it("should go back to the gallery home from the category bar", async () => {
+    const user = userEvent.setup();
+    const { router } = setup(`/gallery?cat=${category.id}&page=2`);
+
+    await user.click(within(await nav()).getByRole("link", { name: "All" }));
+
+    await waitFor(() => expect(router.state.location.search).toBe(""));
+    expect(
+      await screen.findByRole("region", { name: "Explore by category" })
+    ).toBeInTheDocument();
+  });
+
+  it("should list the subcategories of a category that keeps its images in them", async () => {
+    vi.mocked(getImages).mockResolvedValue({
+      items: [],
+      totalItems: 0,
+      totalPages: 0,
+    });
+    setup(`/gallery?cat=${parent.id}`);
+
+    const subcategories = await screen.findByRole("region", {
+      name: "Subcategories",
+    });
+    expect(
+      await within(subcategories).findByRole("link", { name: /^Akira/ })
+    ).toHaveAttribute("href", `/gallery?cat=${children[0].id}`);
+    expect(getCategories).toHaveBeenCalledWith(
+      { parent: parent.id, itemsPerPage: 100, order: { title: "asc" } },
+      expect.any(AbortSignal)
+    );
+    expect(
+      screen.queryByRole("region", { name: "Images" })
+    ).not.toBeInTheDocument();
+  });
+
+  it("should mark the root of a subcategory as current in the category bar", async () => {
+    setup(`/gallery?cat=${child.id}`);
+
+    expect(
+      await screen.findByRole("heading", { level: 2, name: "Akira" })
+    ).toBeInTheDocument();
+    await waitFor(async () =>
+      expect(
+        within(await nav()).getByRole("link", { name: /^Manga/ })
+      ).toHaveAttribute("aria-current", "page")
+    );
   });
 
   it("should show an error when the category cannot load", async () => {
@@ -171,6 +261,6 @@ describe("GalleryPage", () => {
     );
 
     expect(viewImage).toHaveBeenCalledWith(images[0].id);
-    await waitFor(() => expect(getImages).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(imagePageCalls()).toHaveLength(2));
   });
 });

@@ -1,0 +1,22 @@
+{
+  "id": "eff3428a-30e2-4ddc-9ec9-cd20688158c2",
+  "title": "Akira",
+  "slug": "akira",
+  "description": "Neo-Tokyo, bikes and psychic powers.",
+  "parentId": "117f2f46-cf07-4208-8c0d-49f4a018fe6a",
+  "level": 1,
+  "nbImage": 3,
+  "nbImageTotal": 3,
+  "nbChildren": 0,
+  "hasChildren": false,
+  "ancestors": [
+    {
+      "id": "117f2f46-cf07-4208-8c0d-49f4a018fe6a",
+      "title": "Manga",
+      "slug": "manga"
+    }
+  ],
+  "children": [],
+  "createdAt": "2025-03-12T05:27:42+01:00",
+  "updatedAt": "2025-03-12T05:27:42+01:00"
+}

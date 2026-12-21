@@ -1,0 +1,21 @@
+{
+  "id": "e82ee696-ca37-4816-b56d-28146601efc8",
+  "title": "Films",
+  "slug": "films",
+  "description": "Stills and posters, sorted by movie.",
+  "level": 0,
+  "nbImage": 0,
+  "nbImageTotal": 3,
+  "nbChildren": 1,
+  "hasChildren": true,
+  "ancestors": [],
+  "children": [
+    {
+      "id": "2c1dcf0a-59b2-42e7-ab3f-01752dcc7a19",
+      "title": "Matrix",
+      "slug": "matrix"
+    }
+  ],
+  "createdAt": "2024-04-08T20:36:04+02:00",
+  "updatedAt": "2024-04-08T20:36:04+02:00"
+}

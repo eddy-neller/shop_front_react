@@ -5,6 +5,7 @@ import { useAuthUser } from "@/features/Auth/hooks/useAuthSession";
 import { renderHookTest } from "@/lib/utils/tests/renderHook";
 import rawCategories from "@/features/Gallery/__tests__/fixtures/categories.json";
 import rawCategory from "@/features/Gallery/__tests__/fixtures/category.json";
+import rawChildren from "@/features/Gallery/__tests__/fixtures/categories-children.json";
 import rawImages from "@/features/Gallery/__tests__/fixtures/images.json";
 import type {
   GalleryCategory,
@@ -28,12 +29,15 @@ import {
 import {
   useCategories,
   useCategory,
+  useCategoryCover,
   useImageView,
   useImages,
+  useSubcategories,
 } from "@/features/Gallery/hooks/useGallery";
 
 const categories = rawCategories as GalleryCategorySummary[];
 const category = rawCategory as GalleryCategory;
+const children = rawChildren as GalleryCategorySummary[];
 const images = rawImages as GalleryImage[];
 const imagePage = { items: images, totalItems: 3, totalPages: 1 };
 const rootParams = {
@@ -72,6 +76,39 @@ describe("useCategories", () => {
   it("should expose loading errors", async () => {
     vi.mocked(getCategories).mockRejectedValueOnce(new Error("Failed"));
     const { result } = setup();
+
+    await waitFor(() => expect(result.current.isError).toBe(true));
+  });
+});
+
+describe("useSubcategories", () => {
+  const childParams = {
+    parent: category.id,
+    itemsPerPage: 100,
+    order: { title: "asc" as const },
+  };
+
+  it("should load the direct subcategories, by title", async () => {
+    vi.mocked(getCategories).mockResolvedValueOnce(children);
+    const { result, queryClient } = renderHookTest({
+      useHook: () => useSubcategories(category.id),
+    });
+
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    expect(getCategories).toHaveBeenCalledWith(
+      childParams,
+      expect.any(AbortSignal)
+    );
+    expect(
+      queryClient.getQueryData(galleryKeys.categories(undefined, childParams))
+    ).toEqual(children);
+  });
+
+  it("should expose loading errors", async () => {
+    vi.mocked(getCategories).mockRejectedValueOnce(new Error("Failed"));
+    const { result } = renderHookTest({
+      useHook: () => useSubcategories(category.id),
+    });
 
     await waitFor(() => expect(result.current.isError).toBe(true));
   });
@@ -178,6 +215,56 @@ describe("useImages", () => {
     expect(getImages).toHaveBeenCalledTimes(2);
     visitor.unmount();
     client.clear();
+  });
+});
+
+describe("useCategoryCover", () => {
+  const coverParams = {
+    category: category.id,
+    page: 1,
+    itemsPerPage: 1,
+    order: { nbView: "desc" as const },
+  };
+
+  it("should pick the most viewed image of the category", async () => {
+    vi.mocked(getImages).mockResolvedValueOnce({
+      items: [images[0]],
+      totalItems: 3,
+      totalPages: 3,
+    });
+    const { result } = renderHookTest({
+      useHook: () => useCategoryCover(category.id),
+    });
+
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    expect(result.current.data).toEqual(images[0]);
+    expect(getImages).toHaveBeenCalledWith(
+      coverParams,
+      expect.any(AbortSignal)
+    );
+  });
+
+  it("should give no cover to a category without images", async () => {
+    vi.mocked(getImages).mockResolvedValueOnce({
+      items: [],
+      totalItems: 0,
+      totalPages: 0,
+    });
+    const { result } = renderHookTest({
+      useHook: () => useCategoryCover(category.id),
+    });
+
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    expect(result.current.data).toBeUndefined();
+  });
+
+  it("should not fetch without a category", () => {
+    const { result } = renderHookTest({
+      useHook: () => useCategoryCover(undefined),
+    });
+
+    expect(result.current.fetchStatus).toBe("idle");
+    expect(getImages).not.toHaveBeenCalled();
   });
 });
 

@@ -2,7 +2,6 @@ import { vi, type Mock } from "vitest";
 import httpClient from "@/lib/api/httpClient";
 import { makeAxiosResponse } from "@/lib/utils/tests/axiosHelper";
 import rawCategories from "@/features/Gallery/__tests__/fixtures/categories.json";
-import rawChildren from "@/features/Gallery/__tests__/fixtures/categories-children.json";
 import rawCategory from "@/features/Gallery/__tests__/fixtures/category.json";
 import rawImages from "@/features/Gallery/__tests__/fixtures/images.json";
 import type {
@@ -19,7 +18,6 @@ vi.mock("@/lib/api/httpClient", () => ({
 import {
   getCategories,
   getCategory,
-  getCategoryChildren,
   getImages,
   viewImage,
 } from "@/features/Gallery/lib/api/gallery";
@@ -27,7 +25,6 @@ import {
 const mockGet = httpClient.get as Mock;
 const mockPatch = httpClient.patch as Mock;
 const categories = rawCategories as GalleryCategorySummary[];
-const children = rawChildren as GalleryCategorySummary[];
 const category = rawCategory as GalleryCategory;
 const images = rawImages as GalleryImage[];
 
@@ -45,20 +42,6 @@ describe("gallery api", () => {
     expect(mockGet).toHaveBeenCalledWith("/community/gallery/categories", {
       params,
       signal,
-    });
-  });
-
-  it("should load the direct subcategories of a category, by title", async () => {
-    mockGet.mockResolvedValueOnce(makeAxiosResponse(children));
-
-    await expect(getCategoryChildren(category.id)).resolves.toEqual(children);
-    expect(mockGet).toHaveBeenCalledWith("/community/gallery/categories", {
-      params: {
-        parent: category.id,
-        itemsPerPage: 100,
-        order: { title: "asc" },
-      },
-      signal: undefined,
     });
   });
 

@@ -1,31 +1,56 @@
 {
   "title": "Gallery",
-  "intro": "Browse the image categories and open a picture in full size.",
+  "eyebrow": "Community",
+  "intro": "Pictures sorted by theme, the most viewed first. Pick a category, then open any image in full size.",
   "helmet": {
     "home": {
       "title": "E.N Develop - Gallery",
-      "description": "This is the gallery home page"
+      "description": "Browse the E.N Develop image gallery, sorted by theme, the most viewed pictures first."
     }
   },
-  "page": {
-    "selectCategory": "Please select a category to view images."
+  "stats": {
+    "label": "Gallery in figures",
+    "categories_one": "category",
+    "categories_other": "categories",
+    "images_one": "image",
+    "images_other": "images"
   },
+  "nav": {
+    "label": "Gallery categories",
+    "all": "All"
+  },
+  "home": {
+    "title": "Explore by category",
+    "subtitle": "Each category opens on its most viewed pictures."
+  },
+  "loading": "Loading the gallery…",
   "errors": {
     "loadCategories": "Error loading gallery categories.",
     "loadData": "Error loading gallery data"
   },
   "category": {
+    "trailLabel": "Parent categories",
     "imageCount_one": "{{count}} image",
-    "imageCount_other": "{{count}} images"
+    "imageCount_other": "{{count}} images",
+    "childCount_one": "{{count}} subcategory",
+    "childCount_other": "{{count}} subcategories",
+    "branchCount_one": "{{count}} in all",
+    "branchCount_other": "{{count}} in all",
+    "subcategories": "Subcategories",
+    "subcategoriesHint": "Dig deeper into this theme.",
+    "images": "Images",
+    "sortedBy": "Most viewed first"
   },
   "images": {
-    "regionLabel": "Gallery images",
-    "empty": "No images in this category.",
+    "listLabel": "Images of {{title}}",
+    "empty": "No pictures here yet.",
+    "emptyHint": "Come back soon, or browse another category.",
     "alt": "{{title}}, image {{number}}",
     "open": "Open {{title}}, image {{number}} in full size (new tab)",
     "size": "{{width}} × {{height}} ({{weight}})",
     "views_one": "{{count}} view",
-    "views_other": "{{count}} views"
+    "views_other": "{{count}} views",
+    "mostViewed": "Most viewed"
   },
   "pagination": {
     "previous": "Previous",

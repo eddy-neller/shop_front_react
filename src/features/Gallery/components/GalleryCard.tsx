@@ -1,8 +1,11 @@
+import { ArrowDownWideNarrow } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import ErrorLoadingCard from "@/components/ErrorLoadingCard";
-import Spinner from "@/components/Spinner";
-import CategoryCard from "@/features/Gallery/components/CategoryCard";
+import GalleryCategoryHeader from "@/features/Gallery/components/GalleryCategoryHeader";
 import GalleryImages from "@/features/Gallery/components/GalleryImages";
+import GallerySection from "@/features/Gallery/components/GallerySection";
+import GallerySkeleton from "@/features/Gallery/components/GallerySkeleton";
+import GallerySubcategories from "@/features/Gallery/components/GallerySubcategories";
 import {
   useCategory,
   useImageView,
@@ -15,7 +18,7 @@ interface GalleryCardProps {
   onPageChange: (page: number) => void;
 }
 
-// La catégorie choisie : sa présentation, puis ses images.
+// La catégorie choisie : sa présentation, ses sous-catégories, puis ses images.
 export default function GalleryCard({
   categoryId,
   page,
@@ -26,23 +29,42 @@ export default function GalleryCard({
   const images = useImages(categoryId, page);
   const imageView = useImageView();
 
-  if (category.isPending || images.isPending)
-    return <Spinner loading fullscreen />;
+  if (category.isPending || images.isPending) return <GallerySkeleton />;
   if (category.isError || images.isError) {
     return <ErrorLoadingCard message={t("errors.loadData")} />;
   }
 
+  const { hasChildren, nbChildren, title } = category.data;
+  // Une catégorie qui range ses images dans ses sous-catégories n'a pas de
+  // grille vide à montrer.
+  const showImages = images.data.items.length > 0 || !hasChildren;
+
   return (
-    <div className="space-y-6">
-      <CategoryCard category={category.data} />
-      <GalleryImages
-        images={images.data.items}
-        title={category.data.title}
-        page={page}
-        totalPages={images.data.totalPages}
-        onPageChange={onPageChange}
-        onViewImage={imageView.mutate}
-      />
+    <div className="flex flex-col gap-12">
+      <GalleryCategoryHeader category={category.data} />
+      {hasChildren && (
+        <GallerySubcategories parentId={categoryId} count={nbChildren} />
+      )}
+      {showImages && (
+        <GallerySection
+          title={t("category.images")}
+          aside={
+            <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
+              <ArrowDownWideNarrow className="size-4" aria-hidden="true" />
+              {t("category.sortedBy")}
+            </span>
+          }
+        >
+          <GalleryImages
+            images={images.data.items}
+            title={title}
+            page={page}
+            totalPages={images.data.totalPages}
+            onPageChange={onPageChange}
+            onViewImage={imageView.mutate}
+          />
+        </GallerySection>
+      )}
     </div>
   );
 }
