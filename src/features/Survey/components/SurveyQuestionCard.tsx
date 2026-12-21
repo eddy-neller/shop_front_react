@@ -44,11 +44,11 @@ export default function SurveyQuestionCard({
 
   return (
     <Card
-      className="mx-auto w-full max-w-xl"
+      className="mx-auto w-full max-w-xl gap-0 py-0"
       role="region"
       aria-label={t("answers.questionAria")}
     >
-      <CardHeader className="border-b p-4 text-center">
+      <CardHeader className="border-b p-4 text-center [.border-b]:pb-4">
         <h2 className="font-semibold">
           {coupeMot(supRepLettre(question.title), 20)}
         </h2>

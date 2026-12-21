@@ -79,7 +79,7 @@ export default function PartnerAddForm({ userAccountId }: PartnerAddFormProps) {
   };
   return (
     <Card className="mx-auto max-w-2xl">
-      <CardContent className="pt-6">
+      <CardContent>
         <p className="mb-6 text-sm text-muted-foreground">{t("form.notice")}</p>
         <form onSubmit={handleSubmit(submit)} noValidate>
           <FieldGroup>

@@ -27,7 +27,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
   const { handleAddToCart, isMutating } = useAddToCartAction();
 
   return (
-    <Card className="flex h-full flex-col overflow-hidden">
+    <Card className="h-full gap-3 overflow-hidden pt-0">
       <Link
         to={`/products/${product.id}`}
         className="flex aspect-4/3 items-center justify-center bg-muted"
@@ -46,7 +46,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
           />
         )}
       </Link>
-      <CardHeader className="pb-3">
+      <CardHeader className="pt-3">
         <CardTitle className="text-lg leading-tight">{product.title}</CardTitle>
       </CardHeader>
       <CardContent className="space-y-2 text-sm text-muted-foreground">

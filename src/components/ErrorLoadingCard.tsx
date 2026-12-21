@@ -13,7 +13,7 @@ const ErrorLoadingCard = ({
 }: ErrorLoadingCardProps) => {
   return (
     <div className={cn("my-5 flex justify-center px-0", className)}>
-      <Card className="w-full max-w-xl border-destructive/20 bg-linear-to-b from-destructive/5 to-card shadow-xs">
+      <Card className="w-full max-w-xl border-destructive/20 bg-linear-to-b from-destructive/5 to-card py-0 shadow-xs">
         <CardContent className="flex flex-col items-center p-6 text-center">
           <div className="inline-flex size-16 items-center justify-center rounded-full bg-destructive/10 text-destructive">
             <CircleX className="size-10" aria-hidden="true" />

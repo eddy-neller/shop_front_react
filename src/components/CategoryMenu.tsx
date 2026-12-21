@@ -228,8 +228,8 @@ const CategoryMenu = <T extends BaseCategory>({
   };
 
   return (
-    <Card>
-      <CardHeader className="flex-row items-center gap-2 space-y-0 p-4">
+    <Card className="gap-0 py-0">
+      <CardHeader className="flex flex-row items-center gap-2 p-4">
         <List className="size-4 shrink-0" aria-hidden="true" />
         <b className="leading-none">{t("categoryMenu.title")}</b>
       </CardHeader>

@@ -24,9 +24,7 @@ import type { ShopAddress } from "@/features/Shop/types/address";
 
 // Formulaire fermé, en création, ou en édition d'une adresse de la liste.
 type AddressFormState =
-  | { mode: "closed" }
-  | { mode: "create" }
-  | { mode: "edit"; addressId: string };
+  { mode: "closed" } | { mode: "create" } | { mode: "edit"; addressId: string };
 
 export default function UserAddressesPage() {
   const { setBreadcrumbItems } = useBreadcrumb();
@@ -165,7 +163,7 @@ export default function UserAddressesPage() {
           )}
 
           {!isPending && !isError && isEmpty && (
-            <Card className="border-0 shadow-xs">
+            <Card className="border-0 py-0 shadow-xs">
               <CardContent className="flex flex-col items-center px-6 py-12 text-center">
                 <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-blue-100">
                   <MapPin className="h-6 w-6 text-blue-600" />

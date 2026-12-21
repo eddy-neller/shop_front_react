@@ -20,7 +20,7 @@ export default function AuthCard({
 }: AuthCardProps) {
   return (
     <Card
-      className={cn("shadow-lg border border-blue-100", className)}
+      className={cn("border border-blue-100 py-0 shadow-lg", className)}
       style={GRADIENT_STYLE}
     >
       <CardContent className={cn("p-6", contentClassName)}>

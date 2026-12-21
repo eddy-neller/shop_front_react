@@ -5,6 +5,7 @@ import {
   Sheet,
   SheetClose,
   SheetContent,
+  SheetHeader,
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
@@ -72,8 +73,13 @@ export default function MobileNav({ items, modules }: MobileNavProps) {
         aria-describedby={undefined}
         className="w-72 border-white/10 bg-[#1a1c20] text-slate-200"
       >
-        <SheetTitle className="mb-6 text-white">{t("menu")}</SheetTitle>
-        <nav aria-label={t("mobileNavigation")} className="flex flex-col gap-6">
+        <SheetHeader className="p-6 pb-2">
+          <SheetTitle className="text-white">{t("menu")}</SheetTitle>
+        </SheetHeader>
+        <nav
+          aria-label={t("mobileNavigation")}
+          className="flex flex-col gap-6 px-6"
+        >
           <MobileNavList items={items} pathname={pathname} />
           {modules.length > 0 && (
             <div>

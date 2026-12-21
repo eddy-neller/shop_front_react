@@ -10,7 +10,7 @@ interface SiteCardProps {
 // Vignette d'un site : toute la carte mène à sa fiche.
 export default function SiteCard({ site }: SiteCardProps) {
   return (
-    <Card className="h-full overflow-hidden transition-shadow hover:shadow-md">
+    <Card className="h-full overflow-hidden py-0 transition-shadow hover:shadow-md">
       <Link
         to={`/portfolio/${site.id}`}
         className="block h-full rounded-xl focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"

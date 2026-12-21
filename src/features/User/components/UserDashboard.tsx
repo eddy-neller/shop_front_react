@@ -47,7 +47,7 @@ const RoleSection = ({
   children,
   className,
 }: RoleSectionProps) => (
-  <Card className={cn("border-0 shadow-xs rounded-2xl", className)}>
+  <Card className={cn("rounded-2xl border-0 py-0 shadow-xs", className)}>
     <CardContent className="p-0 flex">
       <Accent color={accent} />
       <div className="p-6 w-full">
@@ -79,7 +79,7 @@ const HeaderCard = ({ username }: { username: string }) => {
   const { t } = useTranslation("user");
 
   return (
-    <Card className="border-0 shadow-xs rounded-2xl mb-4">
+    <Card className="mb-4 rounded-2xl border-0 py-0 shadow-xs">
       <CardContent className="flex items-center p-6">
         <div className="mr-4 flex items-center justify-center rounded-full w-14 h-14 bg-blue-100">
           <UserIcon className="text-xl text-blue-600" />

@@ -37,7 +37,7 @@ export default function AddressCard({
   return (
     <Card
       className={cn(
-        "overflow-hidden border shadow-xs transition-shadow",
+        "gap-0 overflow-hidden border py-0 shadow-xs transition-shadow",
         address.isDefault
           ? "border-primary/30 bg-primary/3 shadow-md ring-1 ring-primary/10"
           : "border-transparent"

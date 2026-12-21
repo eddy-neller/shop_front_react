@@ -95,7 +95,7 @@ export default function CommentForm({
 
   return (
     <Card className="mx-auto max-w-3xl">
-      <CardContent className="pt-6">
+      <CardContent>
         <form onSubmit={handleSubmit(submit)} noValidate>
           <Field data-invalid={!!errors.content}>
             <FieldLabel htmlFor="news-comment-content">

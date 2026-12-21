@@ -18,7 +18,7 @@ export default function DetailCard({
 }: DetailCardProps) {
   return (
     <Card className="mx-auto max-w-4xl">
-      <CardHeader className="flex-row flex-wrap items-center justify-between gap-4 space-y-0">
+      <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-4">
         <div className="min-w-0">
           <Heading className="wrap-break-word text-3xl font-bold text-gray-900">
             {title}

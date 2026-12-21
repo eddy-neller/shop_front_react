@@ -25,8 +25,8 @@ export default function SurveyMenu({
   if (isError) return <ErrorLoadingCard message={t("errors.loadEntries")} />;
 
   return (
-    <Card>
-      <CardHeader className="flex-row items-center gap-2 space-y-0 p-4">
+    <Card className="gap-0 py-0">
+      <CardHeader className="flex flex-row items-center gap-2 p-4">
         <ChartPie className="size-4 shrink-0" aria-hidden="true" />
         <h2 className="font-semibold leading-none">{t("menu.title")}</h2>
       </CardHeader>

@@ -51,7 +51,7 @@ export default function SignatureAddForm() {
 
   return (
     <Card className="mx-auto w-full max-w-2xl">
-      <CardContent className="pt-6">
+      <CardContent>
         <form onSubmit={handleSubmit(onSubmit)} noValidate>
           <FieldGroup>
             <Field data-invalid={!!errors.auteur}>

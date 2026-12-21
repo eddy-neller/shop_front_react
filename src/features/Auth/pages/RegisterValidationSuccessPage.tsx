@@ -91,7 +91,7 @@ export default function RegisterValidationSuccessPage() {
           {/* NEXT STEPS */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {/* Explore dashboard */}
-            <Card className="h-full shadow-xs border-0">
+            <Card className="h-full border-0 py-0 shadow-xs">
               <CardContent className="p-4">
                 <div className="flex items-start">
                   <div className="rounded-full bg-blue-100 dark:bg-blue-900 inline-flex items-center justify-center mr-3 w-10 h-10">
@@ -122,7 +122,7 @@ export default function RegisterValidationSuccessPage() {
             </Card>
 
             {/* Complete profile */}
-            <Card className="h-full shadow-xs border-0">
+            <Card className="h-full border-0 py-0 shadow-xs">
               <CardContent className="p-4">
                 <div className="flex items-start">
                   <div className="rounded-full bg-gray-100 dark:bg-gray-800 inline-flex items-center justify-center mr-3 w-10 h-10">
@@ -153,7 +153,7 @@ export default function RegisterValidationSuccessPage() {
             </Card>
 
             {/* Secure account */}
-            <Card className="h-full shadow-xs border-0">
+            <Card className="h-full border-0 py-0 shadow-xs">
               <CardContent className="p-4">
                 <div className="flex items-start">
                   <div className="rounded-full bg-green-100 dark:bg-green-900 inline-flex items-center justify-center mr-3 w-10 h-10">

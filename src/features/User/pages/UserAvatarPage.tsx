@@ -51,7 +51,7 @@ const UserAvatarPage = () => {
       <PageShell className="py-8">
         <div className="max-w-2xl mx-auto space-y-6">
           <Card>
-            <CardContent className="pt-6">
+            <CardContent>
               <div className="text-center mb-6">
                 <p className="text-muted-foreground mb-4">
                   {t("avatarPage.p1")}

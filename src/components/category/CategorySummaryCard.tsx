@@ -20,8 +20,8 @@ export default function CategorySummaryCard({
   const { t } = useTranslation("common");
 
   return (
-    <Card role="region" aria-label={title}>
-      <CardHeader className="flex-row items-center justify-between gap-3 space-y-0 border-b p-4">
+    <Card role="region" aria-label={title} className="gap-0 py-0">
+      <CardHeader className="flex flex-row items-center justify-between gap-3 border-b p-4 [.border-b]:pb-4">
         <h2 className="min-w-0 wrap-break-word">
           {t("categoryCard.dotTitlePrefix")}
           <b>{coupeMot(supRepLettre(title), 15)}</b>

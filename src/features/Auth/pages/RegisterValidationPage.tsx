@@ -118,7 +118,7 @@ export default function RegisterValidationPage() {
           </AuthStatusHero>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
-            <Card className="border-0 shadow-xs h-full">
+            <Card className="h-full border-0 py-0 shadow-xs">
               <CardContent className="p-4">
                 <div className="font-semibold mb-3">
                   {t("validation.resend.title")}
@@ -127,7 +127,7 @@ export default function RegisterValidationPage() {
               </CardContent>
             </Card>
 
-            <Card className="border-0 shadow-xs h-full">
+            <Card className="h-full border-0 py-0 shadow-xs">
               <CardContent className="p-4 flex flex-col">
                 <div className="font-semibold mb-3">
                   {t("validation.contact.title")}

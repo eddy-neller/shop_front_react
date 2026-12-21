@@ -28,8 +28,8 @@ export default function SongCard({ song, onListen }: SongCardProps) {
   };
 
   return (
-    <Card className="flex h-full flex-col">
-      <CardHeader className="space-y-0 border-b p-4">
+    <Card className="h-full gap-0 py-0">
+      <CardHeader className="gap-1.5 border-b p-4 [.border-b]:pb-4">
         <h3 className="wrap-break-word">
           {t("songs.dotTitlePrefix")}
           <b>{song.title}</b>
@@ -47,7 +47,7 @@ export default function SongCard({ song, onListen }: SongCardProps) {
           className="w-full"
         />
       </CardContent>
-      <CardFooter className="justify-between gap-2 border-t px-4 py-2 text-xs text-muted-foreground">
+      <CardFooter className="justify-between gap-2 border-t px-4 py-2 text-xs [.border-t]:pt-2 text-muted-foreground">
         <span>
           {t("songs.details", {
             duration: song.duration,

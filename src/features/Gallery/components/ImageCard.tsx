@@ -25,7 +25,7 @@ export default function ImageCard({
   const src = resolveStaticUrl(image.imageUrl);
 
   return (
-    <Card className="flex h-full flex-col overflow-hidden">
+    <Card className="h-full gap-0 overflow-hidden py-0">
       <CardContent className="flex-1 p-3">
         <a
           href={src}
@@ -45,7 +45,7 @@ export default function ImageCard({
           />
         </a>
       </CardContent>
-      <CardFooter className="justify-between gap-2 border-t px-3 py-2 text-xs text-muted-foreground">
+      <CardFooter className="justify-between gap-2 border-t px-3 py-2 text-xs [.border-t]:pt-2 text-muted-foreground">
         <span>
           {t("images.size", {
             width: image.width,

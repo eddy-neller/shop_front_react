@@ -23,8 +23,8 @@ export default function SignatureCard({ signature }: SignatureCardProps) {
   const lang = i18n.language?.startsWith("fr") ? "fr" : "en";
 
   return (
-    <Card>
-      <CardHeader className="pb-3">
+    <Card className="gap-3">
+      <CardHeader>
         <p className="wrap-break-word text-sm text-muted-foreground">
           {t("card.header", {
             author: supRepLettre(signature.auteur),

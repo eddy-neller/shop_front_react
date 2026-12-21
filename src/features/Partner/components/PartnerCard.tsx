@@ -11,7 +11,7 @@ interface PartnerCardProps {
 export default function PartnerCard({ partner }: PartnerCardProps) {
   const { t } = useTranslation("partner");
   return (
-    <Card className="h-full overflow-hidden transition-shadow hover:shadow-md">
+    <Card className="h-full overflow-hidden py-0 transition-shadow hover:shadow-md">
       <Link
         to={`/partner/${partner.id}`}
         className="block h-full rounded-xl focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-primary"
