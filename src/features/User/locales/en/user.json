@@ -86,7 +86,9 @@
     "website": "Website:",
     "quote": "Quote:",
     "signature": "Signature:",
-    "edit": "Edit profile"
+    "edit": "Edit profile",
+    "changeAvatar": "Change avatar",
+    "changeUserbar": "Change userbar"
   },
   "avatar": {
     "alt": "{{username}}'s avatar"

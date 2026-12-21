@@ -58,6 +58,8 @@ export const MemberAboutSection = ({ member, isFirst }: MemberSectionProps) => {
 
 interface MemberSignatureSectionProps extends MemberSectionProps {
   username: string;
+  // Sous la userbar : le lien pour la changer, sur la fiche privée.
+  children?: ReactNode;
 }
 
 // Citation, signature et userbar du profil communautaire.
@@ -65,6 +67,7 @@ export const MemberSignatureSection = ({
   member,
   username,
   isFirst,
+  children,
 }: MemberSignatureSectionProps) => {
   const { t } = useTranslation("user");
 
@@ -77,6 +80,7 @@ export const MemberSignatureSection = ({
         {formatText(member.signature)}
       </ProfileRow>
       <UserUserbar userbarUrl={member.userbarUrl} username={username} />
+      {children}
     </div>
   );
 };

@@ -93,6 +93,17 @@ describe("UserProfileCard", () => {
     ).not.toBeInTheDocument();
   });
 
+  it("should link to the avatar and userbar pages", () => {
+    setup(member);
+
+    expect(
+      screen.getByRole("link", { name: /change avatar/i })
+    ).toHaveAttribute("href", "/user/avatar");
+    expect(
+      screen.getByRole("link", { name: /change userbar/i })
+    ).toHaveAttribute("href", "/user/userbar");
+  });
+
   describe("edit mode", () => {
     const onEdit = vi.fn();
     const onEditEnd = vi.fn();
@@ -136,6 +147,12 @@ describe("UserProfileCard", () => {
       expect(screen.queryByText("City:")).not.toBeInTheDocument();
       expect(
         screen.queryByRole("button", { name: /edit profile/i })
+      ).not.toBeInTheDocument();
+      expect(
+        screen.queryByRole("link", { name: /change userbar/i })
+      ).not.toBeInTheDocument();
+      expect(
+        screen.queryByRole("link", { name: /change avatar/i })
       ).not.toBeInTheDocument();
     });
 

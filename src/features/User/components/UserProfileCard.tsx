@@ -1,4 +1,5 @@
-import { Mail, UserPen } from "lucide-react";
+import { Link } from "react-router";
+import { ImageUp, Mail, Signature, UserPen } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { coupeMot, formatDate, supRepLettre } from "@/lib/utils/helper";
@@ -86,7 +87,14 @@ export default function UserProfileCard({
           <MemberSignatureSection
             member={member}
             username={formattedUser.username}
-          />
+          >
+            <Button asChild variant="outline" size="sm" className="gap-2">
+              <Link to="/user/userbar">
+                <Signature className="h-4 w-4" />
+                {t("profileCard.changeUserbar")}
+              </Link>
+            </Button>
+          </MemberSignatureSection>
         ))}
     </>
   );
@@ -116,6 +124,15 @@ export default function UserProfileCard({
             username={formattedUser.username}
           />
           <UserRole roles={user.roles} />
+          {/* Masqué en édition : quitter la fiche perdrait la saisie. */}
+          {!editing && (
+            <Button asChild variant="outline" size="sm" className="mt-3 gap-2">
+              <Link to="/user/avatar">
+                <ImageUp className="h-4 w-4" />
+                {t("profileCard.changeAvatar")}
+              </Link>
+            </Button>
+          )}
         </>
       }
     >

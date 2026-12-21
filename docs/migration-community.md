@@ -60,7 +60,9 @@ Forum et News. Manquant ici :
       « Modifier le profil » passe la fiche en mode édition
       (`/user/profile?edit`) : les champs prennent la place des valeurs, le
       reste de la fiche reste en lecture ; `/user/edit-profile` y redirige, et
-      le menu utilisateur n'a plus qu'une entrée « Profil ».
+      le menu utilisateur n'a plus qu'une entrée « Profil ». La fiche mène
+      aussi aux pages de l'avatar et de la userbar (« Changer l'avatar »,
+      « Changer la userbar »), masqués pendant l'édition.
 - [x] `UserbarForm` + `UserUserbar` + `UserUserbarPage` —
       `POST /community/members/me/userbar`, sur `/user/userbar` (menu
       utilisateur). PNG, GIF ou JPEG, 200 Ko au plus, exactement 350×19 px :

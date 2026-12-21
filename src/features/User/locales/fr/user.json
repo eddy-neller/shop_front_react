@@ -80,7 +80,9 @@
     "website": "Site web :",
     "quote": "Citation :",
     "signature": "Signature :",
-    "edit": "Modifier le profil"
+    "edit": "Modifier le profil",
+    "changeAvatar": "Changer l'avatar",
+    "changeUserbar": "Changer la userbar"
   },
   "avatar": {
     "alt": "Avatar de {{username}}"
