@@ -6,6 +6,7 @@ import {
   Handshake,
   Images,
   Mail,
+  MessagesSquare,
   Music,
   Newspaper,
   PenLine,
@@ -40,6 +41,7 @@ export const MODULE_NAV_ITEMS: readonly NavItem[] = [
   { to: "/survey", labelKey: "survey", icon: ChartPie },
   { to: "/partner", labelKey: "partners", icon: Handshake },
   { to: "/news", labelKey: "news", icon: Newspaper },
+  { to: "/forum", labelKey: "forum", icon: MessagesSquare },
 ];
 
 // Actif sur la page elle-même et ses sous-pages (/products/2).

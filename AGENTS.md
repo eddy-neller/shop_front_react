@@ -63,7 +63,7 @@ __tests__/   (mirrors source layout: components/, hooks/, pages/, fixtures/)
 
 Existing features: `Auth`, `User`, `Shop`, and the community modules
 (`Guestbook`, `Portfolio`, `Partner`, `Survey`, `Gallery`, `Jukebox`, `News`,
-`Contact`, `Mailbox`). Tests mirror source ownership in `__tests__` folders or
+`Contact`, `Mailbox`, `Forum`). Tests mirror source ownership in `__tests__` folders or
 `*.test.ts(x)` files under `src`.
 
 ## Path Alias
@@ -131,13 +131,16 @@ token that expired while the app was closed is dropped silently on startup.
 
 All routes share `MainLayout`. Three access tiers:
 
-- **Public**: `/`, `/about`, `/contact`.
+- **Public**: `/`, `/about`, `/contact`, and the module pages (`/forum`,
+  `/forum/category/:id`, `/forum/topic/:id`…).
 - **Guest-only** (`GuestOnlyOutlet`, redirects authenticated users to `/user`):
   `/login`, `/register` (+ `/success`, `/validation`, `/validation/success`),
   `/forgot-password` (+ `/success`, `/reset`).
 - **Auth-required** (`RequireAuthOutlet`, fallback `/login`): `/user`,
   `/user/profile`, `/user/password`, `/user/avatar`, `/user/contact`
-  (+ `/add`), `/user/mailbox` (+ `/add`, `/answer/:id`, `/:id`).
+  (+ `/add`), `/user/mailbox` (+ `/add`, `/answer/:id`, `/:id`), and the
+  forum forms (`/forum/category/:id/add`, `/forum/category/:id/edit/:topicId`,
+  `/forum/topic/:id/add`, `/forum/topic/:id/edit/:postId`).
 
 Both outlets follow the session as it changes (another tab, a 401): an open
 protected page redirects to `/login` the moment the session ends. On sign-in,
@@ -554,7 +557,8 @@ For password-related logic, **reuse `PASSWORD_REGEX` and constants from
   - `user` namespace → `src/features/User/locales/<lng>/<ns>.json`
   - Each community module routes its own namespaces to its feature
     (`news`, `news-comment` → `features/News/locales/…`; `contact` →
-    `features/Contact/locales/…`; `mailbox` → `features/Mailbox/locales/…`).
+    `features/Contact/locales/…`; `mailbox` → `features/Mailbox/locales/…`;
+    `forum`, `forum-sujet`, `forum-message` → `features/Forum/locales/…`).
 - When **adding a new namespace**: register it in the `ns` array of
   `src/i18n.ts`, ensure both `en` and `fr` JSON files exist, and add a routing
   rule to the `resourcesToBackend` callback if the namespace lives outside

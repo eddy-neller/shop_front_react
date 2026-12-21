@@ -1,0 +1,65 @@
+[
+  {
+    "id": "c1000000-0000-4000-8000-000000000001",
+    "parentId": null,
+    "name": "Community",
+    "slug": "community",
+    "description": "Everything about the members.",
+    "position": 1,
+    "nbTopic": 0,
+    "nbPost": 0,
+    "nbTopicTotal": 2,
+    "nbPostTotal": 4,
+    "lastPost": {
+      "id": "e1000000-0000-4000-8000-000000000003",
+      "topicId": "f1000000-0000-4000-8000-000000000001",
+      "topicTitle": "Say hello here",
+      "createdAt": "2026-12-01T10:00:00+00:00",
+      "member": null
+    },
+    "children": [
+      {
+        "id": "c1000000-0000-4000-8000-000000000011",
+        "name": "Introductions",
+        "slug": "introductions",
+        "description": "Introduce yourself.",
+        "position": 1,
+        "nbTopic": 2,
+        "nbPost": 4,
+        "lastPost": {
+          "id": "e1000000-0000-4000-8000-000000000003",
+          "topicId": "f1000000-0000-4000-8000-000000000001",
+          "topicTitle": "Say hello here",
+          "createdAt": "2026-12-01T10:00:00+00:00",
+          "member": null
+        }
+      },
+      {
+        "id": "c1000000-0000-4000-8000-000000000012",
+        "name": "Off topic",
+        "slug": "off-topic",
+        "description": "Anything else.",
+        "position": 2,
+        "nbTopic": 0,
+        "nbPost": 0
+      }
+    ],
+    "createdAt": "2025-01-01T10:00:00+00:00",
+    "updatedAt": "2025-01-01T10:00:00+00:00"
+  },
+  {
+    "id": "c1000000-0000-4000-8000-000000000002",
+    "parentId": null,
+    "name": "Announcements",
+    "slug": "announcements",
+    "description": "News of the site.",
+    "position": 2,
+    "nbTopic": 0,
+    "nbPost": 0,
+    "nbTopicTotal": 0,
+    "nbPostTotal": 0,
+    "children": [],
+    "createdAt": "2025-01-01T10:00:00+00:00",
+    "updatedAt": "2025-01-01T10:00:00+00:00"
+  }
+]

@@ -3,6 +3,10 @@ import { Action, SubjectType, defineAbilityFor } from "@/lib/utils/ability";
 
 const newsComment = (userAccountId: string) =>
   subject(SubjectType.NEWS_COMMENT, { member: { userAccountId } });
+const forumTopic = (userAccountId: string) =>
+  subject(SubjectType.FORUM_TOPIC, { member: { userAccountId } });
+const forumPost = (userAccountId: string) =>
+  subject(SubjectType.FORUM_POST, { member: { userAccountId } });
 
 describe("defineAbilityFor", () => {
   it("should grant inherited permissions to an admin", () => {
@@ -65,6 +69,32 @@ describe("defineAbilityFor", () => {
       const ability = defineAbilityFor({ id: "1", roles: [role] });
       expect(ability.can(Action.UPDATE, newsComment("2"))).toBe(true);
       expect(ability.can(Action.DELETE, newsComment("2"))).toBe(true);
+    }
+  );
+
+  it("should let a member write in the forum and edit only their own", () => {
+    const ability = defineAbilityFor({ id: "1", roles: ["ROLE_USER"] });
+
+    expect(ability.can(Action.CREATE, SubjectType.FORUM_TOPIC)).toBe(true);
+    expect(ability.can(Action.CREATE, SubjectType.FORUM_POST)).toBe(true);
+    expect(ability.can(Action.UPDATE, forumTopic("1"))).toBe(true);
+    expect(ability.can(Action.UPDATE, forumPost("1"))).toBe(true);
+    expect(ability.can(Action.UPDATE, forumTopic("2"))).toBe(false);
+    expect(ability.can(Action.UPDATE, forumPost("2"))).toBe(false);
+    // Comme sur en_develop : supprimer et modérer reste aux modérateurs.
+    expect(ability.can(Action.DELETE, forumPost("1"))).toBe(false);
+    expect(ability.can(Action.MODERATE, SubjectType.FORUM_TOPIC)).toBe(false);
+  });
+
+  it.each(["ROLE_MODERATEUR", "ROLE_ADMIN"])(
+    "should let %s edit, delete and moderate the forum",
+    (role) => {
+      const ability = defineAbilityFor({ id: "1", roles: [role] });
+      expect(ability.can(Action.UPDATE, forumTopic("2"))).toBe(true);
+      expect(ability.can(Action.DELETE, forumTopic("2"))).toBe(true);
+      expect(ability.can(Action.UPDATE, forumPost("2"))).toBe(true);
+      expect(ability.can(Action.DELETE, forumPost("2"))).toBe(true);
+      expect(ability.can(Action.MODERATE, SubjectType.FORUM_TOPIC)).toBe(true);
     }
   );
 

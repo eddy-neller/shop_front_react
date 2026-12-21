@@ -1,0 +1,109 @@
+{
+  "helmet": {
+    "topic": { "title": "E.N Develop - Sujet du forum - {{title}}" },
+    "addEdit": {
+      "title": "E.N Develop - {{category}} - {{action}} un sujet",
+      "description": "{{action}} un sujet",
+      "actionAdd": "Ajouter",
+      "actionEdit": "Modifier"
+    }
+  },
+  "breadcrumb": {
+    "add": "Ajouter un sujet",
+    "edit": "Modifier un sujet"
+  },
+  "errors": {
+    "loadTopic": "Erreur lors du chargement du sujet.",
+    "loadTopics": "Erreur lors du chargement des sujets du forum."
+  },
+  "topic": {
+    "addAnswer": {
+      "label": "Ajouter une nouvelle réponse",
+      "message": "pour ajouter une réponse"
+    },
+    "closed": "Ce sujet est fermé : il n'accepte plus de réponse."
+  },
+  "topics": {
+    "label": "Sujets",
+    "empty": "Aucun sujet dans cette catégorie.",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "headers": {
+      "discussions": "Discussions",
+      "answers": "Réponses",
+      "views": "Vues",
+      "lastMessage": "Dernier message"
+    }
+  },
+  "topicCard": {
+    "closed": "Discussion fermée",
+    "open": "Discussion ouverte",
+    "pinned": "Épinglé",
+    "by": "par",
+    "select": "Sélectionner le sujet « {{title}} »",
+    "edit": "Modifier le sujet",
+    "move": "Déplacer le sujet",
+    "delete": "Supprimer le sujet"
+  },
+  "moderation": {
+    "success_one": "{{count}} sujet modéré.",
+    "success_other": "{{count}} sujets modérés.",
+    "error": "Impossible de modérer la sélection.",
+    "actions": {
+      "open": "Ouvrir la sélection",
+      "close": "Fermer la sélection",
+      "pin": "Épingler la sélection",
+      "unpin": "Désépingler la sélection"
+    }
+  },
+  "delete": {
+    "confirm": "Supprimer le sujet « {{title}} » et toutes ses réponses ?",
+    "success": "Sujet supprimé.",
+    "error": "Impossible de supprimer le sujet."
+  },
+  "move": {
+    "title": "Déplacer le sujet : {{title}}",
+    "description": "Le sujet part avec toutes ses réponses.",
+    "label": "Catégorie de destination",
+    "placeholder": "Choisissez une catégorie…",
+    "cancel": "Annuler",
+    "confirm": "Déplacer",
+    "success": "Sujet déplacé.",
+    "error": "Impossible de déplacer le sujet."
+  },
+  "legend": {
+    "label": "Légende des sujets",
+    "open": "Discussion ouverte",
+    "closed": "Discussion fermée",
+    "pinned": "Discussion épinglée"
+  },
+  "form": {
+    "title": {
+      "label": "Titre",
+      "placeholder": "Titre",
+      "required": "Le titre est obligatoire.",
+      "min": "Le titre doit contenir au moins 5 caractères.",
+      "max": "Le titre doit contenir au plus 80 caractères."
+    },
+    "content": {
+      "label": "Message",
+      "placeholder": "Message",
+      "required": "Le message est obligatoire.",
+      "min": "Le message doit contenir au moins 5 caractères.",
+      "max": "Le message doit contenir au plus 1000 caractères."
+    },
+    "submit": {
+      "add": { "label": "Ajouter", "busy": "Ajout en cours…" },
+      "update": { "label": "Mettre à jour", "busy": "Mise à jour…" }
+    },
+    "preview": "Aperçu",
+    "addSuccess": "Sujet ajouté.",
+    "updateSuccess": "Sujet mis à jour.",
+    "addError": "Impossible d'ajouter le sujet.",
+    "updateError": "Impossible de mettre à jour le sujet."
+  },
+  "modal": {
+    "previewTitle": "Aperçu du sujet",
+    "previewDescription": "Le sujet tel que le liront les membres."
+  }
+}

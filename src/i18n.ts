@@ -20,6 +20,9 @@ i18n
       if (ns === "contact") {
         return import(`@/features/Contact/locales/${lng}/${ns}.json`);
       }
+      if (ns === "forum" || ns.startsWith("forum-")) {
+        return import(`@/features/Forum/locales/${lng}/${ns}.json`);
+      }
       if (ns === "mailbox") {
         return import(`@/features/Mailbox/locales/${lng}/${ns}.json`);
       }
@@ -91,6 +94,9 @@ i18n
       "news",
       "news-comment",
       "mailbox",
+      "forum",
+      "forum-sujet",
+      "forum-message",
     ],
     defaultNS: "common",
     react: {

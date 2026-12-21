@@ -34,6 +34,9 @@ l'instant, avec les contournements notés dans le suivi.
 - [ ] **Filtre multi-états de `GET /community/mailbox/received`**
       (`state[]=unread&state[]=read`), pour une boîte de réception triée par
       date comme sur en_develop, sans charger tous les non lus à part.
+- [ ] **Avatar et rôle de l'auteur d'un message du forum.** en_develop les
+      montrait sous le pseudo ; `service_community` ne les connaît pas, la
+      carte montre les initiales et pas de rôle.
 - [ ] **Filtre multi-états de `GET /community/contacts/sent`** (`state[]=asked&state[]=ignored`),
       pour que l'onglet des demandes envoyées n'affiche plus celles acceptées.
 
@@ -45,11 +48,11 @@ Déjà présents ici : `Paginate`, `CategoryMenu`, `Spinner`, `LoadingButton`,
 
 - [x] `ModerationActions` en version shadcn (Mailbox, Forum) :
       `src/components/ModerationActions.tsx`.
-- [ ] `SubjectType` `FORUM_SUJET`, `FORUM_MESSAGE` et leurs règles dans
-      `src/lib/utils/ability.ts` (`PARTNER` et `NEWS_COMMENT` y sont).
+- [x] `SubjectType` du forum et leurs règles dans `src/lib/utils/ability.ts` :
+      `FORUM_TOPIC`, `FORUM_POST` (noms anglais de l'API).
 - [ ] Routes chargées à la demande (`React.lazy` par feature), pour ne pas
       alourdir le bundle du shop.
-- [ ] Namespaces i18n dans le résolveur et dans `ns` : `forum`,
+- [x] Namespaces i18n dans le résolveur et dans `ns` : `forum`,
       `forum-sujet`, `forum-message`, `gallery`, `guestbook`, `jukebox`,
       `mailbox`, `news`, `news-comment`, `partner`, `portfolio`, `survey`,
       `contact`, plus les clés manquantes de `user`.
@@ -229,7 +232,28 @@ utilisateur, et le Forum en dernier.
       (`DELETE`), une boîte étant pleine à 2 000 messages. Pas d'onglet des
       messages envoyés, absent d'en_develop, bien que l'API les serve
       (`/mailbox/sent`).
-- [ ] Forum
+- [x] Forum : accueil `/forum` (catégories racines et leurs
+      sous-catégories, avec sujets, messages et dernier message), catégorie
+      `/forum/category/:id` (ses sous-catégories, puis ses sujets paginés par
+      6 dans `?page=`, épinglés d'abord), sujet `/forum/topic/:id` (messages
+      paginés par 6 ; une vue comptée à l'ouverture ; réponse masquée quand il
+      est fermé). Formulaires protégés du sujet (titre et message initial) et
+      du message, avec aperçu. Modérateurs : sélection en lot pour ouvrir,
+      fermer, épingler, désépingler (`ModerationActions`), déplacer un sujet
+      (choix parmi les racines et sous-catégories), supprimer un sujet ou une
+      réponse. Droits listés sous les pages et légende des sujets, comme sur
+      en_develop ; entrée « Forum » dans le menu « Modules ».
+      Différences imposées par le back : deux niveaux de catégories (racine et
+      sous-catégories) au lieu des catégories et thèmes ; une racine sans
+      sous-catégorie est son propre forum, et la page d'une catégorie liste
+      aussi les sujets de ses sous-catégories. Routes en anglais
+      (`category`, `topic` au lieu de `theme`, `sujet`). Ni avatar ni rôle sous
+      l'auteur d'un message : le service ne les connaît pas (initiales).
+      Ajout : les liens « dernier message » ouvrent la dernière page du sujet
+      (`?page=last`) sur l'ancre du message. Gardé d'en_develop : seuls les
+      modérateurs suppriment une réponse, bien que l'API le permette à son
+      auteur ; le message initial ne se supprime pas (on supprime le sujet).
+      Non porté dans cette étape : la partie Forum de l'accueil (carrousel).
 - [x] Accueil et navigation : barre sombre et logo E.N Develop, menu
       « Modules », accueil repris d'en_develop (présentation, carte Boutique).
       Le site s'appelle E.N Develop, la boutique en est une section.

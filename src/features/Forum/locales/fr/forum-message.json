@@ -1,0 +1,63 @@
+{
+  "helmet": {
+    "addEdit": {
+      "title": "E.N Develop - {{topic}} - {{action}} un message",
+      "description": "{{action}} un message",
+      "actionAdd": "Ajouter",
+      "actionEdit": "Modifier"
+    }
+  },
+  "breadcrumb": {
+    "add": "Ajouter un message",
+    "edit": "Modifier un message"
+  },
+  "errors": {
+    "loadPost": "Erreur lors du chargement du message.",
+    "loadPosts": "Erreur lors du chargement des messages du forum."
+  },
+  "posts": {
+    "label": "Messages",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "headers": {
+      "author": "Auteur",
+      "answers": "Réponse(s)"
+    }
+  },
+  "card": {
+    "posted": "Posté {{createdAt}}",
+    "updated": "Mis à jour {{updatedAt}}",
+    "nbPost_one": "{{count}} message",
+    "nbPost_other": "{{count}} messages",
+    "userbarAlt": "Userbar de {{username}}",
+    "edit": "Modifier le message",
+    "delete": "Supprimer le message"
+  },
+  "delete": {
+    "confirm": "Supprimer ce message ?",
+    "success": "Message supprimé.",
+    "error": "Impossible de supprimer le message."
+  },
+  "form": {
+    "content": {
+      "label": "Message",
+      "placeholder": "Message",
+      "required": "Le message est obligatoire.",
+      "min": "Le message doit contenir au moins 5 caractères.",
+      "max": "Le message doit contenir au plus 1000 caractères."
+    },
+    "submit": {
+      "add": { "label": "Ajouter", "busy": "Ajout en cours…" },
+      "update": { "label": "Mettre à jour", "busy": "Mise à jour…" }
+    },
+    "preview": "Aperçu",
+    "addSuccess": "Message ajouté.",
+    "updateSuccess": "Message mis à jour.",
+    "addError": "Impossible d'ajouter le message.",
+    "updateError": "Impossible de mettre à jour le message."
+  },
+  "modal": {
+    "previewTitle": "Aperçu du message",
+    "previewDescription": "Le message tel que le liront les membres."
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "title": "Forum",
+  "tagline": "Discutez avec les membres d'E.N Develop.",
+  "helmet": {
+    "home": {
+      "title": "E.N Develop - Forum",
+      "description": "Page d'accueil du forum"
+    },
+    "category": {
+      "title": "E.N Develop - Forum - {{name}}"
+    }
+  },
+  "errors": {
+    "loadForum": "Erreur lors du chargement du forum.",
+    "loadCategory": "Cette catégorie n'existe pas."
+  },
+  "home": {
+    "empty": "Le forum n'a pas encore de catégorie."
+  },
+  "category": {
+    "label": "Catégorie {{name}}",
+    "subcategories": "Sous-catégories",
+    "addButton": {
+      "label": "Ajouter un nouveau sujet",
+      "message": "pour ajouter un sujet"
+    },
+    "headers": {
+      "forums": "Forums",
+      "discussions": "Discussions",
+      "messages": "Messages",
+      "lastMessage": "Dernier message"
+    }
+  },
+  "lastPost": {
+    "label": "Dernier message",
+    "in": "dans {{title}}",
+    "by": "par",
+    "none": "Aucun message"
+  },
+  "member": {
+    "anonymous": "Membre",
+    "unknown": "Ancien membre"
+  },
+  "perms": {
+    "label": "Vos droits sur le forum",
+    "read": "Vous pouvez lire les messages",
+    "addTopic": "Vous pouvez ajouter un nouveau sujet",
+    "addAnswer": "Vous pouvez ajouter une réponse",
+    "editAnswers": "Vous pouvez modifier vos sujets et vos réponses",
+    "moderatorEditDelete": "Vous pouvez modifier et supprimer les sujets et les réponses",
+    "moderate": "Vous pouvez modérer ce forum",
+    "cannotAddTopic": "Vous ne pouvez pas ajouter un nouveau sujet",
+    "cannotAddAnswer": "Vous ne pouvez pas ajouter une réponse",
+    "cannotEditAnswers": "Vous ne pouvez pas modifier vos réponses"
+  }
+}

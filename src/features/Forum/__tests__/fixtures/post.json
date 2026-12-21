@@ -1,0 +1,16 @@
+{
+  "id": "e1000000-0000-4000-8000-000000000002",
+  "topicId": "f1000000-0000-4000-8000-000000000001",
+  "content": "Hi, I am Bruno.",
+  "initial": false,
+  "member": {
+    "userAccountId": "b2000000-0000-4000-8000-000000000002",
+    "username": "bruno",
+    "quote": null,
+    "signature": null,
+    "userbarUrl": "/uploads/images/user/userbar/bruno.jpg",
+    "nbPost": 1
+  },
+  "createdAt": "2026-11-21T10:00:00+00:00",
+  "updatedAt": "2026-11-22T10:00:00+00:00"
+}

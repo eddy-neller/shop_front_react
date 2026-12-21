@@ -112,6 +112,60 @@ const AppRoutes = (
       </Route>
     </Route>
 
+    <Route path="forum">
+      <Route
+        index
+        lazy={async () => ({
+          Component: (await import("@/features/Forum/pages/ForumHomePage"))
+            .default,
+        })}
+      />
+      <Route
+        path="category/:id"
+        lazy={async () => ({
+          Component: (await import("@/features/Forum/pages/ForumCategoryPage"))
+            .default,
+        })}
+      />
+      <Route
+        path="topic/:id"
+        lazy={async () => ({
+          Component: (await import("@/features/Forum/pages/ForumTopicPage"))
+            .default,
+        })}
+      />
+      <Route element={<RequireAuthOutlet fallbackPath="/login" />}>
+        <Route
+          path="category/:id/add"
+          lazy={async () => ({
+            Component: (await import("@/features/Forum/pages/TopicAddEditPage"))
+              .default,
+          })}
+        />
+        <Route
+          path="category/:id/edit/:topicId"
+          lazy={async () => ({
+            Component: (await import("@/features/Forum/pages/TopicAddEditPage"))
+              .default,
+          })}
+        />
+        <Route
+          path="topic/:id/add"
+          lazy={async () => ({
+            Component: (await import("@/features/Forum/pages/PostAddEditPage"))
+              .default,
+          })}
+        />
+        <Route
+          path="topic/:id/edit/:postId"
+          lazy={async () => ({
+            Component: (await import("@/features/Forum/pages/PostAddEditPage"))
+              .default,
+          })}
+        />
+      </Route>
+    </Route>
+
     <Route path="partner">
       <Route
         index

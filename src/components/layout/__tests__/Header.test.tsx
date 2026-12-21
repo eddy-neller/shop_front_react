@@ -90,6 +90,7 @@ describe("Header", () => {
       "/survey",
       "/partner",
       "/news",
+      "/forum",
     ]);
   });
 

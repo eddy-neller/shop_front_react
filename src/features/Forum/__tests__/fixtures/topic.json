@@ -1,0 +1,35 @@
+{
+  "id": "f1000000-0000-4000-8000-000000000001",
+  "categoryId": "c1000000-0000-4000-8000-000000000011",
+  "title": "Say hello here",
+  "slug": "say-hello-here",
+  "pinned": true,
+  "closed": false,
+  "nbPost": 3,
+  "nbView": 12,
+  "member": {
+    "userAccountId": "d7d1d486-2a9c-41f9-8d87-4c39134bc307",
+    "username": "anna"
+  },
+  "lastPost": {
+    "id": "e1000000-0000-4000-8000-000000000003",
+    "createdAt": "2026-12-01T10:00:00+00:00",
+    "member": null
+  },
+  "initialPost": {
+    "id": "e1000000-0000-4000-8000-000000000001",
+    "content": "Welcome everyone, introduce yourself.",
+    "member": {
+      "userAccountId": "d7d1d486-2a9c-41f9-8d87-4c39134bc307",
+      "username": "anna",
+      "quote": "Carpe diem",
+      "signature": "Anna from the team",
+      "userbarUrl": null,
+      "nbPost": 5
+    },
+    "createdAt": "2026-11-20T10:00:00+00:00",
+    "updatedAt": "2026-11-20T10:00:00+00:00"
+  },
+  "createdAt": "2026-11-20T10:00:00+00:00",
+  "updatedAt": "2026-11-20T10:00:00+00:00"
+}

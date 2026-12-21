@@ -1,0 +1,63 @@
+{
+  "helmet": {
+    "addEdit": {
+      "title": "E.N Develop - {{topic}} - {{action}} a post",
+      "description": "{{action}} a post",
+      "actionAdd": "Add",
+      "actionEdit": "Edit"
+    }
+  },
+  "breadcrumb": {
+    "add": "Add a post",
+    "edit": "Edit a post"
+  },
+  "errors": {
+    "loadPost": "Error while loading the post.",
+    "loadPosts": "Error while loading the forum posts."
+  },
+  "posts": {
+    "label": "Posts",
+    "previous": "Previous",
+    "next": "Next",
+    "headers": {
+      "author": "Author",
+      "answers": "Replies"
+    }
+  },
+  "card": {
+    "posted": "Posted {{createdAt}}",
+    "updated": "Updated {{updatedAt}}",
+    "nbPost_one": "{{count}} post",
+    "nbPost_other": "{{count}} posts",
+    "userbarAlt": "Userbar of {{username}}",
+    "edit": "Edit the post",
+    "delete": "Delete the post"
+  },
+  "delete": {
+    "confirm": "Delete this post?",
+    "success": "Post deleted.",
+    "error": "Could not delete the post."
+  },
+  "form": {
+    "content": {
+      "label": "Message",
+      "placeholder": "Message",
+      "required": "The message is required.",
+      "min": "The message must contain at least 5 characters.",
+      "max": "The message must contain at most 1000 characters."
+    },
+    "submit": {
+      "add": { "label": "Add", "busy": "Adding…" },
+      "update": { "label": "Update", "busy": "Updating…" }
+    },
+    "preview": "Preview",
+    "addSuccess": "Post added.",
+    "updateSuccess": "Post updated.",
+    "addError": "Could not add the post.",
+    "updateError": "Could not update the post."
+  },
+  "modal": {
+    "previewTitle": "Post preview",
+    "previewDescription": "The post as the members will read it."
+  }
+}

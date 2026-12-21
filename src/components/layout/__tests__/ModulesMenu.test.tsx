@@ -44,7 +44,7 @@ describe("ModulesMenu", () => {
     screen.getByRole("button", { name: /modules/i }).focus();
     await user.keyboard("{Enter}");
 
-    const forum = await screen.findByRole("menuitem", { name: "forum" });
+    const forum = await screen.findByRole("menuitem", { name: "Forum" });
     expect(forum).toHaveAttribute("href", "/forum");
     expect(forum).toHaveAttribute("aria-current", "page");
     expect(

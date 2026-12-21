@@ -1,0 +1,109 @@
+{
+  "helmet": {
+    "topic": { "title": "E.N Develop - Forum topic - {{title}}" },
+    "addEdit": {
+      "title": "E.N Develop - {{category}} - {{action}} a topic",
+      "description": "{{action}} a topic",
+      "actionAdd": "Add",
+      "actionEdit": "Edit"
+    }
+  },
+  "breadcrumb": {
+    "add": "Add a topic",
+    "edit": "Edit a topic"
+  },
+  "errors": {
+    "loadTopic": "Error while loading the topic.",
+    "loadTopics": "Error while loading the forum topics."
+  },
+  "topic": {
+    "addAnswer": {
+      "label": "Add a new reply",
+      "message": "to add a reply"
+    },
+    "closed": "This topic is closed: it no longer accepts replies."
+  },
+  "topics": {
+    "label": "Topics",
+    "empty": "No topic in this category.",
+    "previous": "Previous",
+    "next": "Next",
+    "headers": {
+      "discussions": "Topics",
+      "answers": "Replies",
+      "views": "Views",
+      "lastMessage": "Last post"
+    }
+  },
+  "topicCard": {
+    "closed": "Closed topic",
+    "open": "Open topic",
+    "pinned": "Pinned",
+    "by": "by",
+    "select": "Select the topic \"{{title}}\"",
+    "edit": "Edit the topic",
+    "move": "Move the topic",
+    "delete": "Delete the topic"
+  },
+  "moderation": {
+    "success_one": "{{count}} topic moderated.",
+    "success_other": "{{count}} topics moderated.",
+    "error": "Could not moderate the selection.",
+    "actions": {
+      "open": "Open the selection",
+      "close": "Close the selection",
+      "pin": "Pin the selection",
+      "unpin": "Unpin the selection"
+    }
+  },
+  "delete": {
+    "confirm": "Delete the topic \"{{title}}\" and all its replies?",
+    "success": "Topic deleted.",
+    "error": "Could not delete the topic."
+  },
+  "move": {
+    "title": "Move the topic: {{title}}",
+    "description": "The topic moves with all its replies.",
+    "label": "Destination category",
+    "placeholder": "Choose a category…",
+    "cancel": "Cancel",
+    "confirm": "Move",
+    "success": "Topic moved.",
+    "error": "Could not move the topic."
+  },
+  "legend": {
+    "label": "Topic legend",
+    "open": "Open topic",
+    "closed": "Closed topic",
+    "pinned": "Pinned topic"
+  },
+  "form": {
+    "title": {
+      "label": "Title",
+      "placeholder": "Title",
+      "required": "The title is required.",
+      "min": "The title must contain at least 5 characters.",
+      "max": "The title must contain at most 80 characters."
+    },
+    "content": {
+      "label": "Message",
+      "placeholder": "Message",
+      "required": "The message is required.",
+      "min": "The message must contain at least 5 characters.",
+      "max": "The message must contain at most 1000 characters."
+    },
+    "submit": {
+      "add": { "label": "Add", "busy": "Adding…" },
+      "update": { "label": "Update", "busy": "Updating…" }
+    },
+    "preview": "Preview",
+    "addSuccess": "Topic added.",
+    "updateSuccess": "Topic updated.",
+    "addError": "Could not add the topic.",
+    "updateError": "Could not update the topic."
+  },
+  "modal": {
+    "previewTitle": "Topic preview",
+    "previewDescription": "The topic as the members will read it."
+  }
+}

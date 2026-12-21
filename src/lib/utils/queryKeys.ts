@@ -23,6 +23,10 @@ import type {
   ContactTab,
 } from "@/features/Contact/types/contact";
 import type {
+  ForumPostListParams,
+  ForumTopicListParams,
+} from "@/features/Forum/types/forum";
+import type {
   MessageState,
   ReceivedMessageListParams,
 } from "@/features/Mailbox/types/mailbox";
@@ -148,6 +152,19 @@ export const contactKeys = {
   ) => [...contactKeys.mine(userId), "list", tab, params] as const,
   receivedCount: (userId: string | undefined) =>
     [...contactKeys.mine(userId), "received-count"] as const,
+} as const;
+
+// Forum : le même pour tous les lecteurs, l'API ne distingue que les droits
+// d'écriture.
+export const forumKeys = {
+  all: ["forum"] as const,
+  categories: () => [...forumKeys.all, "categories"] as const,
+  topics: (params: ForumTopicListParams) =>
+    [...forumKeys.all, "topics", params] as const,
+  topic: (id: string | undefined) => [...forumKeys.all, "topic", id] as const,
+  posts: (params: ForumPostListParams) =>
+    [...forumKeys.all, "posts", params] as const,
+  post: (id: string | undefined) => [...forumKeys.all, "post", id] as const,
 } as const;
 
 // Messagerie du membre connecté.

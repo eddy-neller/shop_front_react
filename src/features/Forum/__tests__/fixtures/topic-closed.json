@@ -1,0 +1,25 @@
+{
+  "id": "f1000000-0000-4000-8000-000000000002",
+  "categoryId": "c1000000-0000-4000-8000-000000000011",
+  "title": "Old thread",
+  "slug": "old-thread",
+  "pinned": false,
+  "closed": true,
+  "nbPost": 1,
+  "nbView": 4,
+  "member": null,
+  "lastPost": {
+    "id": "e1000000-0000-4000-8000-000000000004",
+    "createdAt": "2026-10-01T10:00:00+00:00",
+    "member": null
+  },
+  "initialPost": {
+    "id": "e1000000-0000-4000-8000-000000000004",
+    "content": "This thread is over.",
+    "member": null,
+    "createdAt": "2026-10-01T10:00:00+00:00",
+    "updatedAt": "2026-10-01T10:00:00+00:00"
+  },
+  "createdAt": "2026-10-01T10:00:00+00:00",
+  "updatedAt": "2026-10-01T10:00:00+00:00"
+}

@@ -1,0 +1,43 @@
+[
+  {
+    "id": "e1000000-0000-4000-8000-000000000001",
+    "topicId": "f1000000-0000-4000-8000-000000000001",
+    "content": "Welcome everyone, introduce yourself.",
+    "initial": true,
+    "member": {
+      "userAccountId": "d7d1d486-2a9c-41f9-8d87-4c39134bc307",
+      "username": "anna",
+      "quote": "Carpe diem",
+      "signature": "Anna from the team",
+      "userbarUrl": null,
+      "nbPost": 5
+    },
+    "createdAt": "2026-11-20T10:00:00+00:00",
+    "updatedAt": "2026-11-20T10:00:00+00:00"
+  },
+  {
+    "id": "e1000000-0000-4000-8000-000000000002",
+    "topicId": "f1000000-0000-4000-8000-000000000001",
+    "content": "Hi, I am Bruno.",
+    "initial": false,
+    "member": {
+      "userAccountId": "b2000000-0000-4000-8000-000000000002",
+      "username": "bruno",
+      "quote": null,
+      "signature": null,
+      "userbarUrl": "/uploads/images/user/userbar/bruno.jpg",
+      "nbPost": 1
+    },
+    "createdAt": "2026-11-21T10:00:00+00:00",
+    "updatedAt": "2026-11-22T10:00:00+00:00"
+  },
+  {
+    "id": "e1000000-0000-4000-8000-000000000003",
+    "topicId": "f1000000-0000-4000-8000-000000000001",
+    "content": "Hello from a former member.",
+    "initial": false,
+    "member": null,
+    "createdAt": "2026-12-01T10:00:00+00:00",
+    "updatedAt": "2026-12-01T10:00:00+00:00"
+  }
+]
