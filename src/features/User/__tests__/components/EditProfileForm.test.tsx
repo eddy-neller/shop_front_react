@@ -1,7 +1,5 @@
 import "@/lib/utils/tests/mocks/mockAuthHelper";
-import "@/lib/utils/tests/mocks/mockRouterHelper";
 import "@/lib/utils/tests/mocks/mockToastHelper";
-import { navigate } from "@/lib/utils/tests/mocks/mockRouterHelper";
 import { toast } from "@/lib/utils/tests/mocks/mockToastHelper";
 import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -20,18 +18,29 @@ vi.mock("@/features/User/lib/api/member", () => ({
 
 import { updateMyMemberProfile } from "@/features/User/lib/api/member";
 import EditProfileForm from "@/features/User/components/EditProfileForm";
+import {
+  MemberAboutFields,
+  MemberSignatureFields,
+} from "@/features/User/components/MemberProfileFields";
 
 const member = rawMember as CommunityMember;
 
 describe("EditProfileForm", () => {
+  const onDone = vi.fn();
+
   const setup = () => {
     const user = userEvent.setup();
-    renderComponentQuery(<EditProfileForm member={member} />);
+    renderComponentQuery(
+      <EditProfileForm member={member} onDone={onDone}>
+        <MemberAboutFields />
+        <MemberSignatureFields />
+      </EditProfileForm>
+    );
     return user;
   };
 
   const submit = (user: ReturnType<typeof userEvent.setup>) =>
-    user.click(screen.getByRole("button", { name: /change profile/i }));
+    user.click(screen.getByRole("button", { name: /^save$/i }));
 
   it("should fill the fields with the current profile", () => {
     setup();
@@ -114,7 +123,7 @@ describe("EditProfileForm", () => {
       });
     });
 
-    it("should show a toast and go back to the profile", async () => {
+    it("should show a toast and end the edition", async () => {
       vi.mocked(updateMyMemberProfile).mockResolvedValueOnce(member);
       const user = setup();
 
@@ -125,7 +134,7 @@ describe("EditProfileForm", () => {
           "Profile updated successfully!"
         );
       });
-      expect(navigate).toHaveBeenCalledWith("/user/profile");
+      expect(onDone).toHaveBeenCalledTimes(1);
     });
   });
 
@@ -146,7 +155,7 @@ describe("EditProfileForm", () => {
       expect(
         await screen.findByText("This value is not a valid URL.")
       ).toBeInTheDocument();
-      expect(navigate).not.toHaveBeenCalled();
+      expect(onDone).not.toHaveBeenCalled();
     });
 
     it("should display a toast on a server error", async () => {
@@ -160,7 +169,7 @@ describe("EditProfileForm", () => {
       await waitFor(() => {
         expect(toast.error).toHaveBeenCalled();
       });
-      expect(navigate).not.toHaveBeenCalled();
+      expect(onDone).not.toHaveBeenCalled();
     });
   });
 
@@ -173,7 +182,28 @@ describe("EditProfileForm", () => {
     await submit(user);
 
     expect(
-      await screen.findByRole("button", { name: /changing/i })
+      await screen.findByRole("button", { name: /saving/i })
     ).toBeDisabled();
+  });
+
+  it("should end the edition without saving on cancel", async () => {
+    const user = setup();
+
+    await user.type(screen.getByLabelText(/^job$/i), "Developer");
+    await user.click(screen.getByRole("button", { name: /^cancel$/i }));
+
+    expect(onDone).toHaveBeenCalledTimes(1);
+    expect(updateMyMemberProfile).not.toHaveBeenCalled();
+  });
+
+  it("should show its intro and the website hint", () => {
+    setup();
+
+    expect(
+      screen.getByText(/appears on your public profile/i)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/https:\/\/www\.en-develop\.fr/)
+    ).toBeInTheDocument();
   });
 });

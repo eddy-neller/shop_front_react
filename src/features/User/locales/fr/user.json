@@ -79,7 +79,8 @@
     "job": "Travail :",
     "website": "Site web :",
     "quote": "Citation :",
-    "signature": "Signature :"
+    "signature": "Signature :",
+    "edit": "Modifier le profil"
   },
   "avatar": {
     "alt": "Avatar de {{username}}"
@@ -119,6 +120,7 @@
       }
     },
     "editProfile": {
+      "title": "Modifier le profil",
       "intro": "Ces informations figurent sur votre profil public. Videz un champ pour l'en retirer.",
       "city": {
         "label": "Ville",
@@ -158,9 +160,10 @@
         "max": "La signature doit contenir au plus 150 caractères"
       },
       "submit": {
-        "label": "Modifier le profil",
-        "busy": "Modification…"
+        "label": "Enregistrer",
+        "busy": "Enregistrement…"
       },
+      "cancel": "Annuler",
       "toast": {
         "success": "Profil modifié avec succès !",
         "error": "Une erreur est survenue lors de la mise à jour de votre profil."
@@ -222,7 +225,6 @@
     "menuAria": "Menu utilisateur",
     "dashboard": "Tableau de bord",
     "profile": "Profil",
-    "editProfile": "Modifier le profil",
     "addresses": "Adresses",
     "avatar": "Avatar",
     "userbar": "Userbar",

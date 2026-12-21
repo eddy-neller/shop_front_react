@@ -85,7 +85,8 @@
     "job": "Job:",
     "website": "Website:",
     "quote": "Quote:",
-    "signature": "Signature:"
+    "signature": "Signature:",
+    "edit": "Edit profile"
   },
   "avatar": {
     "alt": "{{username}}'s avatar"
@@ -125,6 +126,7 @@
       }
     },
     "editProfile": {
+      "title": "Edit profile",
       "intro": "This information appears on your public profile. Empty a field to remove it.",
       "city": {
         "label": "City",
@@ -164,9 +166,10 @@
         "max": "Signature must be at most 150 characters"
       },
       "submit": {
-        "label": "Change profile",
-        "busy": "Changing…"
+        "label": "Save",
+        "busy": "Saving…"
       },
+      "cancel": "Cancel",
       "toast": {
         "success": "Profile updated successfully!",
         "error": "An error occurred while updating your profile."
@@ -225,7 +228,6 @@
     "menu": "User menu",
     "dashboard": "Dashboard",
     "profile": "Profile",
-    "editProfile": "Edit profile",
     "addresses": "Addresses",
     "avatar": "Avatar",
     "userbar": "Userbar",

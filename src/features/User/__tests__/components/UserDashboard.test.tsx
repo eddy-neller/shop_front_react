@@ -22,7 +22,7 @@ describe("UserDashboard", () => {
     );
     expect(screen.getByRole("link", { name: /edit profile/i })).toHaveAttribute(
       "href",
-      "/user/edit-profile"
+      "/user/profile?edit"
     );
   });
 

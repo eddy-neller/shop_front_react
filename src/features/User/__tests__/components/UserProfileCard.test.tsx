@@ -1,4 +1,7 @@
+import "@/lib/utils/tests/mocks/mockAuthHelper";
+import "@/lib/utils/tests/mocks/mockRouterHelper";
 import { screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import UserProfileCard from "@/features/User/components/UserProfileCard";
 import { renderComponentQuery } from "@/lib/utils/tests/renderComponent";
 import { coupeMot, supRepLettre } from "@/lib/utils/helper";
@@ -7,6 +10,11 @@ import userMock from "@/features/User/__tests__/fixtures/user-admin.json";
 import rawMember from "@/features/User/__tests__/fixtures/member.json";
 import rawMemberUserbar from "@/features/User/__tests__/fixtures/member-userbar.json";
 import type { CommunityMember } from "@/features/User/types/member";
+
+vi.mock("@/features/User/lib/api/member", () => ({
+  getMyMember: vi.fn(),
+  updateMyMemberProfile: vi.fn(),
+}));
 
 describe("UserProfileCard", () => {
   const user: User = userMock;
@@ -83,5 +91,67 @@ describe("UserProfileCard", () => {
     expect(
       screen.queryByRole("img", { name: /'s userbar$/ })
     ).not.toBeInTheDocument();
+  });
+
+  describe("edit mode", () => {
+    const onEdit = vi.fn();
+    const onEditEnd = vi.fn();
+
+    const setupEdit = (isEditing: boolean, withMember?: CommunityMember) => {
+      renderComponentQuery(
+        <UserProfileCard
+          user={user}
+          member={withMember}
+          isEditing={isEditing}
+          onEdit={onEdit}
+          onEditEnd={onEditEnd}
+        />
+      );
+    };
+
+    it("should ask to enter the edit mode", async () => {
+      setupEdit(false, member);
+
+      await userEvent.click(
+        screen.getByRole("button", { name: /edit profile/i })
+      );
+
+      expect(onEdit).toHaveBeenCalledTimes(1);
+    });
+
+    it("should offer no edition without a community profile", () => {
+      setupEdit(true);
+
+      expect(
+        screen.queryByRole("button", { name: /edit profile/i })
+      ).not.toBeInTheDocument();
+      expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
+    });
+
+    it("should turn the community fields into inputs in place", () => {
+      setupEdit(true, member);
+
+      expect(screen.getByLabelText(/^city$/i)).toHaveValue("Lyon");
+      expect(screen.getByLabelText(/^quote$/i)).toHaveValue("Carpe diem");
+      expect(screen.queryByText("City:")).not.toBeInTheDocument();
+      expect(
+        screen.queryByRole("button", { name: /edit profile/i })
+      ).not.toBeInTheDocument();
+    });
+
+    it("should keep the account data readable while editing", () => {
+      setupEdit(true, member);
+
+      expect(screen.getByText(/venom@en-develop.fr/i)).toBeInTheDocument();
+      expect(screen.getByText(/sign-ins/i)).toBeInTheDocument();
+    });
+
+    it("should end the edition on cancel", async () => {
+      setupEdit(true, member);
+
+      await userEvent.click(screen.getByRole("button", { name: /^cancel$/i }));
+
+      expect(onEditEnd).toHaveBeenCalledTimes(1);
+    });
   });
 });

@@ -49,15 +49,18 @@ Déjà présents ici : `Paginate`, `CategoryMenu`, `Spinner`, `LoadingButton`,
 À faire après Jukebox (décidé le 19/12/2026). Prérequis de Mailbox, Contact,
 Forum et News. Manquant ici :
 
-- [x] `EditProfileForm` + `UserEditProfilePage` — `PATCH /community/members/me`,
-      sur `/user/edit-profile` (menu utilisateur et tableau de bord). Ville,
-      passions, travail, citation, site web (http ou https) et signature, aux
-      bornes du back ; un champ vidé efface la valeur. Sans le mot de passe
-      actuel ni la date de naissance d'en_develop : le back ne les demande
-      plus (date retirée du profil public le 14/12/2026). La fiche
-      `/user/profile` les affiche, sous le courriel puis sous les connexions
-      (citation, signature) ; sans profil communautaire, elle montre le compte
-      seul.
+- [x] `EditProfileForm` — `PATCH /community/members/me`. Ville, passions,
+      travail, citation, site web (http ou https) et signature, aux bornes du
+      back ; un champ vidé efface la valeur. Sans le mot de passe actuel ni la
+      date de naissance d'en_develop : le back ne les demande plus (date
+      retirée du profil public le 14/12/2026). La fiche `/user/profile` les
+      affiche, sous le courriel puis sous les connexions (citation,
+      signature) ; sans profil communautaire, elle montre le compte seul.
+      Différence voulue (21/12/2026) : pas de page de modification à part.
+      « Modifier le profil » passe la fiche en mode édition
+      (`/user/profile?edit`) : les champs prennent la place des valeurs, le
+      reste de la fiche reste en lecture ; `/user/edit-profile` y redirige, et
+      le menu utilisateur n'a plus qu'une entrée « Profil ».
 - [x] `UserbarForm` + `UserUserbar` + `UserUserbarPage` —
       `POST /community/members/me/userbar`, sur `/user/userbar` (menu
       utilisateur). PNG, GIF ou JPEG, 200 Ko au plus, exactement 350×19 px :

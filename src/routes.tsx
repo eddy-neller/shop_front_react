@@ -1,4 +1,4 @@
-import { Route } from "react-router";
+import { Navigate, Route } from "react-router";
 import RequireAuthOutlet from "@/features/Auth/components/RequireAuthOutlet";
 import Spinner from "@/components/Spinner";
 import MainLayout from "@/layouts/MainLayout";
@@ -17,7 +17,6 @@ import ForgotPasswordSuccessPage from "@/features/Auth/pages/ForgotPasswordSucce
 import ResetPasswordPage from "@/features/Auth/pages/ResetPasswordPage";
 import UserHomePage from "@/features/User/pages/UserHomePage";
 import UserProfilePage from "@/features/User/pages/UserProfilePage";
-import UserEditProfilePage from "@/features/User/pages/UserEditProfilePage";
 import UserEditPasswordPage from "@/features/User/pages/UserEditPasswordPage";
 import UserAvatarPage from "@/features/User/pages/UserAvatarPage";
 import UserUserbarPage from "@/features/User/pages/UserUserbarPage";
@@ -163,7 +162,11 @@ const AppRoutes = (
       <Route path="user">
         <Route index element={<UserHomePage />} />
         <Route path="profile" element={<UserProfilePage />} />
-        <Route path="edit-profile" element={<UserEditProfilePage />} />
+        {/* Ancienne page de modification : la fiche porte désormais son mode édition. */}
+        <Route
+          path="edit-profile"
+          element={<Navigate to="/user/profile?edit" replace />}
+        />
         <Route path="password" element={<UserEditPasswordPage />} />
         <Route path="avatar" element={<UserAvatarPage />} />
         <Route path="userbar" element={<UserUserbarPage />} />

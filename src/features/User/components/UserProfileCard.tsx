@@ -1,26 +1,39 @@
-import { Mail } from "lucide-react";
+import { Mail, UserPen } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { Button } from "@/components/ui/button";
 import { coupeMot, formatDate, supRepLettre } from "@/lib/utils/helper";
 import type { User } from "@/features/User/types/user";
 import type { CommunityMember } from "@/features/User/types/member";
 import UserAvatar from "@/features/User/components/UserAvatar";
 import UserRole from "@/features/User/components/UserRole";
 import ProfileCardFrame from "@/features/User/components/ProfileCardFrame";
+import EditProfileForm from "@/features/User/components/EditProfileForm";
 import {
   MemberAboutSection,
   MemberSignatureSection,
 } from "@/features/User/components/MemberProfileSections";
+import {
+  MemberAboutFields,
+  MemberSignatureFields,
+} from "@/features/User/components/MemberProfileFields";
 
 interface UserProfileCardProps {
   user: User;
   // Profil public tenu par service_community ; absent tant qu'il n'est pas
   // chargé ou si le compte n'y est pas encore provisionné.
   member?: CommunityMember;
+  // Mode édition, tenu par la page (`?edit` dans l'URL).
+  isEditing?: boolean;
+  onEdit?: () => void;
+  onEditEnd?: () => void;
 }
 
 export default function UserProfileCard({
   user,
   member,
+  isEditing = false,
+  onEdit,
+  onEditEnd,
 }: UserProfileCardProps) {
   const { t, i18n } = useTranslation("user");
   const dateLocale = i18n.language.startsWith("fr") ? "fr-FR" : "en-US";
@@ -29,19 +42,11 @@ export default function UserProfileCard({
     username: coupeMot(supRepLettre(user.username), 15),
   };
 
-  return (
-    <ProfileCardFrame
-      username={formattedUser.username}
-      aside={
-        <>
-          <UserAvatar
-            avatarUrl={user.avatarUrl}
-            username={formattedUser.username}
-          />
-          <UserRole roles={user.roles} />
-        </>
-      }
-    >
+  // Sans profil communautaire, il n'y a rien à modifier.
+  const editing = isEditing && member && onEditEnd;
+
+  const content = (
+    <>
       <div className="flex items-center gap-2">
         <Mail className="h-4 w-4 text-muted-foreground" />
         <span className="font-semibold">{t("profileCard.email")}</span>
@@ -52,7 +57,12 @@ export default function UserProfileCard({
           {user.email}
         </a>
       </div>
-      {member && <MemberAboutSection member={member} />}
+      {member &&
+        (editing ? (
+          <MemberAboutFields />
+        ) : (
+          <MemberAboutSection member={member} />
+        ))}
       <div className="space-y-2 pt-2 border-t">
         <div>
           <span className="font-semibold">{t("profileCard.registered")}</span>{" "}
@@ -69,11 +79,52 @@ export default function UserProfileCard({
           {user.nbLogin}
         </div>
       </div>
-      {member && (
-        <MemberSignatureSection
-          member={member}
-          username={formattedUser.username}
-        />
+      {member &&
+        (editing ? (
+          <MemberSignatureFields />
+        ) : (
+          <MemberSignatureSection
+            member={member}
+            username={formattedUser.username}
+          />
+        ))}
+    </>
+  );
+
+  return (
+    <ProfileCardFrame
+      username={formattedUser.username}
+      action={
+        member &&
+        onEdit &&
+        !editing && (
+          <Button
+            variant="outline"
+            size="sm"
+            className="gap-2"
+            onClick={onEdit}
+          >
+            <UserPen className="h-4 w-4" />
+            {t("profileCard.edit")}
+          </Button>
+        )
+      }
+      aside={
+        <>
+          <UserAvatar
+            avatarUrl={user.avatarUrl}
+            username={formattedUser.username}
+          />
+          <UserRole roles={user.roles} />
+        </>
+      }
+    >
+      {editing ? (
+        <EditProfileForm member={member} onDone={onEditEnd}>
+          {content}
+        </EditProfileForm>
+      ) : (
+        content
       )}
     </ProfileCardFrame>
   );
