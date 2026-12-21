@@ -171,6 +171,24 @@ const AppRoutes = (
         <Route path="avatar" element={<UserAvatarPage />} />
         <Route path="userbar" element={<UserUserbarPage />} />
         <Route path="addresses" element={<UserAddressesPage />} />
+        <Route path="contact">
+          <Route
+            index
+            lazy={async () => ({
+              Component: (
+                await import("@/features/Contact/pages/ContactHomePage")
+              ).default,
+            })}
+          />
+          <Route
+            path="add"
+            lazy={async () => ({
+              Component: (
+                await import("@/features/Contact/pages/ContactAddPage")
+              ).default,
+            })}
+          />
+        </Route>
       </Route>
     </Route>
 

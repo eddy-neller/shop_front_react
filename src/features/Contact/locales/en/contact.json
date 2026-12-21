@@ -1,0 +1,90 @@
+{
+  "title": "Contacts",
+  "nav": {
+    "contacts": "Contacts",
+    "badge_one": "Contacts: {{count}} pending request",
+    "badge_other": "Contacts: {{count}} pending requests",
+    "addContact": "Add as contact"
+  },
+  "helmet": {
+    "home": { "title": "E.N Develop - Contacts", "description": "Contacts" },
+    "add": {
+      "title": "E.N Develop - New contact",
+      "description": "New contact"
+    }
+  },
+  "breadcrumb": {
+    "dashboard": "Dashboard",
+    "home": "Contacts",
+    "add": "New contact"
+  },
+  "home": {
+    "tagline": "Your contacts and your pending requests.",
+    "howToAdd": "To add a contact, open their public profile (from the forum or the news) and choose \"Add as contact\"."
+  },
+  "list": {
+    "label": "Contacts",
+    "tabs": {
+      "label": "Contact categories",
+      "accepted": "My contacts",
+      "received": "Received requests",
+      "sent": "Sent requests"
+    },
+    "empty": {
+      "accepted": "You have no contact yet.",
+      "received": "No pending request.",
+      "sent": "You have not sent any request."
+    },
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "card": {
+    "anonymous": "Member",
+    "since": "Since {{date}}",
+    "askedAt": "Requested on {{date}}",
+    "state": {
+      "pending": "Pending",
+      "accepted": "Accepted"
+    }
+  },
+  "actions": {
+    "accept": {
+      "label": "Accept the request from {{username}}",
+      "confirm": "Accept the contact request from {{username}}?",
+      "success": "Contact accepted.",
+      "error": "Could not accept the request."
+    },
+    "ignore": {
+      "label": "Ignore the request from {{username}}",
+      "confirm": "Ignore the contact request from {{username}}?",
+      "success": "Request ignored.",
+      "error": "Could not ignore the request."
+    },
+    "cancel": {
+      "label": "Cancel the request to {{username}}",
+      "confirm": "Cancel the contact request to {{username}}?",
+      "success": "Request cancelled.",
+      "error": "Could not cancel the request."
+    },
+    "delete": {
+      "label": "Remove {{username}} from your contacts",
+      "confirm": "Remove {{username}} from your contacts?",
+      "success": "Contact removed.",
+      "error": "Could not remove this contact."
+    }
+  },
+  "add": {
+    "intro": "Send a contact request to {{username}}?",
+    "explain": "{{username}} can accept or ignore it. Once accepted, each of you will see the other among their contacts.",
+    "noMember": "Pick a member first: open their public profile (from the forum or the news) and click \"Add as contact\".",
+    "self": "You cannot add yourself.",
+    "back": "Back to contacts",
+    "submit": { "label": "Send the request", "busy": "Sending…" },
+    "success": "Contact request sent.",
+    "error": "Could not send the contact request."
+  },
+  "errors": {
+    "loadEntries": "Error while loading the contacts.",
+    "loadMember": "This member does not exist."
+  }
+}

@@ -22,6 +22,18 @@ shadcn), au rythme de leur migration côté back dans `service_community`.
       kernel, CQRS, JWT, pagination, cache), aucun domaine métier : une feature
       ne migre côté front que lorsque ses endpoints existent.
 
+## Modifications back à déterminer
+
+Relevées en portant Contact, Mailbox et Forum ; le front s'en passe pour
+l'instant, avec les contournements notés dans le suivi.
+
+- [ ] **Annuaire des membres pour un membre.** `GET /community/members` est
+      réservé à l'administrateur. Sans lui, ni la demande de contact ni le
+      choix des destinataires d'un message n'ont de liste déroulante comme sur
+      en_develop (`other-users`).
+- [ ] **Filtre multi-états de `GET /community/contacts/sent`** (`state[]=asked&state[]=ignored`),
+      pour que l'onglet des demandes envoyées n'affiche plus celles acceptées.
+
 ## Prérequis front
 
 Déjà présents ici : `Paginate`, `CategoryMenu`, `Spinner`, `LoadingButton`,
@@ -78,7 +90,9 @@ Forum et News. Manquant ici :
       « Ce membre n'existe pas ». La fiche privée et le profil public
       partagent leur cadre (`ProfileCardFrame`) et leurs sections
       (`MemberProfileSections`).
-- [ ] Liste des destinataires — `GET /users/me/other-users` (Mailbox, Contact)
+- [ ] Liste des destinataires — `GET /users/me/other-users` (Mailbox, Contact).
+      Absente de service_community pour un membre : voir « Modifications back
+      à déterminer ».
 
 Ces endpoints sont ceux d'en_develop ; ceux du profil passent sous
 `/community`, qui porte le profil.
@@ -172,7 +186,22 @@ utilisateur, et le Forum en dernier.
       Cache isolé par compte (auteur et administrateur voient les articles en
       attente), purgé à la déconnexion. L'écriture des articles existe côté
       back, pas ici.
-- [ ] Contact
+- [x] Contact : carnet du membre sur `/user/contact`, en trois onglets gardés
+      dans l'URL (`?tab=`) et paginés par 12 (`?page=`) : ses contacts
+      (acceptés, qu'il ait envoyé ou reçu la demande), les demandes reçues en
+      attente (accepter, ignorer) et ses demandes envoyées (annuler). Une
+      demande ignorée reste « en attente » pour son auteur, comme sur
+      en_develop. Compteur des demandes reçues dans la barre (relu toutes les
+      30 s) et entrée « Contacts » dans le menu utilisateur. Cache isolé par
+      compte (`contactKeys`), purgé à la déconnexion.
+      Différences imposées par le back : pas de liste déroulante des membres,
+      `other-users` n'existant pas pour un membre (`GET /community/members` est
+      réservé à l'administrateur). La demande part du profil public d'un membre
+      (« Ajouter en contact »), qui mène à `/user/contact/add?member=<id>` pour
+      la confirmer. Ni avatar ni dernière visite sur la carte : le service ne
+      les connaît pas, l'avatar montre les initiales. L'onglet des demandes
+      envoyées liste aussi celles acceptées (badge « Acceptée ») : l'API ne
+      filtre que sur un état, et celles en attente et ignorées doivent y rester.
 - [ ] Mailbox
 - [ ] Forum
 - [x] Accueil et navigation : barre sombre et logo E.N Develop, menu

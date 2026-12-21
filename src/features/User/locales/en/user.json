@@ -233,6 +233,7 @@
     "addresses": "Addresses",
     "avatar": "Avatar",
     "userbar": "Userbar",
+    "contacts": "Contacts",
     "password": "Password",
     "logout": "Logout"
   }

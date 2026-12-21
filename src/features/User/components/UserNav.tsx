@@ -10,6 +10,7 @@ import {
   ChevronDown,
   MapPin,
   Signature,
+  Users,
 } from "lucide-react";
 import {
   Popover,
@@ -37,6 +38,7 @@ const UserNav = () => {
     "/user/userbar",
     "/user/password",
     "/user/addresses",
+    "/user/contact",
   ];
   const isAuthActive = USER_PATHS.some((p) => location.pathname.startsWith(p));
 
@@ -113,6 +115,15 @@ const UserNav = () => {
             >
               <MapPin className="h-4 w-4" />
               {t("userNav.addresses")}
+            </Link>
+            <Separator className="my-1" />
+            <Link
+              to="/user/contact"
+              onClick={() => setOpen(false)}
+              className="flex items-center gap-2 px-2 py-1.5 text-sm rounded-sm hover:bg-accent transition-colors"
+            >
+              <Users className="h-4 w-4" />
+              {t("userNav.contacts")}
             </Link>
             <Separator className="my-1" />
             <button

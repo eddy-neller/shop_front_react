@@ -2,6 +2,7 @@ import { useCallback } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   cartKeys,
+  contactKeys,
   galleryKeys,
   jukeboxKeys,
   memberKeys,
@@ -44,6 +45,7 @@ export const useLogout = () => {
       queryClient.removeQueries({ queryKey: galleryKeys.all });
       queryClient.removeQueries({ queryKey: jukeboxKeys.all });
       queryClient.removeQueries({ queryKey: newsKeys.all });
+      queryClient.removeQueries({ queryKey: contactKeys.all });
       signOut();
 
       // Raison posée par httpClient ou MainLayout ; une fermeture voulue

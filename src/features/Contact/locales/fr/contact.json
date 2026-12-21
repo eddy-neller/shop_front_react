@@ -1,0 +1,90 @@
+{
+  "title": "Contacts",
+  "nav": {
+    "contacts": "Contacts",
+    "badge_one": "Contacts : {{count}} demande en attente",
+    "badge_other": "Contacts : {{count}} demandes en attente",
+    "addContact": "Ajouter en contact"
+  },
+  "helmet": {
+    "home": { "title": "E.N Develop - Contacts", "description": "Contacts" },
+    "add": {
+      "title": "E.N Develop - Nouveau contact",
+      "description": "Nouveau contact"
+    }
+  },
+  "breadcrumb": {
+    "dashboard": "Tableau de bord",
+    "home": "Contacts",
+    "add": "Nouveau contact"
+  },
+  "home": {
+    "tagline": "Vos contacts et vos demandes en cours.",
+    "howToAdd": "Pour ajouter un contact, ouvrez son profil public (depuis le forum ou les actualités) et choisissez « Ajouter en contact »."
+  },
+  "list": {
+    "label": "Contacts",
+    "tabs": {
+      "label": "Catégories de contacts",
+      "accepted": "Mes contacts",
+      "received": "Demandes reçues",
+      "sent": "Demandes envoyées"
+    },
+    "empty": {
+      "accepted": "Vous n'avez pas encore de contact.",
+      "received": "Aucune demande en attente.",
+      "sent": "Vous n'avez envoyé aucune demande."
+    },
+    "previous": "Précédent",
+    "next": "Suivant"
+  },
+  "card": {
+    "anonymous": "Membre",
+    "since": "Depuis {{date}}",
+    "askedAt": "Demande du {{date}}",
+    "state": {
+      "pending": "En attente",
+      "accepted": "Acceptée"
+    }
+  },
+  "actions": {
+    "accept": {
+      "label": "Accepter la demande de {{username}}",
+      "confirm": "Accepter la demande de contact de {{username}} ?",
+      "success": "Contact accepté.",
+      "error": "Impossible d'accepter la demande."
+    },
+    "ignore": {
+      "label": "Ignorer la demande de {{username}}",
+      "confirm": "Ignorer la demande de contact de {{username}} ?",
+      "success": "Demande ignorée.",
+      "error": "Impossible d'ignorer la demande."
+    },
+    "cancel": {
+      "label": "Annuler la demande à {{username}}",
+      "confirm": "Annuler la demande de contact à {{username}} ?",
+      "success": "Demande annulée.",
+      "error": "Impossible d'annuler la demande."
+    },
+    "delete": {
+      "label": "Retirer {{username}} de vos contacts",
+      "confirm": "Retirer {{username}} de vos contacts ?",
+      "success": "Contact retiré.",
+      "error": "Impossible de retirer ce contact."
+    }
+  },
+  "add": {
+    "intro": "Envoyer une demande de contact à {{username}} ?",
+    "explain": "{{username}} pourra l'accepter ou l'ignorer. Une fois acceptée, chacun de vous verra l'autre dans ses contacts.",
+    "noMember": "Choisissez d'abord un membre : ouvrez son profil public (depuis le forum ou les actualités) et cliquez sur « Ajouter en contact ».",
+    "self": "Vous ne pouvez pas vous ajouter vous-même.",
+    "back": "Retour aux contacts",
+    "submit": { "label": "Envoyer la demande", "busy": "Envoi…" },
+    "success": "Demande de contact envoyée.",
+    "error": "Impossible d'envoyer la demande de contact."
+  },
+  "errors": {
+    "loadEntries": "Erreur lors du chargement des contacts.",
+    "loadMember": "Ce membre n'existe pas."
+  }
+}

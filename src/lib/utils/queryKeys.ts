@@ -18,6 +18,10 @@ import type {
   NewsArticleListParams,
   NewsCommentListParams,
 } from "@/features/News/types/news";
+import type {
+  ContactListParams,
+  ContactTab,
+} from "@/features/Contact/types/contact";
 
 /**
  * Clés de requête centralisées pour TanStack Query
@@ -126,6 +130,20 @@ export const jukeboxKeys = {
     userId: string | undefined,
     params: JukeboxSongListParams | undefined
   ) => [...jukeboxKeys.viewer(userId), "songs", params ?? null] as const,
+} as const;
+
+// Carnet de contacts du membre connecté.
+export const contactKeys = {
+  all: ["contact"] as const,
+  mine: (userId: string | undefined) =>
+    [...contactKeys.all, "mine", userId ?? null] as const,
+  list: (
+    userId: string | undefined,
+    tab: ContactTab,
+    params: ContactListParams
+  ) => [...contactKeys.mine(userId), "list", tab, params] as const,
+  receivedCount: (userId: string | undefined) =>
+    [...contactKeys.mine(userId), "received-count"] as const,
 } as const;
 
 // Indexées sur le lecteur : l'auteur et l'administrateur voient les articles en

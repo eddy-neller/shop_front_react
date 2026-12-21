@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import UserAvatar from "@/features/User/components/UserAvatar";
 import ProfileCardFrame from "@/features/User/components/ProfileCardFrame";
@@ -10,6 +11,8 @@ import { coupeMot, supRepLettre } from "@/lib/utils/helper";
 
 interface MemberPublicProfileCardProps {
   member: CommunityMember;
+  // Actions du lecteur connecté envers ce membre (ajout en contact…).
+  action?: ReactNode;
 }
 
 // Profil visible de tous. service_community ne connaît ni l'avatar ni les
@@ -17,6 +20,7 @@ interface MemberPublicProfileCardProps {
 // initiales, comme sous les commentaires.
 export default function MemberPublicProfileCard({
   member,
+  action,
 }: MemberPublicProfileCardProps) {
   const { t } = useTranslation("user");
   const username = member.username
@@ -26,6 +30,7 @@ export default function MemberPublicProfileCard({
   return (
     <ProfileCardFrame
       username={username}
+      action={action}
       aside={<UserAvatar username={username} />}
     >
       <MemberAboutSection member={member} isFirst />

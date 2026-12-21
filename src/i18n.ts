@@ -17,6 +17,9 @@ i18n
       if (ns === "news" || ns === "news-comment") {
         return import(`@/features/News/locales/${lng}/${ns}.json`);
       }
+      if (ns === "contact") {
+        return import(`@/features/Contact/locales/${lng}/${ns}.json`);
+      }
       if (ns === "jukebox") {
         return import(`@/features/Jukebox/locales/${lng}/${ns}.json`);
       }

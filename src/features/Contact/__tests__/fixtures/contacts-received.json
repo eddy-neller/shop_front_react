@@ -1,0 +1,16 @@
+[
+  {
+    "id": "a1000000-0000-4000-8000-000000000004",
+    "state": "asked",
+    "requester": {
+      "userAccountId": "b2000000-0000-4000-8000-000000000004",
+      "username": "david"
+    },
+    "recipient": {
+      "userAccountId": "d7d1d486-2a9c-41f9-8d87-4c39134bc307",
+      "username": "anna"
+    },
+    "createdAt": "2026-12-10T09:00:00+00:00",
+    "updatedAt": "2026-12-10T09:00:00+00:00"
+  }
+]

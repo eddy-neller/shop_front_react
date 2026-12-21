@@ -7,6 +7,8 @@ import { useBreadcrumb } from "@/contexts/BreadcrumbContext";
 import Spinner from "@/components/Spinner";
 import ErrorLoadingCard from "@/components/ErrorLoadingCard";
 import PageShell from "@/components/layout/PageShell";
+import { useAuthUser } from "@/features/Auth/hooks/useAuthSession";
+import ContactRequestLink from "@/features/Contact/components/ContactRequestLink";
 import MemberPublicProfileCard from "@/features/User/components/MemberPublicProfileCard";
 import { useMember } from "@/features/User/hooks/useMember";
 
@@ -15,6 +17,7 @@ const UserPublicProfilePage = () => {
   const { setBreadcrumbItems } = useBreadcrumb();
   const { t } = useTranslation("user");
   const { data: member, isPending, isError, error } = useMember(id);
+  const viewerId = useAuthUser()?.id;
 
   const username = member?.username;
 
@@ -56,7 +59,17 @@ const UserPublicProfilePage = () => {
               }
             />
           ) : (
-            <MemberPublicProfileCard member={member} />
+            <MemberPublicProfileCard
+              member={member}
+              action={
+                // Un visiteur connecté, sur le profil d'un autre membre.
+                viewerId && viewerId !== member.userAccountId ? (
+                  <div className="flex flex-wrap gap-2">
+                    <ContactRequestLink memberId={member.userAccountId} />
+                  </div>
+                ) : undefined
+              }
+            />
           )}
         </PageShell>
       )}

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "a1000000-0000-4000-8000-000000000005",
+    "state": "asked",
+    "requester": {
+      "userAccountId": "d7d1d486-2a9c-41f9-8d87-4c39134bc307",
+      "username": "anna"
+    },
+    "recipient": {
+      "userAccountId": "b2000000-0000-4000-8000-000000000005",
+      "username": "emma"
+    },
+    "createdAt": "2026-12-11T09:00:00+00:00",
+    "updatedAt": "2026-12-11T09:00:00+00:00"
+  },
+  {
+    "id": "a1000000-0000-4000-8000-000000000006",
+    "state": "ignored",
+    "requester": {
+      "userAccountId": "d7d1d486-2a9c-41f9-8d87-4c39134bc307",
+      "username": "anna"
+    },
+    "recipient": {
+      "userAccountId": "b2000000-0000-4000-8000-000000000006",
+      "username": null
+    },
+    "createdAt": "2026-12-09T09:00:00+00:00",
+    "updatedAt": "2026-12-12T09:00:00+00:00"
+  },
+  {
+    "id": "a1000000-0000-4000-8000-000000000001",
+    "state": "accepted",
+    "requester": {
+      "userAccountId": "d7d1d486-2a9c-41f9-8d87-4c39134bc307",
+      "username": "anna"
+    },
+    "recipient": {
+      "userAccountId": "b2000000-0000-4000-8000-000000000002",
+      "username": "bruno"
+    },
+    "createdAt": "2026-12-01T09:00:00+00:00",
+    "updatedAt": "2026-12-02T09:00:00+00:00"
+  }
+]

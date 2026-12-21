@@ -1,8 +1,11 @@
+import "@/lib/utils/tests/mocks/mockAuthHelper";
 import { screen, waitFor, within } from "@testing-library/react";
+import { useAuthUser } from "@/features/Auth/hooks/useAuthSession";
 import { renderPage } from "@/lib/utils/tests/renderPage";
 import { expectSpinnerWhileLoading } from "@/lib/utils/tests/base-tests";
 import { makeAxiosError } from "@/lib/utils/tests/axiosHelper";
 import rawMember from "@/features/User/__tests__/fixtures/member.json";
+import rawOtherMember from "@/features/User/__tests__/fixtures/member-other.json";
 import rawAnonymous from "@/features/User/__tests__/fixtures/member-anonymous.json";
 import type { CommunityMember } from "@/features/User/types/member";
 
@@ -15,6 +18,7 @@ import { getMember } from "@/features/User/lib/api/member";
 
 const member = rawMember as CommunityMember;
 const anonymous = rawAnonymous as CommunityMember;
+const otherMember = rawOtherMember as CommunityMember;
 
 describe("UserPublicProfilePage", () => {
   let rendered: ReturnType<typeof renderPage> | undefined;
@@ -106,5 +110,43 @@ describe("UserPublicProfilePage", () => {
     expect(
       await screen.findByText("Unable to load this member's profile.")
     ).toBeInTheDocument();
+  });
+
+  describe("contact request", () => {
+    const signedInAs = (id: string) =>
+      vi.mocked(useAuthUser).mockReturnValue({ id, roles: ["ROLE_USER"] });
+
+    it("should offer a signed-in member to add another member", async () => {
+      signedInAs(member.userAccountId);
+      vi.mocked(getMember).mockResolvedValue(otherMember);
+      setup(otherMember.userAccountId);
+
+      expect(
+        await screen.findByRole("link", { name: /add as contact/i })
+      ).toHaveAttribute(
+        "href",
+        `/user/contact/add?member=${otherMember.userAccountId}`
+      );
+    });
+
+    it("should not offer it on one's own profile", async () => {
+      signedInAs(member.userAccountId);
+      setup();
+
+      await screen.findByText("anna");
+      expect(
+        screen.queryByRole("link", { name: /add as contact/i })
+      ).not.toBeInTheDocument();
+    });
+
+    it("should not offer it to a visitor", async () => {
+      vi.mocked(useAuthUser).mockReturnValue(null);
+      setup();
+
+      await screen.findByText("anna");
+      expect(
+        screen.queryByRole("link", { name: /add as contact/i })
+      ).not.toBeInTheDocument();
+    });
   });
 });

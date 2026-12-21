@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import AuthNav from "@/features/Auth/components/AuthNav";
 import UserNav from "@/features/User/components/UserNav";
 import CartBadge from "@/features/Shop/components/Cart/CartBadge";
+import ContactNavLink from "@/features/Contact/components/ContactNavLink";
 import ModulesMenu from "@/components/layout/ModulesMenu";
 import MobileNav from "@/components/layout/MobileNav";
 import ThemeToggle from "@/components/layout/ThemeToggle";
@@ -105,6 +106,7 @@ export default function Header() {
         <div className="ml-auto flex items-center gap-1">
           <ThemeToggle />
           {isAuthenticated && <CartBadge />}
+          {isAuthenticated && <ContactNavLink />}
           {isAuthenticated ? <UserNav /> : <AuthNav />}
           <div
             role="group"
