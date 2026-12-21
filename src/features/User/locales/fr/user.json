@@ -13,14 +13,16 @@
       "title": "E.N Develop - Modifier le mot de passe",
       "description": "Modifier le mot de passe"
     },
-    "avatar": { "title": "E.N Develop - Avatar", "description": "Avatar" }
+    "avatar": { "title": "E.N Develop - Avatar", "description": "Avatar" },
+    "userbar": { "title": "E.N Develop - Userbar", "description": "Userbar" }
   },
   "breadcrumb": {
     "dashboard": "Tableau de bord",
     "profile": "Mon profil",
     "editProfile": "Modifier le profil",
     "editPassword": "Modifier le mot de passe",
-    "avatar": "Avatar"
+    "avatar": "Avatar",
+    "userbar": "Userbar"
   },
   "errorCard": {
     "title": "Erreur",
@@ -77,11 +79,34 @@
     "member": "Membre",
     "unknown": "Inconnu"
   },
+  "userbar": { "alt": "Userbar de {{username}}" },
+  "userbarPage": {
+    "p1": "Un userbar est une petite image rectangulaire généralement utilisée dans les signatures pour mettre en avant des centres d'intérêt ou des affiliations.",
+    "p2": "Par exemple, il peut indiquer votre appréciation pour le site E.N Develop ou souligner que vous codez en PHP.",
+    "p3": "L'userbar doit avoir une taille standard de 350x19 pixels et un poids maximum de 200 Ko.",
+    "p4": "Dernier point, si l'image contient un contenu pouvant être jugé offensant ou inapproprié pour les visiteurs, l'administrateur se réserve le droit de supprimer l'userbar."
+  },
   "avatarPage": {
     "p1": "Un avatar est une petite image qui aide les visiteurs à vous reconnaître facilement. Il doit être carré, d'une taille standard de 96x96 pixels et d'un poids maximum de 200 KB.",
     "p2": "Dernier point, si l'image contient un contenu pouvant être jugé offensant ou inapproprié pour les visiteurs, l'administrateur se réserve le droit de supprimer l'avatar."
   },
   "forms": {
+    "userbar": {
+      "label": "Userbar",
+      "required": "Veuillez sélectionner un fichier image",
+      "type": "Seules les images PNG, GIF et JPEG sont autorisées",
+      "size": "La taille du fichier doit être d'au plus 200 Ko",
+      "dimensions": "L'userbar doit mesurer exactement 350×19 pixels",
+      "hint": "(PNG, GIF ou JPEG, exactement 350×19 px, 200 Ko max)",
+      "submit": {
+        "label": "Modifier",
+        "busy": "Modification…"
+      },
+      "toast": {
+        "success": "Userbar modifiée avec succès !",
+        "error": "Une erreur est survenue lors du téléversement de votre userbar."
+      }
+    },
     "editProfile": {
       "intro": "Ces informations figurent sur votre profil public. Videz un champ pour l'en retirer.",
       "city": {
@@ -189,6 +214,7 @@
     "editProfile": "Modifier le profil",
     "addresses": "Adresses",
     "avatar": "Avatar",
+    "userbar": "Userbar",
     "password": "Mot de passe",
     "logout": "Déconnexion"
   }

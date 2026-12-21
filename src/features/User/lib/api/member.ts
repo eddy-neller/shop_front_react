@@ -26,3 +26,17 @@ export const updateMyMemberProfile = async (
 
   return response.data;
 };
+
+export const updateMyMemberUserbar = async (
+  userbarFile: File
+): Promise<CommunityMember> => {
+  const formData = new FormData();
+  formData.append("userbarFile", userbarFile);
+
+  const response = await httpClient.post<CommunityMember>(
+    "/community/members/me/userbar",
+    formData
+  );
+
+  return response.data;
+};

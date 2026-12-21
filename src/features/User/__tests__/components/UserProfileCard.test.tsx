@@ -5,6 +5,7 @@ import { coupeMot, supRepLettre } from "@/lib/utils/helper";
 import { User } from "@/features/User/types/user";
 import userMock from "@/features/User/__tests__/fixtures/user-admin.json";
 import rawMember from "@/features/User/__tests__/fixtures/member.json";
+import rawMemberUserbar from "@/features/User/__tests__/fixtures/member-userbar.json";
 import type { CommunityMember } from "@/features/User/types/member";
 
 describe("UserProfileCard", () => {
@@ -19,6 +20,7 @@ describe("UserProfileCard", () => {
   };
 
   const member = rawMember as CommunityMember;
+  const memberWithUserbar = rawMemberUserbar as CommunityMember;
 
   const setup = (withMember?: CommunityMember) => {
     renderComponentQuery(<UserProfileCard user={user} member={withMember} />);
@@ -65,5 +67,21 @@ describe("UserProfileCard", () => {
 
     expect(screen.queryByText("City:")).not.toBeInTheDocument();
     expect(screen.queryByText("Quote:")).not.toBeInTheDocument();
+  });
+
+  it("should show the userbar under the signature", () => {
+    setup(memberWithUserbar);
+
+    expect(
+      screen.getByRole("img", { name: /'s userbar$/ })
+    ).toBeInTheDocument();
+  });
+
+  it("should show no userbar when the member has none", () => {
+    setup(member);
+
+    expect(
+      screen.queryByRole("img", { name: /'s userbar$/ })
+    ).not.toBeInTheDocument();
   });
 });

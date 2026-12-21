@@ -5,6 +5,7 @@ import type { User } from "@/features/User/types/user";
 import type { CommunityMember } from "@/features/User/types/member";
 import UserAvatar from "@/features/User/components/UserAvatar";
 import UserRole from "@/features/User/components/UserRole";
+import UserUserbar from "@/features/User/components/UserUserbar";
 import { useTranslation } from "react-i18next";
 
 interface UserProfileCardProps {
@@ -123,6 +124,10 @@ export default function UserProfileCard({
                 <ProfileRow label={t("profileCard.signature")}>
                   {formatText(member.signature)}
                 </ProfileRow>
+                <UserUserbar
+                  userbarUrl={member.userbarUrl}
+                  username={formattedUser.username}
+                />
               </div>
             )}
           </div>

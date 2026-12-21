@@ -60,6 +60,7 @@ describe("UserNav", () => {
         expect(screen.getByText(/edit profile/i)).toBeInTheDocument();
         expect(screen.getByText(/addresses/i)).toBeInTheDocument();
         expect(screen.getByText(/avatar/i)).toBeInTheDocument();
+        expect(screen.getByText(/userbar/i)).toBeInTheDocument();
         expect(screen.getByText(/password/i)).toBeInTheDocument();
         expect(screen.getByText(/logout/i)).toBeInTheDocument();
       });
@@ -71,6 +72,7 @@ describe("UserNav", () => {
       [/edit profile/i],
       [/addresses/i],
       [/avatar/i],
+      [/userbar/i],
       [/password/i],
     ])("closes user dropdown menu when clicking %s link", async (linkName) => {
       setup();

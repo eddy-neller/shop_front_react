@@ -16,14 +16,19 @@
       "title": "E.N Develop - User Edit Password",
       "description": "Edit Password"
     },
-    "avatar": { "title": "E.N Develop - User Avatar", "description": "Avatar" }
+    "avatar": { "title": "E.N Develop - User Avatar", "description": "Avatar" },
+    "userbar": {
+      "title": "E.N Develop - User Userbar",
+      "description": "Userbar"
+    }
   },
   "breadcrumb": {
     "dashboard": "Dashboard",
     "profile": "My Profile",
     "editProfile": "Edit Profile",
     "editPassword": "Edit Password",
-    "avatar": "Avatar"
+    "avatar": "Avatar",
+    "userbar": "Userbar"
   },
   "errorCard": {
     "title": "Error",
@@ -80,11 +85,34 @@
     "member": "Member",
     "unknown": "Unknown"
   },
+  "userbar": { "alt": "{{username}}'s userbar" },
+  "userbarPage": {
+    "p1": "A userbar is a small, rectangular image typically used in signatures to showcase interests or affiliations.",
+    "p2": "For example, it can indicate your appreciation for the E.N Develop site or highlight that you code in PHP.",
+    "p3": "The userbar must have a standard size of 350x19 pixels and a maximum file size of 200 KB.",
+    "p4": "Last point, if the image contains content that may be deemed offensive or inappropriate for visitors, the administrator reserves the right to remove the userbar."
+  },
   "avatarPage": {
     "p1": "An avatar is a small image used to help visitors recognize you easily. It must be square, with a standard size of 96x96 pixels and a maximum file size of 200 KB.",
     "p2": "Last point, if the image contains content that may be deemed offensive or inappropriate for visitors, the administrator reserves the right to remove the avatar."
   },
   "forms": {
+    "userbar": {
+      "label": "Userbar",
+      "required": "Please select an image file",
+      "type": "Only PNG, GIF and JPEG images are allowed",
+      "size": "File size must be at most 200 KB",
+      "dimensions": "The userbar must be exactly 350×19 pixels",
+      "hint": "(PNG, GIF or JPEG, exactly 350×19 px, 200 KB max)",
+      "submit": {
+        "label": "Change",
+        "busy": "Changing…"
+      },
+      "toast": {
+        "success": "Userbar updated successfully!",
+        "error": "An error occurred while uploading your userbar."
+      }
+    },
     "editProfile": {
       "intro": "This information appears on your public profile. Empty a field to remove it.",
       "city": {
@@ -189,6 +217,7 @@
     "editProfile": "Edit profile",
     "addresses": "Addresses",
     "avatar": "Avatar",
+    "userbar": "Userbar",
     "password": "Password",
     "logout": "Logout"
   }

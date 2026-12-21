@@ -58,7 +58,12 @@ Forum et News. Manquant ici :
       `/user/profile` les affiche, sous le courriel puis sous les connexions
       (citation, signature) ; sans profil communautaire, elle montre le compte
       seul.
-- [ ] `UserbarForm` + `UserUserbar` + `UserUserbarPage` — `POST /users/me/userbar`
+- [x] `UserbarForm` + `UserUserbar` + `UserUserbarPage` —
+      `POST /community/members/me/userbar`, sur `/user/userbar` (menu
+      utilisateur). PNG, GIF ou JPEG, 200 Ko au plus, exactement 350×19 px :
+      les dimensions sont lues dans le navigateur avant l'envoi, pour un
+      message traduit sous le champ. La fiche `/user/profile` montre la
+      userbar sous la signature. Le back n'a pas de route pour la retirer.
 - [ ] `UserPublicProfilePage` — `GET /users/{id}` (déjà dans `lib/api/user.ts`)
 - [ ] Liste des destinataires — `GET /users/me/other-users` (Mailbox, Contact)
 
