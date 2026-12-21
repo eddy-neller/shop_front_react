@@ -12,15 +12,14 @@ en partie d'après un résumé du changelog.
 
 ## Applicables (ordre conseillé)
 
-Aucune : toutes ont été appliquées. TypeScript 6.0 reste possible (voir
-« Bloquées », n° 11).
+Aucune : toutes ont été appliquées.
 
 ## Bloquées
 
 | # | Groupe | Actuel → cible | Bloqué par | Piste |
 |---|---|---|---|---|
 | 10 | `eslint`, `@eslint/js` | 9.39 → 10.16 | `eslint-plugin-react` 7.37.5 (dernière version) : peer `eslint` ≤ ^9.7, l'installation échouera sur un conflit de peers (`ERESOLVE`). Sinon effort faible (3 règles ajoutées à `recommended`, suivi du JSX dans `no-unused-vars`). | Attendre une version du plugin, ou le remplacer. |
-| 11 | `typescript` | 5.9 → 7.0 | `typescript-eslint` n'accepte que TS `<6.1.0`. TS 7 (natif, Go) n'a pas d'API JS avant 7.1. | Passer en **6.0.x** (accepté) ; le `tsconfig` n'utilise aucune option retirée. |
+| 11 | `typescript` | 6.0 → 7.0 | `typescript-eslint` n'accepte que TS `<6.1.0` (d'où `~6.0.3` dans `package.json`). TS 7 (natif, Go) n'a pas d'API JS avant 7.1. | Attendre `typescript-eslint`. Les options dépréciées en 6.0 (`baseUrl`…) disparaissent en 7 : n'en réintroduire aucune. |
 
 ## Déconseillé
 

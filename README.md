@@ -7,7 +7,7 @@ Comme pour `en_shop_api`, ce dépôt est pensé comme un **projet portfolio** qu
 
 ## 🎯 Objectifs du projet
 
-- **Montrer la maîtrise de React 18, Vite et TypeScript 5** pour une SPA moderne, rapide et maintenable.
+- **Montrer la maîtrise de React 18, Vite et TypeScript 6** pour une SPA moderne, rapide et maintenable.
 - **Illustrer une architecture front claire** : séparation des features, composants UI, couches d'accès API, contexts, schémas, types et tests.
 - **Mettre en avant des bonnes pratiques de qualité** : ESLint, Prettier, TypeScript strict, Vitest, Testing Library, gestion d'état serveur avec TanStack Query.
 - **S'intégrer dans l'écosystème complet** : backend Symfony/API Platform (`en_shop_api`) + future interface d'administration.
@@ -34,7 +34,7 @@ l'URL d'API est injectée via les variables d'environnement, pas hardcodée dans
 ## 🛠️ Stack technique & outils
 
 - **React 18** + **Vite 8** pour une SPA performante et une DX rapide.
-- **TypeScript 5** avec configuration stricte.
+- **TypeScript 6** avec configuration stricte.
 - **React Router 7** pour le routing public, invité et authentifié.
 - Une **session d'authentification maison** (`useSyncExternalStore` + JWT en `localStorage`), synchronisée entre onglets.
 - **TanStack Query 5** pour les requêtes, le cache serveur et les états de chargement.
