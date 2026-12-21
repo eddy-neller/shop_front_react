@@ -41,7 +41,9 @@ const CartPage = () => {
       </Helmet>
 
       <div className="container mx-auto min-h-screen px-4 pb-12">
-        <h1 className="mb-8 text-3xl font-bold">{t("title")}</h1>
+        <h1 className="mb-8 text-3xl font-bold text-foreground">
+          {t("title")}
+        </h1>
         {!cart || cart.items.length === 0 ? (
           <div className="rounded-xl border bg-muted/30 p-10 text-center">
             <p className="mb-5 text-muted-foreground">{t("empty")}</p>

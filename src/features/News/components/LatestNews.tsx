@@ -23,7 +23,10 @@ export default function LatestNews() {
     >
       <div className="flex flex-col items-start gap-4 md:flex-row md:items-end md:justify-between">
         <div className="max-w-2xl space-y-3">
-          <h2 id="home-news-title" className="text-4xl font-bold">
+          <h2
+            id="home-news-title"
+            className="text-4xl font-bold text-foreground"
+          >
             {t("title")}
           </h2>
           <p className="text-muted-foreground">{t("home.text")}</p>
