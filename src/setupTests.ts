@@ -60,8 +60,12 @@ Element.prototype.getBoundingClientRect = function (this: Element) {
   return nativeGetBoundingClientRect.call(this);
 };
 
-// Supprimer totalement le dump du DOM
 domConfigure({
+  // findBy* et waitFor attendent 3 s au lieu d'1 : le premier rendu d'une page
+  // charge sa route et ses traductions à la demande, ce qui dépasse 1 s quand
+  // la suite sature le processeur (SurveyPage, NewsPages, PartnerPages).
+  asyncUtilTimeout: 3000,
+  // Supprimer totalement le dump du DOM
   getElementError: (message) => {
     const raw = String(message ?? "");
     // Remove everything after the roles section if present
