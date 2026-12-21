@@ -1,6 +1,7 @@
 import UserProfileCard from "@/features/User/components/UserProfileCard";
 import UserErrorCard from "@/features/User/components/UserErrorCard";
 import { useMe } from "@/features/User/hooks/useUser";
+import { useMyMember } from "@/features/User/hooks/useMember";
 import { useBreadcrumb } from "@/contexts/BreadcrumbContext";
 import { useTranslation } from "react-i18next";
 import { useEffect } from "react";
@@ -13,6 +14,8 @@ const UserProfilePage = () => {
   const { t } = useTranslation("user");
 
   const { data: user, isPending, isError } = useMe();
+  // Un profil communautaire en erreur n'empêche pas d'afficher le compte.
+  const { data: member, isPending: isMemberPending } = useMyMember();
 
   useEffect(() => {
     setBreadcrumbItems([
@@ -25,7 +28,7 @@ const UserProfilePage = () => {
     ]);
   }, [setBreadcrumbItems, t]);
 
-  if (isPending) return <Spinner loading={isPending} fullscreen />;
+  if (isPending || isMemberPending) return <Spinner loading fullscreen />;
   if (isError || !user) {
     return (
       <PageShell>
@@ -42,7 +45,7 @@ const UserProfilePage = () => {
       </Helmet>
 
       <PageShell>
-        <UserProfileCard user={user} />
+        <UserProfileCard user={user} member={member} />
       </PageShell>
     </>
   );

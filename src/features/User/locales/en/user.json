@@ -63,7 +63,13 @@
     "email": "Email:",
     "registered": "Registered on:",
     "lastVisit": "Last Visit:",
-    "logins": "Sign-ins:"
+    "logins": "Sign-ins:",
+    "city": "City:",
+    "hobbies": "Hobbies:",
+    "job": "Job:",
+    "website": "Website:",
+    "quote": "Quote:",
+    "signature": "Signature:"
   },
   "avatar": {
     "alt": "{{username}}'s avatar"

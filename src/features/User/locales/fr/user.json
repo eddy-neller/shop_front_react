@@ -60,7 +60,13 @@
     "email": "Email :",
     "registered": "Inscrit le :",
     "lastVisit": "Dernière visite :",
-    "logins": "Connexions :"
+    "logins": "Connexions :",
+    "city": "Ville :",
+    "hobbies": "Passions :",
+    "job": "Travail :",
+    "website": "Site web :",
+    "quote": "Citation :",
+    "signature": "Signature :"
   },
   "avatar": {
     "alt": "Avatar de {{username}}"

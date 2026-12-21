@@ -55,7 +55,9 @@ Forum et News. Manquant ici :
       bornes du back ; un champ vidé efface la valeur. Sans le mot de passe
       actuel ni la date de naissance d'en_develop : le back ne les demande
       plus (date retirée du profil public le 14/12/2026). La fiche
-      `/user/profile` n'affiche pas encore ces champs.
+      `/user/profile` les affiche, sous le courriel puis sous les connexions
+      (citation, signature) ; sans profil communautaire, elle montre le compte
+      seul.
 - [ ] `UserbarForm` + `UserUserbar` + `UserUserbarPage` — `POST /users/me/userbar`
 - [ ] `UserPublicProfilePage` — `GET /users/{id}` (déjà dans `lib/api/user.ts`)
 - [ ] Liste des destinataires — `GET /users/me/other-users` (Mailbox, Contact)
