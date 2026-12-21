@@ -36,9 +36,9 @@ Use the existing feature-first layout.
 - `src/components/layout/PageHeader.tsx`: the centered `h1` + tagline of the
   public pages (`<PageHeader title={…}>tagline</PageHeader>`).
 - `src/components/category/`: frames of the category modules (Jukebox; the
-  Gallery has its own tile-based layout) — `CategoryBrowser` (category menu in a `menu` slot, the chosen
-  category as `children`) and `CategorySummaryCard` (title, description and a
-  `count` badge slot).
+  Gallery has its own tile-based layout) — `CategoryBrowser` (category menu
+  in a `menu` slot, the chosen category as `children`) and
+  `CategorySummaryCard` (title, description and a `count` badge slot).
 - `src/features/Auth/components/Layout/`: Auth page containers —
   `AuthPageLayout` (centered column, or two columns with an `aside` slot),
   `AuthCard`, `AuthHero`, `AuthStatusHero`, `BenefitItem`, `AuthInfoBox`.
