@@ -1,13 +1,13 @@
-## E.N Develop React - Frontend avec React 18 & TypeScript
+## E.N Develop React - Frontend avec React 19 & TypeScript
 
-E.N Develop React est le **frontend** du projet E.N Develop, construit avec **React 18**, **TypeScript**, **Vite** et **Tailwind CSS**.  
+E.N Develop React est le **frontend** du projet E.N Develop, construit avec **React 19**, **TypeScript**, **Vite** et **Tailwind CSS**.  
 Comme pour `en_shop_api`, ce dépôt est pensé comme un **projet portfolio** qui montre une approche moderne du front : architecture claire, typage strict, UX soignée, tests automatisés et intégration propre avec une API backend.
 
 ---
 
 ## 🎯 Objectifs du projet
 
-- **Montrer la maîtrise de React 18, Vite et TypeScript 6** pour une SPA moderne, rapide et maintenable.
+- **Montrer la maîtrise de React 19, Vite et TypeScript 6** pour une SPA moderne, rapide et maintenable.
 - **Illustrer une architecture front claire** : séparation des features, composants UI, couches d'accès API, contexts, schémas, types et tests.
 - **Mettre en avant des bonnes pratiques de qualité** : ESLint, Prettier, TypeScript strict, Vitest, Testing Library, gestion d'état serveur avec TanStack Query.
 - **S'intégrer dans l'écosystème complet** : backend Symfony/API Platform (`en_shop_api`) + future interface d'administration.
@@ -33,9 +33,9 @@ l'URL d'API est injectée via les variables d'environnement, pas hardcodée dans
 
 ## 🛠️ Stack technique & outils
 
-- **React 18** + **Vite 8** pour une SPA performante et une DX rapide.
+- **React 19** + **Vite 8** pour une SPA performante et une DX rapide.
 - **TypeScript 6** avec configuration stricte.
-- **React Router 7** pour le routing public, invité et authentifié.
+- **React Router 8** pour le routing public, invité et authentifié.
 - Une **session d'authentification maison** (`useSyncExternalStore` + JWT en `localStorage`), synchronisée entre onglets.
 - **TanStack Query 5** pour les requêtes, le cache serveur et les états de chargement.
 - **Axios** avec client HTTP centralisé, intercepteurs, token JWT et gestion des erreurs 401.
@@ -45,6 +45,7 @@ l'URL d'API est injectée via les variables d'environnement, pas hardcodée dans
 - **Tailwind CSS 4**, **Radix UI**, **shadcn-style components** et **lucide-react** pour la couche UI.
 - Outils qualité :
   - **Vitest** + **Testing Library** + **jsdom** pour les tests unitaires et composants.
+  - **Playwright** pour les tests de bout en bout contre la vraie pile (auth, session, onglets).
   - **ESLint 9** avec règles React, Hooks, Refresh et TypeScript.
   - **Prettier** pour un formatage cohérent.
   - **Husky** pour préparer les hooks Git.

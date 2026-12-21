@@ -5,7 +5,7 @@ agents (Claude Code reads it via an `@AGENTS.md` import in `CLAUDE.md`).
 
 ## Project Overview
 
-E.N Develop React is a Vite 8, React 18, and TypeScript 6 (strict) frontend
+E.N Develop React is a Vite 8, React 19, and TypeScript 6 (strict) frontend
 SPA backed by the Symfony/API Platform `en_shop_api` backend. The
 current app ships the public site, the full auth flow (login / register /
 activation / password reset), and an authenticated user area (dashboard /
@@ -560,7 +560,7 @@ For password-related logic, **reuse `PASSWORD_REGEX` and constants from
 
 ### Configuration
 
-- **Vitest 4 + jsdom**, globals enabled (`describe`, `it`, `expect`, `vi` are
+- **Vitest 5 + jsdom**, globals enabled (`describe`, `it`, `expect`, `vi` are
   ambient — `tsconfig.app.json` has `"types": ["vitest/globals"]`).
 - Test discovery: `src/**/*.test.{ts,tsx}` and `src/**/__tests__/**/*.{ts,tsx}`.
 - Setup file `src/setupTests.ts`: imports `@testing-library/jest-dom/vitest`,

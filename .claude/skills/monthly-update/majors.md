@@ -7,8 +7,7 @@ le mettre à jour dans le commit de la majeure appliquée, ou dans un commit à
 part si aucune ne l'est.
 
 Sources : notes de version et guides de migration officiels, et
-`npm view <paquet>@<version> peerDependencies engines`. Non vérifié : React Router 8
-en partie d'après un résumé du changelog.
+`npm view <paquet>@<version> peerDependencies engines`.
 
 ## Applicables (ordre conseillé)
 
