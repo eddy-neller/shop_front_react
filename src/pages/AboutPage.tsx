@@ -43,10 +43,10 @@ export default function AboutPage() {
                 <p className="text-sm font-semibold uppercase tracking-wider text-primary">
                   {t("chapter", { number: index + 1 })}
                 </p>
-                <h2 className="mt-1 text-2xl font-bold text-gray-900">
+                <h2 className="mt-1 text-2xl font-bold text-foreground">
                   {t(`chapters.${id}.title`)}
                 </h2>
-                <div className="mt-4 space-y-4 leading-relaxed text-gray-600">
+                <div className="mt-4 space-y-4 leading-relaxed text-muted-foreground">
                   <TextParagraphs text={t(`chapters.${id}.description`)} />
                 </div>
               </li>

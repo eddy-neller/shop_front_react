@@ -61,7 +61,7 @@ function MainLayout() {
       </Helmet>
       <ScrollToTop />
       <Header />
-      <main className="min-h-screen text-[#5a5a5a]">
+      <main className="min-h-screen text-foreground/70">
         {isHomePage ? (
           <Hero />
         ) : (

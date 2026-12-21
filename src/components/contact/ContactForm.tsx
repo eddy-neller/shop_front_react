@@ -134,7 +134,7 @@ export default function ContactForm() {
               type="submit"
               variant="default"
               size="lg"
-              className="w-full bg-slate-900 text-white hover:bg-slate-800 font-medium"
+              className="w-full bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-50 dark:text-slate-900 dark:hover:bg-slate-100 font-medium"
               isBusy={isBusy}
               label={t("form.submit.label")}
               busyLabel={t("form.submit.busy")}

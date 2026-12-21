@@ -20,10 +20,6 @@ describe("PageShell", () => {
   it("should merge a custom class onto the page background", () => {
     const { container } = setup("py-8");
 
-    expect(container.firstChild).toHaveClass(
-      "bg-gray-50",
-      "min-h-screen",
-      "py-8"
-    );
+    expect(container.firstChild).toHaveClass("bg-page", "min-h-screen", "py-8");
   });
 });

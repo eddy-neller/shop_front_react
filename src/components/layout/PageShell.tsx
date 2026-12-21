@@ -9,7 +9,7 @@ interface PageShellProps {
 // Fond et conteneur centré communs aux pages ; le parent choisit le contenu.
 export default function PageShell({ children, className }: PageShellProps) {
   return (
-    <div className={cn("bg-gray-50 min-h-screen", className)}>
+    <div className={cn("bg-page min-h-screen", className)}>
       <div className="container mx-auto px-4">{children}</div>
     </div>
   );

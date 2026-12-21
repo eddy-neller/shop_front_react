@@ -23,7 +23,7 @@ export default function NotFoundPage() {
         <meta name="description" content={t("helmet.description")} />
       </Helmet>
 
-      <div className="flex items-center justify-center grow py-16 px-4 bg-gray-50">
+      <div className="flex items-center justify-center grow py-16 px-4 bg-page">
         <Card className="w-full max-w-md text-center">
           <CardHeader>
             <div className="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-muted">
