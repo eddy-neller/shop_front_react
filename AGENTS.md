@@ -206,7 +206,11 @@ through `VITE_API_URL` / `VITE_STATIC_URL` (directly or via `httpClient` /
   hook rules: they are turned off so an error is reported once. The shadcn
   primitives in `src/components/ui/` skip its React 19 idiom rules
   (`use` over `useContext`, `<Context>` as provider) rather than being
-  edited. Vite/Vitest/Tailwind config files are ignored.
+  edited. React Refresh (`only-export-components`, `vite` preset) keeps a
+  component file to component exports, so Fast Refresh can update it in
+  place: put a shared helper in the feature's `utils/` (e.g.
+  `features/Shop/utils/quantity.ts`). Context files, shadcn primitives and
+  tests are exempt. Vite/Vitest/Tailwind config files are ignored.
 - **Props are read-only**: `no-param-reassign` (`props: true`) forbids
   reassigning a parameter or writing to its properties, so a component never
   mutates what it receives — the parent produces the new value. Only `config`

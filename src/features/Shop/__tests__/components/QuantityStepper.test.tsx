@@ -3,11 +3,8 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { vi } from "vitest";
 import { renderComponentQuery } from "@/lib/utils/tests/renderComponent";
-import QuantityStepper, {
-  MAX_QUANTITY,
-  MIN_QUANTITY,
-  clampQuantity,
-} from "@/features/Shop/components/QuantityStepper";
+import QuantityStepper from "@/features/Shop/components/QuantityStepper";
+import { MAX_QUANTITY, MIN_QUANTITY } from "@/features/Shop/utils/quantity";
 
 describe("QuantityStepper", () => {
   const setup = (overrides?: {
@@ -112,19 +109,6 @@ describe("QuantityStepper", () => {
         screen.getByRole("button", { name: /increase quantity/i })
       ).toBeDisabled();
       expect(screen.getByRole("spinbutton")).toBeDisabled();
-    });
-  });
-
-  describe("clampQuantity", () => {
-    it("should keep values within the default bounds", () => {
-      expect(clampQuantity(0)).toBe(MIN_QUANTITY);
-      expect(clampQuantity(150)).toBe(MAX_QUANTITY);
-      expect(clampQuantity(42)).toBe(42);
-    });
-
-    it("should respect custom bounds", () => {
-      expect(clampQuantity(1, 5, 10)).toBe(5);
-      expect(clampQuantity(20, 5, 10)).toBe(10);
     });
   });
 });

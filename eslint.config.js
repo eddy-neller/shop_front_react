@@ -4,6 +4,7 @@ import globals from "globals";
 import tseslint from "typescript-eslint";
 import eslintReact from "@eslint-react/eslint-plugin";
 import pluginReactHooks from "eslint-plugin-react-hooks";
+import { reactRefresh } from "eslint-plugin-react-refresh";
 
 export default defineConfig([
   {
@@ -89,6 +90,26 @@ export default defineConfig([
       "@eslint-react/unsupported-syntax": "off",
       "@eslint-react/use-memo": "off",
     },
+  },
+  {
+    // Fast Refresh : un fichier de composants n'exporte que des composants,
+    // sinon Vite recharge toute la page et l'état est perdu. Préréglage
+    // `vite` : les constantes exportées passent, comme le permet le plugin
+    // React de Vite. Les tests ne sont pas servis par le serveur de dev.
+    ...reactRefresh.configs.vite(),
+    files: ["src/**/*.{ts,tsx}"],
+    ignores: [
+      "src/**/__tests__/**",
+      "src/**/*.test.{ts,tsx}",
+      "src/lib/utils/tests/**",
+      // Un fichier qui appelle createContext exporte son provider et ses
+      // hooks : le recharger en entier est voulu, une mise à jour à chaud
+      // créerait un nouveau contexte que les composants affichés ignorent.
+      "src/contexts/**",
+      "src/features/*/contexts/**",
+      // shadcn exporte ses variantes (buttonVariants…) avec ses composants.
+      "src/components/ui/**",
+    ],
   },
   {
     // Composants générés par la CLI shadcn : on ne les retouche pas pour des
