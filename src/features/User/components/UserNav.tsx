@@ -72,6 +72,7 @@ const UserNav = () => {
               <User className="h-4 w-4" />
               {t("userNav.dashboard")}
             </Link>
+            <Separator className="my-1" />
             <Link
               to="/user/profile"
               onClick={() => setOpen(false)}
@@ -80,15 +81,6 @@ const UserNav = () => {
               <CreditCard className="h-4 w-4" />
               {t("userNav.profile")}
             </Link>
-            <Link
-              to="/user/addresses"
-              onClick={() => setOpen(false)}
-              className="flex items-center gap-2 px-2 py-1.5 text-sm rounded-sm hover:bg-accent transition-colors"
-            >
-              <MapPin className="h-4 w-4" />
-              {t("userNav.addresses")}
-            </Link>
-            <Separator className="my-1" />
             <Link
               to="/user/avatar"
               onClick={() => setOpen(false)}
@@ -112,6 +104,15 @@ const UserNav = () => {
             >
               <Key className="h-4 w-4" />
               {t("userNav.password")}
+            </Link>
+            <Separator className="my-1" />
+            <Link
+              to="/user/addresses"
+              onClick={() => setOpen(false)}
+              className="flex items-center gap-2 px-2 py-1.5 text-sm rounded-sm hover:bg-accent transition-colors"
+            >
+              <MapPin className="h-4 w-4" />
+              {t("userNav.addresses")}
             </Link>
             <Separator className="my-1" />
             <button
