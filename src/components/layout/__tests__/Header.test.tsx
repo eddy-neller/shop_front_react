@@ -83,13 +83,13 @@ describe("Header", () => {
       "/about",
       "/products",
       "/contact",
-      "/news",
       "/guestbook",
       "/portfolio",
       "/gallery",
       "/jukebox",
       "/survey",
       "/partner",
+      "/news",
     ]);
   });
 

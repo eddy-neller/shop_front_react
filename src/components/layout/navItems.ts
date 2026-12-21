@@ -33,13 +33,13 @@ export const TRAILING_NAV_ITEMS: readonly NavItem[] = [
 // Modules communautaires d'en_develop, ajoutés au fil de leur migration
 // (docs/migration-community.md). Le menu reste masqué tant que la liste est vide.
 export const MODULE_NAV_ITEMS: readonly NavItem[] = [
-  { to: "/news", labelKey: "news", icon: Newspaper },
   { to: "/guestbook", labelKey: "guestbook", icon: PenLine },
   { to: "/portfolio", labelKey: "portfolio", icon: Globe },
   { to: "/gallery", labelKey: "gallery", icon: Images },
   { to: "/jukebox", labelKey: "jukebox", icon: Music },
   { to: "/survey", labelKey: "survey", icon: ChartPie },
   { to: "/partner", labelKey: "partners", icon: Handshake },
+  { to: "/news", labelKey: "news", icon: Newspaper },
 ];
 
 // Actif sur la page elle-même et ses sous-pages (/products/2).
