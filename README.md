@@ -33,7 +33,7 @@ l'URL d'API est injectée via les variables d'environnement, pas hardcodée dans
 
 ## 🛠️ Stack technique & outils
 
-- **React 19** + **Vite 8** pour une SPA performante et une DX rapide.
+- **React 19** + **Vite 8** pour une SPA performante et une DX rapide, avec le **React Compiler** pour la mémoïsation automatique.
 - **TypeScript 6** avec configuration stricte.
 - **React Router 8** pour le routing public, invité et authentifié.
 - Une **session d'authentification maison** (`useSyncExternalStore` + JWT en `localStorage`), synchronisée entre onglets.

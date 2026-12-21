@@ -1,7 +1,12 @@
 import { defineConfig } from "vitest/config";
+import babel from "@rolldown/plugin-babel";
+import { reactCompilerPreset } from "@vitejs/plugin-react";
 import * as path from "node:path";
 
 export default defineConfig({
+  // Les tests passent par le React Compiler comme l'application : un
+  // composant que la compilation casserait échoue ici, pas en production.
+  plugins: [babel({ presets: [reactCompilerPreset()] })],
   test: {
     include: ["src/**/*.test.{ts,tsx}", "src/**/__tests__/**/*.{ts,tsx}"],
     environment: "jsdom",

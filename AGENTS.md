@@ -234,9 +234,10 @@ through `VITE_API_URL` / `VITE_STATIC_URL` (directly or via `httpClient` /
   `mutation.isSuccess` / `mutation.variables` instead of copying them in
   `onSuccess`. Keep in state only what nothing else holds (a toggle, a user
   choice, data loaded on demand), and store an id rather than a copy of an
-  object from a list (`addressId`, then `addresses.find(...)`). `useMemo` is
-  for a costly computation or a reference a child needs stable; the value
-  stays derived. To reset a component when its input changes, give it a
+  object from a list (`addressId`, then `addresses.find(...)`). The React
+  Compiler memoizes components and hooks at build time (see "React
+  Compiler"): don't add `useMemo` / `useCallback` / `memo` for
+  performance; the value stays derived. To reset a component when its input changes, give it a
   `key` instead of resetting it from an effect (`ProductCartControls`,
   remounted per product). When only part of the state must follow the
   input, adjust it during render: keep the previous input in state and,
@@ -498,6 +499,26 @@ rules; `<Can>` keeps the rule declarative and next to the markup it guards.
 Reserve `useAbility()` for imperative use, such as a one-off `ability.can(...)`
 inside an event handler. Never call `ability.update(...)`: the ability is
 derived from the session, not kept in sync by hand.
+
+## React Compiler
+
+`babel-plugin-react-compiler` runs in `vite.config.ts` and in
+`vitest.config.ts` (`reactCompilerPreset` through `@rolldown/plugin-babel`):
+the tests exercise the compiled code that ships. It memoizes every
+component and hook it accepts, and relies on the Rules of React, which
+`eslint-plugin-react-hooks` checks.
+
+- Existing `useMemo` / `useCallback` stay: the compiler keeps them. New
+  code does without them, except for a reference an external system
+  compares (an effect dependency read by a library).
+- A function the compiler cannot handle is left uncompiled, silently. Known
+  case: a `throw`, or a `??` / `?.` / ternary, inside a `try` block
+  (`useLogin` computes such values before the `try`).
+- `react-hook-form`: `reset(...)` must pass `{ keepFieldsRef: true }`.
+  Without it, RHF unregisters the fields and relies on the next render to
+  call `register` again, which the compiler memoizes: the inputs keep their
+  old values and stop being tracked (`AddressForm`, `ContactForm`). Read
+  watched values with `useWatch`, not `watch()`.
 
 ## Forms & Validation
 
