@@ -122,6 +122,35 @@ describe("ContactForm", () => {
     expect(messageInput).toHaveValue("");
   });
 
+  it("should send a second message after a successful one", async () => {
+    const user = userEvent.setup();
+    vi.mocked(sendEmail).mockResolvedValue({ message: "Message sent" });
+    const { nameInput, emailInput, subjectInput, messageInput, submitButton } =
+      setup();
+
+    const send = async (name: string, subject: string) => {
+      await user.type(nameInput, name);
+      await user.type(emailInput, "john.doe@example.com");
+      await user.type(subjectInput, subject);
+      await user.type(messageInput, "This is a test message.");
+      await user.click(submitButton);
+    };
+
+    await send("John Doe", "First subject");
+    await waitFor(() => expect(sendEmail).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(nameInput).toHaveValue(""));
+
+    // Après le reset, le formulaire suit toujours la saisie.
+    await send("Jane Doe", "Second subject");
+    await waitFor(() => expect(sendEmail).toHaveBeenCalledTimes(2));
+    expect(sendEmail).toHaveBeenLastCalledWith({
+      name: "Jane Doe",
+      email: "john.doe@example.com",
+      subject: "Second subject",
+      message: "This is a test message.",
+    });
+  });
+
   it("shows server-side validation errors", async () => {
     const user = userEvent.setup();
     const violations = [

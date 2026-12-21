@@ -289,6 +289,28 @@ describe("AddressForm", () => {
       expect(screen.getByLabelText(/^first name$/i)).toHaveValue("");
     });
 
+    it("should create a second address after a successful creation", async () => {
+      mockCreateAddress.mockResolvedValue(existingAddress);
+      setup();
+
+      const user = await fillForm();
+      await user.click(
+        screen.getByRole("button", { name: /create address/i })
+      );
+      await waitFor(() => expect(onSaved).toHaveBeenCalledTimes(1));
+
+      // Après le reset, le formulaire suit toujours la saisie.
+      await fillForm({ name: "Bureau" });
+      await user.click(
+        screen.getByRole("button", { name: /create address/i })
+      );
+
+      await waitFor(() => expect(mockCreateAddress).toHaveBeenCalledTimes(2));
+      expect(mockCreateAddress).toHaveBeenLastCalledWith(
+        expect.objectContaining({ name: "Bureau" })
+      );
+    });
+
     it("should map 422 violations onto form fields on creation", async () => {
       const violations = [
         { propertyPath: "name", message: "This label is already taken." },

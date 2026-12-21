@@ -123,7 +123,9 @@ export default function AddressForm({
     createMutation.mutate(payload, {
       onSuccess: () => {
         toast.success(t("form.toast.created"));
-        reset(emptyValues);
+        // keepFieldsRef : voir ContactForm, les champs restent enregistrés
+        // malgré le React Compiler.
+        reset(emptyValues, { keepFieldsRef: true });
         onSaved();
       },
       onError: (error) => {

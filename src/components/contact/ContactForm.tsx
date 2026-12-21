@@ -38,7 +38,11 @@ export default function ContactForm() {
   const mutation = useMutation({
     mutationFn: (data: ContactFormData) => sendEmail(data),
     onSuccess: () => {
-      reset();
+      // keepFieldsRef : les champs restent enregistrés et sont vidés en
+      // place. Sans lui, RHF les désenregistre et compte sur le rendu
+      // suivant pour les ré-enregistrer, ce que le React Compiler (qui
+      // mémoïse les appels à register) ne fait pas.
+      reset(undefined, { keepFieldsRef: true });
       toast.success(t("toast.success"), {
         description: t("toast.description"),
       });
