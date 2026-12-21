@@ -8,27 +8,5 @@
     "subtitle": "Projet de formation d'Eddy NELLER",
     "intro": "Bonjour, je m'appelle Eddy NELLER et je suis ingénieur logiciel spécialisé en développement web, notamment sur <mark>Symfony</mark>, <mark>API Platform</mark> & <mark>React</mark>.",
     "cta": "En savoir plus »"
-  },
-  "cards": {
-    "shop": {
-      "title": "Boutique",
-      "description": "Parcourez le catalogue par catégorie, remplissez votre panier et gérez vos adresses de livraison depuis votre compte.",
-      "cta": "Voir la boutique »"
-    },
-    "guestbook": {
-      "title": "Livre d'or",
-      "description": "Un livre d'or est un livre (ou une page web) où les personnes écrivent des félicitations ou des témoignages à propos de quelque chose (un lieu, un événement).\n\nDans un restaurant, à un mariage ou sur un site, un livre d'or peut être rédigé par des clients, des invités ou des visiteurs afin qu'ils puissent témoigner de leur passage.\n\nSon objectif principal est de permettre à ces personnes d'exprimer leur gratitude et leur soutien.",
-      "cta": "Voir toutes les signatures"
-    },
-    "portfolio": {
-      "title": "Portfolio",
-      "description": "Un portfolio est un dossier personnel ou un support dans lequel les acquis d'apprentissage et l'expérience d'une personne sont définis et démontrés en vue d'une reconnaissance par un établissement ou un employeur.\n\nAvec le numérique, on parle plus couramment de portfolio numérique ou cyberfolio.\n\nLe portfolio se distingue du CV car les informations qu'il contient sont articulées selon un objectif (par ex. une candidature).",
-      "cta": "Voir tous les sites"
-    },
-    "partners": {
-      "title": "Partenaires",
-      "description": "Les sites et projets des partenaires d'E.N Develop.",
-      "cta": "Voir tous les partenaires"
-    }
   }
 }

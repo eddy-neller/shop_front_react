@@ -158,7 +158,6 @@ utilisateur, et le Forum en dernier.
 5. Tests repris d'en_develop comme spec (sélecteurs par rôle et label), adaptés
    aux helpers d'ici.
 6. Entrée ajoutée à `MODULE_NAV_ITEMS` (`components/layout/navItems.ts`) : le
-   module apparaît dans le menu « Modules » et, pour Guestbook, Portfolio et
-   Partner, sa carte (`components/home/homeCards.ts`) sur l'accueil. News et
-   Forum ajoutent leur propre partie à l'accueil (dernières actualités ;
+   module apparaît dans le menu « Modules ». L'accueil n'a pas de carte par
+   module ; News et Forum y ajoutent leur propre partie (dernières actualités ;
    carrousel, avec ses images converties en WebP).

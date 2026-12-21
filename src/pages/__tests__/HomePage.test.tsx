@@ -50,49 +50,6 @@ describe("HomePage", () => {
     );
   });
 
-  it("should present the shop with a link to the catalog", async () => {
-    setup();
-
-    expect(
-      await screen.findByRole("heading", { level: 2, name: "Shop" })
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("link", { name: /visit the shop/i })
-    ).toHaveAttribute("href", "/products");
-  });
-
-  it("should present the guestbook with a link to its messages", async () => {
-    setup();
-
-    expect(
-      await screen.findByRole("heading", { level: 2, name: "Guestbook" })
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("link", { name: /see all signatures/i })
-    ).toHaveAttribute("href", "/guestbook");
-  });
-
-  it("should present the portfolio with a link to its websites", async () => {
-    setup();
-
-    expect(
-      await screen.findByRole("heading", { level: 2, name: "Portfolio" })
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("link", { name: /see all sites/i })
-    ).toHaveAttribute("href", "/portfolio");
-  });
-
-  it("should present the partners with a link to their websites", async () => {
-    setup();
-    expect(
-      await screen.findByRole("heading", { level: 2, name: "Partners" })
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("link", { name: /see all partners/i })
-    ).toHaveAttribute("href", "/partner");
-  });
-
   it("should present the latest news with a link to all of them", async () => {
     setup();
 
