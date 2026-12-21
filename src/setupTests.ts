@@ -49,16 +49,22 @@ globalThis.ResizeObserver = class {
   disconnect() {}
 };
 
-// jsdom ne calcule aucune mise en page : getBoundingClientRect renvoie 0 × 0,
-// et recharts avertit d'un graphique de taille nulle. On donne une taille au
-// seul conteneur recharts ; les autres éléments gardent le comportement natif.
-const nativeGetBoundingClientRect = Element.prototype.getBoundingClientRect;
-Element.prototype.getBoundingClientRect = function (this: Element) {
-  if (this.classList.contains("recharts-responsive-container")) {
-    return new DOMRect(0, 0, 400, 400);
-  }
-  return nativeGetBoundingClientRect.call(this);
-};
+// jsdom ne calcule aucune mise en page : les tailles valent 0, et recharts
+// avertit d'un graphique de taille nulle. ResponsiveContainer (recharts 3) lit
+// clientWidth / clientHeight : on donne une taille au seul conteneur recharts,
+// les autres éléments gardent le comportement natif.
+for (const prop of ["clientWidth", "clientHeight"] as const) {
+  const native = Object.getOwnPropertyDescriptor(Element.prototype, prop);
+  Object.defineProperty(Element.prototype, prop, {
+    configurable: true,
+    get(this: Element) {
+      if (this.classList.contains("recharts-responsive-container")) {
+        return 400;
+      }
+      return Number(native?.get?.call(this) ?? 0);
+    },
+  });
+}
 
 domConfigure({
   // findBy* et waitFor attendent 3 s au lieu d'1 : le premier rendu d'une page

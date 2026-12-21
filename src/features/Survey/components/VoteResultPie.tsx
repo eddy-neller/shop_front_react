@@ -50,8 +50,12 @@ export default function VoteResultPie({ answers }: VoteResultPieProps) {
           />
           <Pie data={chartData} dataKey="nbVote" nameKey="answer" />
           <ChartLegend
-            content={<ChartLegendContent nameKey="answer" />}
-            className="flex-wrap gap-2"
+            content={
+              <ChartLegendContent
+                nameKey="answer"
+                className="flex-wrap gap-2"
+              />
+            }
           />
         </PieChart>
       </ChartContainer>
