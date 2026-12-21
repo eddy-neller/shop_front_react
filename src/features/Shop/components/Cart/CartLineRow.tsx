@@ -24,7 +24,7 @@ const CartLineRow = ({
   const imageUrl = resolveStaticUrl(line.imageUrl ?? undefined);
 
   return (
-    <article className="grid gap-4 rounded-xl border p-4 sm:grid-cols-[96px_1fr_auto] sm:items-center">
+    <article className="grid gap-4 rounded-xl border bg-card p-4 text-card-foreground sm:grid-cols-[96px_1fr_auto] sm:items-center">
       <Link
         to={`/products/${line.productId}`}
         className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-lg bg-muted"

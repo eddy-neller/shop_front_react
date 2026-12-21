@@ -66,7 +66,7 @@ const CartPage = () => {
                 />
               ))}
             </div>
-            <aside className="h-fit rounded-xl border p-6">
+            <aside className="h-fit rounded-xl border bg-card p-6 text-card-foreground">
               <div className="flex items-center justify-between text-lg">
                 <span>{t("total")}</span>
                 <strong>{formatPrice(cart.subtotal, i18n.language)}</strong>
