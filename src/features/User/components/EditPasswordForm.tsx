@@ -84,7 +84,7 @@ export default function EditPasswordForm() {
               </FieldLabel>
               <FieldContent>
                 <div className="relative">
-                  <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
+                  <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                   <Input
                     id="currentPassword"
                     type={showCurrentPassword ? "text" : "password"}
@@ -97,7 +97,7 @@ export default function EditPasswordForm() {
                   <button
                     type="button"
                     onClick={() => setShowCurrentPassword((prev) => !prev)}
-                    className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                    className="absolute right-3 top-1/2 transform -translate-y-1/2 text-muted-foreground hover:text-foreground"
                     aria-label={
                       showCurrentPassword
                         ? t("forms.editPassword.current.hide")
@@ -130,7 +130,7 @@ export default function EditPasswordForm() {
               </FieldLabel>
               <FieldContent>
                 <div className="relative">
-                  <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
+                  <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                   <Input
                     id="newPassword"
                     type={showNewPassword ? "text" : "password"}
@@ -143,7 +143,7 @@ export default function EditPasswordForm() {
                   <button
                     type="button"
                     onClick={() => setShowNewPassword((prev) => !prev)}
-                    className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                    className="absolute right-3 top-1/2 transform -translate-y-1/2 text-muted-foreground hover:text-foreground"
                     aria-label={
                       showNewPassword
                         ? t("forms.editPassword.new.hide")
@@ -173,7 +173,7 @@ export default function EditPasswordForm() {
               </FieldLabel>
               <FieldContent>
                 <div className="relative">
-                  <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
+                  <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                   <Input
                     id="confirmNewPassword"
                     type={showConfirmPassword ? "text" : "password"}
@@ -186,7 +186,7 @@ export default function EditPasswordForm() {
                   <button
                     type="button"
                     onClick={() => setShowConfirmPassword((prev) => !prev)}
-                    className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                    className="absolute right-3 top-1/2 transform -translate-y-1/2 text-muted-foreground hover:text-foreground"
                     aria-label={
                       showConfirmPassword
                         ? t("forms.editPassword.confirm.hide")
@@ -217,7 +217,7 @@ export default function EditPasswordForm() {
               type="submit"
               variant="default"
               size="lg"
-              className="w-full bg-slate-900 text-white hover:bg-slate-800 font-medium"
+              className="w-full bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-50 dark:text-slate-900 dark:hover:bg-slate-100 font-medium"
               isBusy={isBusy}
               label={t("forms.editPassword.submit.label")}
               busyLabel={t("forms.editPassword.submit.busy")}

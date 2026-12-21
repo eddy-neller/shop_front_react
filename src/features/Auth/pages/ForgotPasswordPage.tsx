@@ -101,7 +101,7 @@ export default function ForgotPasswordPage() {
           <div className="flex justify-center mt-4 text-sm">
             <Link
               to="/login"
-              className="text-blue-600 hover:text-blue-700 underline-offset-4 hover:underline flex items-center"
+              className="text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 underline-offset-4 hover:underline flex items-center"
             >
               <ArrowLeft className="mr-1 h-4 w-4" />
               {t("forgot.links.backToSignIn")}

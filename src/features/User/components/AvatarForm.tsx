@@ -66,7 +66,7 @@ export default function AvatarForm() {
             <Field data-invalid={!!errors.avatarFile}>
               <FieldLabel
                 htmlFor="avatarFile"
-                className="text-gray-900 dark:text-gray-100 font-semibold"
+                className="text-foreground font-semibold"
               >
                 {t("forms.avatar.label")}
               </FieldLabel>
@@ -93,7 +93,7 @@ export default function AvatarForm() {
               type="submit"
               variant="default"
               size="lg"
-              className="w-full bg-slate-900 text-white hover:bg-slate-800 font-medium"
+              className="w-full bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-50 dark:text-slate-900 dark:hover:bg-slate-100 font-medium"
               isBusy={isBusy}
               label={t("forms.avatar.submit.label")}
               busyLabel={t("forms.avatar.submit.busy")}

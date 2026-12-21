@@ -81,14 +81,16 @@ const HeaderCard = ({ username }: { username: string }) => {
   return (
     <Card className="mb-4 rounded-2xl border-0 py-0 shadow-xs">
       <CardContent className="flex items-center p-6">
-        <div className="mr-4 flex items-center justify-center rounded-full w-14 h-14 bg-blue-100">
-          <UserIcon className="text-xl text-blue-600" />
+        <div className="mr-4 flex items-center justify-center rounded-full w-14 h-14 bg-blue-100 dark:bg-blue-900">
+          <UserIcon className="text-xl text-blue-600 dark:text-blue-400" />
         </div>
         <div className="grow">
           <h3 className="text-xl font-semibold mb-1">
             {t("dashboard.welcome", { username })}
           </h3>
-          <div className="text-gray-600">{t("dashboard.welcomeBack")}</div>
+          <div className="text-muted-foreground">
+            {t("dashboard.welcomeBack")}
+          </div>
         </div>
         <div>
           <Button asChild variant="outline" className="gap-2">
@@ -115,11 +117,13 @@ export default function UserDashboard({ user }: UserDashboardProps) {
         <RoleSection
           accent="#fbbf24"
           icon={<Crown />}
-          iconClassName="bg-yellow-100 text-yellow-600"
+          iconClassName="bg-yellow-100 text-yellow-600 dark:bg-yellow-900 dark:text-yellow-400"
           title={t("dashboard.admin.title")}
           className="mb-3"
         >
-          <p className="text-gray-600 mb-0">{t("dashboard.admin.text")}</p>
+          <p className="text-muted-foreground mb-0">
+            {t("dashboard.admin.text")}
+          </p>
         </RoleSection>
       </Can>
 
@@ -129,11 +133,11 @@ export default function UserDashboard({ user }: UserDashboardProps) {
           <RoleSection
             accent="#3b82f6"
             icon={<Shield />}
-            iconClassName="bg-blue-100 text-blue-600"
+            iconClassName="bg-blue-100 text-blue-600 dark:bg-blue-900 dark:text-blue-400"
             title={t("dashboard.moderator.title")}
             className="mb-3"
           >
-            <p className="text-gray-600 mb-3">
+            <p className="text-muted-foreground mb-3">
               {t("dashboard.moderator.intro")}
             </p>
             <div className="space-y-1">
@@ -157,10 +161,12 @@ export default function UserDashboard({ user }: UserDashboardProps) {
           <RoleSection
             accent="#3b82f6"
             icon={<UserIcon />}
-            iconClassName="bg-blue-100 text-blue-600"
+            iconClassName="bg-blue-100 text-blue-600 dark:bg-blue-900 dark:text-blue-400"
             title={t("dashboard.member.title")}
           >
-            <p className="text-gray-600 mb-3">{t("dashboard.member.intro")}</p>
+            <p className="text-muted-foreground mb-3">
+              {t("dashboard.member.intro")}
+            </p>
             <div className="space-y-1">
               <FeatureItem>
                 {t("dashboard.member.features.partner")}

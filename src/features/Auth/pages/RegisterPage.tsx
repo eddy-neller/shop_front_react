@@ -149,7 +149,7 @@ export default function RegisterPage() {
             </span>
             <Link
               to="/login"
-              className="font-semibold text-blue-600 hover:text-blue-700 underline-offset-4 hover:underline"
+              className="font-semibold text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 underline-offset-4 hover:underline"
             >
               {t("links.signIn")}
             </Link>

@@ -8,10 +8,6 @@ interface AuthInfoBoxProps {
 
 export default function AuthInfoBox({ children, className }: AuthInfoBoxProps) {
   return (
-    <div
-      className={cn("bg-gray-100 dark:bg-gray-800 rounded-lg p-4", className)}
-    >
-      {children}
-    </div>
+    <div className={cn("bg-muted rounded-lg p-4", className)}>{children}</div>
   );
 }

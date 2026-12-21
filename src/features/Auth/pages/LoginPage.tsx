@@ -152,7 +152,7 @@ export default function LoginPage() {
               {t("login.links.noAccount")}{" "}
               <Link
                 to="/register"
-                className="text-blue-600 hover:text-blue-700 font-medium underline-offset-4 hover:underline"
+                className="text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 font-medium underline-offset-4 hover:underline"
               >
                 {t("login.links.createAccount")}
               </Link>
@@ -160,7 +160,7 @@ export default function LoginPage() {
             <p className="text-sm text-muted-foreground">
               <Link
                 to="/forgot-password"
-                className="text-blue-600 hover:text-blue-700 font-medium underline-offset-4 hover:underline"
+                className="text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 font-medium underline-offset-4 hover:underline"
               >
                 {t("login.links.forgotPassword")}
               </Link>

@@ -14,7 +14,7 @@ describe("AuthInfoBox", () => {
     setup();
 
     expect(screen.getByText("99.9% uptime").parentElement).toHaveClass(
-      "bg-gray-100",
+      "bg-muted",
       "rounded-lg"
     );
   });

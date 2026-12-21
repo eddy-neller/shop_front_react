@@ -95,10 +95,10 @@ export default function AuthNav() {
         >
           <div className="p-4">
             <div className="mb-4">
-              <h6 className="mb-1 font-semibold text-gray-900 dark:text-gray-100">
+              <h6 className="mb-1 font-semibold text-foreground">
                 {t("nav.welcome")}
               </h6>
-              <div className="text-sm text-gray-600 dark:text-gray-400">
+              <div className="text-sm text-muted-foreground">
                 {t("nav.chooseOption")}
               </div>
             </div>
@@ -108,7 +108,7 @@ export default function AuthNav() {
                 asChild
                 variant="default"
                 size="lg"
-                className="w-full rounded-lg bg-slate-900 text-white hover:bg-slate-800"
+                className="w-full rounded-lg bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-50 dark:text-slate-900 dark:hover:bg-slate-100"
               >
                 <Link to="/login" onClick={closeAuthNow}>
                   <LogIn className="mr-2 h-4 w-4" />
@@ -134,7 +134,7 @@ export default function AuthNav() {
             <div className="text-center mt-3">
               <Link
                 to="/forgot-password"
-                className="text-sm text-gray-600 hover:text-blue-600 underline-offset-4 hover:underline transition-colors"
+                className="text-sm text-muted-foreground hover:text-blue-600 underline-offset-4 hover:underline transition-colors"
                 onClick={closeAuthNow}
               >
                 {t("nav.forgotPassword")}

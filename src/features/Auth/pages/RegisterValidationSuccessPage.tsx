@@ -112,7 +112,7 @@ export default function RegisterValidationSuccessPage() {
                   </Badge>
                   <Link
                     to="/login"
-                    className="text-sm text-blue-600 hover:text-blue-700 underline-offset-4 hover:underline"
+                    className="text-sm text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 underline-offset-4 hover:underline"
                   >
                     {t("activationSuccess.next.items.dashboard.cta")}{" "}
                     <ArrowRight className="inline h-3 w-3 ml-1" />
@@ -125,8 +125,8 @@ export default function RegisterValidationSuccessPage() {
             <Card className="h-full border-0 py-0 shadow-xs">
               <CardContent className="p-4">
                 <div className="flex items-start">
-                  <div className="rounded-full bg-gray-100 dark:bg-gray-800 inline-flex items-center justify-center mr-3 w-10 h-10">
-                    <IdCard className="text-gray-600 dark:text-gray-400 h-5 w-5" />
+                  <div className="rounded-full bg-muted inline-flex items-center justify-center mr-3 w-10 h-10">
+                    <IdCard className="text-muted-foreground h-5 w-5" />
                   </div>
                   <div>
                     <div className="font-semibold">
@@ -143,7 +143,7 @@ export default function RegisterValidationSuccessPage() {
                   </Badge>
                   <Link
                     to="/login"
-                    className="text-sm text-blue-600 hover:text-blue-700 underline-offset-4 hover:underline"
+                    className="text-sm text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 underline-offset-4 hover:underline"
                   >
                     {t("activationSuccess.next.items.profile.cta")}{" "}
                     <ArrowRight className="inline h-3 w-3 ml-1" />
@@ -174,7 +174,7 @@ export default function RegisterValidationSuccessPage() {
                   </Badge>
                   <Link
                     to="/login"
-                    className="text-sm text-blue-600 hover:text-blue-700 underline-offset-4 hover:underline"
+                    className="text-sm text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 underline-offset-4 hover:underline"
                   >
                     {t("activationSuccess.next.items.security.cta")}{" "}
                     <ArrowRight className="inline h-3 w-3 ml-1" />

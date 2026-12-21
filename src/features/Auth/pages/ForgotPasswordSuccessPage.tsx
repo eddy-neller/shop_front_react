@@ -141,7 +141,7 @@ export default function ForgotPasswordSuccessPage() {
                 {t("forgot.success.notReceived.check")}{" "}
                 <Link
                   to="/forgot-password"
-                  className="text-blue-600 hover:text-blue-700 underline-offset-4 hover:underline"
+                  className="text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 underline-offset-4 hover:underline"
                 >
                   {t("forgot.success.notReceived.requestLink")}
                 </Link>
