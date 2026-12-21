@@ -370,6 +370,8 @@ through `VITE_API_URL` / `VITE_STATIC_URL` (directly or via `httpClient` /
   403/404/429/5xx/network errors. Canonical `onError` shape:
   `handleAxiosError(error, setError, true, defaultMessage)`.
 - **`lib/utils/url.ts`** — `resolveStaticUrl(path)` and `getStaticBaseUrl()`.
+- **`lib/utils/pageParam.ts`** — `readPageParam` / `setPageParam`: the page
+  of a list kept in the URL (`?page=2`, 1 by default and then removed).
 - **`lib/utils/helper.ts`** — the single home for date/string/file-size
   formatters (`formatDate`, `formatPrice`, `diffForHumans`, `truncate`,
   `formatFileSize`, `coupeMot`, `supRepLettre`). The older `format.ts` that

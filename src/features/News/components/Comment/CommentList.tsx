@@ -11,7 +11,7 @@ import {
   useDeleteComment,
 } from "@/features/News/hooks/useComments";
 import type { NewsComment } from "@/features/News/types/news";
-import { readPageParam, setPageParam } from "@/features/News/utils/pageParam";
+import { readPageParam, setPageParam } from "@/lib/utils/pageParam";
 
 interface CommentListProps {
   readonly articleId: string;

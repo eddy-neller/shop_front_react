@@ -5,7 +5,7 @@ import Paginate from "@/components/Paginate";
 import Spinner from "@/components/Spinner";
 import ArticleCard from "@/features/News/components/ArticleCard";
 import { useArticles } from "@/features/News/hooks/useArticles";
-import { readPageParam, setPageParam } from "@/features/News/utils/pageParam";
+import { readPageParam, setPageParam } from "@/lib/utils/pageParam";
 
 // Articles publiés, les plus récents d'abord ; la page vit dans l'URL (`?page=2`).
 export default function ArticleList() {
