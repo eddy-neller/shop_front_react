@@ -17,7 +17,6 @@ Aucune : toutes ont été appliquées.
 
 | # | Groupe | Actuel → cible | Bloqué par | Piste |
 |---|---|---|---|---|
-| 10 | `eslint`, `@eslint/js` | 9.39 → 10.16 | Plus bloqué : `eslint-plugin-react` (peer `eslint` ≤ ^9.7) a été remplacé par `@eslint-react/eslint-plugin` (peer `*`) ; `eslint-plugin-react-hooks` et `typescript-eslint` acceptent ESLint 10. Effort faible (3 règles ajoutées à `recommended`, suivi du JSX dans `no-unused-vars`). | Faisable. |
 | 11 | `typescript` | 6.0 → 7.0 | `typescript-eslint` n'accepte que TS `<6.1.0` (d'où `~6.0.3` dans `package.json`). TS 7 (natif, Go) n'a pas d'API JS avant 7.1. | Attendre `typescript-eslint`. Les options dépréciées en 6.0 (`baseUrl`…) disparaissent en 7 : n'en réintroduire aucune. |
 
 ## Déconseillé

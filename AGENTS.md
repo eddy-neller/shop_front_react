@@ -79,7 +79,7 @@ npm ci               # Strict install from lockfile — preferred in CI
 npm run dev          # Vite dev server on :4100, binds 0.0.0.0
 npm run build        # tsc -b (project refs) + Vite production build → dist/
 npm run preview      # Serve the dist/ build locally
-npm run lint         # ESLint 9 (flat config)
+npm run lint         # ESLint 10 (flat config)
 npm run test         # Vitest watch mode
 npm run test:ci      # Vitest single run (used by the pre-commit hook)
 npm run test:cov     # Coverage HTML report → coverage/
