@@ -1,4 +1,4 @@
-import { screen, waitFor } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import CategoryMenu from "@/components/CategoryMenu";
 import mockShopCategories from "@/features/Shop/__tests__/fixtures/categories.json";
@@ -126,6 +126,68 @@ describe("CategoryMenu", () => {
         name: /expand category child-zulu/i,
       })
     ).toBeInTheDocument();
+  });
+
+  it("should list the categories with children first, then by title", async () => {
+    const user = userEvent.setup();
+    // Alpha, sans enfants, arrive en premier : le tri doit le faire passer après.
+    mockGetCategoryChildren.mockResolvedValue(
+      [...rawChildCategories].reverse()
+    );
+    setup();
+
+    await user.click(
+      screen.getByRole("button", {
+        name: new RegExp(`expand category ${shopCategories[0].id}`, "i"),
+      })
+    );
+
+    const childList = await screen.findByRole("list", { name: "" });
+    const titles = within(childList)
+      .getAllByRole("button", { name: /select category/i })
+      .map((button) => button.textContent);
+    expect(titles).toEqual(["Zulu Cases", "Alpha Accessories"]);
+  });
+
+  it("should hide the child categories when the category is collapsed", async () => {
+    const user = userEvent.setup();
+    mockGetCategoryChildren.mockResolvedValue(rawChildCategories);
+    setup();
+    const toggle = () =>
+      user.click(
+        screen.getByRole("button", {
+          name: new RegExp(`expand category ${shopCategories[0].id}`, "i"),
+        })
+      );
+
+    await toggle();
+    expect(
+      await screen.findByRole("button", {
+        name: /select category child-alpha/i,
+      })
+    ).toBeInTheDocument();
+
+    await toggle();
+    expect(
+      screen.queryByRole("button", { name: /select category child-alpha/i })
+    ).not.toBeInTheDocument();
+  });
+
+  it("should label only the root list of the tree", async () => {
+    const user = userEvent.setup();
+    mockGetCategoryChildren.mockResolvedValue(rawChildCategories);
+    setup();
+
+    await user.click(
+      screen.getByRole("button", {
+        name: new RegExp(`expand category ${shopCategories[0].id}`, "i"),
+      })
+    );
+    await screen.findByRole("button", { name: /select category child-alpha/i });
+
+    expect(
+      screen.getAllByRole("list", { name: /tree category menu/i })
+    ).toHaveLength(1);
   });
 
   // Changement de langue : la requête renvoie un nouveau tableau de catégories.
