@@ -1,55 +1,50 @@
-import * as React from "react";
-import { Button, type ButtonProps } from "@/components/ui/button";
+import type { ComponentProps, ReactNode } from "react";
+import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
+
+// Les props du Button de shadcn, ref comprise : React 19 la passe en prop.
+type ButtonProps = ComponentProps<typeof Button>;
 
 interface LoadingButtonProps extends ButtonProps {
   isBusy?: boolean;
-  label: React.ReactNode;
-  busyLabel?: React.ReactNode;
-  icon?: React.ReactNode;
+  label: ReactNode;
+  busyLabel?: ReactNode;
+  icon?: ReactNode;
 }
 
-const LoadingButton = React.forwardRef<HTMLButtonElement, LoadingButtonProps>(
-  (
-    {
-      isBusy = false,
-      label,
-      busyLabel,
-      icon,
-      disabled,
-      className,
-      children,
-      ...rest
-    },
-    ref
-  ) => {
-    return (
-      <Button
-        {...rest}
-        ref={ref}
-        disabled={disabled || isBusy}
-        aria-busy={isBusy || undefined}
-        className={className}
-      >
-        {isBusy ? (
-          <>
-            <Spinner className="mr-2" />
-            {busyLabel ?? label}
-          </>
-        ) : (
-          <>
-            {icon && (
-              <span className="mr-2 inline-flex items-center">{icon}</span>
-            )}
-            {label}
-          </>
-        )}
-        {children}
-      </Button>
-    );
-  }
-);
-
-LoadingButton.displayName = "LoadingButton";
+const LoadingButton = ({
+  isBusy = false,
+  label,
+  busyLabel,
+  icon,
+  disabled,
+  className,
+  children,
+  ...rest
+}: LoadingButtonProps) => {
+  return (
+    <Button
+      {...rest}
+      disabled={disabled || isBusy}
+      aria-busy={isBusy || undefined}
+      className={className}
+    >
+      {isBusy ? (
+        <>
+          <Spinner className="mr-2" />
+          {busyLabel ?? label}
+        </>
+      ) : (
+        <>
+          {icon && (
+            <span className="mr-2 inline-flex items-center">{icon}</span>
+          )}
+          {label}
+        </>
+      )}
+      {children}
+    </Button>
+  );
+};
 
 export default LoadingButton;

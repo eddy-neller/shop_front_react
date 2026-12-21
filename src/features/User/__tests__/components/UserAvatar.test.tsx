@@ -58,7 +58,7 @@ describe("UserAvatar", () => {
     expect(avatar).toBeInTheDocument();
     expect(avatar).toHaveAttribute("src", resolveStaticUrl(avatarUrl));
     expect(avatar).toHaveAttribute("alt", `${username}'s avatar`);
-    expect(avatar).toHaveClass("aspect-square h-full w-full");
+    expect(avatar).toHaveClass("aspect-square size-full");
   });
 
   it("renders the fallback initials when there is no avatar", () => {
