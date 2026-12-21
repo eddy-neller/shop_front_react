@@ -46,6 +46,21 @@ export const useContacts = (tab: ContactTab, page: number) => {
   });
 };
 
+// Un membre a 50 contacts au plus : une page de l'API (100 au plus) les
+// contient tous. Sert au choix des destinataires d'un message.
+export const ALL_CONTACTS_LIMIT = 100;
+
+export const useAllContacts = () => {
+  const userId = useAuthUser()?.id;
+  const params = { page: 1, itemsPerPage: ALL_CONTACTS_LIMIT };
+
+  return useQuery({
+    queryKey: contactKeys.list(userId, "accepted", params),
+    queryFn: ({ signal }) => getContacts(params, signal),
+    enabled: !!userId,
+  });
+};
+
 export const useReceivedContactCount = () => {
   const userId = useAuthUser()?.id;
 

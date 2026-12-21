@@ -1,0 +1,157 @@
+{
+  "title": "Mailbox",
+  "helmet": {
+    "inbox": {
+      "title": "E.N Develop - Mailbox - Inbox",
+      "description": "Inbox"
+    },
+    "add": {
+      "title": "E.N Develop - Mailbox - New message",
+      "description": "New message"
+    },
+    "detail": {
+      "title": "E.N Develop - Mailbox - Read a message",
+      "description": "Reading"
+    }
+  },
+  "breadcrumb": {
+    "dashboard": "Dashboard",
+    "inbox": "Mailbox",
+    "add": "New message",
+    "answer": "Reply",
+    "detail": "Read a message"
+  },
+  "nav": {
+    "mailbox": "Mailbox",
+    "badge_one": "Mailbox: {{count}} unread message",
+    "badge_other": "Mailbox: {{count}} unread messages",
+    "newMessage": "New message",
+    "sendMessage": "Send a message"
+  },
+  "inbox": {
+    "tagline": "The messages other members sent you."
+  },
+  "list": {
+    "tabs": {
+      "label": "Mailbox folders",
+      "inbox": "Inbox",
+      "archived": "Archived",
+      "deleted": "Trash"
+    },
+    "table": {
+      "from": "From",
+      "subject": "Subject",
+      "date": "Date",
+      "select": "Select the message \"{{subject}}\"",
+      "unread": "Unread"
+    },
+    "empty": {
+      "inbox": "Your inbox is empty.",
+      "archived": "No archived message.",
+      "deleted": "The trash is empty."
+    },
+    "previous": "Previous",
+    "next": "Next",
+    "toast": {
+      "moderateSuccess_one": "{{count}} message updated.",
+      "moderateSuccess_other": "{{count}} messages updated.",
+      "moderateError": "Could not update the selection."
+    }
+  },
+  "moderation": {
+    "unread": "Mark as unread",
+    "read": "Mark as read",
+    "archived": "Archive the selection",
+    "deleted": "Move the selection to the trash"
+  },
+  "member": {
+    "anonymous": "Member",
+    "unknown": "Former member"
+  },
+  "detail": {
+    "from": "From",
+    "date": "Date",
+    "state": "State",
+    "states": {
+      "unread": "Unread",
+      "read": "Read",
+      "archived": "Archived",
+      "deleted": "Trash"
+    }
+  },
+  "actions": {
+    "reply": "Reply",
+    "unread": {
+      "label": "Mark as unread",
+      "confirm": "Mark this message as unread?",
+      "success": "Message marked as unread.",
+      "error": "Could not update the message."
+    },
+    "archived": {
+      "label": "Archive",
+      "confirm": "Archive this message?",
+      "success": "Message archived.",
+      "error": "Could not archive the message."
+    },
+    "deleted": {
+      "label": "Move to the trash",
+      "confirm": "Move this message to the trash?",
+      "success": "Message moved to the trash.",
+      "error": "Could not move the message to the trash."
+    },
+    "read": {
+      "label": "Move back to the inbox",
+      "confirm": "Move this message back to the inbox?",
+      "success": "Message moved back to the inbox.",
+      "error": "Could not move the message."
+    },
+    "destroy": {
+      "label": "Delete for good",
+      "confirm": "Delete this message for good? This cannot be undone.",
+      "success": "Message deleted.",
+      "error": "Could not delete the message."
+    }
+  },
+  "form": {
+    "recipients": {
+      "label": "Recipients",
+      "help": "Up to 8 recipients, among your contacts.",
+      "noContact": "You have no contact yet: send a message from a member's public profile, or add them as a contact first.",
+      "required": "Choose at least one recipient.",
+      "max": "You can choose up to 8 recipients.",
+      "loadError": "Could not load your contacts."
+    },
+    "subject": {
+      "label": "Subject",
+      "placeholder": "Subject",
+      "required": "The subject is required.",
+      "min": "The subject must contain at least 5 characters.",
+      "max": "The subject must contain at most 80 characters."
+    },
+    "body": {
+      "label": "Message",
+      "placeholder": "Message",
+      "required": "The message is required.",
+      "min": "The message must contain at least 5 characters.",
+      "max": "The message must contain at most 1000 characters."
+    },
+    "submit": {
+      "label": "Send the message",
+      "busy": "Sending…"
+    },
+    "preview": "Preview",
+    "success": "Message sent.",
+    "error": "Could not send the message."
+  },
+  "modal": {
+    "previewTitle": "Message preview",
+    "previewDescription": "The message as its recipients will read it."
+  },
+  "errors": {
+    "loadMessage": "Error while loading the message.",
+    "loadEntries": "Error while loading the mailbox."
+  },
+  "add": {
+    "tagline": "Write to one or more members."
+  }
+}

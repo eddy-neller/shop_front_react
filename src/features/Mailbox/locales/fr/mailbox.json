@@ -1,0 +1,157 @@
+{
+  "title": "Messagerie",
+  "helmet": {
+    "inbox": {
+      "title": "E.N Develop - Messagerie - Boîte de réception",
+      "description": "Boîte de réception"
+    },
+    "add": {
+      "title": "E.N Develop - Messagerie - Nouveau message",
+      "description": "Nouveau message"
+    },
+    "detail": {
+      "title": "E.N Develop - Messagerie - Lire un message",
+      "description": "Lecture"
+    }
+  },
+  "breadcrumb": {
+    "dashboard": "Tableau de bord",
+    "inbox": "Messagerie",
+    "add": "Nouveau message",
+    "answer": "Répondre",
+    "detail": "Lire un message"
+  },
+  "nav": {
+    "mailbox": "Messagerie",
+    "badge_one": "Messagerie : {{count}} message non lu",
+    "badge_other": "Messagerie : {{count}} messages non lus",
+    "newMessage": "Nouveau message",
+    "sendMessage": "Envoyer un message"
+  },
+  "inbox": {
+    "tagline": "Les messages que vous ont envoyés les autres membres."
+  },
+  "list": {
+    "tabs": {
+      "label": "Dossiers de la messagerie",
+      "inbox": "Boîte de réception",
+      "archived": "Archivés",
+      "deleted": "Corbeille"
+    },
+    "table": {
+      "from": "De",
+      "subject": "Sujet",
+      "date": "Date",
+      "select": "Sélectionner le message « {{subject}} »",
+      "unread": "Non lu"
+    },
+    "empty": {
+      "inbox": "Votre boîte de réception est vide.",
+      "archived": "Aucun message archivé.",
+      "deleted": "La corbeille est vide."
+    },
+    "previous": "Précédent",
+    "next": "Suivant",
+    "toast": {
+      "moderateSuccess_one": "{{count}} message mis à jour.",
+      "moderateSuccess_other": "{{count}} messages mis à jour.",
+      "moderateError": "Impossible de mettre à jour la sélection."
+    }
+  },
+  "moderation": {
+    "unread": "Marquer comme non lu",
+    "read": "Marquer comme lu",
+    "archived": "Archiver la sélection",
+    "deleted": "Mettre la sélection à la corbeille"
+  },
+  "member": {
+    "anonymous": "Membre",
+    "unknown": "Ancien membre"
+  },
+  "detail": {
+    "from": "De",
+    "date": "Date",
+    "state": "État",
+    "states": {
+      "unread": "Non lu",
+      "read": "Lu",
+      "archived": "Archivé",
+      "deleted": "Corbeille"
+    }
+  },
+  "actions": {
+    "reply": "Répondre",
+    "unread": {
+      "label": "Marquer comme non lu",
+      "confirm": "Marquer ce message comme non lu ?",
+      "success": "Message marqué comme non lu.",
+      "error": "Impossible de mettre à jour le message."
+    },
+    "archived": {
+      "label": "Archiver",
+      "confirm": "Archiver ce message ?",
+      "success": "Message archivé.",
+      "error": "Impossible d'archiver le message."
+    },
+    "deleted": {
+      "label": "Mettre à la corbeille",
+      "confirm": "Mettre ce message à la corbeille ?",
+      "success": "Message mis à la corbeille.",
+      "error": "Impossible de mettre le message à la corbeille."
+    },
+    "read": {
+      "label": "Remettre dans la boîte de réception",
+      "confirm": "Remettre ce message dans la boîte de réception ?",
+      "success": "Message remis dans la boîte de réception.",
+      "error": "Impossible de déplacer le message."
+    },
+    "destroy": {
+      "label": "Supprimer définitivement",
+      "confirm": "Supprimer définitivement ce message ? Cette action est irréversible.",
+      "success": "Message supprimé.",
+      "error": "Impossible de supprimer le message."
+    }
+  },
+  "form": {
+    "recipients": {
+      "label": "Destinataires",
+      "help": "Jusqu'à 8 destinataires, parmi vos contacts.",
+      "noContact": "Vous n'avez pas encore de contact : envoyez un message depuis le profil public d'un membre, ou ajoutez-le d'abord en contact.",
+      "required": "Choisissez au moins un destinataire.",
+      "max": "Vous pouvez choisir jusqu'à 8 destinataires.",
+      "loadError": "Impossible de charger vos contacts."
+    },
+    "subject": {
+      "label": "Sujet",
+      "placeholder": "Sujet",
+      "required": "Le sujet est requis.",
+      "min": "Le sujet doit contenir au minimum 5 caractères.",
+      "max": "Le sujet doit contenir au maximum 80 caractères."
+    },
+    "body": {
+      "label": "Message",
+      "placeholder": "Message",
+      "required": "Le message est requis.",
+      "min": "Le message doit contenir au minimum 5 caractères.",
+      "max": "Le message doit contenir au maximum 1000 caractères."
+    },
+    "submit": {
+      "label": "Envoyer le message",
+      "busy": "Envoi…"
+    },
+    "preview": "Aperçu",
+    "success": "Message envoyé.",
+    "error": "Impossible d'envoyer le message."
+  },
+  "modal": {
+    "previewTitle": "Aperçu du message",
+    "previewDescription": "Le message tel que le liront ses destinataires."
+  },
+  "errors": {
+    "loadMessage": "Erreur lors du chargement du message.",
+    "loadEntries": "Erreur lors du chargement de la messagerie."
+  },
+  "add": {
+    "tagline": "Écrivez à un ou plusieurs membres."
+  }
+}

@@ -11,6 +11,7 @@ import {
   MapPin,
   Signature,
   Users,
+  MessageSquare,
 } from "lucide-react";
 import {
   Popover,
@@ -39,6 +40,7 @@ const UserNav = () => {
     "/user/password",
     "/user/addresses",
     "/user/contact",
+    "/user/mailbox",
   ];
   const isAuthActive = USER_PATHS.some((p) => location.pathname.startsWith(p));
 
@@ -117,6 +119,14 @@ const UserNav = () => {
               {t("userNav.addresses")}
             </Link>
             <Separator className="my-1" />
+            <Link
+              to="/user/mailbox"
+              onClick={() => setOpen(false)}
+              className="flex items-center gap-2 px-2 py-1.5 text-sm rounded-sm hover:bg-accent transition-colors"
+            >
+              <MessageSquare className="h-4 w-4" />
+              {t("userNav.mailbox")}
+            </Link>
             <Link
               to="/user/contact"
               onClick={() => setOpen(false)}

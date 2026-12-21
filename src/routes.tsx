@@ -171,6 +171,39 @@ const AppRoutes = (
         <Route path="avatar" element={<UserAvatarPage />} />
         <Route path="userbar" element={<UserUserbarPage />} />
         <Route path="addresses" element={<UserAddressesPage />} />
+        <Route path="mailbox">
+          <Route
+            index
+            lazy={async () => ({
+              Component: (await import("@/features/Mailbox/pages/InboxPage"))
+                .default,
+            })}
+          />
+          <Route
+            path="add"
+            lazy={async () => ({
+              Component: (
+                await import("@/features/Mailbox/pages/MessageAddPage")
+              ).default,
+            })}
+          />
+          <Route
+            path="answer/:id"
+            lazy={async () => ({
+              Component: (
+                await import("@/features/Mailbox/pages/MessageAddPage")
+              ).default,
+            })}
+          />
+          <Route
+            path=":id"
+            lazy={async () => ({
+              Component: (
+                await import("@/features/Mailbox/pages/MessageDetailPage")
+              ).default,
+            })}
+          />
+        </Route>
         <Route path="contact">
           <Route
             index

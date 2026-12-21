@@ -20,6 +20,9 @@ i18n
       if (ns === "contact") {
         return import(`@/features/Contact/locales/${lng}/${ns}.json`);
       }
+      if (ns === "mailbox") {
+        return import(`@/features/Mailbox/locales/${lng}/${ns}.json`);
+      }
       if (ns === "jukebox") {
         return import(`@/features/Jukebox/locales/${lng}/${ns}.json`);
       }
@@ -87,6 +90,7 @@ i18n
       "jukebox",
       "news",
       "news-comment",
+      "mailbox",
     ],
     defaultNS: "common",
     react: {

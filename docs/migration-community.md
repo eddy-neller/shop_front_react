@@ -31,6 +31,9 @@ l'instant, avec les contournements notés dans le suivi.
       réservé à l'administrateur. Sans lui, ni la demande de contact ni le
       choix des destinataires d'un message n'ont de liste déroulante comme sur
       en_develop (`other-users`).
+- [ ] **Filtre multi-états de `GET /community/mailbox/received`**
+      (`state[]=unread&state[]=read`), pour une boîte de réception triée par
+      date comme sur en_develop, sans charger tous les non lus à part.
 - [ ] **Filtre multi-états de `GET /community/contacts/sent`** (`state[]=asked&state[]=ignored`),
       pour que l'onglet des demandes envoyées n'affiche plus celles acceptées.
 
@@ -40,7 +43,8 @@ Déjà présents ici : `Paginate`, `CategoryMenu`, `Spinner`, `LoadingButton`,
 `ErrorLoadingCard`, contextes `Ability` et `Breadcrumb`, formulaire de contact
 (`/util/send-mail`), composants shadcn.
 
-- [ ] `ModerationActions` en version shadcn (Mailbox, Forum).
+- [x] `ModerationActions` en version shadcn (Mailbox, Forum) :
+      `src/components/ModerationActions.tsx`.
 - [ ] `SubjectType` `FORUM_SUJET`, `FORUM_MESSAGE` et leurs règles dans
       `src/lib/utils/ability.ts` (`PARTNER` et `NEWS_COMMENT` y sont).
 - [ ] Routes chargées à la demande (`React.lazy` par feature), pour ne pas
@@ -202,7 +206,29 @@ utilisateur, et le Forum en dernier.
       les connaît pas, l'avatar montre les initiales. L'onglet des demandes
       envoyées liste aussi celles acceptées (badge « Acceptée ») : l'API ne
       filtre que sur un état, et celles en attente et ignorées doivent y rester.
-- [ ] Mailbox
+- [x] Mailbox : boîte du membre sur `/user/mailbox`, en trois dossiers gardés
+      dans l'URL (`?tab=`) : boîte de réception (non lus et lus), archivés et
+      corbeille, paginés par 30 (`?page=`). Sélection en lot (tout cocher,
+      décocher, inverser) et changement d'état d'un geste
+      (`ModerationActions`, version shadcn). Lecture sur `/user/mailbox/:id`,
+      qui marque le message lu à l'ouverture ; répondre, marquer non lu,
+      archiver, mettre à la corbeille, remettre dans la boîte. Nouveau message
+      et réponse (`/user/mailbox/add`, `/user/mailbox/answer/:id`, sujet
+      « RE: » et destinataire figés) avec aperçu. Compteur des non lus dans la
+      barre (relu toutes les 30 s), entrée « Messagerie » dans le menu
+      utilisateur, « Envoyer un message » sur le profil public
+      (`/user/mailbox/add?to=<id>`). Cache isolé par compte (`mailboxKeys`),
+      purgé à la déconnexion.
+      Différences imposées par le back : les destinataires se choisissent parmi
+      les contacts (jusqu'à 8, la borne du back), plus le membre du lien, faute
+      d'annuaire pour un membre. Sujet limité à 80 caractères (100 sur
+      en_develop). L'API ne filtrant que sur un état, la boîte de réception
+      charge tous ses non lus (80 au plus, la borne du back) en tête de la
+      première page, puis les lus paginés : sur en_develop, les deux étaient
+      mêlés par date. Ajout : « Supprimer définitivement » dans la corbeille
+      (`DELETE`), une boîte étant pleine à 2 000 messages. Pas d'onglet des
+      messages envoyés, absent d'en_develop, bien que l'API les serve
+      (`/mailbox/sent`).
 - [ ] Forum
 - [x] Accueil et navigation : barre sombre et logo E.N Develop, menu
       « Modules », accueil repris d'en_develop (présentation, carte Boutique).

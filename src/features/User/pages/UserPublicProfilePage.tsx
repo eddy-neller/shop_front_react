@@ -9,6 +9,7 @@ import ErrorLoadingCard from "@/components/ErrorLoadingCard";
 import PageShell from "@/components/layout/PageShell";
 import { useAuthUser } from "@/features/Auth/hooks/useAuthSession";
 import ContactRequestLink from "@/features/Contact/components/ContactRequestLink";
+import MessageRequestLink from "@/features/Mailbox/components/MessageRequestLink";
 import MemberPublicProfileCard from "@/features/User/components/MemberPublicProfileCard";
 import { useMember } from "@/features/User/hooks/useMember";
 
@@ -65,6 +66,7 @@ const UserPublicProfilePage = () => {
                 // Un visiteur connecté, sur le profil d'un autre membre.
                 viewerId && viewerId !== member.userAccountId ? (
                   <div className="flex flex-wrap gap-2">
+                    <MessageRequestLink memberId={member.userAccountId} />
                     <ContactRequestLink memberId={member.userAccountId} />
                   </div>
                 ) : undefined

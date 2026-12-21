@@ -22,6 +22,10 @@ import type {
   ContactListParams,
   ContactTab,
 } from "@/features/Contact/types/contact";
+import type {
+  MessageState,
+  ReceivedMessageListParams,
+} from "@/features/Mailbox/types/mailbox";
 
 /**
  * Clés de requête centralisées pour TanStack Query
@@ -144,6 +148,19 @@ export const contactKeys = {
   ) => [...contactKeys.mine(userId), "list", tab, params] as const,
   receivedCount: (userId: string | undefined) =>
     [...contactKeys.mine(userId), "received-count"] as const,
+} as const;
+
+// Messagerie du membre connecté.
+export const mailboxKeys = {
+  all: ["mailbox"] as const,
+  mine: (userId: string | undefined) =>
+    [...mailboxKeys.all, "mine", userId ?? null] as const,
+  received: (userId: string | undefined, params: ReceivedMessageListParams) =>
+    [...mailboxKeys.mine(userId), "received", params] as const,
+  message: (userId: string | undefined, id: string | undefined) =>
+    [...mailboxKeys.mine(userId), "message", id] as const,
+  count: (userId: string | undefined, state: MessageState | undefined) =>
+    [...mailboxKeys.mine(userId), "count", state ?? null] as const,
 } as const;
 
 // Indexées sur le lecteur : l'auteur et l'administrateur voient les articles en

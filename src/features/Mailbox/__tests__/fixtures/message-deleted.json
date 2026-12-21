@@ -1,0 +1,12 @@
+{
+  "id": "c3000000-0000-4000-8000-000000000004",
+  "state": "deleted",
+  "subject": "Old news",
+  "body": "This one is in the trash.",
+  "sender": {
+    "userAccountId": "b2000000-0000-4000-8000-000000000002",
+    "username": "bruno"
+  },
+  "createdAt": "2026-11-01T09:00:00+00:00",
+  "updatedAt": "2026-12-01T09:00:00+00:00"
+}

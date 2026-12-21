@@ -63,7 +63,7 @@ __tests__/   (mirrors source layout: components/, hooks/, pages/, fixtures/)
 
 Existing features: `Auth`, `User`, `Shop`, and the community modules
 (`Guestbook`, `Portfolio`, `Partner`, `Survey`, `Gallery`, `Jukebox`, `News`,
-`Contact`). Tests mirror source ownership in `__tests__` folders or
+`Contact`, `Mailbox`). Tests mirror source ownership in `__tests__` folders or
 `*.test.ts(x)` files under `src`.
 
 ## Path Alias
@@ -137,7 +137,7 @@ All routes share `MainLayout`. Three access tiers:
   `/forgot-password` (+ `/success`, `/reset`).
 - **Auth-required** (`RequireAuthOutlet`, fallback `/login`): `/user`,
   `/user/profile`, `/user/password`, `/user/avatar`, `/user/contact`
-  (+ `/add`).
+  (+ `/add`), `/user/mailbox` (+ `/add`, `/answer/:id`, `/:id`).
 
 Both outlets follow the session as it changes (another tab, a 401): an open
 protected page redirects to `/login` the moment the session ends. On sign-in,
@@ -431,7 +431,7 @@ appropriate, as `useMe` does with `useIsAuthenticated()`.
 2. **Purge on logout** — `useLogout` (`features/Auth/hooks/useLogout.ts`)
    removes every per-user key family (`userKeys`, `memberKeys`, `cartKeys`,
    `shopKeys`, `partnerKeys`, `surveyKeys`, `galleryKeys`, `jukeboxKeys`,
-   `newsKeys`, `contactKeys`). A **new** family
+   `newsKeys`, `contactKeys`, `mailboxKeys`). A **new** family
    whose factories take a `userId` must be added to its `removeQueries(...)`
    list: `useLogout.test.ts` finds such families in `queryKeys.ts` and fails
    when one is not purged.
@@ -554,7 +554,7 @@ For password-related logic, **reuse `PASSWORD_REGEX` and constants from
   - `user` namespace → `src/features/User/locales/<lng>/<ns>.json`
   - Each community module routes its own namespaces to its feature
     (`news`, `news-comment` → `features/News/locales/…`; `contact` →
-    `features/Contact/locales/…`).
+    `features/Contact/locales/…`; `mailbox` → `features/Mailbox/locales/…`).
 - When **adding a new namespace**: register it in the `ns` array of
   `src/i18n.ts`, ensure both `en` and `fr` JSON files exist, and add a routing
   rule to the `resourcesToBackend` callback if the namespace lives outside

@@ -1,0 +1,12 @@
+{
+  "id": "d4000000-0000-4000-8000-000000000001",
+  "subject": "Hello there",
+  "body": "Just saying hello.",
+  "recipients": [
+    {
+      "userAccountId": "b2000000-0000-4000-8000-000000000002",
+      "username": "bruno"
+    }
+  ],
+  "createdAt": "2026-12-21T09:00:00+00:00"
+}

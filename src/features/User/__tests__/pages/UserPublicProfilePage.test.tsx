@@ -129,6 +129,19 @@ describe("UserPublicProfilePage", () => {
       );
     });
 
+    it("should offer to send a message to another member", async () => {
+      signedInAs(member.userAccountId);
+      vi.mocked(getMember).mockResolvedValue(otherMember);
+      setup(otherMember.userAccountId);
+
+      expect(
+        await screen.findByRole("link", { name: /send a message/i })
+      ).toHaveAttribute(
+        "href",
+        `/user/mailbox/add?to=${otherMember.userAccountId}`
+      );
+    });
+
     it("should not offer it on one's own profile", async () => {
       signedInAs(member.userAccountId);
       setup();
