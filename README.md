@@ -46,7 +46,7 @@ l'URL d'API est injectée via les variables d'environnement, pas hardcodée dans
 - Outils qualité :
   - **Vitest** + **Testing Library** + **jsdom** pour les tests unitaires et composants.
   - **Playwright** pour les tests de bout en bout contre la vraie pile (auth, session, onglets).
-  - **ESLint 10** avec règles TypeScript (typées), React Hooks et ESLint React.
+  - **ESLint 10** avec règles TypeScript (typées), React Hooks, ESLint React et React Refresh.
   - **Prettier** pour un formatage cohérent.
   - **Husky** pour préparer les hooks Git.
 

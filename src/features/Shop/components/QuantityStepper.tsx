@@ -2,15 +2,11 @@ import { Minus, Plus } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
-
-export const MIN_QUANTITY = 1;
-export const MAX_QUANTITY = 99;
-
-export const clampQuantity = (
-  value: number,
-  min: number = MIN_QUANTITY,
-  max: number = MAX_QUANTITY
-) => Math.min(max, Math.max(min, value));
+import {
+  MAX_QUANTITY,
+  MIN_QUANTITY,
+  clampQuantity,
+} from "@/features/Shop/utils/quantity";
 
 interface QuantityStepperProps {
   value: number;
