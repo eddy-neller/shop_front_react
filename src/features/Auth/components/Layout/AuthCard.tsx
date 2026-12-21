@@ -3,8 +3,10 @@ import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
 // Constante de module : un objet `style` recréé à chaque rendu n'apporte rien.
+// Le bas du dégradé suit le fond des cartes du thème (clair ou sombre).
 const GRADIENT_STYLE: CSSProperties = {
-  background: "linear-gradient(180deg, rgba(37, 99, 235, 0.08) 0%, #fff 100%)",
+  background:
+    "linear-gradient(180deg, rgba(37, 99, 235, 0.08) 0%, var(--card) 100%)",
 };
 
 interface AuthCardProps {
