@@ -5,6 +5,10 @@
       "description": "Tableau de bord utilisateur"
     },
     "profile": { "title": "E.N Develop - Profil", "description": "Mon profil" },
+    "publicProfile": {
+      "title": "E.N Develop - Profil public",
+      "description": "Profil public"
+    },
     "editProfile": {
       "title": "E.N Develop - Modifier le profil",
       "description": "Modifier le profil"
@@ -19,6 +23,8 @@
   "breadcrumb": {
     "dashboard": "Tableau de bord",
     "profile": "Mon profil",
+    "publicProfile": "Profil de {{username}}",
+    "publicProfileFallback": "Profil public",
     "editProfile": "Modifier le profil",
     "editPassword": "Modifier le mot de passe",
     "avatar": "Avatar",
@@ -57,6 +63,11 @@
         "profile": "Gérer votre profil"
       }
     }
+  },
+  "publicProfile": {
+    "anonymous": "Membre",
+    "notFound": "Ce membre n'existe pas.",
+    "error": "Impossible de charger le profil de ce membre."
   },
   "profileCard": {
     "email": "Email :",

@@ -8,6 +8,10 @@
       "title": "E.N Develop - User Profile",
       "description": "My Profile"
     },
+    "publicProfile": {
+      "title": "E.N Develop - User Public Profile",
+      "description": "Public Profile"
+    },
     "editProfile": {
       "title": "E.N Develop - User Edit Profile",
       "description": "Edit Profile"
@@ -25,6 +29,8 @@
   "breadcrumb": {
     "dashboard": "Dashboard",
     "profile": "My Profile",
+    "publicProfile": "Profile of {{username}}",
+    "publicProfileFallback": "Public profile",
     "editProfile": "Edit Profile",
     "editPassword": "Edit Password",
     "avatar": "Avatar",
@@ -63,6 +69,11 @@
         "profile": "Manage your profile"
       }
     }
+  },
+  "publicProfile": {
+    "anonymous": "Member",
+    "notFound": "This member does not exist.",
+    "error": "Unable to load this member's profile."
   },
   "profileCard": {
     "email": "Email:",

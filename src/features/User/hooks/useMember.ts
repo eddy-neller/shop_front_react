@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAuthUser } from "@/features/Auth/hooks/useAuthSession";
 import {
+  getMember,
   getMyMember,
   updateMyMemberProfile,
   updateMyMemberUserbar,
@@ -21,6 +22,20 @@ export const useMyMember = () => {
     enabled: !!userId,
   });
 };
+
+// Profil public d'un membre quelconque, lisible sans compte.
+export const useMember = (userAccountId: string | undefined) =>
+  useQuery({
+    queryKey: memberKeys.detail(userAccountId),
+    queryFn: ({ signal }) => {
+      if (!userAccountId) {
+        throw new Error("ID not found.");
+      }
+
+      return getMember(userAccountId, signal);
+    },
+    enabled: !!userAccountId,
+  });
 
 // Le back renvoie le profil à jour : rangé sous le compte qu'il décrit, même
 // si la session a changé pendant la requête.

@@ -37,6 +37,9 @@ export const memberKeys = {
   all: ["member"] as const,
   me: (userId: string | undefined) =>
     [...memberKeys.all, "me", userId] as const,
+  // Profil public d'un membre : le même pour tous les lecteurs.
+  detail: (userAccountId: string | undefined) =>
+    [...memberKeys.all, "detail", userAccountId] as const,
 } as const;
 
 export const shopKeys = {

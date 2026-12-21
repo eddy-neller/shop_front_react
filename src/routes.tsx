@@ -21,6 +21,7 @@ import UserEditProfilePage from "@/features/User/pages/UserEditProfilePage";
 import UserEditPasswordPage from "@/features/User/pages/UserEditPasswordPage";
 import UserAvatarPage from "@/features/User/pages/UserAvatarPage";
 import UserUserbarPage from "@/features/User/pages/UserUserbarPage";
+import UserPublicProfilePage from "@/features/User/pages/UserPublicProfilePage";
 import CatalogLayout from "@/features/Shop/layouts/CatalogLayout";
 import CatalogHomePage from "@/features/Shop/pages/Catalog/CatalogHomePage";
 import ProductDetailPage from "@/features/Shop/pages/Catalog/ProductDetailPage";
@@ -40,6 +41,7 @@ const AppRoutes = (
     <Route index element={<HomePage />} />
     <Route path="about" element={<AboutPage />} />
     <Route path="contact" element={<ContactPage />} />
+    <Route path="public-profile/:id" element={<UserPublicProfilePage />} />
     <Route path="products" element={<CatalogLayout />}>
       <Route index element={<CatalogHomePage />} />
       <Route path=":id" element={<ProductDetailPage />} />

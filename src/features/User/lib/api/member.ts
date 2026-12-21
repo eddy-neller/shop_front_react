@@ -15,6 +15,18 @@ export const getMyMember = async (
   return response.data;
 };
 
+export const getMember = async (
+  userAccountId: string,
+  signal?: AbortSignal
+): Promise<CommunityMember> => {
+  const response = await httpClient.get<CommunityMember>(
+    `/community/members/${userAccountId}`,
+    { signal }
+  );
+
+  return response.data;
+};
+
 export const updateMyMemberProfile = async (
   data: CommunityMemberProfileUpdatePayload
 ): Promise<CommunityMember> => {

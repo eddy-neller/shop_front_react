@@ -64,7 +64,15 @@ Forum et News. Manquant ici :
       les dimensions sont lues dans le navigateur avant l'envoi, pour un
       message traduit sous le champ. La fiche `/user/profile` montre la
       userbar sous la signature. Le back n'a pas de route pour la retirer.
-- [ ] `UserPublicProfilePage` — `GET /users/{id}` (déjà dans `lib/api/user.ts`)
+- [x] `UserPublicProfilePage` — `GET /community/members/{userAccountId}`,
+      sur `/public-profile/:id`, ouvert à tous. Pseudo, ville, passions,
+      travail, site web, citation, signature et userbar. Sans l'avatar ni le
+      rôle d'en_develop : `GET /users/{id}` d'identity est réservé à
+      l'administrateur et service_community ne les connaît pas ; l'avatar
+      montre les initiales, comme sous les commentaires. Membre inconnu :
+      « Ce membre n'existe pas ». La fiche privée et le profil public
+      partagent leur cadre (`ProfileCardFrame`) et leurs sections
+      (`MemberProfileSections`).
 - [ ] Liste des destinataires — `GET /users/me/other-users` (Mailbox, Contact)
 
 Ces endpoints sont ceux d'en_develop ; ceux du profil passent sous
