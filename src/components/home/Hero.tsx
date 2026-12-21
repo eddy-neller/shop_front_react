@@ -8,7 +8,7 @@ const Hero = () => {
   const { t } = useTranslation("home");
 
   return (
-    <section className="relative isolate overflow-hidden bg-linear-to-br from-blue-950 via-blue-900 to-slate-950 py-20 text-white md:py-28">
+    <section className="relative isolate overflow-hidden bg-linear-to-br from-blue-950 via-blue-900 to-slate-950 py-12 text-white md:py-16">
       {/* Décor : halos lumineux, grille estompée et filet de séparation */}
       <div
         aria-hidden="true"
@@ -23,7 +23,7 @@ const Hero = () => {
 
       <div className="container mx-auto px-4">
         <div className="mx-auto flex max-w-3xl flex-col items-center text-center motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-700">
-          <div className="mb-10 flex items-center gap-4 md:gap-6">
+          <div className="mb-6 flex items-center gap-4 md:gap-6">
             <div className="relative shrink-0">
               <div
                 aria-hidden="true"
@@ -45,7 +45,7 @@ const Hero = () => {
             </div>
           </div>
 
-          <p className="mb-10 text-lg leading-relaxed text-blue-50/90">
+          <p className="mb-8 text-lg leading-relaxed text-blue-50/90">
             <Trans
               ns="home"
               i18nKey="hero.intro"
