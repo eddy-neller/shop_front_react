@@ -121,7 +121,7 @@ The router (`createBrowserRouter`) is built **at module scope in `App.tsx`,
 never inside the component body**: rebuilding it on a render would unmount the
 whole app. The same rule applies to anything else that owns state outside
 React — the auth session lives in a module (`lib/auth/authSession.ts`), not in
-a provider. `App.tsx` also calls `clearExpiredSession()` at module scope, so a
+a provider, and so does the day/night theme (`lib/theme/themeStore.ts`). `App.tsx` also calls `clearExpiredSession()` at module scope, so a
 token that expired while the app was closed is dropped silently on startup.
 
 ### Routing (`src/routes.tsx`)
@@ -386,6 +386,15 @@ through `VITE_API_URL` / `VITE_STATIC_URL` (directly or via `httpClient` /
 - **`lib/utils/apiErrorPayload.ts`** — `getErrorMessage` and `getViolations`,
   the checked readers of an API error body used by `httpClient` and
   `handleAxiosError`.
+- **`lib/theme/`** — the day/night theme. `themeStore.ts` holds it: the
+  choice stored in `localStorage.theme`, else the system preference
+  (`prefers-color-scheme`), followed across tabs and when the system changes.
+  It sets the `dark` / `light` class and `color-scheme` on `<html>`; change it
+  only through `setTheme(theme)`. Read it in React with `useTheme()`
+  (`useSyncExternalStore`, like the auth session). An inline script in
+  `index.html` applies the same rule before the first paint, so a dark page
+  never flashes light: keep its storage key in step with
+  `THEME_STORAGE_KEY`.
 - **`lib/utils.ts`** — shadcn's `cn(...)` (clsx + tailwind-merge).
 
 ## API, Data Fetching & Errors
@@ -537,8 +546,19 @@ For password-related logic, **reuse `PASSWORD_REGEX` and constants from
   `src/index.css` unless the styling is genuinely shared.
 - **Icons**: `lucide-react` only (set as `iconLibrary` in `components.json`).
 - **Toasts**: `sonner` (`<Toaster />` in `MainLayout`).
-- **Dark mode**: class-based (`@custom-variant dark` in `src/index.css`) —
-  `next-themes` is installed but not yet wired up.
+- **Dark mode**: class-based (`@custom-variant dark` in `src/index.css`); the
+  `.dark` block repeats every `:root` variable with its dark value. The
+  sun/moon `ThemeToggle` sits in the header, before the sign-in menu; the
+  Sonner `Toaster` reads the same `useTheme()`. `next-themes` is not used: in
+  a client-only app it renders a `<script>` that React 19 warns about and
+  never runs.
+- **Colors come from the theme tokens** (`bg-background`, `bg-card`,
+  `bg-muted`, `bg-page`, `text-foreground`, `text-muted-foreground`,
+  `border-border`…), never from fixed grays (`text-gray-600`, `bg-white`,
+  `bg-gray-50`, `text-slate-900`) that stay light in dark mode. A fixed palette
+  color (a blue link, a colored badge) needs its `dark:` variant. Exception:
+  surfaces dark in both modes (header, modules menu, mobile menu, footer)
+  and the blue hero keep their fixed colors.
 
 **Accessibility expectations** (enforced by review, not by lint):
 
