@@ -17,7 +17,7 @@ export default function SiteCard({ site }: SiteCardProps) {
       >
         <CardContent className="space-y-3 p-4">
           <SiteScreenshot imageUrl={site.imageUrl} alt="" />
-          <h2 className="wrap-break-word font-semibold text-gray-900">
+          <h2 className="wrap-break-word font-semibold text-foreground">
             {site.title}
           </h2>
         </CardContent>

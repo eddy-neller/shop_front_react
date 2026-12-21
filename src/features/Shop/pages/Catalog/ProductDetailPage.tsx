@@ -80,7 +80,7 @@ const ProductDetailPage = () => {
           </div>
           <article className="space-y-5">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900">
+              <h1 className="text-3xl font-bold text-foreground">
                 {product.title}
               </h1>
               <p className="mt-3 text-md text-muted-foreground">
@@ -88,7 +88,7 @@ const ProductDetailPage = () => {
               </p>
             </div>
             <p className="text-3xl font-bold text-primary">{formattedPrice}</p>
-            <div className="prose max-w-none text-gray-700">
+            <div className="prose max-w-none text-muted-foreground">
               <p>{product.description}</p>
             </div>
             <ProductCartControls key={product.id} productId={product.id} />

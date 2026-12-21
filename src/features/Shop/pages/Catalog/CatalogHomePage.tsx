@@ -17,8 +17,10 @@ const CatalogHomePage = () => {
     return (
       <div className="flex min-h-[40vh] items-center justify-center text-center">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">{t("title")}</h1>
-          <p className="mt-3 text-gray-600">{t("page.selectCategory")}</p>
+          <h1 className="text-3xl font-bold text-foreground">{t("title")}</h1>
+          <p className="mt-3 text-muted-foreground">
+            {t("page.selectCategory")}
+          </p>
         </div>
       </div>
     );

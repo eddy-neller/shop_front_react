@@ -21,7 +21,7 @@ const Products = ({
 
   if (products.length === 0) {
     return (
-      <h2 className="py-12 text-center text-2xl font-semibold text-gray-700">
+      <h2 className="py-12 text-center text-2xl font-semibold text-muted-foreground">
         {t("products.empty")}
       </h2>
     );

@@ -41,7 +41,7 @@ export default function ArticleCard(props: ArticleCardProps) {
   return (
     <Card className="overflow-hidden">
       <CardHeader className="gap-2 space-y-0">
-        <Heading className="wrap-break-word text-xl font-bold text-gray-900">
+        <Heading className="wrap-break-word text-xl font-bold text-foreground">
           {props.isDetail ? (
             article.title
           ) : (
@@ -55,7 +55,9 @@ export default function ArticleCard(props: ArticleCardProps) {
             <Trans
               t={t}
               i18nKey="card.byAuthorAt"
-              components={{ 0: <span className="font-medium text-gray-700" /> }}
+              components={{
+                0: <span className="font-medium text-muted-foreground" />,
+              }}
               values={{
                 // Compte supprimé, ou pseudo pas encore arrivé dans le service.
                 author: article.member
@@ -77,7 +79,10 @@ export default function ArticleCard(props: ArticleCardProps) {
           </p>
         </div>
         {article.published === false && (
-          <p role="status" className="text-sm font-medium text-amber-700">
+          <p
+            role="status"
+            className="text-sm font-medium text-amber-700 dark:text-amber-400"
+          >
             {t("card.pending")}
           </p>
         )}
@@ -95,7 +100,7 @@ export default function ArticleCard(props: ArticleCardProps) {
             ))}
           {props.isDetail && (
             <>
-              <p className="whitespace-pre-line wrap-break-word leading-relaxed text-gray-700">
+              <p className="whitespace-pre-line wrap-break-word leading-relaxed text-muted-foreground">
                 {props.article.content}
               </p>
               {isEdited(article.createdAt, props.article.updatedAt) && (

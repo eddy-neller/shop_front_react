@@ -118,14 +118,14 @@ export default function UserAddressesPage() {
         <meta name="description" content={t("helmet.description")} />
       </Helmet>
 
-      <div className="min-h-screen bg-gray-50 py-8">
+      <div className="min-h-screen bg-page py-8">
         <div className="container mx-auto max-w-4xl px-4">
           <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h1 className="text-2xl font-semibold text-slate-900">
+              <h1 className="text-2xl font-semibold text-foreground">
                 {t("page.title")}
               </h1>
-              <p className="mt-1 text-sm text-slate-600">
+              <p className="mt-1 text-sm text-muted-foreground">
                 {t("page.description")}
               </p>
             </div>
@@ -165,13 +165,13 @@ export default function UserAddressesPage() {
           {!isPending && !isError && isEmpty && (
             <Card className="border-0 py-0 shadow-xs">
               <CardContent className="flex flex-col items-center px-6 py-12 text-center">
-                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-blue-100">
-                  <MapPin className="h-6 w-6 text-blue-600" />
+                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-blue-100 dark:bg-blue-900">
+                  <MapPin className="h-6 w-6 text-blue-600 dark:text-blue-400" />
                 </div>
                 <h2 className="text-lg font-semibold">
                   {t("page.emptyTitle")}
                 </h2>
-                <p className="mt-2 max-w-md text-sm text-slate-600">
+                <p className="mt-2 max-w-md text-sm text-muted-foreground">
                   {t("page.emptyDescription")}
                 </p>
                 {!formOpen && (

@@ -49,7 +49,7 @@ export default function AddressCard({
           <div className="min-w-0 space-y-3">
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-lg font-semibold text-slate-900">
+                <h2 className="text-lg font-semibold text-foreground">
                   {address.name}
                 </h2>
                 {address.isDefault && (
@@ -59,30 +59,30 @@ export default function AddressCard({
                   </Badge>
                 )}
               </div>
-              <div className="mt-1 flex items-center gap-2 text-sm text-slate-600">
+              <div className="mt-1 flex items-center gap-2 text-sm text-muted-foreground">
                 <User className="h-4 w-4" />
                 <span>{fullName}</span>
               </div>
             </div>
 
-            <div className="space-y-2 text-sm text-slate-700">
+            <div className="space-y-2 text-sm text-muted-foreground">
               {address.company && (
                 <div className="flex items-center gap-2">
-                  <Building2 className="h-4 w-4 text-slate-500" />
+                  <Building2 className="h-4 w-4 text-muted-foreground" />
                   <span>
                     {t("card.company")}: {address.company}
                   </span>
                 </div>
               )}
               <div className="flex items-start gap-2">
-                <MapPin className="mt-0.5 h-4 w-4 text-slate-500" />
+                <MapPin className="mt-0.5 h-4 w-4 text-muted-foreground" />
                 <span>
                   {address.address}, {address.zip} {address.city},{" "}
                   {address.country}
                 </span>
               </div>
               <div className="flex items-center gap-2">
-                <Phone className="h-4 w-4 text-slate-500" />
+                <Phone className="h-4 w-4 text-muted-foreground" />
                 <span>
                   {t("card.phone")}: {address.phone}
                 </span>

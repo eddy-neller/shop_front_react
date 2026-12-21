@@ -62,7 +62,7 @@ export default function PartnerDetailView({
       {partner.imageUrl && (
         <PartnerImage imageUrl={partner.imageUrl} alt={partner.title} />
       )}
-      <p className="whitespace-pre-line wrap-break-word leading-relaxed text-gray-600">
+      <p className="whitespace-pre-line wrap-break-word leading-relaxed text-muted-foreground">
         {partner.description}
       </p>
     </DetailCard>
