@@ -17,9 +17,16 @@ describe("PageShell", () => {
     expect(content.parentElement).toHaveClass("container", "mx-auto");
   });
 
-  it("should merge a custom class onto the page background", () => {
-    const { container } = setup("py-8");
+  it("should add vertical spacing around the page by default", () => {
+    const { container } = setup();
 
     expect(container.firstChild).toHaveClass("bg-page", "min-h-screen", "py-8");
+  });
+
+  it("should let a custom class override the default spacing", () => {
+    const { container } = setup("py-4");
+
+    expect(container.firstChild).toHaveClass("bg-page", "py-4");
+    expect(container.firstChild).not.toHaveClass("py-8");
   });
 });

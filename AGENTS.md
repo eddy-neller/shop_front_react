@@ -29,9 +29,10 @@ Use the existing feature-first layout.
   contains shadcn-style primitives. Public-page components without a feature
   live in `src/components/<topic>/` (e.g. `home/Hero.tsx`,
   `contact/ContactForm.tsx`, `not-found/BackButton.tsx`).
-- `src/components/layout/PageShell.tsx`: the page background and centered
-  container. A page needing that frame renders inside it (`className` adds
-  spacing such as `py-8`) instead of repeating the two wrapping `div`s.
+- `src/components/layout/PageShell.tsx`: the page background, the vertical
+  spacing (`py-8`) and the centered container. A page needing that frame
+  renders inside it instead of repeating the two wrapping `div`s; `className`
+  adjusts the spacing only when a page needs another one.
 - `src/components/layout/PageHeader.tsx`: the centered `h1` + tagline of the
   public pages (`<PageHeader title={…}>tagline</PageHeader>`).
 - `src/components/category/`: frames of the category modules (Gallery,

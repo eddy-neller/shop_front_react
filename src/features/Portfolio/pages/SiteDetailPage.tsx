@@ -32,7 +32,7 @@ export default function SiteDetailPage() {
   if (isPending) return <Spinner loading={isPending} fullscreen />;
   if (isError) {
     return (
-      <PageShell className="py-8">
+      <PageShell>
         <ErrorLoadingCard message={t("errors.loadSite")} />
       </PageShell>
     );
@@ -48,7 +48,7 @@ export default function SiteDetailPage() {
         />
       </Helmet>
 
-      <PageShell className="py-8">
+      <PageShell>
         <SiteDetailCard site={site} />
       </PageShell>
     </>

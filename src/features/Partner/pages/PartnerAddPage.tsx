@@ -28,7 +28,7 @@ export default function PartnerAddPage() {
         <meta name="description" content={t("helmet.add.description")} />
       </Helmet>
 
-      <PageShell className="py-8">
+      <PageShell>
         <PageHeader title={t("actions.add")}>{t("tagline")}</PageHeader>
         <Can I={Action.CREATE} a={SubjectType.PARTNER}>
           {userId ? <PartnerAddForm userAccountId={userId} /> : null}

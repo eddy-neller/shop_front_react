@@ -31,7 +31,7 @@ const UserAvatarPage = () => {
   if (isPending) return <Spinner loading={isPending} fullscreen />;
   if (isError || !user) {
     return (
-      <PageShell className="py-8">
+      <PageShell>
         <UserErrorCard />
       </PageShell>
     );
@@ -48,7 +48,7 @@ const UserAvatarPage = () => {
         <meta name="description" content={t("helmet.avatar.description")} />
       </Helmet>
 
-      <PageShell className="py-8">
+      <PageShell>
         <div className="max-w-2xl mx-auto space-y-6">
           <Card>
             <CardContent>

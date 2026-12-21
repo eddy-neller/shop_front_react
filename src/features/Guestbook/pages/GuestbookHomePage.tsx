@@ -24,7 +24,7 @@ export default function GuestbookHomePage() {
         <meta name="description" content={t("helmet.home.description")} />
       </Helmet>
 
-      <PageShell className="py-8">
+      <PageShell>
         <div className="mx-auto max-w-3xl">
           <PageHeader title={t("title")}>{t("tagline")}</PageHeader>
           <div className="mb-8 flex justify-center">

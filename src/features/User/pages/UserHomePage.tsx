@@ -23,7 +23,7 @@ const UserHomePage = () => {
   if (isPending) return <Spinner loading={isPending} fullscreen />;
   if (isError || !user) {
     return (
-      <PageShell className="py-8">
+      <PageShell>
         <UserErrorCard />
       </PageShell>
     );
@@ -36,7 +36,7 @@ const UserHomePage = () => {
         <meta name="description" content={t("helmet.home.description")} />
       </Helmet>
 
-      <PageShell className="py-8">
+      <PageShell>
         <UserDashboard user={user} />
       </PageShell>
     </>

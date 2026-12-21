@@ -48,7 +48,7 @@ export default function ArticleDetailPage() {
   if (isPending) return <Spinner loading={isPending} fullscreen />;
   if (isError) {
     return (
-      <PageShell className="py-8">
+      <PageShell>
         <ErrorLoadingCard message={t("errors.loadArticle")} />
       </PageShell>
     );
@@ -64,7 +64,7 @@ export default function ArticleDetailPage() {
         />
       </Helmet>
 
-      <PageShell className="py-8">
+      <PageShell>
         <div className="mx-auto flex max-w-4xl flex-col gap-8">
           <ArticleCard article={article} isDetail />
           {/* Un commentaire ne s'écrit que sous un article publié. */}

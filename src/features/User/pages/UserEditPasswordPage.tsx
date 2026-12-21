@@ -34,7 +34,7 @@ const UserEditPasswordPage = () => {
         />
       </Helmet>
 
-      <PageShell className="py-8">
+      <PageShell>
         <EditPasswordForm />
       </PageShell>
     </>

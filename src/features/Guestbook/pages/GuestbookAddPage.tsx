@@ -24,7 +24,7 @@ export default function GuestbookAddPage() {
         <meta name="description" content={t("helmet.add.description")} />
       </Helmet>
 
-      <PageShell className="py-8">
+      <PageShell>
         <PageHeader title={t("actions.add")}>{t("tagline")}</PageHeader>
         <SignatureAddForm />
       </PageShell>

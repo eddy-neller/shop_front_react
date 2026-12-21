@@ -32,7 +32,7 @@ export default function PartnerDetailPage() {
   if (isPending) return <Spinner loading={isPending} fullscreen />;
   if (isError) {
     return (
-      <PageShell className="py-8">
+      <PageShell>
         <ErrorLoadingCard message={t("errors.loadPartner")} />
       </PageShell>
     );
@@ -48,7 +48,7 @@ export default function PartnerDetailPage() {
         />
       </Helmet>
 
-      <PageShell className="py-8">
+      <PageShell>
         <PartnerDetailCard partner={partner} />
       </PageShell>
     </>

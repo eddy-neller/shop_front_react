@@ -29,7 +29,7 @@ export default function AboutPage() {
         <meta name="description" content={t("helmet.description")} />
       </Helmet>
 
-      <PageShell className="py-8">
+      <PageShell>
         <div className="mx-auto max-w-3xl">
           <PageHeader title={t("title")}>{t("tagline")}</PageHeader>
 

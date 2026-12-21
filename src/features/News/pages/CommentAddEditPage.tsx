@@ -58,7 +58,7 @@ export default function CommentAddEditPage() {
 
   if (isArticleError || (isEditing && !comment.data)) {
     return (
-      <PageShell className="py-8">
+      <PageShell>
         <ErrorLoadingCard
           message={
             isArticleError ? t("errors.loadArticle") : t("errors.loadComment")
@@ -90,7 +90,7 @@ export default function CommentAddEditPage() {
         />
       </Helmet>
 
-      <PageShell className="py-8">
+      <PageShell>
         <PageHeader title={pageTitle}>{article.title}</PageHeader>
         <CommentForm
           articleId={article.id}
