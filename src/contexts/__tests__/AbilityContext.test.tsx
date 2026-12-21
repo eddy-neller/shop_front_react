@@ -1,6 +1,6 @@
 import { act, render, screen } from "@testing-library/react";
 import { makeJwt } from "@/lib/utils/tests/makeJwt";
-import { AbilityProvider, Can } from "@/contexts/AbilityContext";
+import { AbilityProvider, Can, useAbility } from "@/contexts/AbilityContext";
 import { signIn, signOut } from "@/lib/auth/authSession";
 import { Action, SubjectType } from "@/lib/utils/ability";
 
@@ -53,5 +53,29 @@ describe("AbilityProvider", () => {
       signIn(makeJwt({ sub: "admin", roles: ["ROLE_ADMIN"] }));
     });
     expect(screen.getByText("Admin area")).toBeInTheDocument();
+  });
+
+  it("should expose the session ability through useAbility", () => {
+    const AdminProbe = () => {
+      const ability = useAbility();
+      return (
+        <p>
+          {ability.can(Action.READ, SubjectType.ADMIN_CONTENT)
+            ? "admin allowed"
+            : "admin denied"}
+        </p>
+      );
+    };
+    render(
+      <AbilityProvider>
+        <AdminProbe />
+      </AbilityProvider>
+    );
+    expect(screen.getByText("admin denied")).toBeInTheDocument();
+
+    act(() => {
+      signIn(makeJwt({ roles: ["ROLE_ADMIN"] }));
+    });
+    expect(screen.getByText("admin allowed")).toBeInTheDocument();
   });
 });

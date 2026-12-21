@@ -1,18 +1,21 @@
 import { AppAbility, defineAbilityFor } from "@/lib/utils/ability";
-import { ReactNode, createContext, useContext, useMemo } from "react";
-import { createContextualCan } from "@casl/react";
+import { ReactNode, useMemo } from "react";
+import {
+  AbilityProvider as CaslAbilityProvider,
+  Can as CaslCan,
+  type CanProps,
+  useAbility as useCaslAbility,
+} from "@casl/react";
 import { useAuthUser } from "@/features/Auth/hooks/useAuthSession";
 
-export const AbilityContext = createContext<AppAbility>(defineAbilityFor(null));
-AbilityContext.displayName = "AbilityContext";
-
-export const Can = createContextualCan(AbilityContext.Consumer);
+// Le <Can> de CASL, typé sur les actions et sujets de l'app.
+export const Can: (props: CanProps<AppAbility>) => ReactNode = CaslCan;
 
 /**
  * L'ability de la session courante. Pour du rendu conditionnel, préférer
  * <Can /> ; réserver ce hook à un test ponctuel (ability.can(...)).
  */
-export const useAbility = () => useContext(AbilityContext);
+export const useAbility = (): AppAbility => useCaslAbility<AppAbility>();
 
 interface AbilityProviderProps {
   children: ReactNode;
@@ -24,9 +27,5 @@ export const AbilityProvider = ({ children }: AbilityProviderProps) => {
   const authUser = useAuthUser();
   const ability = useMemo(() => defineAbilityFor(authUser), [authUser]);
 
-  return (
-    <AbilityContext.Provider value={ability}>
-      {children}
-    </AbilityContext.Provider>
-  );
+  return <CaslAbilityProvider value={ability}>{children}</CaslAbilityProvider>;
 };

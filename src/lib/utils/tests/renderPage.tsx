@@ -15,7 +15,9 @@ import { BreadcrumbProvider } from "@/contexts/BreadcrumbContext";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import AppRoutes from "@/routes";
 import { UserType, userMap } from "@/lib/utils/tests/userTypes";
-import { AbilityContext } from "@/contexts/AbilityContext";
+// Le provider de CASL, pour fournir l'ability du type d'utilisateur choisi
+// au lieu de celle de la session.
+import { AbilityProvider } from "@casl/react";
 import { defineAbilityFor } from "@/lib/utils/ability";
 import { User } from "@/features/User/types/user";
 
@@ -57,11 +59,11 @@ export const renderPage = (
       <QueryClientProvider client={queryClient}>
         <HelmetProvider>
           <BreadcrumbProvider>
-            <AbilityContext.Provider value={ability}>
+            <AbilityProvider value={ability}>
               <Suspense fallback={null}>
                 <RouterProvider router={router} />
               </Suspense>
-            </AbilityContext.Provider>
+            </AbilityProvider>
           </BreadcrumbProvider>
         </HelmetProvider>
       </QueryClientProvider>

@@ -44,11 +44,6 @@ vi.mock("@/contexts/AbilityContext", () => ({
     rules: [],
   })),
   Can: ({ children }: { children: React.ReactNode }) => <>{children}</>,
-  AbilityContext: {
-    Provider: ({ children }: { children: React.ReactNode }) => <>{children}</>,
-    Consumer: null,
-    displayName: "AbilityContext",
-  },
 }));
 vi.mock("@/routes", () => ({
   default: (

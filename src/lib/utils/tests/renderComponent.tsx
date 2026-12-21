@@ -1,7 +1,9 @@
 import "@/lib/utils/tests/mocks/mockAuthHelper";
 import "@/i18n";
 import { render } from "@testing-library/react";
-import { AbilityContext } from "@/contexts/AbilityContext";
+// Le provider de CASL, pour fournir l'ability du type d'utilisateur choisi
+// au lieu de celle de la session.
+import { AbilityProvider } from "@casl/react";
 import { defineAbilityFor } from "@/lib/utils/ability";
 import { UserType, userMap } from "@/lib/utils/tests/userTypes";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -45,9 +47,7 @@ export const renderComponentAbility = (
 
   const wrapper = ({ children }: { children: React.ReactNode }) => (
     <QueryClientProvider client={queryClient}>
-      <AbilityContext.Provider value={ability}>
-        {children}
-      </AbilityContext.Provider>
+      <AbilityProvider value={ability}>{children}</AbilityProvider>
     </QueryClientProvider>
   );
 
