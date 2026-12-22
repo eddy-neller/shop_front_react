@@ -102,7 +102,8 @@ Forum et News. Manquant ici :
       (`MemberProfileSections`).
 - [x] Liste des membres — `GET /users/me/other-users` (Mailbox, Contact),
       devenue `GET /community/members/others` : voir « Modifications back à
-      déterminer ». Contact s'en sert, Mailbox pas encore.
+      déterminer ». Contact et Mailbox s'en servent, par le même sélecteur
+      (`MemberDirectoryPicker`).
 
 Ces endpoints sont ceux d'en_develop ; ceux du profil passent sous
 `/community`, qui porte le profil.
@@ -243,9 +244,11 @@ utilisateur, et le Forum en dernier.
       utilisateur, « Envoyer un message » sur le profil public
       (`/user/mailbox/add?to=<id>`). Cache isolé par compte (`mailboxKeys`),
       purgé à la déconnexion.
-      Différences imposées par le back : les destinataires se choisissent parmi
-      les contacts (jusqu'à 8, la borne du back), plus le membre du lien, faute
-      d'annuaire pour un membre. Sujet limité à 80 caractères (100 sur
+      Les destinataires se cherchent dans l'annuaire, avec le sélecteur de
+      Contact, à la place de la liste déroulante d'en_develop : chacun s'ajoute
+      à la liste des destinataires choisis, d'où il se retire, jusqu'à 8 (la
+      borne du back, 10 sur en_develop) ; le membre du lien est déjà choisi.
+      Différence imposée par le back : sujet limité à 80 caractères (100 sur
       en_develop). Ajout : « Supprimer définitivement » dans la corbeille
       (`DELETE`), une boîte étant pleine à 2 000 messages. Pas d'onglet des
       messages envoyés, absent d'en_develop, bien que l'API les serve
