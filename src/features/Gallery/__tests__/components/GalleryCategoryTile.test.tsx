@@ -49,7 +49,7 @@ describe("GalleryCategoryTile", () => {
     ).toBeInTheDocument();
   });
 
-  it("should show the most viewed image of the category as its cover", async () => {
+  it("should show the most viewed image of the branch as its cover", async () => {
     const { container } = setup();
 
     await waitFor(() =>
@@ -61,6 +61,7 @@ describe("GalleryCategoryTile", () => {
     expect(getImages).toHaveBeenCalledWith(
       {
         category: animaux.id,
+        includeSubcategories: true,
         page: 1,
         itemsPerPage: 1,
         order: { nbView: "desc" },
@@ -69,8 +70,26 @@ describe("GalleryCategoryTile", () => {
     );
   });
 
-  it("should not look for a cover in a category without its own images", () => {
+  it("should take the cover from the subcategories of a category without its own images", async () => {
     const { container } = setup(films);
+
+    await waitFor(() =>
+      expect(container.querySelector("img")).toHaveAttribute(
+        "src",
+        images[0].imageUrl
+      )
+    );
+    expect(getImages).toHaveBeenCalledWith(
+      expect.objectContaining({
+        category: films.id,
+        includeSubcategories: true,
+      }),
+      expect.any(AbortSignal)
+    );
+  });
+
+  it("should not look for a cover in a branch without images", () => {
+    const { container } = setup({ ...films, nbImageTotal: 0 });
 
     expect(getImages).not.toHaveBeenCalled();
     expect(container.querySelector("img")).not.toBeInTheDocument();

@@ -54,6 +54,8 @@ export interface GalleryCategoryListParams {
 
 export interface GalleryImageListParams {
   category: string;
+  // Étend la liste à toute la branche sous `category`.
+  includeSubcategories?: boolean;
   page: number;
   itemsPerPage: number;
   order: { nbView: "asc" | "desc" };

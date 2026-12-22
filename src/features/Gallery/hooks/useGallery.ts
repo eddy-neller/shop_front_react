@@ -83,13 +83,15 @@ export const useImages = (categoryId: string | undefined, page: number) => {
   });
 };
 
-// Couverture d'une catégorie : son image la plus vue. Sans id (catégorie sans
-// image propre), rien n'est demandé.
+// Couverture d'une catégorie : l'image la plus vue de toute sa branche, pour
+// qu'une catégorie dont les images sont rangées dans ses sous-catégories ait
+// aussi la sienne. Sans id (branche sans image), rien n'est demandé.
 export const useCategoryCover = (categoryId: string | undefined) => {
   const userId = useAuthUser()?.id;
   const params: GalleryImageListParams | undefined = categoryId
     ? {
         category: categoryId,
+        includeSubcategories: true,
         page: 1,
         itemsPerPage: 1,
         order: { nbView: "desc" },

@@ -19,13 +19,14 @@ const Stat = ({ icon, children }: { icon: ReactNode; children: ReactNode }) => (
 );
 
 // Présentation de la catégorie choisie : ses parents, son titre, sa
-// description et ses chiffres, sur un fond tiré de son image la plus vue.
+// description et ses chiffres, sur un fond tiré de l'image la plus vue de sa
+// branche.
 export default function GalleryCategoryHeader({
   category,
 }: GalleryCategoryHeaderProps) {
   const { t } = useTranslation("gallery");
   const { data: cover } = useCategoryCover(
-    category.nbImage > 0 ? category.id : undefined
+    category.nbImageTotal > 0 ? category.id : undefined
   );
 
   return (

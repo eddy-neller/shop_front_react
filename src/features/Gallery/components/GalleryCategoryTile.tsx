@@ -12,16 +12,15 @@ interface GalleryCategoryTileProps {
   readonly compact?: boolean;
 }
 
-// Tuile d'une catégorie, illustrée par son image la plus vue. Une catégorie
-// sans image propre (ses images sont dans ses sous-catégories) garde un fond
-// dégradé.
+// Tuile d'une catégorie, illustrée par l'image la plus vue de sa branche. Une
+// branche sans image garde un fond dégradé.
 export default function GalleryCategoryTile({
   category,
   compact = false,
 }: GalleryCategoryTileProps) {
   const { t } = useTranslation("gallery");
   const { data: cover } = useCategoryCover(
-    category.nbImage > 0 ? category.id : undefined
+    category.nbImageTotal > 0 ? category.id : undefined
   );
 
   return (

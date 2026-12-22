@@ -221,12 +221,13 @@ describe("useImages", () => {
 describe("useCategoryCover", () => {
   const coverParams = {
     category: category.id,
+    includeSubcategories: true,
     page: 1,
     itemsPerPage: 1,
     order: { nbView: "desc" as const },
   };
 
-  it("should pick the most viewed image of the category", async () => {
+  it("should pick the most viewed image of the whole branch", async () => {
     vi.mocked(getImages).mockResolvedValueOnce({
       items: [images[0]],
       totalItems: 3,
