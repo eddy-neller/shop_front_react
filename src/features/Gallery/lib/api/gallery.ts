@@ -11,7 +11,10 @@ import type {
   GalleryImageListParams,
 } from "@/features/Gallery/types/gallery";
 
-// Une page de l'API au plus : les listes de catégories ne paginent pas.
+// Les listes de catégories paginent comme les autres (30 par défaut) : le menu
+// n'en lit qu'une page, de 100. Au-delà de 100 racines ou de 100 sous-catégories
+// d'une même catégorie, les suivantes manqueraient, et le total d'images de
+// l'en-tête avec elles ; une galerie n'en compte pas autant.
 export const CATEGORIES_PER_MENU = 100;
 
 export const getCategories = async (
