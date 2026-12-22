@@ -27,10 +27,11 @@ shadcn), au rythme de leur migration côté back dans `service_community`.
 Relevées en portant Contact, Mailbox et Forum ; le front s'en passe pour
 l'instant, avec les contournements notés dans le suivi.
 
-- [ ] **Annuaire des membres pour un membre.** `GET /community/members` est
-      réservé à l'administrateur. Sans lui, ni la demande de contact ni le
-      choix des destinataires d'un message n'ont de liste déroulante comme sur
-      en_develop (`other-users`).
+- [x] **Annuaire des membres pour un membre.** `GET /community/members/others`
+      (service_community !48) : l'ancien `other-users`, paginé, trié par
+      pseudo, avec la recherche `q` sur le pseudo, ouvert à tout compte
+      connecté, qui n'y figure pas. Branché sur la demande de contact ; le choix
+      des destinataires d'un message ne l'utilise pas encore.
 - [x] **Filtre multi-états de `GET /community/mailbox/received`**
       (`state[]=unread&state[]=read`), pour une boîte de réception triée par
       date comme sur en_develop, sans charger tous les non lus à part
@@ -99,9 +100,9 @@ Forum et News. Manquant ici :
       « Ce membre n'existe pas ». La fiche privée et le profil public
       partagent leur cadre (`ProfileCardFrame`) et leurs sections
       (`MemberProfileSections`).
-- [ ] Liste des destinataires — `GET /users/me/other-users` (Mailbox, Contact).
-      Absente de service_community pour un membre : voir « Modifications back
-      à déterminer ».
+- [x] Liste des membres — `GET /users/me/other-users` (Mailbox, Contact),
+      devenue `GET /community/members/others` : voir « Modifications back à
+      déterminer ». Contact s'en sert, Mailbox pas encore.
 
 Ces endpoints sont ceux d'en_develop ; ceux du profil passent sous
 `/community`, qui porte le profil.
@@ -207,12 +208,15 @@ utilisateur, et le Forum en dernier.
       en_develop. Compteur des demandes reçues dans la barre (relu toutes les
       30 s) et entrée « Contacts » dans le menu utilisateur. Cache isolé par
       compte (`contactKeys`), purgé à la déconnexion.
-      Différences imposées par le back : pas de liste déroulante des membres,
-      `other-users` n'existant pas pour un membre (`GET /community/members` est
-      réservé à l'administrateur). La demande part du profil public d'un membre
-      (« Ajouter en contact »), qui mène à `/user/contact/add?member=<id>` pour
-      la confirmer. Ni avatar ni dernière visite sur la carte : le service ne
-      les connaît pas, l'avatar montre les initiales.
+      Nouvelle demande sur `/user/contact/add`, ouverte par « Ajouter un
+      contact » au-dessus des onglets : à la place de la liste déroulante
+      d'en_develop, les membres de l'annuaire (`/community/members/others`),
+      triés par pseudo et cherchés par pseudo, dix à la fois (au-delà, on
+      affine la recherche). Le membre choisi passe dans l'URL
+      (`?member=<id>`), où la demande se confirme ; le profil public d'un
+      membre (« Ajouter en contact ») y mène directement.
+      Différence imposée par le back : ni avatar ni dernière visite sur la
+      carte, le service ne les connaît pas ; l'avatar montre les initiales.
 - [x] Mailbox : boîte du membre sur `/user/mailbox`, en trois dossiers gardés
       dans l'URL (`?tab=`) : boîte de réception (non lus et lus), archivés et
       corbeille, paginés par 30 (`?page=`). Sélection en lot (tout cocher,
