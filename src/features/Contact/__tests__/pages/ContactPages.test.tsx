@@ -14,6 +14,7 @@ import rawContacts from "@/features/Contact/__tests__/fixtures/contacts.json";
 import rawReceived from "@/features/Contact/__tests__/fixtures/contacts-received.json";
 import rawSent from "@/features/Contact/__tests__/fixtures/contacts-sent.json";
 import rawOtherMember from "@/features/User/__tests__/fixtures/member-other.json";
+import rawAnonymousMember from "@/features/User/__tests__/fixtures/member-anonymous.json";
 import userMember from "@/features/User/__tests__/fixtures/user-member.json";
 import type { Contact } from "@/features/Contact/types/contact";
 import type { CommunityMember } from "@/features/User/types/member";
@@ -29,6 +30,7 @@ vi.mock("@/features/Contact/lib/api/contacts", () => ({
 vi.mock("@/features/User/lib/api/member", () => ({
   getMember: vi.fn(),
   getMyMember: vi.fn(),
+  getOtherMembers: vi.fn(),
 }));
 import {
   addContact,
@@ -39,13 +41,15 @@ import {
   getReceivedContacts,
   getSentContacts,
 } from "@/features/Contact/lib/api/contacts";
-import { getMember } from "@/features/User/lib/api/member";
+import { getMember, getOtherMembers } from "@/features/User/lib/api/member";
 
 const contacts = rawContacts as Contact[];
 const received = rawReceived as Contact[];
 const sent = rawSent as Contact[];
 // Un autre membre qu'anna, l'utilisateur connecté.
 const bruno = rawOtherMember as CommunityMember;
+// Un membre dont le pseudo n'est pas encore arrivé.
+const anonymous = rawAnonymousMember as CommunityMember;
 
 describe("Contact pages", () => {
   let rendered: ReturnType<typeof renderPage> | undefined;
@@ -80,6 +84,11 @@ describe("Contact pages", () => {
     });
     vi.mocked(getReceivedContactCount).mockResolvedValue(1);
     vi.mocked(getMember).mockResolvedValue(bruno);
+    vi.mocked(getOtherMembers).mockResolvedValue({
+      items: [anonymous, bruno],
+      totalItems: 2,
+      totalPages: 1,
+    });
   });
 
   afterEach(() => {
@@ -314,12 +323,89 @@ describe("Contact pages", () => {
       await waitFor(() => expect(toast.error).toHaveBeenCalled());
     });
 
-    it("should explain how to pick a member without one", async () => {
+    it("should list the members to pick from without one", async () => {
+      setup("/user/contact/add");
+      const list = await screen.findByRole("list", { name: "Members" });
+      expect(
+        within(list)
+          .getAllByRole("button")
+          .map((button) => button.textContent)
+      ).toEqual(["Member", "bruno"]);
+      expect(getOtherMembers).toHaveBeenCalledWith(
+        { q: "", page: 1, itemsPerPage: 10 },
+        expect.any(AbortSignal)
+      );
+      expect(getMember).not.toHaveBeenCalled();
+    });
+
+    it("should ask to confirm the picked member", async () => {
+      const user = userEvent.setup();
+      const { router } = setup("/user/contact/add");
+      await user.click(await screen.findByRole("button", { name: "bruno" }));
+      expect(router.state.location.search).toBe(
+        `?member=${bruno.userAccountId}`
+      );
+      expect(
+        await screen.findByText("Send a contact request to bruno?")
+      ).toBeInTheDocument();
+    });
+
+    it("should search the members by username", async () => {
+      const user = userEvent.setup();
+      setup("/user/contact/add");
+      await screen.findByRole("list", { name: "Members" });
+      vi.mocked(getOtherMembers).mockResolvedValueOnce({
+        items: [],
+        totalItems: 0,
+        totalPages: 0,
+      });
+      await user.type(
+        screen.getByRole("searchbox", { name: "Search a member" }),
+        " zo "
+      );
+      expect(
+        await screen.findByText("No member matches this search.")
+      ).toBeInTheDocument();
+      expect(getOtherMembers).toHaveBeenLastCalledWith(
+        { q: "zo", page: 1, itemsPerPage: 10 },
+        expect.any(AbortSignal)
+      );
+      expect(getOtherMembers).not.toHaveBeenCalledWith(
+        expect.objectContaining({ q: "z" }),
+        expect.any(AbortSignal)
+      );
+    });
+
+    it("should ask to refine a search with more members", async () => {
+      vi.mocked(getOtherMembers).mockResolvedValue({
+        items: [anonymous, bruno],
+        totalItems: 13,
+        totalPages: 7,
+      });
       setup("/user/contact/add");
       expect(
-        await screen.findByText(/pick a member first/i)
+        await screen.findByText("11 more members: refine the search.")
       ).toBeInTheDocument();
-      expect(getMember).not.toHaveBeenCalled();
+    });
+
+    it("should say when there is no other member", async () => {
+      vi.mocked(getOtherMembers).mockResolvedValue({
+        items: [],
+        totalItems: 0,
+        totalPages: 0,
+      });
+      setup("/user/contact/add");
+      expect(
+        await screen.findByText("No other member yet.")
+      ).toBeInTheDocument();
+    });
+
+    it("should report a directory that fails to load", async () => {
+      vi.mocked(getOtherMembers).mockRejectedValue(new Error("Failed"));
+      setup("/user/contact/add");
+      expect(
+        await screen.findByText("Error while loading the members.")
+      ).toBeInTheDocument();
     });
 
     it("should refuse to add oneself", async () => {

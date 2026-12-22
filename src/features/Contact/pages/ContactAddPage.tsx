@@ -12,6 +12,7 @@ import PageShell from "@/components/layout/PageShell";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useAuthUser } from "@/features/Auth/hooks/useAuthSession";
+import ContactMemberPicker from "@/features/Contact/components/ContactMemberPicker";
 import { useAddContact } from "@/features/Contact/hooks/useContacts";
 import UserAvatar from "@/features/User/components/UserAvatar";
 import { useMember } from "@/features/User/hooks/useMember";
@@ -19,13 +20,13 @@ import { handleAxiosError } from "@/lib/utils/axiosErrorHandler";
 import { coupeMot, supRepLettre } from "@/lib/utils/helper";
 
 // Demande de contact à un membre (`/user/contact/add?member=<id>`), ouverte
-// depuis son profil public. service_community ne liste pas les membres hors
-// administration : pas de liste déroulante comme sur en_develop.
+// depuis son profil public. Sans membre dans l'URL, la page le fait choisir
+// dans l'annuaire, comme la liste déroulante d'en_develop.
 export default function ContactAddPage() {
   const { t } = useTranslation("contact");
   const { setBreadcrumbItems } = useBreadcrumb();
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const memberId = searchParams.get("member") ?? undefined;
   const viewerId = useAuthUser()?.id;
   const isSelf = !!memberId && memberId === viewerId;
@@ -49,11 +50,14 @@ export default function ContactAddPage() {
   }, [setBreadcrumbItems, t]);
 
   const renderContent = () => {
-    if (!memberId || isSelf) {
+    if (!memberId) {
       return (
-        <p className="text-center text-muted-foreground">
-          {isSelf ? t("add.self") : t("add.noMember")}
-        </p>
+        <ContactMemberPicker onPick={(id) => setSearchParams({ member: id })} />
+      );
+    }
+    if (isSelf) {
+      return (
+        <p className="text-center text-muted-foreground">{t("add.self")}</p>
       );
     }
     if (member.isPending) return <Spinner loading />;
