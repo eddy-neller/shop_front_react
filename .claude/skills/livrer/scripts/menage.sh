@@ -55,8 +55,22 @@ else
   git fetch -q origin main:main 2>&1 | sed 's/^/  /' || echo "  main ne peut pas avancer en rapide : a regarder"
 fi
 
-for B in $(git branch -vv | awk '/: gone]/ { print ($1 == "*" ? $2 : $1) }'); do
-  [ "$B" = "$CURRENT" ] && continue
+# Branches lues par for-each-ref, et non `git branch -vv` : celle-ci prefixe d'un `+` une branche
+# ouverte dans un autre worktree, et ce `+` etait pris pour son nom. Champs separes par 0x1f :
+# une tabulation, blanc pour `read`, fusionnerait un champ vide avec le suivant.
+# Branche, amont, suivi de l'amont ([gone]…), worktree ou elle est ouverte.
+list_branches() {
+  git for-each-ref --format='%(refname:short)%1f%(upstream)%1f%(upstream:track)%1f%(worktreepath)' refs/heads
+}
+
+while IFS=$'\x1f' read -r B _ TRACK WT; do
+  if [ "$TRACK" != "[gone]" ] || [ "$B" = "$CURRENT" ]; then continue; fi
+  # Ouverte dans un autre worktree : git refuse de la supprimer, et ce worktree peut etre celui
+  # d'une autre session. A retirer a la main, une fois le worktree verifie.
+  if [ -n "$WT" ]; then
+    echo "  ouverte dans le worktree $WT, gardee : $B"
+    continue
+  fi
   # Sans amont, `branch -d` compare a HEAD, pas a main : une branche mergee serait refusee
   # tant qu'on est sur une autre branche. Contenue dans main, -D ne perd rien.
   if git branch -q -d "$B" 2>/dev/null; then
@@ -66,15 +80,19 @@ for B in $(git branch -vv | awk '/: gone]/ { print ($1 == "*" ? $2 : $1) }'); do
   else
     echo "  conservee (non mergee) : $B"
   fi
-done
+done < <(list_branches)
 
 # Une branche poussee avant que `git ps` ne pose l'amont (`push -u`) n'est jamais vue `gone`.
-for B in $(git branch --format='%(refname:short) %(upstream)' | awk 'NF == 1 && $1 != "main" { print $1 }'); do
-  [ "$B" = "$CURRENT" ] && continue
+# Ouverte dans un worktree, une branche sans amont ni commit est un travail qui commence :
+# contenue dans main, elle n'est pas pour autant a retirer.
+while IFS=$'\x1f' read -r B UPSTREAM _ WT; do
+  if [ -n "$UPSTREAM" ] || [ -n "$WT" ] || [ "$B" = main ] || [ "$B" = "$CURRENT" ]; then
+    continue
+  fi
   if git merge-base --is-ancestor "$B" main; then
     echo "  sans amont, contenue dans main (git branch -d $B pour la retirer) : $B"
   fi
-done
+done < <(list_branches)
 
 echo "  courante : $CURRENT · main : $(git log -1 --format='%h %s' main)"
 OTHERS=$(git branch --format='%(refname:short)' | grep -vx main | tr '\n' ' ')

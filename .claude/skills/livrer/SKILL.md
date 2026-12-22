@@ -228,7 +228,10 @@ Après le merge, le miroir GitHub suit en quelques minutes. S'il échoue
 courante a disparu du distant, suppression des branches `gone` **mergées** : `git branch -d`, ou
 `-D` après avoir vérifié qu'elle est contenue dans `main`. Une branche absente de `main` est
 signalée, jamais supprimée ; une branche sans amont mais contenue dans `main` est signalée
-(poussée avant que `git ps` ne pose l'amont).
+(poussée avant que `git ps` ne pose l'amont). Une branche ouverte dans un autre worktree n'est
+jamais supprimée : `gone`, elle est signalée avec le chemin du worktree, à retirer à la main après
+l'avoir vérifié (il peut être celui d'une autre session) ; sans amont, c'est un travail qui
+commence, et elle est passée sous silence.
 
 Les modifications locales suivent le changement de branche ; git refuse de lui-même ce qui les écraserait, et le script le montre. Un fichier
 **non suivi** que `main` apporte bloquerait l'avance rapide : identique à `origin/main`, le script
