@@ -1,31 +1,75 @@
 {
   "title": "Jukebox",
-  "intro": "Browse the music categories and listen to their songs.",
+  "eyebrow": "Community",
+  "intro": "Music sorted by style, the most played first. Pick a category and press play: the music follows you from one category to the next.",
   "helmet": {
     "home": {
       "title": "E.N Develop - Jukebox",
-      "description": "This is the jukebox home page"
+      "description": "Listen to the E.N Develop jukebox: songs sorted by style, the most played first."
     }
   },
-  "page": {
-    "selectCategory": "Please select a category to listen to songs."
+  "stats": {
+    "label": "The jukebox in figures",
+    "categories_one": "category",
+    "categories_other": "categories",
+    "songs_one": "song",
+    "songs_other": "songs"
   },
+  "nav": {
+    "label": "Jukebox categories",
+    "all": "All"
+  },
+  "home": {
+    "title": "Explore by category",
+    "subtitle": "Each category opens on its most played songs."
+  },
+  "loading": "Loading the jukebox…",
   "errors": {
     "loadCategories": "Error loading jukebox categories.",
     "loadData": "Error loading Jukebox data"
   },
   "category": {
+    "trailLabel": "Parent categories",
+    "playlist": "Playlist",
     "songCount_one": "{{count}} song",
-    "songCount_other": "{{count}} songs"
+    "songCount_other": "{{count}} songs",
+    "childCount_one": "{{count}} subcategory",
+    "childCount_other": "{{count}} subcategories",
+    "branchCount_one": "{{count}} in all",
+    "branchCount_other": "{{count}} in all",
+    "subcategories": "Subcategories",
+    "subcategoriesHint": "Dig deeper into this style.",
+    "songs": "Songs",
+    "sortedBy": "Most played first",
+    "play": "Play",
+    "pause": "Pause"
   },
   "songs": {
-    "regionLabel": "Jukebox songs",
-    "empty": "No songs in this category.",
-    "dotTitlePrefix": ".: ",
-    "player": "Song {{title}}",
-    "details": "{{duration}} ({{weight}})",
+    "listLabel": "Songs of {{title}}",
+    "empty": "No songs here yet.",
+    "emptyHint": "Come back soon, or browse another category.",
+    "columns": {
+      "title": "Title"
+    },
+    "play": "Play {{title}}",
+    "pause": "Pause {{title}}",
     "listens_one": "{{count}} listen",
-    "listens_other": "{{count}} listens"
+    "listens_other": "{{count}} listens",
+    "mostPlayed": "Most played"
+  },
+  "player": {
+    "label": "Player",
+    "nowPlaying": "Now playing",
+    "play": "Play",
+    "pause": "Pause",
+    "previous": "Previous",
+    "next": "Next",
+    "seek": "Position in the song",
+    "position": "{{current}} of {{duration}}",
+    "volume": "Volume",
+    "mute": "Mute",
+    "unmute": "Unmute",
+    "close": "Close the player"
   },
   "pagination": {
     "previous": "Previous",

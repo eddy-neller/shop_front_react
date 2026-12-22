@@ -4,6 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { renderPage } from "@/lib/utils/tests/renderPage";
 import { makeAxiosError } from "@/lib/utils/tests/axiosHelper";
 import rawCategories from "@/features/Jukebox/__tests__/fixtures/categories.json";
+import rawChildren from "@/features/Jukebox/__tests__/fixtures/categories-children.json";
 import rawCategory from "@/features/Jukebox/__tests__/fixtures/category.json";
 import rawSongs from "@/features/Jukebox/__tests__/fixtures/songs.json";
 import type {
@@ -14,7 +15,6 @@ import type {
 vi.mock("@/features/Jukebox/lib/api/jukebox", () => ({
   CATEGORIES_PER_MENU: 100,
   getCategories: vi.fn(),
-  getCategoryChildren: vi.fn(),
   getCategory: vi.fn(),
   getSongs: vi.fn(),
   listenSong: vi.fn(),
@@ -27,24 +27,40 @@ import {
 } from "@/features/Jukebox/lib/api/jukebox";
 
 const categories = rawCategories as JukeboxCategorySummary[];
+const children = rawChildren as JukeboxCategorySummary[];
 const category = rawCategory as JukeboxCategory;
 const songs = rawSongs as JukeboxSong[];
-const rockId = categories[2].id;
+const rock = categories[2];
 
 describe("JukeboxPage", () => {
-  const setup = (path = "/jukebox") => renderPage(path);
+  // renderPage garde un seul QueryClient : chaque test repart d'un cache vide.
+  let view: ReturnType<typeof renderPage> | undefined;
+  const setup = (path = "/jukebox") => (view = renderPage(path));
 
-  const selectButton = async (id: string) =>
-    screen.findByRole("button", { name: `Select category ${id}` });
+  afterEach(() => view?.queryClient.clear());
 
   const lastSongPage = () => vi.mocked(getSongs).mock.lastCall?.[0].page;
+  const pills = () =>
+    screen.getByRole("navigation", { name: "Jukebox categories" });
 
   beforeEach(() => {
-    vi.mocked(getCategories).mockResolvedValue(categories);
+    // jsdom ne joue aucun média.
+    vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue();
+    vi.spyOn(HTMLMediaElement.prototype, "pause").mockReturnValue();
+    vi.mocked(getCategories).mockImplementation((params) =>
+      Promise.resolve(params.parent ? children : categories)
+    );
     vi.mocked(getCategory).mockImplementation((id) =>
       Promise.resolve(
-        id === rockId
-          ? { ...category, id: rockId, title: "Rock", description: undefined }
+        id === rock.id
+          ? {
+              ...category,
+              ...rock,
+              description: undefined,
+              ancestors: [],
+              children: [],
+              updatedAt: rock.createdAt,
+            }
           : category
       )
     );
@@ -53,6 +69,7 @@ describe("JukeboxPage", () => {
       totalItems: 33,
       totalPages: 2,
     });
+    vi.mocked(listenSong).mockResolvedValue(undefined);
   });
 
   it("should render the title, helmet and breadcrumb", async () => {
@@ -69,13 +86,25 @@ describe("JukeboxPage", () => {
     ).toHaveAttribute("aria-current", "page");
   });
 
-  it("should invite the visitor to pick a category from the menu", async () => {
+  it("should hold the place of the sleeves while the categories load", async () => {
+    vi.mocked(getCategories).mockReturnValue(new Promise(() => {}));
     setup();
 
+    // La route se charge à la demande : son titre d'abord.
+    await screen.findByRole("heading", { level: 1, name: "Jukebox" });
+    expect(screen.getByText("Loading the jukebox…")).toBeInTheDocument();
+  });
+
+  it("should show a sleeve per root category", async () => {
+    setup();
+
+    const grid = await screen.findByRole("region", {
+      name: "Explore by category",
+    });
+    expect(within(grid).getAllByRole("link")).toHaveLength(3);
     expect(
-      await screen.findByText("Please select a category to listen to songs.")
-    ).toBeInTheDocument();
-    expect(await selectButton(category.id)).toBeInTheDocument();
+      within(grid).getByRole("link", { name: "Rock 6 songs 2 subcategories" })
+    ).toHaveAttribute("href", `/jukebox?cat=${rock.id}`);
     expect(getCategory).not.toHaveBeenCalled();
     expect(getSongs).not.toHaveBeenCalled();
   });
@@ -91,27 +120,52 @@ describe("JukeboxPage", () => {
     ).toBeInTheDocument();
   });
 
-  it("should open the category picked in the menu and keep it in the URL", async () => {
+  it("should open the category picked from its sleeve and keep it in the URL", async () => {
     const user = userEvent.setup();
     const { router } = setup();
 
-    await user.click(await selectButton(category.id));
+    const grid = await screen.findByRole("region", {
+      name: "Explore by category",
+    });
+    await user.click(within(grid).getByRole("link", { name: "Jazz 3 songs" }));
 
     expect(
-      await screen.findByRole("heading", { level: 2, name: ".: Jazz" })
+      await screen.findByRole("heading", { level: 2, name: "Jazz" })
     ).toBeInTheDocument();
     expect(
-      within(
-        screen.getByRole("region", { name: "Jukebox songs" })
-      ).getAllByRole("heading", { level: 3 })
+      within(screen.getByRole("list", { name: "Songs of Jazz" })).getAllByRole(
+        "listitem"
+      )
     ).toHaveLength(3);
     expect(router.state.location.search).toBe(`?cat=${category.id}`);
+    expect(
+      within(pills()).getByRole("link", { name: "Jazz 3 songs" })
+    ).toHaveAttribute("aria-current", "page");
+  });
+
+  it("should show the subcategories of a category as sleeves", async () => {
+    setup(`/jukebox?cat=${rock.id}`);
+
+    const subcategories = await screen.findByRole("region", {
+      name: "Subcategories",
+    });
+    expect(
+      await within(subcategories).findByRole("link", {
+        name: "Metal 5 songs 1 subcategory",
+      })
+    ).toHaveAttribute("href", `/jukebox?cat=${children[0].id}`);
+    expect(getCategories).toHaveBeenCalledWith(
+      { parent: rock.id, itemsPerPage: 100, order: { title: "asc" } },
+      expect.any(AbortSignal)
+    );
   });
 
   it("should open the category and the page named in the URL", async () => {
     setup(`/jukebox?cat=${category.id}&page=2`);
 
-    expect(await screen.findByTitle(songs[0].title)).toBeInTheDocument();
+    expect(
+      await screen.findByRole("button", { name: `Play ${songs[0].title}` })
+    ).toBeInTheDocument();
     expect(getSongs).toHaveBeenCalledWith(
       {
         category: category.id,
@@ -136,12 +190,12 @@ describe("JukeboxPage", () => {
     );
     await waitFor(() => expect(lastSongPage()).toBe(2));
 
-    await user.click(await selectButton(rockId));
+    await user.click(within(pills()).getByRole("link", { name: /^Rock/ }));
     await waitFor(() =>
-      expect(router.state.location.search).toBe(`?cat=${rockId}`)
+      expect(router.state.location.search).toBe(`?cat=${rock.id}`)
     );
     expect(
-      await screen.findByRole("heading", { level: 2, name: ".: Rock" })
+      await screen.findByRole("heading", { level: 2, name: "Rock" })
     ).toBeInTheDocument();
     expect(lastSongPage()).toBe(1);
   });
@@ -157,14 +211,55 @@ describe("JukeboxPage", () => {
     ).toBeInTheDocument();
   });
 
-  it("should count a listen and show it without reloading the songs", async () => {
-    vi.mocked(listenSong).mockResolvedValueOnce(undefined);
-    setup(`/jukebox?cat=${category.id}`);
+  describe("player", () => {
+    const player = () => screen.getByRole("region", { name: "Player" });
+    const audio = () => {
+      const element = player().querySelector("audio");
+      if (!element) throw new Error("No audio element.");
+      return element;
+    };
 
-    fireEvent.play(await screen.findByTitle(songs[2].title));
+    it("should play the clicked song, count a listen and show it without reloading", async () => {
+      const user = userEvent.setup();
+      setup(`/jukebox?cat=${category.id}`);
 
-    await waitFor(() => expect(listenSong).toHaveBeenCalledWith(songs[2].id));
-    expect(await screen.findByText("2 listens")).toBeInTheDocument();
-    expect(getSongs).toHaveBeenCalledTimes(1);
+      await user.click(
+        await screen.findByRole("button", { name: `Play ${songs[2].title}` })
+      );
+      expect(player()).toHaveTextContent(songs[2].title);
+      fireEvent.play(audio());
+
+      await waitFor(() => expect(listenSong).toHaveBeenCalledWith(songs[2].id));
+      expect(await screen.findByText("2 listens")).toBeInTheDocument();
+      expect(
+        screen.getByRole("button", { name: `Pause ${songs[2].title}` })
+      ).toBeInTheDocument();
+      expect(getSongs).toHaveBeenCalledTimes(1);
+    });
+
+    it("should play the list from its first song", async () => {
+      const user = userEvent.setup();
+      setup(`/jukebox?cat=${category.id}`);
+
+      await user.click(await screen.findByRole("button", { name: "Play" }));
+
+      expect(player()).toHaveTextContent(songs[0].title);
+      expect(player()).toHaveTextContent("Jazz");
+    });
+
+    it("should keep playing in another category", async () => {
+      const user = userEvent.setup();
+      setup(`/jukebox?cat=${category.id}`);
+
+      await user.click(
+        await screen.findByRole("button", { name: `Play ${songs[1].title}` })
+      );
+      await user.click(within(pills()).getByRole("link", { name: "All" }));
+
+      expect(
+        await screen.findByRole("region", { name: "Explore by category" })
+      ).toBeInTheDocument();
+      expect(player()).toHaveTextContent(songs[1].title);
+    });
   });
 });

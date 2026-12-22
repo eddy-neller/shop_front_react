@@ -28,10 +28,6 @@
     "branchCount_one": "{{count}} élément dans ses sous-catégories",
     "branchCount_other": "{{count}} éléments dans ses sous-catégories"
   },
-  "categoryCard": {
-    "dotTitlePrefix": ".: ",
-    "description": "Description"
-  },
   "footer": {
     "brand": "E.N Develop",
     "description": "Projet de formation d'Eddy NELLER",

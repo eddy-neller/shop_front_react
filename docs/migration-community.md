@@ -184,6 +184,17 @@ utilisateur, et le Forum en dernier.
       par compte (l'administrateur reçoit l'auteur des morceaux), purgé à la
       déconnexion. Le dépôt et la gestion des morceaux existent côté back, pas
       ici.
+      Refonte visuelle demandée (2026-12-22), sur le modèle de la Gallery, qui
+      remplace le menu en arbre : catégories en pochettes de disque (un
+      dégradé propre à chaque catégorie, faute d'image, et un vinyle qui
+      tourne au survol) et en pastilles ; une catégorie s'ouvre comme une
+      playlist (pochette, parents, chiffres, bouton « Écouter »), puis ses
+      sous-catégories et la liste de ses morceaux (rang, écoutes, durée).
+      Un lecteur unique, collé au bas de l'écran, remplace une balise
+      `<audio>` par morceau : précédent / suivant, progression, volume,
+      enchaînement des morceaux de la page, et la musique continue d'une
+      catégorie à l'autre. Une écoute compte toujours quand la lecture part
+      du début ; le compteur s'incrémente sur toutes les pages en cache.
 - [x] News : liste des articles publiés, les plus récents d'abord, paginée par
       6 (`?page=`), et détail avec ses commentaires, du plus ancien au plus
       récent, paginés par 6 (`?page=`) ; « N commentaires » mène à

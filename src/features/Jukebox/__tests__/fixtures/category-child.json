@@ -1,0 +1,28 @@
+{
+  "id": "4a6c8e0f-1b3d-4f5a-9c7e-0d2f4b6a8c13",
+  "title": "Metal",
+  "slug": "metal",
+  "description": "Heavy riffs and fast drums.",
+  "parentId": "e1f9c7a4-2b3d-4e5f-a6b8-9c0d1e2f3a47",
+  "level": 1,
+  "nbSong": 3,
+  "nbSongTotal": 5,
+  "nbChildren": 1,
+  "hasChildren": true,
+  "ancestors": [
+    {
+      "id": "e1f9c7a4-2b3d-4e5f-a6b8-9c0d1e2f3a47",
+      "title": "Rock",
+      "slug": "rock"
+    }
+  ],
+  "children": [
+    {
+      "id": "6e8a0c2d-4f6b-4d8a-a1c3-5e7a9c1e3b48",
+      "title": "Thrash",
+      "slug": "thrash"
+    }
+  ],
+  "createdAt": "2023-11-08T14:10:21+01:00",
+  "updatedAt": "2024-01-15T10:22:03+01:00"
+}

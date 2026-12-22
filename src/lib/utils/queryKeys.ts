@@ -141,10 +141,13 @@ export const jukeboxKeys = {
     [...jukeboxKeys.viewer(userId), "categories", params] as const,
   category: (userId: string | undefined, id: string | undefined) =>
     [...jukeboxKeys.viewer(userId), "category", id] as const,
+  // Toutes les pages de morceaux chargées, quelle que soit leur catégorie.
+  songLists: (userId: string | undefined) =>
+    [...jukeboxKeys.viewer(userId), "songs"] as const,
   songs: (
     userId: string | undefined,
     params: JukeboxSongListParams | undefined
-  ) => [...jukeboxKeys.viewer(userId), "songs", params ?? null] as const,
+  ) => [...jukeboxKeys.songLists(userId), params ?? null] as const,
 } as const;
 
 // Carnet de contacts du membre connecté.

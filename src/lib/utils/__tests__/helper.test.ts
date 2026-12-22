@@ -1,4 +1,9 @@
-import { formatDate, formatPrice, truncate } from "@/lib/utils/helper";
+import {
+  formatDate,
+  formatDuration,
+  formatPrice,
+  truncate,
+} from "@/lib/utils/helper";
 
 describe("formatPrice", () => {
   it("should format a price in the given locale and currency", () => {
@@ -40,9 +45,8 @@ describe("formatPrice", () => {
       ) {
         return new OriginalNumberFormat(...args);
       });
-    const { formatPrice: freshFormatPrice } = await import(
-      "@/lib/utils/helper"
-    );
+    const { formatPrice: freshFormatPrice } =
+      await import("@/lib/utils/helper");
 
     freshFormatPrice(1, "en-US");
     freshFormatPrice(2, "en-US");
@@ -142,5 +146,22 @@ describe("truncate", () => {
 
   it("should cut mid-word when the text has no space", () => {
     expect(truncate("Supercalifragilistic", 5)).toBe("Superc...");
+  });
+});
+
+describe("formatDuration", () => {
+  it("should format minutes and seconds", () => {
+    expect(formatDuration(0)).toBe("0:00");
+    expect(formatDuration(65.9)).toBe("1:05");
+    expect(formatDuration(417.21)).toBe("6:57");
+  });
+
+  it("should add the hours past one hour", () => {
+    expect(formatDuration(3909)).toBe("1:05:09");
+  });
+
+  it("should read an unknown duration as zero", () => {
+    expect(formatDuration(Number.NaN)).toBe("0:00");
+    expect(formatDuration(-3)).toBe("0:00");
   });
 });

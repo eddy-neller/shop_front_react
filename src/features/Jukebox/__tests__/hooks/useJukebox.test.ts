@@ -4,6 +4,7 @@ import { QueryClient } from "@tanstack/react-query";
 import { useAuthUser } from "@/features/Auth/hooks/useAuthSession";
 import { renderHookTest } from "@/lib/utils/tests/renderHook";
 import rawCategories from "@/features/Jukebox/__tests__/fixtures/categories.json";
+import rawChildren from "@/features/Jukebox/__tests__/fixtures/categories-children.json";
 import rawCategory from "@/features/Jukebox/__tests__/fixtures/category.json";
 import rawSongs from "@/features/Jukebox/__tests__/fixtures/songs.json";
 import type {
@@ -30,10 +31,12 @@ import {
   useCategory,
   useSongListen,
   useSongs,
+  useSubcategories,
 } from "@/features/Jukebox/hooks/useJukebox";
 
 const categories = rawCategories as JukeboxCategorySummary[];
 const category = rawCategory as JukeboxCategory;
+const children = rawChildren as JukeboxCategorySummary[];
 const songs = rawSongs as JukeboxSong[];
 const songPage = { items: songs, totalItems: 3, totalPages: 1 };
 const rootParams = {
@@ -72,6 +75,40 @@ describe("useCategories", () => {
   it("should expose loading errors", async () => {
     vi.mocked(getCategories).mockRejectedValueOnce(new Error("Failed"));
     const { result } = setup();
+
+    await waitFor(() => expect(result.current.isError).toBe(true));
+  });
+});
+
+describe("useSubcategories", () => {
+  const rockId = categories[2].id;
+  const childParams = {
+    parent: rockId,
+    itemsPerPage: 100,
+    order: { title: "asc" as const },
+  };
+
+  it("should load the direct subcategories, by title", async () => {
+    vi.mocked(getCategories).mockResolvedValueOnce(children);
+    const { result, queryClient } = renderHookTest({
+      useHook: () => useSubcategories(rockId),
+    });
+
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    expect(getCategories).toHaveBeenCalledWith(
+      childParams,
+      expect.any(AbortSignal)
+    );
+    expect(
+      queryClient.getQueryData(jukeboxKeys.categories(undefined, childParams))
+    ).toEqual(children);
+  });
+
+  it("should expose loading errors", async () => {
+    vi.mocked(getCategories).mockRejectedValueOnce(new Error("Failed"));
+    const { result } = renderHookTest({
+      useHook: () => useSubcategories(rockId),
+    });
 
     await waitFor(() => expect(result.current.isError).toBe(true));
   });
@@ -185,7 +222,7 @@ describe("useSongListen", () => {
   // Sans observateur, une page mise en cache doit y rester le temps du test.
   const setup = () =>
     renderHookTest({
-      useHook: () => useSongListen(category.id, 2),
+      useHook: () => useSongListen(),
       queryClient: new QueryClient({
         defaultOptions: { queries: { retry: false, gcTime: Infinity } },
       }),
@@ -208,6 +245,27 @@ describe("useSongListen", () => {
         ?.items.map((song) => song.nbListen)
     ).toEqual([7375, 246, 1]);
     expect(invalidateSpy).not.toHaveBeenCalled();
+  });
+
+  it("should update the song on every cached page, whatever its category", async () => {
+    vi.mocked(listenSong).mockResolvedValueOnce(undefined);
+    const { result, queryClient } = setup();
+    const otherKey = jukeboxKeys.songs(undefined, {
+      ...songParams(1),
+      category: categories[1].id,
+    });
+    const shownKey = jukeboxKeys.songs(undefined, songParams(2));
+    queryClient.setQueryData(otherKey, songPage);
+    queryClient.setQueryData(shownKey, songPage);
+
+    result.current.mutate(songs[0].id);
+
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    for (const key of [otherKey, shownKey]) {
+      expect(
+        queryClient.getQueryData<typeof songPage>(key)?.items[0].nbListen
+      ).toBe(7376);
+    }
   });
 
   it("should leave an uncached page alone", async () => {

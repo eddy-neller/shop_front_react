@@ -24,6 +24,10 @@ vi.mock("@/lib/utils/helper.ts", () => ({
   formatFileSize: vi.fn((octets: number) => {
     return filesize(octets, { locale: "fr", round: 2, base: 2 });
   }),
+  formatDuration: vi.fn((seconds: number) => {
+    const total = Math.max(0, Math.floor(seconds));
+    return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
+  }),
   truncate: vi.fn((text: string, chars: number = 25) => {
     if (text.length <= chars) {
       return text;

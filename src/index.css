@@ -49,6 +49,22 @@
   --radius-sm: calc(var(--radius) - 4px);
 }
 
+/* Animations du jukebox : le vinyle qui tourne, les barres de l'égaliseur. */
+@theme {
+  --animate-vinyl: spin 6s linear infinite;
+  --animate-equalizer: equalizer 0.9s ease-in-out infinite;
+
+  @keyframes equalizer {
+    0%,
+    100% {
+      transform: scaleY(0.3);
+    }
+    50% {
+      transform: scaleY(1);
+    }
+  }
+}
+
 :root {
   --background: hsl(0 0% 100%);
   --foreground: hsl(0 0% 3.9%);

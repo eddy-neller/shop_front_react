@@ -39,13 +39,28 @@ const songListParams = (
       }
     : undefined;
 
-// Les catégories racines du menu, par intitulé.
+// Les catégories racines, par intitulé.
 export const useCategories = () => {
   const userId = useAuthUser()?.id;
 
   return useQuery({
     queryKey: jukeboxKeys.categories(userId, ROOT_CATEGORY_PARAMS),
     queryFn: ({ signal }) => getCategories(ROOT_CATEGORY_PARAMS, signal),
+  });
+};
+
+// Sous-catégories directes d'une catégorie, par intitulé.
+export const useSubcategories = (parentId: string) => {
+  const userId = useAuthUser()?.id;
+  const params: JukeboxCategoryListParams = {
+    parent: parentId,
+    itemsPerPage: CATEGORIES_PER_MENU,
+    order: { title: "asc" },
+  };
+
+  return useQuery({
+    queryKey: jukeboxKeys.categories(userId, params),
+    queryFn: ({ signal }) => getCategories(params, signal),
   });
 };
 
@@ -76,18 +91,19 @@ export const useSongs = (categoryId: string | undefined, page: number) => {
   });
 };
 
-// Compte une écoute, puis l'ajoute au compteur de la page affichée sans la
-// recharger : relue, la page se retrierait sur `nbListen`, et un morceau passé
-// sur la page précédente s'arrêterait en pleine lecture.
-export const useSongListen = (categoryId: string, page: number) => {
+// Compte une écoute, puis l'ajoute au compteur du morceau dans les pages
+// chargées, sans les recharger : relue, une page se retrierait sur `nbListen`.
+// Le lecteur joue une copie de sa liste : il continue d'une catégorie à
+// l'autre, d'où toutes les pages et pas seulement celle affichée.
+export const useSongListen = () => {
   const queryClient = useQueryClient();
   const userId = useAuthUser()?.id;
 
   return useMutation({
     mutationFn: (id: string) => listenSong(id),
     onSuccess: (_data, id) => {
-      queryClient.setQueryData<PaginatedResult<JukeboxSong>>(
-        jukeboxKeys.songs(userId, songListParams(categoryId, page)),
+      queryClient.setQueriesData<PaginatedResult<JukeboxSong>>(
+        { queryKey: jukeboxKeys.songLists(userId) },
         (songs) =>
           songs && {
             ...songs,

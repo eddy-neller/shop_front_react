@@ -1,0 +1,173 @@
+import "@/lib/utils/tests/mocks/mockAuthHelper";
+import { fireEvent, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { renderComponentQuery } from "@/lib/utils/tests/renderComponent";
+import rawSongs from "@/features/Jukebox/__tests__/fixtures/songs.json";
+import type { JukeboxSong } from "@/features/Jukebox/types/jukebox";
+vi.mock("@/features/Jukebox/lib/api/jukebox", () => ({
+  CATEGORIES_PER_MENU: 100,
+  listenSong: vi.fn(),
+}));
+import { listenSong } from "@/features/Jukebox/lib/api/jukebox";
+import JukeboxPlayerBar from "@/features/Jukebox/components/JukeboxPlayerBar";
+import { useJukeboxPlayer } from "@/features/Jukebox/hooks/useJukeboxPlayer";
+
+const songs = rawSongs as JukeboxSong[];
+
+// La page détient le lecteur : le banc fait de même, avec un bouton qui lance
+// la liste au morceau `start`.
+const Bench = ({ start = 0 }: { start?: number }) => {
+  const player = useJukeboxPlayer();
+
+  return (
+    <>
+      <button type="button" onClick={() => player.playAt(songs, start, "Jazz")}>
+        Start
+      </button>
+      <JukeboxPlayerBar player={player} />
+    </>
+  );
+};
+
+describe("JukeboxPlayerBar", () => {
+  const play = vi.fn(() => Promise.resolve());
+  const pause = vi.fn();
+
+  beforeEach(() => {
+    // jsdom ne joue aucun média.
+    vi.spyOn(HTMLMediaElement.prototype, "play").mockImplementation(play);
+    vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(pause);
+    vi.mocked(listenSong).mockResolvedValue(undefined);
+  });
+
+  const setup = async (start?: number) => {
+    const user = userEvent.setup();
+    const view = renderComponentQuery(<Bench start={start} />);
+    await user.click(screen.getByRole("button", { name: "Start" }));
+    return { ...view, user };
+  };
+
+  const bar = () => screen.getByRole("region", { name: "Player" });
+  const audio = (container: HTMLElement) => {
+    const element = container.querySelector("audio");
+    if (!element) throw new Error("No audio element.");
+    return element;
+  };
+
+  it("should stay hidden until a song is played", () => {
+    renderComponentQuery(<Bench />);
+
+    expect(
+      screen.queryByRole("region", { name: "Player" })
+    ).not.toBeInTheDocument();
+  });
+
+  it("should load the song and show it with its list", async () => {
+    const { container } = await setup();
+
+    expect(bar()).toHaveTextContent("Blue Lantern - Night Walk");
+    expect(bar()).toHaveTextContent("Jazz");
+    expect(audio(container)).toHaveAttribute(
+      "src",
+      expect.stringContaining(songs[0].songUrl)
+    );
+    expect(audio(container)).toHaveAttribute("autoplay");
+    // La durée de l'API, en attendant celle du fichier.
+    expect(bar()).toHaveTextContent("3:58");
+  });
+
+  it("should count a listen when the song starts from the beginning only", async () => {
+    const { container } = await setup();
+    const setTime = (value: number) =>
+      Object.defineProperty(audio(container), "currentTime", {
+        configurable: true,
+        value,
+      });
+
+    // Une reprise après une pause ne compte pas…
+    setTime(42);
+    fireEvent.play(audio(container));
+    // … un départ du début, si.
+    setTime(0);
+    fireEvent.play(audio(container));
+
+    await waitFor(() => expect(listenSong).toHaveBeenCalledWith(songs[0].id));
+    expect(listenSong).toHaveBeenCalledTimes(1);
+  });
+
+  it("should pause and resume the song", async () => {
+    const { container, user } = await setup();
+    fireEvent.play(audio(container));
+
+    Object.defineProperty(audio(container), "paused", {
+      configurable: true,
+      value: false,
+    });
+    await user.click(screen.getByRole("button", { name: "Pause" }));
+    expect(pause).toHaveBeenCalled();
+
+    fireEvent.pause(audio(container));
+    Object.defineProperty(audio(container), "paused", {
+      configurable: true,
+      value: true,
+    });
+    await user.click(screen.getByRole("button", { name: "Play" }));
+    expect(play).toHaveBeenCalled();
+  });
+
+  it("should go to the next song, then back", async () => {
+    const { user } = await setup();
+
+    await user.click(screen.getByRole("button", { name: "Next" }));
+    expect(bar()).toHaveTextContent("Quiet Harbour");
+
+    await user.click(screen.getByRole("button", { name: "Previous" }));
+    expect(bar()).toHaveTextContent("Blue Lantern - Night Walk");
+  });
+
+  it("should play the next song when one ends, and stop after the last", async () => {
+    const { container } = await setup(1);
+
+    fireEvent.ended(audio(container));
+    expect(bar()).toHaveTextContent("Late Train");
+    expect(screen.getByRole("button", { name: "Next" })).toBeDisabled();
+
+    fireEvent.play(audio(container));
+    fireEvent.ended(audio(container));
+    expect(bar()).toHaveTextContent("Late Train");
+    expect(screen.getByRole("button", { name: "Play" })).toBeInTheDocument();
+  });
+
+  it("should seek in the song", async () => {
+    const { container } = await setup();
+
+    fireEvent.change(
+      screen.getByRole("slider", { name: "Position in the song" }),
+      { target: { value: "65" } }
+    );
+
+    expect(audio(container).currentTime).toBe(65);
+    expect(bar()).toHaveTextContent("1:05");
+  });
+
+  it("should mute and unmute the song", async () => {
+    const { container, user } = await setup();
+
+    await user.click(screen.getByRole("button", { name: "Mute" }));
+    expect(audio(container).muted).toBe(true);
+
+    await user.click(screen.getByRole("button", { name: "Unmute" }));
+    expect(audio(container).muted).toBe(false);
+  });
+
+  it("should stop and close", async () => {
+    const { user } = await setup();
+
+    await user.click(screen.getByRole("button", { name: "Close the player" }));
+
+    expect(pause).toHaveBeenCalled();
+    expect(
+      screen.queryByRole("region", { name: "Player" })
+    ).not.toBeInTheDocument();
+  });
+});

@@ -1,31 +1,75 @@
 {
   "title": "Jukebox",
-  "intro": "Parcourez les catégories musicales et écoutez leurs morceaux.",
+  "eyebrow": "Communauté",
+  "intro": "De la musique classée par style, les morceaux les plus écoutés en tête. Choisissez une catégorie et lancez la lecture : la musique vous suit d'une catégorie à l'autre.",
   "helmet": {
     "home": {
       "title": "E.N Develop - Jukebox",
-      "description": "Page d'accueil du jukebox"
+      "description": "Écoutez le jukebox d'E.N Develop : des morceaux classés par style, les plus écoutés en tête."
     }
   },
-  "page": {
-    "selectCategory": "Veuillez sélectionner une catégorie pour écouter des morceaux."
+  "stats": {
+    "label": "Le jukebox en chiffres",
+    "categories_one": "catégorie",
+    "categories_other": "catégories",
+    "songs_one": "morceau",
+    "songs_other": "morceaux"
   },
+  "nav": {
+    "label": "Catégories du jukebox",
+    "all": "Toutes"
+  },
+  "home": {
+    "title": "Explorer par catégorie",
+    "subtitle": "Chaque catégorie s'ouvre sur ses morceaux les plus écoutés."
+  },
+  "loading": "Chargement du jukebox…",
   "errors": {
     "loadCategories": "Erreur lors du chargement des catégories du jukebox.",
     "loadData": "Erreur lors du chargement des données du Jukebox"
   },
   "category": {
+    "trailLabel": "Catégories parentes",
+    "playlist": "Playlist",
     "songCount_one": "{{count}} morceau",
-    "songCount_other": "{{count}} morceaux"
+    "songCount_other": "{{count}} morceaux",
+    "childCount_one": "{{count}} sous-catégorie",
+    "childCount_other": "{{count}} sous-catégories",
+    "branchCount_one": "{{count}} au total",
+    "branchCount_other": "{{count}} au total",
+    "subcategories": "Sous-catégories",
+    "subcategoriesHint": "Explorez ce style plus en détail.",
+    "songs": "Morceaux",
+    "sortedBy": "Les plus écoutés d'abord",
+    "play": "Écouter",
+    "pause": "Pause"
   },
   "songs": {
-    "regionLabel": "Morceaux du jukebox",
-    "empty": "Aucun morceau dans cette catégorie.",
-    "dotTitlePrefix": ".: ",
-    "player": "Morceau {{title}}",
-    "details": "{{duration}} ({{weight}})",
+    "listLabel": "Morceaux de {{title}}",
+    "empty": "Pas encore de morceau ici.",
+    "emptyHint": "Revenez bientôt, ou parcourez une autre catégorie.",
+    "columns": {
+      "title": "Titre"
+    },
+    "play": "Écouter {{title}}",
+    "pause": "Mettre {{title}} en pause",
     "listens_one": "{{count}} écoute",
-    "listens_other": "{{count}} écoutes"
+    "listens_other": "{{count}} écoutes",
+    "mostPlayed": "Le plus écouté"
+  },
+  "player": {
+    "label": "Lecteur",
+    "nowPlaying": "En cours de lecture",
+    "play": "Lecture",
+    "pause": "Pause",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "seek": "Position dans le morceau",
+    "position": "{{current}} sur {{duration}}",
+    "volume": "Volume",
+    "mute": "Couper le son",
+    "unmute": "Remettre le son",
+    "close": "Fermer le lecteur"
   },
   "pagination": {
     "previous": "Précédent",
