@@ -249,7 +249,7 @@ describe("GalleryPage", () => {
     ).toBeInTheDocument();
   });
 
-  it("should count a view and refresh the counters when an image is opened", async () => {
+  it("should count a view and show it without reloading the page when an image is opened", async () => {
     vi.mocked(viewImage).mockResolvedValueOnce(undefined);
     const user = userEvent.setup();
     setup(`/gallery?cat=${category.id}`);
@@ -261,6 +261,9 @@ describe("GalleryPage", () => {
     );
 
     expect(viewImage).toHaveBeenCalledWith(images[0].id);
-    await waitFor(() => expect(imagePageCalls()).toHaveLength(2));
+    expect(
+      await screen.findByText(`${images[0].nbView + 1} views`)
+    ).toBeInTheDocument();
+    expect(imagePageCalls()).toHaveLength(1);
   });
 });

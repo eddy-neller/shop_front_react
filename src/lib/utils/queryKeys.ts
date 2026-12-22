@@ -119,10 +119,13 @@ export const galleryKeys = {
     [...galleryKeys.viewer(userId), "categories", params] as const,
   category: (userId: string | undefined, id: string | undefined) =>
     [...galleryKeys.viewer(userId), "category", id] as const,
+  // Préfixe de toutes les listes d'images du lecteur, couvertures comprises.
+  imageLists: (userId: string | undefined) =>
+    [...galleryKeys.viewer(userId), "images"] as const,
   images: (
     userId: string | undefined,
     params: GalleryImageListParams | undefined
-  ) => [...galleryKeys.viewer(userId), "images", params ?? null] as const,
+  ) => [...galleryKeys.imageLists(userId), params ?? null] as const,
 } as const;
 
 // Indexées sur le lecteur : l'administrateur reçoit l'auteur de chaque morceau.

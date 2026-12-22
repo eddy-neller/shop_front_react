@@ -270,18 +270,48 @@ describe("useCategoryCover", () => {
 });
 
 describe("useImageView", () => {
-  const setup = () => renderHookTest({ useHook: () => useImageView() });
+  const setup = (queryClient?: QueryClient) =>
+    renderHookTest({ useHook: () => useImageView(), queryClient });
 
-  it("should count a view and refresh the counters", async () => {
+  it("should add the view to every cached copy of the image, without a reload", async () => {
     vi.mocked(viewImage).mockResolvedValueOnce(undefined);
-    const { result, queryClient } = setup();
+    // Des pages en cache sans composant qui les lise : gardées pour le test.
+    const { result, queryClient } = setup(
+      new QueryClient({ defaultOptions: { queries: { gcTime: Infinity } } })
+    );
     const invalidateSpy = vi.spyOn(queryClient, "invalidateQueries");
+    const coverParams = {
+      ...imageParams(1),
+      includeSubcategories: true,
+      itemsPerPage: 1,
+    };
+    queryClient.setQueryData(
+      galleryKeys.images(undefined, imageParams(1)),
+      imagePage
+    );
+    queryClient.setQueryData(galleryKeys.images(undefined, coverParams), {
+      items: [images[0]],
+      totalItems: 3,
+      totalPages: 3,
+    });
 
     result.current.mutate(images[0].id);
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
     expect(viewImage).toHaveBeenCalledWith(images[0].id);
-    expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: galleryKeys.all });
+    const nbViews = (
+      params: typeof coverParams | ReturnType<typeof imageParams>
+    ) =>
+      queryClient
+        .getQueryData<typeof imagePage>(galleryKeys.images(undefined, params))
+        ?.items.map((image) => image.nbView);
+    expect(nbViews(imageParams(1))).toEqual([
+      images[0].nbView + 1,
+      ...images.slice(1).map((image) => image.nbView),
+    ]);
+    expect(nbViews(coverParams)).toEqual([images[0].nbView + 1]);
+    expect(invalidateSpy).not.toHaveBeenCalled();
+    queryClient.clear();
   });
 
   it("should expose a failed count", async () => {

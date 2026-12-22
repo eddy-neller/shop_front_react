@@ -12,6 +12,7 @@ import type {
   GalleryImage,
   GalleryImageListParams,
 } from "@/features/Gallery/types/gallery";
+import type { PaginatedResult } from "@/lib/api/pagination";
 import { galleryKeys } from "@/lib/utils/queryKeys";
 
 // Le défaut de l'API : ce que la page d'en_develop montrait d'une catégorie.
@@ -110,13 +111,27 @@ export const useCategoryCover = (categoryId: string | undefined) => {
   });
 };
 
-// Compte une vue, puis recharge les compteurs.
+// Compte une vue, puis l'ajoute au compteur de l'image partout où le cache la
+// garde (pages d'images et couvertures), sans rien relire : invalider la
+// galerie redemandait, pour un clic, la page affichée, les catégories et la
+// couverture de chaque tuile.
 export const useImageView = () => {
   const queryClient = useQueryClient();
+  const userId = useAuthUser()?.id;
 
   return useMutation({
     mutationFn: (id: string) => viewImage(id),
-    onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: galleryKeys.all }),
+    onSuccess: (_data, id) => {
+      queryClient.setQueriesData<PaginatedResult<GalleryImage>>(
+        { queryKey: galleryKeys.imageLists(userId) },
+        (images) =>
+          images && {
+            ...images,
+            items: images.items.map((image) =>
+              image.id === id ? { ...image, nbView: image.nbView + 1 } : image
+            ),
+          }
+      );
+    },
   });
 };
