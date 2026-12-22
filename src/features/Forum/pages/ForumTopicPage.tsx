@@ -68,7 +68,7 @@ export default function ForumTopicPage() {
 
       <PageShell>
         <div className="mx-auto flex max-w-6xl flex-col gap-6">
-          <h1 className="text-center text-3xl font-bold wrap-break-word">
+          <h1 className="text-center text-3xl font-bold wrap-break-word text-foreground">
             {topic.title}
           </h1>
           {topic.closed ? (
