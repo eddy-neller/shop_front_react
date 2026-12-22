@@ -94,7 +94,7 @@ describe("ContactForm", () => {
 
   it("submits the form successfully", async () => {
     const user = userEvent.setup();
-    vi.mocked(sendEmail).mockResolvedValueOnce({ message: "Message sent" });
+    vi.mocked(sendEmail).mockResolvedValueOnce(undefined);
     const { nameInput, emailInput, subjectInput, messageInput, submitButton } =
       setup();
 
@@ -124,7 +124,7 @@ describe("ContactForm", () => {
 
   it("should send a second message after a successful one", async () => {
     const user = userEvent.setup();
-    vi.mocked(sendEmail).mockResolvedValue({ message: "Message sent" });
+    vi.mocked(sendEmail).mockResolvedValue(undefined);
     const { nameInput, emailInput, subjectInput, messageInput, submitButton } =
       setup();
 
