@@ -18,8 +18,8 @@ import rawRead from "@/features/Mailbox/__tests__/fixtures/messages-read.json";
 import rawMessage from "@/features/Mailbox/__tests__/fixtures/message.json";
 import rawDeleted from "@/features/Mailbox/__tests__/fixtures/message-deleted.json";
 import rawSent from "@/features/Mailbox/__tests__/fixtures/sent-message.json";
-import rawContacts from "@/features/Contact/__tests__/fixtures/contacts.json";
 import rawMember from "@/features/User/__tests__/fixtures/member.json";
+import rawAnonymousMember from "@/features/User/__tests__/fixtures/member-anonymous.json";
 import rawOtherMember from "@/features/User/__tests__/fixtures/member-other.json";
 import userMember from "@/features/User/__tests__/fixtures/user-member.json";
 import type {
@@ -27,7 +27,6 @@ import type {
   ReceivedMessageListParams,
   SentMessage,
 } from "@/features/Mailbox/types/mailbox";
-import type { Contact } from "@/features/Contact/types/contact";
 import type { CommunityMember } from "@/features/User/types/member";
 vi.mock("@/features/Mailbox/lib/api/mailbox", () => ({
   getReceivedMessages: vi.fn(),
@@ -50,6 +49,7 @@ vi.mock("@/features/Contact/lib/api/contacts", () => ({
 vi.mock("@/features/User/lib/api/member", () => ({
   getMember: vi.fn(),
   getMyMember: vi.fn(),
+  getOtherMembers: vi.fn(),
 }));
 import {
   changeReceivedMessageState,
@@ -60,20 +60,32 @@ import {
   moderateReceivedMessages,
   sendMessage,
 } from "@/features/Mailbox/lib/api/mailbox";
+import { getReceivedContactCount } from "@/features/Contact/lib/api/contacts";
 import {
-  getContacts,
-  getReceivedContactCount,
-} from "@/features/Contact/lib/api/contacts";
-import { getMember, getMyMember } from "@/features/User/lib/api/member";
+  getMember,
+  getMyMember,
+  getOtherMembers,
+} from "@/features/User/lib/api/member";
 
 const inbox = rawInbox as ReceivedMessage[];
 const read = rawRead as ReceivedMessage[];
 const message = rawMessage as ReceivedMessage;
 const deleted = rawDeleted as ReceivedMessage;
 const sent = rawSent as SentMessage;
-const contacts = rawContacts as Contact[];
 const me = rawMember as CommunityMember;
 const bruno = rawOtherMember as CommunityMember;
+const anonymous = rawAnonymousMember as CommunityMember;
+const chloe: CommunityMember = {
+  ...bruno,
+  userAccountId: "b2000000-0000-4000-8000-000000000003",
+  username: "chloe",
+};
+// Neuf membres de plus que bruno et chloe : de quoi en choisir huit.
+const crowd: CommunityMember[] = Array.from({ length: 9 }, (_, index) => ({
+  ...bruno,
+  userAccountId: `b3000000-0000-4000-8000-00000000000${index}`,
+  username: `member${index}`,
+}));
 
 describe("Mailbox pages", () => {
   let rendered: ReturnType<typeof renderPage> | undefined;
@@ -103,9 +115,9 @@ describe("Mailbox pages", () => {
     vi.mocked(getReceivedMessageCount).mockResolvedValue(1);
     vi.mocked(changeReceivedMessageState).mockResolvedValue(message);
     vi.mocked(getReceivedContactCount).mockResolvedValue(0);
-    vi.mocked(getContacts).mockResolvedValue({
-      items: contacts,
-      totalItems: 2,
+    vi.mocked(getOtherMembers).mockResolvedValue({
+      items: [anonymous, bruno, chloe],
+      totalItems: 3,
       totalPages: 1,
     });
     vi.mocked(getMyMember).mockResolvedValue(me);
@@ -364,11 +376,86 @@ describe("Mailbox pages", () => {
   });
 
   describe("MessageAddPage", () => {
-    it("should offer the contacts as recipients", async () => {
+    it("should look for the recipients in the member directory", async () => {
       setup("/user/mailbox/add");
-      expect(await screen.findByLabelText("bruno")).not.toBeChecked();
-      expect(screen.getByLabelText("chloe")).toBeInTheDocument();
-      expect(screen.queryByLabelText("anna")).toBeNull();
+      const list = await screen.findByRole("list", { name: "Members" });
+      expect(
+        within(list)
+          .getAllByRole("button")
+          .map((button) => button.textContent)
+      ).toEqual(["Member", "bruno", "chloe"]);
+      expect(getOtherMembers).toHaveBeenCalledWith(
+        { q: "", page: 1, itemsPerPage: 10 },
+        expect.any(AbortSignal)
+      );
+      expect(screen.getByText("No recipient chosen yet.")).toBeInTheDocument();
+    });
+
+    it("should search the recipients by username", async () => {
+      const user = userEvent.setup();
+      setup("/user/mailbox/add");
+      await screen.findByRole("list", { name: "Members" });
+      vi.mocked(getOtherMembers).mockResolvedValueOnce({
+        items: [chloe],
+        totalItems: 1,
+        totalPages: 1,
+      });
+      await user.type(
+        screen.getByRole("searchbox", { name: "Search a member" }),
+        "chl"
+      );
+      await waitFor(() =>
+        expect(getOtherMembers).toHaveBeenLastCalledWith(
+          { q: "chl", page: 1, itemsPerPage: 10 },
+          expect.any(AbortSignal)
+        )
+      );
+    });
+
+    it("should add and remove the chosen recipients", async () => {
+      const user = userEvent.setup();
+      setup("/user/mailbox/add");
+      const list = await screen.findByRole("list", { name: "Members" });
+      await user.click(within(list).getByRole("button", { name: "chloe" }));
+      await user.click(within(list).getByRole("button", { name: "bruno" }));
+      const chosen = screen.getByRole("list", { name: "Chosen recipients" });
+      expect(
+        within(chosen)
+          .getAllByRole("listitem")
+          .map((item) => item.textContent)
+      ).toEqual(["chloe", "bruno"]);
+      expect(
+        within(list).getByRole("button", { name: "chloe" })
+      ).toBeDisabled();
+      await user.click(screen.getByRole("button", { name: "Remove chloe" }));
+      expect(
+        within(chosen)
+          .getAllByRole("listitem")
+          .map((item) => item.textContent)
+      ).toEqual(["bruno"]);
+      expect(within(list).getByRole("button", { name: "chloe" })).toBeEnabled();
+    });
+
+    it("should stop at eight recipients", async () => {
+      const user = userEvent.setup();
+      vi.mocked(getOtherMembers).mockResolvedValue({
+        items: [...crowd, chloe],
+        totalItems: 10,
+        totalPages: 1,
+      });
+      setup("/user/mailbox/add");
+      const list = await screen.findByRole("list", { name: "Members" });
+      for (const member of crowd.slice(0, 8)) {
+        await user.click(
+          within(list).getByRole("button", { name: member.username! })
+        );
+      }
+      expect(
+        within(list).getByRole("button", { name: "member8" })
+      ).toBeDisabled();
+      expect(
+        within(list).getByRole("button", { name: "chloe" })
+      ).toBeDisabled();
     });
 
     it("should validate the form before sending", async () => {
@@ -385,11 +472,11 @@ describe("Mailbox pages", () => {
       expect(sendMessage).not.toHaveBeenCalled();
     });
 
-    it("should send the message to the chosen contacts", async () => {
+    it("should send the message to the chosen members", async () => {
       const user = userEvent.setup();
       vi.mocked(sendMessage).mockResolvedValueOnce(sent);
       const { router } = setup("/user/mailbox/add");
-      await user.click(await screen.findByLabelText("chloe"));
+      await user.click(await screen.findByRole("button", { name: "chloe" }));
       await user.type(screen.getByLabelText("Subject"), "Hello there");
       await user.type(screen.getByLabelText("Message"), "Just saying hello.");
       await user.click(
@@ -397,7 +484,7 @@ describe("Mailbox pages", () => {
       );
       await waitFor(() =>
         expect(sendMessage).toHaveBeenCalledWith({
-          recipientIds: [contacts[1].requester.userAccountId],
+          recipientIds: [chloe.userAccountId],
           subject: "Hello there",
           body: "Just saying hello.",
         })
@@ -416,7 +503,7 @@ describe("Mailbox pages", () => {
         ])
       );
       setup("/user/mailbox/add");
-      await user.click(await screen.findByLabelText("chloe"));
+      await user.click(await screen.findByRole("button", { name: "chloe" }));
       await user.type(screen.getByLabelText("Subject"), "Hello there");
       await user.type(screen.getByLabelText("Message"), "Just saying hello.");
       await user.click(
@@ -426,35 +513,38 @@ describe("Mailbox pages", () => {
     });
 
     it("should preselect the member of the link", async () => {
-      vi.mocked(getContacts).mockResolvedValue({
-        items: [],
-        totalItems: 0,
-        totalPages: 1,
-      });
       setup(`/user/mailbox/add?to=${bruno.userAccountId}`);
-      expect(await screen.findByLabelText("bruno")).toBeChecked();
+      const chosen = await screen.findByRole("list", {
+        name: "Chosen recipients",
+      });
+      expect(within(chosen).getByText("bruno")).toBeInTheDocument();
       expect(getMember).toHaveBeenCalledWith(
         bruno.userAccountId,
         expect.any(AbortSignal)
       );
+      const list = await screen.findByRole("list", { name: "Members" });
+      expect(
+        within(list).getByRole("button", { name: "bruno" })
+      ).toBeDisabled();
     });
 
-    it("should explain how to write without any contact", async () => {
-      vi.mocked(getContacts).mockResolvedValue({
-        items: [],
-        totalItems: 0,
-        totalPages: 1,
-      });
+    it("should show an error when the directory cannot be loaded", async () => {
+      vi.mocked(getOtherMembers).mockRejectedValue(new Error("Failed"));
       setup("/user/mailbox/add");
       expect(
-        await screen.findByText(/you have no contact yet/i)
+        await screen.findByText("Error while loading the members.")
       ).toBeInTheDocument();
+      expect(screen.getByLabelText("Subject")).toBeInTheDocument();
     });
 
     it("should answer the sender with the subject of the message", async () => {
       setup(`/user/mailbox/answer/${message.id}`);
-      expect(await screen.findByLabelText("bruno")).toBeChecked();
-      expect(screen.getByLabelText("bruno")).toBeDisabled();
+      const chosen = await screen.findByRole("list", {
+        name: "Chosen recipients",
+      });
+      expect(within(chosen).getByText("bruno")).toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: "Remove bruno" })).toBeNull();
+      expect(screen.queryByRole("list", { name: "Members" })).toBeNull();
       expect(screen.getByLabelText("Subject")).toHaveValue(
         "RE: Dinner on Friday"
       );

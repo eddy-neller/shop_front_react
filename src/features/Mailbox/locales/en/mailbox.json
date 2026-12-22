@@ -128,11 +128,12 @@
   "form": {
     "recipients": {
       "label": "Recipients",
-      "help": "Up to 8 recipients, among your contacts.",
-      "noContact": "You have no contact yet: send a message from a member's public profile, or add them as a contact first.",
+      "help": "Up to 8 recipients: search them by username.",
+      "none": "No recipient chosen yet.",
+      "chosen": "Chosen recipients",
+      "remove": "Remove {{name}}",
       "required": "Choose at least one recipient.",
-      "max": "You can choose up to 8 recipients.",
-      "loadError": "Could not load your contacts."
+      "max": "You can choose up to 8 recipients."
     },
     "subject": {
       "label": "Subject",

@@ -8,8 +8,6 @@ import Spinner from "@/components/Spinner";
 import PageHeader from "@/components/layout/PageHeader";
 import PageShell from "@/components/layout/PageShell";
 import { useAuthUser } from "@/features/Auth/hooks/useAuthSession";
-import { useAllContacts } from "@/features/Contact/hooks/useContacts";
-import { otherMember } from "@/features/Contact/utils/contactMember";
 import MessageForm from "@/features/Mailbox/components/MessageForm";
 import { useReceivedMessage } from "@/features/Mailbox/hooks/useMailbox";
 import { SUBJECT_MAX_LENGTH } from "@/features/Mailbox/schemas/message";
@@ -20,9 +18,8 @@ const answerSubject = (subject: string) =>
   `RE: ${subject}`.slice(0, SUBJECT_MAX_LENGTH);
 
 // Nouveau message (`/user/mailbox/add`, `?to=<id>` depuis un profil public)
-// ou réponse (`/user/mailbox/answer/:id`). service_community ne liste pas les
-// membres hors administration : les destinataires se choisissent parmi les
-// contacts, au lieu de tous les membres comme sur en_develop.
+// ou réponse (`/user/mailbox/answer/:id`). Les destinataires se cherchent dans
+// l'annuaire des membres, comme sur en_develop.
 export default function MessageAddPage() {
   const { id } = useParams<{ id: string }>();
   const isAnswer = id !== undefined;
@@ -34,7 +31,6 @@ export default function MessageAddPage() {
   const { t } = useTranslation("mailbox");
   const { setBreadcrumbItems } = useBreadcrumb();
   const answered = useReceivedMessage(id);
-  const contacts = useAllContacts();
   const target = useMember(toId);
   // Le profil n'illustre que l'aperçu : le formulaire ne l'attend pas.
   const me = useMyMember();
@@ -73,9 +69,8 @@ export default function MessageAddPage() {
 
       return (
         <MessageForm
-          candidates={[recipient]}
+          defaultRecipients={[recipient]}
           defaultValues={{
-            recipientIds: [recipient.userAccountId],
             subject: answerSubject(answered.data.subject),
             body: "",
           }}
@@ -85,40 +80,20 @@ export default function MessageAddPage() {
       );
     }
 
-    if (contacts.isPending || (toId && target.isPending)) {
-      return <Spinner loading />;
-    }
-    if (contacts.isError) {
-      return <ErrorLoadingCard message={t("form.recipients.loadError")} />;
-    }
+    if (toId && target.isPending) return <Spinner loading />;
 
-    const fromContacts = contacts.data.items.map((contact) =>
-      otherMember(contact, viewerId)
-    );
-    // Le membre du lien vient en premier, même s'il n'est pas un contact.
+    // Le membre du lien est déjà choisi ; un lien vers un membre inconnu
+    // ouvre le formulaire vide.
     const targetMember: MailboxMember | undefined =
       toId && target.data
         ? { userAccountId: toId, username: target.data.username }
         : undefined;
-    const candidates = targetMember
-      ? [
-          targetMember,
-          ...fromContacts.filter(
-            (member) => member.userAccountId !== targetMember.userAccountId
-          ),
-        ]
-      : fromContacts;
 
     return (
       <MessageForm
-        candidates={candidates}
-        defaultValues={{
-          recipientIds: targetMember ? [targetMember.userAccountId] : [],
-          subject: "",
-          body: "",
-        }}
+        defaultRecipients={targetMember ? [targetMember] : []}
+        defaultValues={{ subject: "", body: "" }}
         sender={sender}
-        emptyCandidatesMessage={t("form.recipients.noContact")}
       />
     );
   };

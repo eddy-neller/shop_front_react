@@ -3,12 +3,11 @@ import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
-import { Eye, Send } from "lucide-react";
+import { Eye, Send, X } from "lucide-react";
 import { toast } from "sonner";
 import LoadingButton from "@/components/LoadingButton";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Checkbox } from "@/components/ui/checkbox";
 import {
   Dialog,
   DialogContent,
@@ -31,37 +30,42 @@ import MessageDetailCard from "@/features/Mailbox/components/MessageDetailCard";
 import { useSendMessage } from "@/features/Mailbox/hooks/useMailbox";
 import {
   createMessageSchema,
+  RECIPIENTS_MAX,
   type MessageFormData,
 } from "@/features/Mailbox/schemas/message";
 import type { MailboxMember } from "@/features/Mailbox/types/mailbox";
 import { memberName } from "@/features/Mailbox/utils/memberName";
+import MemberDirectoryPicker from "@/features/User/components/MemberDirectoryPicker";
 import { handleAxiosError } from "@/lib/utils/axiosErrorHandler";
 import { cn } from "@/lib/utils";
 
 interface MessageFormProps {
-  // Les membres proposés comme destinataires : les contacts, et le membre
-  // désigné par le lien qui a ouvert le formulaire.
-  readonly candidates: readonly MailboxMember[];
-  readonly defaultValues: MessageFormData;
+  // Les destinataires déjà choisis : l'auteur du message auquel on répond,
+  // ou le membre désigné par le lien qui a ouvert le formulaire.
+  readonly defaultRecipients: readonly MailboxMember[];
+  readonly defaultValues: Omit<MessageFormData, "recipientIds">;
   // Une réponse garde son destinataire et son sujet, comme sur en_develop.
   readonly isAnswer?: boolean;
   // L'auteur montré dans l'aperçu : le membre connecté.
   readonly sender: MailboxMember;
-  // Message affiché quand aucun destinataire n'est proposé.
-  readonly emptyCandidatesMessage?: string;
 }
 
 export default function MessageForm({
-  candidates,
+  defaultRecipients,
   defaultValues,
   isAnswer = false,
   sender,
-  emptyCandidatesMessage,
 }: MessageFormProps) {
   const { t } = useTranslation("mailbox");
   const navigate = useNavigate();
   const mutation = useSendMessage();
   const [previewDate, setPreviewDate] = useState<string | null>(null);
+  // Le formulaire ne garde que les identifiants ; les noms affichés viennent
+  // d'ici, complétés à chaque choix dans l'annuaire.
+  const [knownMembers, setKnownMembers] = useState(
+    () =>
+      new Map(defaultRecipients.map((member) => [member.userAccountId, member]))
+  );
   const {
     register,
     handleSubmit,
@@ -70,7 +74,10 @@ export default function MessageForm({
     formState: { errors },
   } = useForm<MessageFormData>({
     resolver: zodResolver(createMessageSchema(t)),
-    defaultValues,
+    defaultValues: {
+      ...defaultValues,
+      recipientIds: defaultRecipients.map((member) => member.userAccountId),
+    },
   });
   const subject = useWatch({ control, name: "subject" });
   const body = useWatch({ control, name: "body" });
@@ -98,51 +105,73 @@ export default function MessageForm({
             {!isAnswer && (
               <FieldDescription>{t("form.recipients.help")}</FieldDescription>
             )}
-            {candidates.length === 0 && emptyCandidatesMessage ? (
-              <p className="text-sm text-muted-foreground">
-                {emptyCandidatesMessage}
-              </p>
-            ) : (
-              <Controller
-                name="recipientIds"
-                control={control}
-                render={({ field }) => (
-                  <ul className="grid max-h-60 gap-2 overflow-y-auto rounded-md border p-3 sm:grid-cols-2">
-                    {candidates.map((member) => {
-                      const id = `recipient-${member.userAccountId}`;
-                      const checked = field.value.includes(
-                        member.userAccountId
-                      );
+            <Controller
+              name="recipientIds"
+              control={control}
+              render={({ field }) => (
+                <>
+                  {field.value.length === 0 ? (
+                    <p className="text-sm text-muted-foreground">
+                      {t("form.recipients.none")}
+                    </p>
+                  ) : (
+                    <ul
+                      aria-label={t("form.recipients.chosen")}
+                      className="flex flex-wrap gap-2"
+                    >
+                      {field.value.map((id) => {
+                        const name = memberName(knownMembers.get(id), t);
 
-                      return (
-                        <li
-                          key={member.userAccountId}
-                          className="flex items-center gap-2"
-                        >
-                          <Checkbox
-                            id={id}
-                            checked={checked}
-                            disabled={isAnswer}
-                            onCheckedChange={(next) =>
-                              field.onChange(
-                                next === true
-                                  ? [...field.value, member.userAccountId]
-                                  : field.value.filter(
-                                      (value) => value !== member.userAccountId
-                                    )
-                              )
-                            }
-                          />
-                          <label htmlFor={id} className="text-sm">
-                            {memberName(member, t)}
-                          </label>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                )}
-              />
-            )}
+                        return (
+                          <li
+                            key={id}
+                            className="flex items-center gap-1 rounded-full border py-1 pr-1 pl-3 text-sm"
+                          >
+                            {name}
+                            {!isAnswer && (
+                              <Button
+                                type="button"
+                                variant="ghost"
+                                size="icon"
+                                className="size-6 rounded-full"
+                                aria-label={t("form.recipients.remove", {
+                                  name,
+                                })}
+                                onClick={() =>
+                                  field.onChange(
+                                    field.value.filter((value) => value !== id)
+                                  )
+                                }
+                              >
+                                <X className="h-3 w-3" aria-hidden="true" />
+                              </Button>
+                            )}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  )}
+                  {!isAnswer && (
+                    <MemberDirectoryPicker
+                      isDisabled={(member) =>
+                        field.value.length >= RECIPIENTS_MAX ||
+                        field.value.includes(member.userAccountId)
+                      }
+                      onPick={(member) => {
+                        const picked: MailboxMember = {
+                          userAccountId: member.userAccountId,
+                          username: member.username,
+                        };
+                        setKnownMembers((known) =>
+                          new Map(known).set(picked.userAccountId, picked)
+                        );
+                        field.onChange([...field.value, picked.userAccountId]);
+                      }}
+                    />
+                  )}
+                </>
+              )}
+            />
             <FieldError
               errors={errors.recipientIds ? [errors.recipientIds] : undefined}
             />

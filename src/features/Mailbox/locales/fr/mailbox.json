@@ -128,11 +128,12 @@
   "form": {
     "recipients": {
       "label": "Destinataires",
-      "help": "Jusqu'à 8 destinataires, parmi vos contacts.",
-      "noContact": "Vous n'avez pas encore de contact : envoyez un message depuis le profil public d'un membre, ou ajoutez-le d'abord en contact.",
+      "help": "Jusqu'à 8 destinataires : cherchez-les par leur pseudo.",
+      "none": "Aucun destinataire choisi pour l'instant.",
+      "chosen": "Destinataires choisis",
+      "remove": "Retirer {{name}}",
       "required": "Choisissez au moins un destinataire.",
-      "max": "Vous pouvez choisir jusqu'à 8 destinataires.",
-      "loadError": "Impossible de charger vos contacts."
+      "max": "Vous pouvez choisir jusqu'à 8 destinataires."
     },
     "subject": {
       "label": "Sujet",
