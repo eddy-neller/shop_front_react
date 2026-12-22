@@ -20,7 +20,7 @@
   },
   "home": {
     "tagline": "Your contacts and your pending requests.",
-    "howToAdd": "To add a contact, open their public profile (from the forum or the news) and choose \"Add as contact\"."
+    "add": "Add a contact"
   },
   "list": {
     "label": "Contacts",

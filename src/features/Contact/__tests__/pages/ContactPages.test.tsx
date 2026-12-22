@@ -107,6 +107,13 @@ describe("Contact pages", () => {
       expect(within(breadcrumb()).getByText("Contacts")).toBeInTheDocument();
     });
 
+    it("should link to the page that adds a contact", async () => {
+      setup("/user/contact");
+      expect(
+        await screen.findByRole("link", { name: "Add a contact" })
+      ).toHaveAttribute("href", "/user/contact/add");
+    });
+
     it("should show the other member of each accepted contact", async () => {
       setup("/user/contact");
       const list = await screen.findByRole("list", { name: "My contacts" });

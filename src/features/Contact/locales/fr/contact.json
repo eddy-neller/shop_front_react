@@ -20,7 +20,7 @@
   },
   "home": {
     "tagline": "Vos contacts et vos demandes en cours.",
-    "howToAdd": "Pour ajouter un contact, ouvrez son profil public (depuis le forum ou les actualités) et choisissez « Ajouter en contact »."
+    "add": "Ajouter un contact"
   },
   "list": {
     "label": "Contacts",
