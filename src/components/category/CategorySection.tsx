@@ -1,6 +1,6 @@
 import { useId, type ReactNode } from "react";
 
-interface GallerySectionProps {
+interface CategorySectionProps {
   readonly title: string;
   // Niveau du titre dans la page : h2 sur l'accueil, h3 sous une catégorie.
   readonly level?: 2 | 3;
@@ -10,14 +10,15 @@ interface GallerySectionProps {
   readonly children: ReactNode;
 }
 
-// Bloc titré de la galerie : son titre (h2 ou h3 selon `level`) nomme la région.
-export default function GallerySection({
+// Bloc titré d'un module à catégories (Gallery, Jukebox) : son titre (h2 ou
+// h3 selon `level`) nomme la région.
+export default function CategorySection({
   title,
   level = 3,
   description,
   aside,
   children,
-}: GallerySectionProps) {
+}: CategorySectionProps) {
   const titleId = useId();
   const Heading = level === 2 ? "h2" : "h3";
 

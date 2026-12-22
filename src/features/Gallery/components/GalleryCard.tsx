@@ -1,9 +1,9 @@
 import { ArrowDownWideNarrow } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import ErrorLoadingCard from "@/components/ErrorLoadingCard";
+import CategorySection from "@/components/category/CategorySection";
 import GalleryCategoryHeader from "@/features/Gallery/components/GalleryCategoryHeader";
 import GalleryImages from "@/features/Gallery/components/GalleryImages";
-import GallerySection from "@/features/Gallery/components/GallerySection";
 import GallerySkeleton from "@/features/Gallery/components/GallerySkeleton";
 import GallerySubcategories from "@/features/Gallery/components/GallerySubcategories";
 import {
@@ -46,7 +46,7 @@ export default function GalleryCard({
         <GallerySubcategories parentId={categoryId} count={nbChildren} />
       )}
       {showImages && (
-        <GallerySection
+        <CategorySection
           title={t("category.images")}
           aside={
             <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
@@ -63,7 +63,7 @@ export default function GalleryCard({
             onPageChange={onPageChange}
             onViewImage={imageView.mutate}
           />
-        </GallerySection>
+        </CategorySection>
       )}
     </div>
   );

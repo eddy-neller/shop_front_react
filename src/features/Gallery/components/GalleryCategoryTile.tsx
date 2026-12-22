@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { useCategoryCover } from "@/features/Gallery/hooks/useGallery";
 import type { GalleryCategorySummary } from "@/features/Gallery/types/gallery";
-import { categoryLink } from "@/features/Gallery/utils/categoryLink";
+import { categoryLink } from "@/lib/utils/categoryLink";
 import { resolveStaticUrl } from "@/lib/utils/url";
 import { cn } from "@/lib/utils";
 

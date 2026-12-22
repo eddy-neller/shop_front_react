@@ -37,10 +37,14 @@ Use the existing feature-first layout.
   adjusts the spacing only when a page needs another one.
 - `src/components/layout/PageHeader.tsx`: the centered `h1` + tagline of the
   public pages (`<PageHeader title={…}>tagline</PageHeader>`).
-- `src/components/category/`: frames of the category modules (Jukebox; the
-  Gallery has its own tile-based layout) — `CategoryBrowser` (category menu
-  in a `menu` slot, the chosen category as `children`) and
-  `CategorySummaryCard` (title, description and a `count` badge slot).
+- `src/components/category/`: frames of the category modules (Gallery,
+  Jukebox) — `CategoryModuleHeader` (eyebrow, `h1`, tagline and key
+  figures), `CategoryNav` (root categories as pills, linked by
+  `categoryLink` from `lib/utils/categoryLink.ts`: the chosen category lives
+  in `?cat=`) and `CategorySection` (a titled region). The Jukebox still
+  uses `CategoryBrowser` (category menu in a `menu` slot, the chosen
+  category as `children`) and `CategorySummaryCard` (title, description and
+  a `count` badge slot).
 - `src/features/Auth/components/Layout/`: Auth page containers —
   `AuthPageLayout` (centered column, or two columns with an `aside` slot),
   `AuthCard`, `AuthHero`, `AuthStatusHero`, `BenefitItem`, `AuthInfoBox`.

@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import ErrorLoadingCard from "@/components/ErrorLoadingCard";
+import CategorySection from "@/components/category/CategorySection";
 import GalleryCategoryGrid from "@/features/Gallery/components/GalleryCategoryGrid";
-import GallerySection from "@/features/Gallery/components/GallerySection";
 import GallerySkeleton from "@/features/Gallery/components/GallerySkeleton";
 import { useSubcategories } from "@/features/Gallery/hooks/useGallery";
 
@@ -19,7 +19,7 @@ export default function GallerySubcategories({
   const subcategories = useSubcategories(parentId);
 
   return (
-    <GallerySection
+    <CategorySection
       title={t("category.subcategories")}
       description={t("category.subcategoriesHint")}
     >
@@ -32,6 +32,6 @@ export default function GallerySubcategories({
       {subcategories.isSuccess && (
         <GalleryCategoryGrid categories={subcategories.data} compact />
       )}
-    </GallerySection>
+    </CategorySection>
   );
 }

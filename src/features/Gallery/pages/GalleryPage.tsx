@@ -4,12 +4,12 @@ import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router";
 import ErrorLoadingCard from "@/components/ErrorLoadingCard";
 import PageShell from "@/components/layout/PageShell";
+import CategorySection from "@/components/category/CategorySection";
 import { useBreadcrumb } from "@/contexts/BreadcrumbContext";
 import GalleryCard from "@/features/Gallery/components/GalleryCard";
 import GalleryCategoryGrid from "@/features/Gallery/components/GalleryCategoryGrid";
 import GalleryCategoryNav from "@/features/Gallery/components/GalleryCategoryNav";
 import GalleryHeader from "@/features/Gallery/components/GalleryHeader";
-import GallerySection from "@/features/Gallery/components/GallerySection";
 import GallerySkeleton from "@/features/Gallery/components/GallerySkeleton";
 import {
   useCategories,
@@ -67,13 +67,13 @@ export default function GalleryPage() {
     }
 
     return (
-      <GallerySection
+      <CategorySection
         level={2}
         title={t("home.title")}
         description={t("home.subtitle")}
       >
         <GalleryCategoryGrid categories={categories.data} />
-      </GallerySection>
+      </CategorySection>
     );
   };
 
