@@ -7,9 +7,26 @@ describe("getErrorMessage", () => {
     );
   });
 
+  it("should read the detail of an API Platform problem", () => {
+    expect(
+      getErrorMessage({
+        title: "An error occurred",
+        detail: "This member has already sent you a request.",
+        status: 409,
+      })
+    ).toBe("This member has already sent you a request.");
+  });
+
+  it("should prefer the message to the detail", () => {
+    expect(getErrorMessage({ message: "Message", detail: "Detail" })).toBe(
+      "Message"
+    );
+  });
+
   it("should return undefined when the message is not a string", () => {
     expect(getErrorMessage({ message: 42 })).toBeUndefined();
     expect(getErrorMessage({ message: { code: "x" } })).toBeUndefined();
+    expect(getErrorMessage({ detail: 42 })).toBeUndefined();
   });
 
   it("should return undefined for a body that is not an object", () => {

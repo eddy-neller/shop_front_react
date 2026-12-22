@@ -15,9 +15,13 @@ const isViolation = (value: unknown): value is Violation =>
   typeof value.propertyPath === "string" &&
   typeof value.message === "string";
 
-/** `message` du corps d'erreur, s'il s'agit bien d'une chaîne. */
+/**
+ * Le motif d'une erreur, s'il s'agit bien d'une chaîne : `message` (identity,
+ * LexikJWT), sinon `detail` (problème API Platform des autres services, une
+ * 409 de service_community par exemple).
+ */
 export const getErrorMessage = (data: unknown): string | undefined =>
-  readStringField(data, "message");
+  readStringField(data, "message") ?? readStringField(data, "detail");
 
 /** Violations d'une 422, uniquement si chaque entrée a la forme attendue. */
 export const getViolations = (data: unknown): Violation[] | undefined => {

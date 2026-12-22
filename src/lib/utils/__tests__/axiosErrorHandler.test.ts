@@ -72,6 +72,23 @@ describe("handleAxiosError", () => {
       });
     });
 
+    it("should show the detail of an API Platform conflict", () => {
+      handleAxiosError(
+        makeAxiosError(409, "Conflict", {
+          title: "An error occurred",
+          detail: "This member has already sent you a request.",
+          status: 409,
+        }),
+        undefined,
+        true,
+        "Fallback"
+      );
+
+      expect(toast.error).toHaveBeenCalledWith("Erreur", {
+        description: "This member has already sent you a request.",
+      });
+    });
+
     it("should fall back to the default message when the body has no string message", () => {
       handleAxiosError(
         makeAxiosError(400, "Bad Request", { message: 42 }),
