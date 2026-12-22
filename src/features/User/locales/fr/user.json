@@ -234,5 +234,15 @@
     "contacts": "Contacts",
     "password": "Mot de passe",
     "logout": "Déconnexion"
+  },
+  "memberPicker": {
+    "search": "Rechercher un membre",
+    "placeholder": "Pseudo…",
+    "list": "Membres",
+    "empty": "Aucun autre membre pour l'instant.",
+    "noMatch": "Aucun membre ne correspond à cette recherche.",
+    "more_one": "Encore {{count}} membre : affinez la recherche.",
+    "more_other": "Encore {{count}} membres : affinez la recherche.",
+    "loadError": "Erreur lors du chargement des membres."
   }
 }

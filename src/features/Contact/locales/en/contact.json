@@ -82,15 +82,6 @@
     "explain": "{{username}} can accept or ignore it. Once accepted, each of you will see the other among their contacts.",
     "noMember": "Pick the member to add, or open their public profile (from the forum or the news) and click \"Add as contact\".",
     "self": "You cannot add yourself.",
-    "picker": {
-      "search": "Search a member",
-      "placeholder": "Username…",
-      "list": "Members",
-      "empty": "No other member yet.",
-      "noMatch": "No member matches this search.",
-      "more_one": "{{count}} more member: refine the search.",
-      "more_other": "{{count}} more members: refine the search."
-    },
     "back": "Back to contacts",
     "submit": { "label": "Send the request", "busy": "Sending…" },
     "success": "Contact request sent.",
@@ -98,7 +89,6 @@
   },
   "errors": {
     "loadEntries": "Error while loading the contacts.",
-    "loadMember": "This member does not exist.",
-    "loadMembers": "Error while loading the members."
+    "loadMember": "This member does not exist."
   }
 }

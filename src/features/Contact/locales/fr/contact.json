@@ -82,15 +82,6 @@
     "explain": "{{username}} pourra l'accepter ou l'ignorer. Une fois acceptée, chacun de vous verra l'autre dans ses contacts.",
     "noMember": "Choisissez le membre à ajouter, ou ouvrez son profil public (depuis le forum ou les actualités) et cliquez sur « Ajouter en contact ».",
     "self": "Vous ne pouvez pas vous ajouter vous-même.",
-    "picker": {
-      "search": "Rechercher un membre",
-      "placeholder": "Pseudo…",
-      "list": "Membres",
-      "empty": "Aucun autre membre pour l'instant.",
-      "noMatch": "Aucun membre ne correspond à cette recherche.",
-      "more_one": "Encore {{count}} membre : affinez la recherche.",
-      "more_other": "Encore {{count}} membres : affinez la recherche."
-    },
     "back": "Retour aux contacts",
     "submit": { "label": "Envoyer la demande", "busy": "Envoi…" },
     "success": "Demande de contact envoyée.",
@@ -98,7 +89,6 @@
   },
   "errors": {
     "loadEntries": "Erreur lors du chargement des contacts.",
-    "loadMember": "Ce membre n'existe pas.",
-    "loadMembers": "Erreur lors du chargement des membres."
+    "loadMember": "Ce membre n'existe pas."
   }
 }

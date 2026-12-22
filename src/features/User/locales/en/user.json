@@ -237,5 +237,15 @@
     "contacts": "Contacts",
     "password": "Password",
     "logout": "Logout"
+  },
+  "memberPicker": {
+    "search": "Search a member",
+    "placeholder": "Username…",
+    "list": "Members",
+    "empty": "No other member yet.",
+    "noMatch": "No member matches this search.",
+    "more_one": "{{count}} more member: refine the search.",
+    "more_other": "{{count}} more members: refine the search.",
+    "loadError": "Error while loading the members."
   }
 }
