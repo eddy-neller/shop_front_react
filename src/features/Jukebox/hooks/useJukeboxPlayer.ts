@@ -1,5 +1,7 @@
 import { useRef, useState, type SyntheticEvent } from "react";
+import { useTranslation } from "react-i18next";
 import { useSongListen } from "@/features/Jukebox/hooks/useJukebox";
+import { useMediaSession } from "@/features/Jukebox/hooks/useMediaSession";
 import type { JukeboxSong } from "@/features/Jukebox/types/jukebox";
 import { resolveStaticUrl } from "@/lib/utils/url";
 
@@ -19,8 +21,10 @@ type AudioEvent = SyntheticEvent<HTMLAudioElement>;
 
 // Le lecteur unique du jukebox : une file de morceaux et la balise <audio>
 // qui la joue. La page le détient ; la barre de lecture affiche son état et
-// les listes de morceaux le lancent.
+// les listes de morceaux le lancent, comme les commandes du système (Media
+// Session).
 export const useJukeboxPlayer = () => {
+  const { t } = useTranslation("jukebox");
   const audioRef = useRef<HTMLAudioElement>(null);
   const [queue, setQueue] = useState<PlayerQueue | null>(null);
   const [playing, setPlaying] = useState(false);
@@ -45,15 +49,18 @@ export const useJukeboxPlayer = () => {
     setLoadedDuration(0);
   };
 
-  const toggle = () => {
-    const audio = audioRef.current;
-    if (!audio) return;
+  const resume = () => {
+    // Le navigateur peut refuser la lecture : l'état reste « en pause ».
+    audioRef.current?.play().catch(() => setPlaying(false));
+  };
 
-    if (audio.paused) {
-      // Le navigateur peut refuser la lecture : l'état reste « en pause ».
-      audio.play().catch(() => setPlaying(false));
+  const pause = () => audioRef.current?.pause();
+
+  const toggle = () => {
+    if (audioRef.current?.paused) {
+      resume();
     } else {
-      audio.pause();
+      pause();
     }
   };
 
@@ -114,6 +121,24 @@ export const useJukeboxPlayer = () => {
     setCurrentTime(0);
     setLoadedDuration(0);
   };
+
+  useMediaSession({
+    track: song && {
+      title: song.title,
+      artist: queue?.source,
+      album: t("title"),
+    },
+    playing,
+    position: currentTime,
+    duration,
+    hasNext,
+    onPlay: resume,
+    onPause: pause,
+    onPrevious: previous,
+    onNext: next,
+    onSeek: seek,
+    onStop: close,
+  });
 
   // Propriétés de la balise <audio> : elle rapporte ici ce qu'elle joue.
   const audioProps = {

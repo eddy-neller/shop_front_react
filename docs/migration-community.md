@@ -193,8 +193,10 @@ utilisateur, et le Forum en dernier.
       Un lecteur unique, collé au bas de l'écran, remplace une balise
       `<audio>` par morceau : précédent / suivant, progression, volume,
       enchaînement des morceaux de la page, et la musique continue d'une
-      catégorie à l'autre. Une écoute compte toujours quand la lecture part
-      du début ; le compteur s'incrémente sur toutes les pages en cache.
+      catégorie à l'autre. Il passe par la Media Session du système (titre
+      affiché par l'OS, touches multimédia, casque, écran de verrouillage).
+      Une écoute compte toujours quand la lecture part du début ; le
+      compteur s'incrémente sur toutes les pages en cache.
 - [x] News : liste des articles publiés, les plus récents d'abord, paginée par
       6 (`?page=`), et détail avec ses commentaires, du plus ancien au plus
       récent, paginés par 6 (`?page=`) ; « N commentaires » mène à

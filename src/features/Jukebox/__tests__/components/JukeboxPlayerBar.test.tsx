@@ -1,5 +1,5 @@
 import "@/lib/utils/tests/mocks/mockAuthHelper";
-import { fireEvent, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderComponentQuery } from "@/lib/utils/tests/renderComponent";
 import rawSongs from "@/features/Jukebox/__tests__/fixtures/songs.json";
@@ -169,5 +169,125 @@ describe("JukeboxPlayerBar", () => {
     expect(
       screen.queryByRole("region", { name: "Player" })
     ).not.toBeInTheDocument();
+  });
+  describe("media session", () => {
+    // jsdom n'a pas de Media Session : une fausse, qui garde ses commandes.
+    const handlers = new Map<MediaSessionAction, MediaSessionActionHandler>();
+    const session = {
+      metadata: null as MediaMetadataInit | null,
+      playbackState: "none" as MediaSessionPlaybackState,
+      setActionHandler: vi.fn(
+        (
+          action: MediaSessionAction,
+          handler: MediaSessionActionHandler | null
+        ) => {
+          if (handler) handlers.set(action, handler);
+          else handlers.delete(action);
+        }
+      ),
+      setPositionState: vi.fn(),
+    };
+
+    const command = (
+      action: MediaSessionAction,
+      details: Partial<MediaSessionActionDetails> = {}
+    ) => {
+      const handler = handlers.get(action);
+      if (!handler) throw new Error(`No handler for ${action}.`);
+      act(() => handler({ action, ...details }));
+    };
+
+    beforeEach(() => {
+      handlers.clear();
+      session.metadata = null;
+      session.playbackState = "none";
+      Object.defineProperty(navigator, "mediaSession", {
+        configurable: true,
+        value: session,
+      });
+      vi.stubGlobal(
+        "MediaMetadata",
+        class {
+          constructor(init: MediaMetadataInit) {
+            Object.assign(this, init);
+          }
+        }
+      );
+    });
+
+    afterEach(() => {
+      Reflect.deleteProperty(navigator, "mediaSession");
+      vi.unstubAllGlobals();
+    });
+
+    it("should show the song, its list and the jukebox to the system", async () => {
+      await setup();
+
+      expect(session.metadata).toEqual({
+        title: "Blue Lantern - Night Walk",
+        artist: "Jazz",
+        album: "Jukebox",
+      });
+      expect(session.setPositionState).toHaveBeenLastCalledWith({
+        duration: 238.837,
+        position: 0,
+        playbackRate: 1,
+      });
+    });
+
+    it("should tell the system whether the song plays", async () => {
+      const { container } = await setup();
+
+      fireEvent.play(audio(container));
+      expect(session.playbackState).toBe("playing");
+
+      fireEvent.pause(audio(container));
+      expect(session.playbackState).toBe("paused");
+    });
+
+    it("should play, pause and seek from the system keys", async () => {
+      const { container } = await setup();
+
+      command("pause");
+      expect(pause).toHaveBeenCalled();
+
+      command("play");
+      expect(play).toHaveBeenCalled();
+
+      command("seekto", { seekTime: 65 });
+      expect(audio(container).currentTime).toBe(65);
+      expect(bar()).toHaveTextContent("1:05");
+
+      command("seekbackward");
+      expect(audio(container).currentTime).toBe(55);
+
+      command("seekforward", { seekOffset: 30 });
+      expect(audio(container).currentTime).toBe(85);
+    });
+
+    it("should go to the next and previous songs, and grey next on the last one", async () => {
+      await setup(1);
+
+      command("nexttrack");
+      expect(bar()).toHaveTextContent("Late Train");
+      expect(handlers.has("nexttrack")).toBe(false);
+
+      command("previoustrack");
+      expect(bar()).toHaveTextContent("Quiet Harbour");
+      expect(handlers.has("nexttrack")).toBe(true);
+    });
+
+    it("should close the player on stop and give the session back", async () => {
+      await setup();
+
+      command("stop");
+
+      expect(
+        screen.queryByRole("region", { name: "Player" })
+      ).not.toBeInTheDocument();
+      expect(handlers.size).toBe(0);
+      expect(session.metadata).toBeNull();
+      expect(session.playbackState).toBe("none");
+    });
   });
 });
