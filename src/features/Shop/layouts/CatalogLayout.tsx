@@ -14,7 +14,7 @@ export default function CatalogLayout() {
         <meta name="description" content={t("helmet.products.description")} />
       </Helmet>
       <CatalogProvider>
-        <div className="container mx-auto flex min-h-screen flex-col gap-6 px-4 pb-12 md:flex-row">
+        <div className="container mx-auto flex grow flex-col gap-6 px-4 pb-12 md:flex-row">
           <aside className="w-full shrink-0 md:w-72">
             <CatalogMenu />
           </aside>

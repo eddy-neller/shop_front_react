@@ -22,3 +22,20 @@ test.describe("header width", () => {
     });
   }
 });
+
+test.describe("footer position", () => {
+  test("should end a short page at the bottom of the window", async ({
+    page,
+  }) => {
+    const height = 1500;
+    await page.setViewportSize({ width: 1440, height });
+    await page.goto("/forgot-password");
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Forgot" })
+    ).toBeVisible();
+
+    const box = await page.getByRole("contentinfo").boundingBox();
+    expect(box).not.toBeNull();
+    expect(Math.round(box!.y + box!.height)).toBe(height);
+  });
+});

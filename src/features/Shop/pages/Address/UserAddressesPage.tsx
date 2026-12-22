@@ -123,7 +123,7 @@ export default function UserAddressesPage() {
         <meta name="description" content={t("helmet.description")} />
       </Helmet>
 
-      <div className="min-h-screen bg-page py-8">
+      <div className="grow bg-page py-8">
         <div className="container mx-auto max-w-4xl px-4">
           <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>

@@ -40,7 +40,7 @@ const CartPage = () => {
         <title>{t("helmet.title")}</title>
       </Helmet>
 
-      <div className="container mx-auto min-h-screen px-4 pb-12">
+      <div className="container mx-auto grow px-4 pb-12">
         <h1 className="mb-8 text-3xl font-bold text-foreground">
           {t("title")}
         </h1>

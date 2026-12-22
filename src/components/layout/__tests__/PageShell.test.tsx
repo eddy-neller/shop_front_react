@@ -20,7 +20,7 @@ describe("PageShell", () => {
   it("should add vertical spacing around the page by default", () => {
     const { container } = setup();
 
-    expect(container.firstChild).toHaveClass("bg-page", "min-h-screen", "py-8");
+    expect(container.firstChild).toHaveClass("bg-page", "grow", "py-8");
   });
 
   it("should let a custom class override the default spacing", () => {

@@ -54,7 +54,7 @@ const ProductDetailPage = () => {
           content={product.subtitle || product.description}
         />
       </Helmet>
-      <div className="container mx-auto min-h-screen px-4 pb-12">
+      <div className="container mx-auto grow px-4 pb-12">
         <Button
           type="button"
           variant="outline"

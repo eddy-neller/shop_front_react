@@ -35,6 +35,8 @@ Use the existing feature-first layout.
   spacing (`py-8`) and the centered container. A page needing that frame
   renders inside it instead of repeating the two wrapping `div`s; `className`
   adjusts the spacing only when a page needs another one.
+  `MainLayout` is a full-height column and the page root fills it with `grow`:
+  never `min-h-screen` on a page, it pushes the footer below the screen.
 - `src/components/layout/PageHeader.tsx`: the centered `h1` + tagline of the
   public pages (`<PageHeader title={…}>tagline</PageHeader>`).
 - `src/components/category/`: frames of the category modules (Gallery,
