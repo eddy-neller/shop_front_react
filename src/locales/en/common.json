@@ -6,7 +6,8 @@
   "buttons": {
     "seeAll": "See all",
     "goBack": "Go Back »",
-    "seeForum": "See the forum »"
+    "seeForum": "See the forum »",
+    "close": "Close"
   },
   "sections": {
     "news": "News",
