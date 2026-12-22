@@ -8,6 +8,7 @@ import {
   useIsAuthenticated,
 } from "@/features/Auth/hooks/useAuthSession";
 import { renderPage } from "@/lib/utils/tests/renderPage";
+import { answerConfirm } from "@/lib/utils/tests/base-tests";
 import {
   makeAxiosError,
   makeValidationError422,
@@ -152,7 +153,6 @@ describe("Mailbox pages", () => {
 
     it("should archive the selected messages once confirmed", async () => {
       const user = userEvent.setup();
-      const confirm = vi.spyOn(window, "confirm").mockReturnValue(true);
       vi.mocked(moderateReceivedMessages).mockResolvedValueOnce(undefined);
       setup("/user/mailbox");
       await screen.findByRole("list", { name: "Inbox" });
@@ -164,7 +164,11 @@ describe("Mailbox pages", () => {
       await user.click(
         await screen.findByRole("menuitem", { name: "Archive the selection" })
       );
-      expect(confirm).toHaveBeenCalledWith("Archive the 2 selected messages?");
+      await answerConfirm(
+        user,
+        "Archive the 2 selected messages?",
+        "Archive the selection"
+      );
       await waitFor(() =>
         expect(moderateReceivedMessages).toHaveBeenCalledWith({
           state: "archived",
@@ -176,7 +180,6 @@ describe("Mailbox pages", () => {
 
     it("should leave the selection untouched when the confirmation is declined", async () => {
       const user = userEvent.setup();
-      vi.spyOn(window, "confirm").mockReturnValue(false);
       setup("/user/mailbox");
       await screen.findByRole("list", { name: "Inbox" });
       const box = screen.getByRole("checkbox", { name: /forum rules/i });
@@ -187,8 +190,13 @@ describe("Mailbox pages", () => {
           name: "Move the selection to the trash",
         })
       );
-      expect(window.confirm).toHaveBeenCalledWith(
-        "Move the selected message to the trash?"
+      await answerConfirm(
+        user,
+        "Move the selected message to the trash?",
+        "Cancel"
+      );
+      await waitFor(() =>
+        expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument()
       );
       expect(moderateReceivedMessages).not.toHaveBeenCalled();
       expect(box).toHaveAttribute("data-state", "checked");
@@ -196,7 +204,6 @@ describe("Mailbox pages", () => {
 
     it("should move archived messages back to the inbox", async () => {
       const user = userEvent.setup();
-      const confirm = vi.spyOn(window, "confirm").mockReturnValue(true);
       vi.mocked(moderateReceivedMessages).mockResolvedValueOnce(undefined);
       setup("/user/mailbox?tab=archived");
       const list = await screen.findByRole("list", { name: "Archived" });
@@ -209,8 +216,10 @@ describe("Mailbox pages", () => {
         "Move the selection to the trash",
       ]);
       await user.click(items[0]);
-      expect(confirm).toHaveBeenCalledWith(
-        "Move the selected message back to the inbox?"
+      await answerConfirm(
+        user,
+        "Move the selected message back to the inbox?",
+        "Move back to the inbox"
       );
       await waitFor(() =>
         expect(moderateReceivedMessages).toHaveBeenCalledWith({
@@ -308,9 +317,9 @@ describe("Mailbox pages", () => {
 
     it("should archive the message once confirmed", async () => {
       const user = userEvent.setup();
-      vi.spyOn(window, "confirm").mockReturnValue(true);
       setup(`/user/mailbox/${message.id}`);
       await user.click(await screen.findByRole("button", { name: "Archive" }));
+      await answerConfirm(user, "Archive this message?", "Archive");
       await waitFor(() =>
         expect(changeReceivedMessageState).toHaveBeenCalledWith(message.id, {
           state: "archived",
@@ -323,12 +332,16 @@ describe("Mailbox pages", () => {
 
     it("should delete a message of the trash for good", async () => {
       const user = userEvent.setup();
-      vi.spyOn(window, "confirm").mockReturnValue(true);
       vi.mocked(getReceivedMessage).mockResolvedValue(deleted);
       vi.mocked(deleteReceivedMessage).mockResolvedValueOnce(undefined);
       const { router } = setup(`/user/mailbox/${deleted.id}`);
       await user.click(
         await screen.findByRole("button", { name: "Delete for good" })
+      );
+      await answerConfirm(
+        user,
+        /Delete this message for good\?/,
+        "Delete for good"
       );
       await waitFor(() =>
         expect(deleteReceivedMessage).toHaveBeenCalledWith(deleted.id)

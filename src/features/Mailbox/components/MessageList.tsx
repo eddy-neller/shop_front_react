@@ -26,6 +26,7 @@ import {
 import { diffForHumans } from "@/lib/utils/helper";
 import { readPageParam, setPageParam } from "@/lib/utils/pageParam";
 import { cn } from "@/lib/utils";
+import { useConfirm } from "@/contexts/ConfirmContext";
 
 const TABS: readonly { value: MailboxTab; icon: typeof Inbox }[] = [
   { value: "inbox", icon: Inbox },
@@ -38,6 +39,7 @@ const TABS: readonly { value: MailboxTab; icon: typeof Inbox }[] = [
 // messages d'un geste.
 export default function MessageList() {
   const { t, i18n } = useTranslation("mailbox");
+  const confirm = useConfirm();
   const locale = i18n.language.startsWith("fr") ? "fr" : "en";
   const [searchParams, setSearchParams] = useSearchParams();
   const tab = readMailboxTab(searchParams);
@@ -81,17 +83,16 @@ export default function MessageList() {
           tab === "archived" ? trash : archive,
         ];
 
-  const handleAction = (state: MessageState) => {
+  const handleAction = async (state: MessageState) => {
     const messages = [...selectedIds];
     // Hors de la boîte de réception, « read » remet la sélection dans la boîte.
     const confirmKey = tab !== "inbox" && state === "read" ? "restore" : state;
-    if (
-      !window.confirm(
-        t(`list.confirm.${confirmKey}`, { count: messages.length })
-      )
-    ) {
-      return;
-    }
+    const confirmed = await confirm({
+      title: t(`list.confirm.${confirmKey}`, { count: messages.length }),
+      confirmLabel: t(`moderation.${confirmKey}`),
+      destructive: state === "deleted",
+    });
+    if (!confirmed) return;
     moderateMutation.mutate(
       { state, messages },
       {

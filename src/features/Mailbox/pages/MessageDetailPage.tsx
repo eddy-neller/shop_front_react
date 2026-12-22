@@ -16,6 +16,7 @@ import {
   useReceivedMessage,
 } from "@/features/Mailbox/hooks/useMailbox";
 import type { MessageState } from "@/features/Mailbox/types/mailbox";
+import { useConfirm } from "@/contexts/ConfirmContext";
 
 type StateAction = "unread" | "read" | "archived" | "deleted";
 
@@ -36,6 +37,7 @@ const actionsFor = (state: MessageState): StateAction[] => {
 export default function MessageDetailPage() {
   const { id } = useParams<{ id: string }>();
   const { t } = useTranslation("mailbox");
+  const confirm = useConfirm();
   const { setBreadcrumbItems } = useBreadcrumb();
   const navigate = useNavigate();
   const { data: message, isPending, isError } = useReceivedMessage(id);
@@ -87,8 +89,13 @@ export default function MessageDetailPage() {
 
   const isBusy = stateMutation.isPending || deleteMutation.isPending;
 
-  const handleState = (state: StateAction) => {
-    if (!window.confirm(t(`actions.${state}.confirm`))) return;
+  const handleState = async (state: StateAction) => {
+    const confirmed = await confirm({
+      title: t(`actions.${state}.confirm`),
+      confirmLabel: t(`actions.${state}.label`),
+      destructive: state === "deleted",
+    });
+    if (!confirmed) return;
 
     changeState(
       { id: message.id, state },
@@ -99,8 +106,13 @@ export default function MessageDetailPage() {
     );
   };
 
-  const handleDestroy = () => {
-    if (!window.confirm(t("actions.destroy.confirm"))) return;
+  const handleDestroy = async () => {
+    const confirmed = await confirm({
+      title: t("actions.destroy.confirm"),
+      confirmLabel: t("actions.destroy.label"),
+      destructive: true,
+    });
+    if (!confirmed) return;
 
     deleteMutation.mutate(message.id, {
       onSuccess: () => {
