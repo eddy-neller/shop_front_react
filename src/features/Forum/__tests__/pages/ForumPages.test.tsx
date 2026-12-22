@@ -8,6 +8,7 @@ import {
   useIsAuthenticated,
 } from "@/features/Auth/hooks/useAuthSession";
 import { renderPage } from "@/lib/utils/tests/renderPage";
+import { answerConfirm } from "@/lib/utils/tests/base-tests";
 import type { UserType } from "@/lib/utils/tests/userTypes";
 import { makeValidationError422 } from "@/lib/utils/tests/axiosHelper";
 import rawCategories from "@/features/Forum/__tests__/fixtures/categories.json";
@@ -333,12 +334,16 @@ describe("Forum pages", () => {
 
     it("should delete a topic once confirmed", async () => {
       const user = userEvent.setup();
-      vi.spyOn(window, "confirm").mockReturnValueOnce(true);
       vi.mocked(deleteTopic).mockResolvedValueOnce(undefined);
       setup(`/forum/category/${introductions.id}`, "UserModer");
       await screen.findByRole("list", { name: "Topics" });
       await user.click(
         screen.getAllByRole("button", { name: "Delete the topic" })[1]
+      );
+      await answerConfirm(
+        user,
+        `Delete the topic "${topics[1].title}" and all its replies?`,
+        "Delete the topic"
       );
       await waitFor(() =>
         expect(deleteTopic).toHaveBeenCalledWith(topics[1].id)
@@ -434,7 +439,6 @@ describe("Forum pages", () => {
 
     it("should let a moderator delete the replies but not the initial post", async () => {
       const user = userEvent.setup();
-      vi.spyOn(window, "confirm").mockReturnValueOnce(true);
       vi.mocked(deletePost).mockResolvedValueOnce(undefined);
       setup(`/forum/topic/${topic.id}`, "UserModer");
       await screen.findByRole("list", { name: "Posts" });
@@ -446,6 +450,7 @@ describe("Forum pages", () => {
         screen.getAllByRole("link", { name: "Edit the post" })[1]
       ).toHaveAttribute("href", `/forum/topic/${topic.id}/edit/${post.id}`);
       await user.click(deletes[0]);
+      await answerConfirm(user, "Delete this post?", "Delete the post");
       await waitFor(() => expect(deletePost).toHaveBeenCalledWith(post.id));
       expect(toast.success).toHaveBeenCalledWith("Post deleted.");
     });

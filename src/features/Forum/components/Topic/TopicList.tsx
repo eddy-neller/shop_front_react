@@ -26,6 +26,7 @@ import type {
 } from "@/features/Forum/types/forum";
 import { Action, SubjectType } from "@/lib/utils/ability";
 import { readPageParam, setPageParam } from "@/lib/utils/pageParam";
+import { useConfirm } from "@/contexts/ConfirmContext";
 
 interface TopicListProps {
   readonly categoryId: string;
@@ -36,6 +37,7 @@ interface TopicListProps {
 // ouvrir, fermer, épingler ou désépingler d'un geste.
 export default function TopicList({ categoryId }: TopicListProps) {
   const { t } = useTranslation("forum-sujet");
+  const confirm = useConfirm();
   const [searchParams, setSearchParams] = useSearchParams();
   const page = readPageParam(searchParams);
   const { data, isPending, isError } = useTopics(categoryId, page);
@@ -89,8 +91,13 @@ export default function TopicList({ categoryId }: TopicListProps) {
     );
   };
 
-  const handleDelete = (topic: ForumTopic) => {
-    if (!window.confirm(t("delete.confirm", { title: topic.title }))) return;
+  const handleDelete = async (topic: ForumTopic) => {
+    const confirmed = await confirm({
+      title: t("delete.confirm", { title: topic.title }),
+      confirmLabel: t("topicCard.delete"),
+      destructive: true,
+    });
+    if (!confirmed) return;
 
     deleteMutation.mutate(topic.id, {
       onSuccess: () => toast.success(t("delete.success")),

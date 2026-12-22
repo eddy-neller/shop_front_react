@@ -15,6 +15,7 @@ import {
 import type { ForumPost, ForumTopic } from "@/features/Forum/types/forum";
 import { lastPage } from "@/features/Forum/utils/categoryTree";
 import { readPageParam, setPageParam } from "@/lib/utils/pageParam";
+import { useConfirm } from "@/contexts/ConfirmContext";
 
 interface PostListProps {
   readonly topic: ForumTopic;
@@ -24,6 +25,7 @@ interface PostListProps {
 // (`?page=2`, ou `?page=last` depuis un lien vers le dernier message).
 export default function PostList({ topic }: PostListProps) {
   const { t } = useTranslation("forum-message");
+  const confirm = useConfirm();
   const { hash } = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
   const page =
@@ -44,8 +46,13 @@ export default function PostList({ topic }: PostListProps) {
     }
   }, [hash, isLoaded]);
 
-  const handleDelete = (post: ForumPost) => {
-    if (!window.confirm(t("delete.confirm"))) return;
+  const handleDelete = async (post: ForumPost) => {
+    const confirmed = await confirm({
+      title: t("delete.confirm"),
+      confirmLabel: t("card.delete"),
+      destructive: true,
+    });
+    if (!confirmed) return;
 
     deleteMutation.mutate(post.id, {
       onSuccess: () => toast.success(t("delete.success")),
