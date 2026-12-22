@@ -207,9 +207,7 @@ utilisateur, et le Forum en dernier.
       réservé à l'administrateur). La demande part du profil public d'un membre
       (« Ajouter en contact »), qui mène à `/user/contact/add?member=<id>` pour
       la confirmer. Ni avatar ni dernière visite sur la carte : le service ne
-      les connaît pas, l'avatar montre les initiales. L'onglet des demandes
-      envoyées liste aussi celles acceptées (badge « Acceptée ») : l'API ne
-      filtre que sur un état, et celles en attente et ignorées doivent y rester.
+      les connaît pas, l'avatar montre les initiales.
 - [x] Mailbox : boîte du membre sur `/user/mailbox`, en trois dossiers gardés
       dans l'URL (`?tab=`) : boîte de réception (non lus et lus), archivés et
       corbeille, paginés par 30 (`?page=`). Sélection en lot (tout cocher,
