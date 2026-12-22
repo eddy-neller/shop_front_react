@@ -50,24 +50,28 @@
   "actions": {
     "accept": {
       "label": "Accepter la demande de {{username}}",
+      "button": "Accepter",
       "confirm": "Accepter la demande de contact de {{username}} ?",
       "success": "Contact accepté.",
       "error": "Impossible d'accepter la demande."
     },
     "ignore": {
       "label": "Ignorer la demande de {{username}}",
+      "button": "Ignorer",
       "confirm": "Ignorer la demande de contact de {{username}} ?",
       "success": "Demande ignorée.",
       "error": "Impossible d'ignorer la demande."
     },
     "cancel": {
       "label": "Annuler la demande à {{username}}",
+      "button": "Retirer la demande",
       "confirm": "Annuler la demande de contact à {{username}} ?",
       "success": "Demande annulée.",
       "error": "Impossible d'annuler la demande."
     },
     "delete": {
       "label": "Retirer {{username}} de vos contacts",
+      "button": "Retirer",
       "confirm": "Retirer {{username}} de vos contacts ?",
       "success": "Contact retiré.",
       "error": "Impossible de retirer ce contact."

@@ -21,6 +21,7 @@ import {
   readContactTab,
 } from "@/features/Contact/utils/contactMember";
 import { readPageParam, setPageParam } from "@/lib/utils/pageParam";
+import { useConfirm } from "@/contexts/ConfirmContext";
 
 const TABS: readonly { value: ContactTab; icon: typeof Users }[] = [
   { value: "accepted", icon: Users },
@@ -32,6 +33,7 @@ const TABS: readonly { value: ContactTab; icon: typeof Users }[] = [
 // (`?page=`) vivent dans l'URL.
 export default function ContactList() {
   const { t } = useTranslation("contact");
+  const confirm = useConfirm();
   const viewerId = useAuthUser()?.id ?? "";
   const [searchParams, setSearchParams] = useSearchParams();
   const tab = readContactTab(searchParams);
@@ -48,13 +50,16 @@ export default function ContactList() {
     });
   };
 
-  const handleAction = (action: ContactAction, contact: Contact) => {
+  const handleAction = async (action: ContactAction, contact: Contact) => {
     const username =
       otherMember(contact, viewerId).username ?? t("card.anonymous");
 
-    if (!window.confirm(t(`actions.${action}.confirm`, { username }))) {
-      return;
-    }
+    const confirmed = await confirm({
+      title: t(`actions.${action}.confirm`, { username }),
+      confirmLabel: t(`actions.${action}.button`),
+      destructive: action !== "accept",
+    });
+    if (!confirmed) return;
 
     const callbacks = {
       onSuccess: () => toast.success(t(`actions.${action}.success`)),

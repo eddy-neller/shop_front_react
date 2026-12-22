@@ -8,6 +8,7 @@ import {
   useIsAuthenticated,
 } from "@/features/Auth/hooks/useAuthSession";
 import { renderPage } from "@/lib/utils/tests/renderPage";
+import { answerConfirm } from "@/lib/utils/tests/base-tests";
 import { makeAxiosError } from "@/lib/utils/tests/axiosHelper";
 import rawContacts from "@/features/Contact/__tests__/fixtures/contacts.json";
 import rawReceived from "@/features/Contact/__tests__/fixtures/contacts-received.json";
@@ -164,13 +165,17 @@ describe("Contact pages", () => {
 
     it("should accept a received request once confirmed", async () => {
       const user = userEvent.setup();
-      vi.spyOn(window, "confirm").mockReturnValue(true);
       vi.mocked(answerContact).mockResolvedValueOnce(received[0]);
       setup("/user/contact?tab=received");
       await user.click(
         await screen.findByRole("button", {
           name: "Accept the request from david",
         })
+      );
+      await answerConfirm(
+        user,
+        "Accept the contact request from david?",
+        "Accept"
       );
       await waitFor(() =>
         expect(answerContact).toHaveBeenCalledWith(received[0].id, {
@@ -184,13 +189,17 @@ describe("Contact pages", () => {
 
     it("should ignore a received request", async () => {
       const user = userEvent.setup();
-      vi.spyOn(window, "confirm").mockReturnValue(true);
       vi.mocked(answerContact).mockResolvedValueOnce(received[0]);
       setup("/user/contact?tab=received");
       await user.click(
         await screen.findByRole("button", {
           name: "Ignore the request from david",
         })
+      );
+      await answerConfirm(
+        user,
+        "Ignore the contact request from david?",
+        "Ignore"
       );
       await waitFor(() =>
         expect(answerContact).toHaveBeenCalledWith(received[0].id, {
@@ -201,19 +210,21 @@ describe("Contact pages", () => {
 
     it("should do nothing when the confirmation is declined", async () => {
       const user = userEvent.setup();
-      vi.spyOn(window, "confirm").mockReturnValue(false);
       setup("/user/contact");
       await user.click(
         await screen.findByRole("button", {
           name: "Remove bruno from your contacts",
         })
       );
+      await answerConfirm(user, "Remove bruno from your contacts?", "Cancel");
+      await waitFor(() =>
+        expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument()
+      );
       expect(deleteContact).not.toHaveBeenCalled();
     });
 
     it("should remove a contact and report a failure", async () => {
       const user = userEvent.setup();
-      vi.spyOn(window, "confirm").mockReturnValue(true);
       vi.mocked(deleteContact).mockRejectedValueOnce(
         makeAxiosError(500, "Server Error", {})
       );
@@ -223,6 +234,7 @@ describe("Contact pages", () => {
           name: "Remove bruno from your contacts",
         })
       );
+      await answerConfirm(user, "Remove bruno from your contacts?", "Remove");
       await waitFor(() =>
         expect(deleteContact).toHaveBeenCalledWith(contacts[0].id)
       );
