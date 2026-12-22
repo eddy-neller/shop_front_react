@@ -238,6 +238,67 @@ describe("JukeboxPlayerBar", () => {
     });
   });
 
+  describe("repeat", () => {
+    const repeatButton = () =>
+      within(bar()).getByRole("button", { name: /^Repeat/ });
+
+    it("should cycle from off to the whole list, to the song, and back", async () => {
+      const { user } = await setup();
+
+      expect(repeatButton()).toHaveAccessibleName("Repeat: off");
+      expect(repeatButton()).toHaveAttribute("aria-pressed", "false");
+
+      await user.click(repeatButton());
+      expect(repeatButton()).toHaveAccessibleName("Repeat: all songs");
+      expect(repeatButton()).toHaveAttribute("aria-pressed", "true");
+
+      await user.click(repeatButton());
+      expect(repeatButton()).toHaveAccessibleName("Repeat: this song");
+
+      await user.click(repeatButton());
+      expect(repeatButton()).toHaveAccessibleName("Repeat: off");
+    });
+
+    it("should go back to the first song after the last one when the list repeats", async () => {
+      const { container, user } = await setup(2);
+      expect(screen.getByRole("button", { name: "Next" })).toBeDisabled();
+
+      await user.click(repeatButton());
+
+      expect(screen.getByRole("button", { name: "Next" })).toBeEnabled();
+      fireEvent.ended(audio(container));
+      expect(bar()).toHaveTextContent("Blue Lantern - Night Walk");
+    });
+
+    it("should play the song again when it ends, and count the new listen", async () => {
+      const { container, user } = await setup(1);
+      await user.click(repeatButton());
+      await user.click(repeatButton());
+      fireEvent.play(audio(container));
+      await waitFor(() => expect(listenSong).toHaveBeenCalledTimes(1));
+      play.mockClear();
+
+      fireEvent.ended(audio(container));
+
+      expect(bar()).toHaveTextContent("Quiet Harbour");
+      expect(audio(container).currentTime).toBe(0);
+      expect(play).toHaveBeenCalledTimes(1);
+      // La relance part du début : elle compte.
+      fireEvent.play(audio(container));
+      await waitFor(() => expect(listenSong).toHaveBeenCalledTimes(2));
+    });
+
+    it("should still move on with next while the song repeats", async () => {
+      const { user } = await setup(1);
+      await user.click(repeatButton());
+      await user.click(repeatButton());
+
+      await user.click(screen.getByRole("button", { name: "Next" }));
+
+      expect(bar()).toHaveTextContent("Late Train");
+    });
+  });
+
   describe("media session", () => {
     // jsdom n'a pas de Media Session : une fausse, qui garde ses commandes.
     const handlers = new Map<MediaSessionAction, MediaSessionActionHandler>();

@@ -7,6 +7,8 @@ import {
   hasPreviousSong,
   listOrder,
   moveTo,
+  nextPosition,
+  nextRepeatMode,
   randomIndex,
   reorder,
   shuffledOrder,
@@ -63,6 +65,30 @@ describe("playQueue", () => {
     const back = reorder(shuffled, listOrder(3));
     expect(back.position).toBe(2);
     expect(hasNextSong(back)).toBe(false);
+  });
+
+  it("should cycle the repeat modes: off, the list, the song", () => {
+    expect(nextRepeatMode("off")).toBe("all");
+    expect(nextRepeatMode("all")).toBe("one");
+    expect(nextRepeatMode("one")).toBe("off");
+  });
+
+  describe("nextPosition", () => {
+    const queue = createQueue(songs, 0, "Jazz", [2, 0, 1]);
+
+    it("should follow the order, whatever the repeat mode", () => {
+      expect(nextPosition(queue, "off")).toBe(2);
+      expect(nextPosition(queue, "all")).toBe(2);
+      expect(nextPosition(queue, "one")).toBe(2);
+    });
+
+    it("should go back to the first song after the last one when the list repeats", () => {
+      const last = moveTo(queue, 2);
+
+      expect(nextPosition(last, "all")).toBe(0);
+      expect(nextPosition(last, "off")).toBeNull();
+      expect(nextPosition(last, "one")).toBeNull();
+    });
   });
 
   it("should copy the songs it is given", () => {

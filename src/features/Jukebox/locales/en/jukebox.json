@@ -65,6 +65,11 @@
     "previous": "Previous",
     "next": "Next",
     "shuffle": "Shuffle",
+    "repeat": {
+      "off": "Repeat: off",
+      "all": "Repeat: all songs",
+      "one": "Repeat: this song"
+    },
     "seek": "Position in the song",
     "position": "{{current}} of {{duration}}",
     "volume": "Volume",

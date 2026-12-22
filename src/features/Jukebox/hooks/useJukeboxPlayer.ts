@@ -7,14 +7,16 @@ import {
   createQueue,
   currentIndex,
   currentSong,
-  hasNextSong,
   hasPreviousSong,
   listOrder,
   moveTo,
+  nextPosition,
+  nextRepeatMode,
   randomIndex,
   reorder,
   shuffledOrder,
   type PlayQueue,
+  type RepeatMode,
 } from "@/features/Jukebox/utils/playQueue";
 import { resolveStaticUrl } from "@/lib/utils/url";
 
@@ -41,6 +43,7 @@ export const useJukeboxPlayer = () => {
     shuffle: false,
   });
   const { queue, shuffle } = playback;
+  const [repeat, setRepeat] = useState<RepeatMode>("off");
   const [playing, setPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   // 0 tant que le fichier n'a pas donné la sienne.
@@ -51,7 +54,9 @@ export const useJukeboxPlayer = () => {
 
   const song = queue ? currentSong(queue) : undefined;
   const hasPrevious = !!queue && hasPreviousSong(queue);
-  const hasNext = !!queue && hasNextSong(queue);
+  const following = queue ? nextPosition(queue, repeat) : null;
+  // En répétant la liste, le dernier morceau a lui aussi un suivant.
+  const hasNext = following !== null;
   // Celle de l'API en attendant celle du fichier.
   const duration =
     loadedDuration > 0 ? loadedDuration : (song?.msDuration ?? 0) / 1000;
@@ -64,6 +69,15 @@ export const useJukeboxPlayer = () => {
 
   const goTo = (position: number) => {
     if (queue) setQueue(moveTo(queue, position));
+  };
+
+  // Reprend le morceau en cours du début ; la relance compte une écoute.
+  const restart = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.currentTime = 0;
+    setCurrentTime(0);
+    resume();
   };
 
   const resume = () => {
@@ -142,8 +156,18 @@ export const useJukeboxPlayer = () => {
   };
 
   const next = () => {
-    if (queue && hasNext) goTo(queue.position + 1);
+    if (!queue || following === null) return;
+
+    // Une liste d'un seul morceau, répétée, revient sur lui : même source,
+    // la balise ne relance rien d'elle-même.
+    if (following === queue.position) {
+      restart();
+    } else {
+      goTo(following);
+    }
   };
+
+  const cycleRepeat = () => setRepeat((prev) => nextRepeatMode(prev));
 
   const previous = () => {
     if (!queue) return;
@@ -213,7 +237,9 @@ export const useJukeboxPlayer = () => {
       if (Number.isFinite(value)) setLoadedDuration(value);
     },
     onEnded: () => {
-      if (hasNext) {
+      if (repeat === "one") {
+        restart();
+      } else if (hasNext) {
         next();
       } else {
         setPlaying(false);
@@ -230,11 +256,13 @@ export const useJukeboxPlayer = () => {
     volume,
     muted,
     shuffle,
+    repeat,
     hasNext,
     audioProps,
     playAt,
     playList,
     toggleShuffle,
+    cycleRepeat,
     toggle,
     next,
     previous,

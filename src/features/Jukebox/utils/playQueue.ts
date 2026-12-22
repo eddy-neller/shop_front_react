@@ -13,6 +13,20 @@ export interface PlayQueue {
   readonly source: string;
 }
 
+// Répétition : aucune, toute la liste (on repart du début après le dernier
+// morceau), ou le morceau en cours.
+export type RepeatMode = "off" | "all" | "one";
+
+const REPEAT_CYCLE: Readonly<Record<RepeatMode, RepeatMode>> = {
+  off: "all",
+  all: "one",
+  one: "off",
+};
+
+// Mode suivant au clic : aucune, la liste, le morceau, puis aucune.
+export const nextRepeatMode = (mode: RepeatMode): RepeatMode =>
+  REPEAT_CYCLE[mode];
+
 // L'ordre de la liste : 0, 1, 2…
 export const listOrder = (length: number): number[] =>
   Array.from({ length }, (_, index) => index);
@@ -82,3 +96,14 @@ export const reorder = (
   order,
   position: Math.max(order.indexOf(currentIndex(queue)), 0),
 });
+
+// Place du morceau suivant dans l'ordre ; après le dernier, le premier si la
+// liste se répète, sinon rien. Répéter le morceau n'y change rien : « suivant »
+// passe au morceau d'après.
+export const nextPosition = (
+  queue: PlayQueue,
+  repeat: RepeatMode
+): number | null => {
+  if (hasNextSong(queue)) return queue.position + 1;
+  return repeat === "all" ? 0 : null;
+};

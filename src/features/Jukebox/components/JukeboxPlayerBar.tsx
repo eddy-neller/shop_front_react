@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
+import RepeatButton from "@/features/Jukebox/components/RepeatButton";
 import ShuffleButton from "@/features/Jukebox/components/ShuffleButton";
 import Vinyl from "@/features/Jukebox/components/Vinyl";
 import type { JukeboxPlayer } from "@/features/Jukebox/hooks/useJukeboxPlayer";
@@ -121,7 +122,8 @@ export default function JukeboxPlayerBar({ player }: JukeboxPlayerBarProps) {
             plus large, elles s'empilent au centre. */}
         <div className="contents md:col-start-2 md:row-start-1 md:flex md:flex-col md:gap-1.5">
           <div className="col-start-2 row-start-1 flex items-center justify-center gap-1 sm:gap-2">
-            {/* Sur mobile, le bouton de l'en-tête de la playlist suffit. */}
+            {/* Sur mobile, la place manque : l'aléatoire reste dans l'en-tête
+                de la playlist, la répétition attend un écran plus large. */}
             <ShuffleButton
               active={player.shuffle}
               onToggle={player.toggleShuffle}
@@ -161,6 +163,11 @@ export default function JukeboxPlayerBar({ player }: JukeboxPlayerBarProps) {
             >
               <SkipForward className="fill-current" aria-hidden="true" />
             </Button>
+            <RepeatButton
+              mode={player.repeat}
+              onCycle={player.cycleRepeat}
+              className="hidden sm:inline-flex"
+            />
           </div>
 
           <div className="col-span-3 row-start-2 flex items-center gap-3 text-xs tabular-nums text-muted-foreground md:col-span-1">

@@ -65,6 +65,11 @@
     "previous": "Précédent",
     "next": "Suivant",
     "shuffle": "Lecture aléatoire",
+    "repeat": {
+      "off": "Répéter : désactivé",
+      "all": "Répéter : toute la liste",
+      "one": "Répéter : ce morceau"
+    },
     "seek": "Position dans le morceau",
     "position": "{{current}} sur {{duration}}",
     "volume": "Volume",
