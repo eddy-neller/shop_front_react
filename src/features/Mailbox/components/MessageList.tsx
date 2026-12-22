@@ -83,6 +83,15 @@ export default function MessageList() {
 
   const handleAction = (state: MessageState) => {
     const messages = [...selectedIds];
+    // Hors de la boîte de réception, « read » remet la sélection dans la boîte.
+    const confirmKey = tab !== "inbox" && state === "read" ? "restore" : state;
+    if (
+      !window.confirm(
+        t(`list.confirm.${confirmKey}`, { count: messages.length })
+      )
+    ) {
+      return;
+    }
     moderateMutation.mutate(
       { state, messages },
       {

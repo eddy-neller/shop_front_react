@@ -52,6 +52,18 @@
     },
     "previous": "Previous",
     "next": "Next",
+    "confirm": {
+      "unread_one": "Mark the selected message as unread?",
+      "unread_other": "Mark the {{count}} selected messages as unread?",
+      "read_one": "Mark the selected message as read?",
+      "read_other": "Mark the {{count}} selected messages as read?",
+      "restore_one": "Move the selected message back to the inbox?",
+      "restore_other": "Move the {{count}} selected messages back to the inbox?",
+      "archived_one": "Archive the selected message?",
+      "archived_other": "Archive the {{count}} selected messages?",
+      "deleted_one": "Move the selected message to the trash?",
+      "deleted_other": "Move the {{count}} selected messages to the trash?"
+    },
     "toast": {
       "moderateSuccess_one": "{{count}} message updated.",
       "moderateSuccess_other": "{{count}} messages updated.",

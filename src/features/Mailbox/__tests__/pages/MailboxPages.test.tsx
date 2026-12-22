@@ -150,27 +150,53 @@ describe("Mailbox pages", () => {
       ).toHaveAttribute("href", "/user/mailbox");
     });
 
-    it("should archive the selected messages", async () => {
+    it("should archive the selected messages once confirmed", async () => {
       const user = userEvent.setup();
+      const confirm = vi.spyOn(window, "confirm").mockReturnValue(true);
       vi.mocked(moderateReceivedMessages).mockResolvedValueOnce(undefined);
       setup("/user/mailbox");
       await screen.findByRole("list", { name: "Inbox" });
       await user.click(screen.getByRole("checkbox", { name: /forum rules/i }));
+      await user.click(
+        screen.getByRole("checkbox", { name: /release notes/i })
+      );
       await user.click(screen.getByRole("button", { name: /actions/i }));
       await user.click(
         await screen.findByRole("menuitem", { name: "Archive the selection" })
       );
+      expect(confirm).toHaveBeenCalledWith("Archive the 2 selected messages?");
       await waitFor(() =>
         expect(moderateReceivedMessages).toHaveBeenCalledWith({
           state: "archived",
-          messages: [inbox[2].id],
+          messages: [inbox[2].id, inbox[0].id],
         })
       );
-      expect(toast.success).toHaveBeenCalledWith("1 message updated.");
+      expect(toast.success).toHaveBeenCalledWith("2 messages updated.");
+    });
+
+    it("should leave the selection untouched when the confirmation is declined", async () => {
+      const user = userEvent.setup();
+      vi.spyOn(window, "confirm").mockReturnValue(false);
+      setup("/user/mailbox");
+      await screen.findByRole("list", { name: "Inbox" });
+      const box = screen.getByRole("checkbox", { name: /forum rules/i });
+      await user.click(box);
+      await user.click(screen.getByRole("button", { name: /actions/i }));
+      await user.click(
+        await screen.findByRole("menuitem", {
+          name: "Move the selection to the trash",
+        })
+      );
+      expect(window.confirm).toHaveBeenCalledWith(
+        "Move the selected message to the trash?"
+      );
+      expect(moderateReceivedMessages).not.toHaveBeenCalled();
+      expect(box).toHaveAttribute("data-state", "checked");
     });
 
     it("should move archived messages back to the inbox", async () => {
       const user = userEvent.setup();
+      const confirm = vi.spyOn(window, "confirm").mockReturnValue(true);
       vi.mocked(moderateReceivedMessages).mockResolvedValueOnce(undefined);
       setup("/user/mailbox?tab=archived");
       const list = await screen.findByRole("list", { name: "Archived" });
@@ -183,6 +209,9 @@ describe("Mailbox pages", () => {
         "Move the selection to the trash",
       ]);
       await user.click(items[0]);
+      expect(confirm).toHaveBeenCalledWith(
+        "Move the selected message back to the inbox?"
+      );
       await waitFor(() =>
         expect(moderateReceivedMessages).toHaveBeenCalledWith({
           state: "read",

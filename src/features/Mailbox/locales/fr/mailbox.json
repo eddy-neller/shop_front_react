@@ -52,6 +52,18 @@
     },
     "previous": "Précédent",
     "next": "Suivant",
+    "confirm": {
+      "unread_one": "Marquer le message sélectionné comme non lu ?",
+      "unread_other": "Marquer les {{count}} messages sélectionnés comme non lus ?",
+      "read_one": "Marquer le message sélectionné comme lu ?",
+      "read_other": "Marquer les {{count}} messages sélectionnés comme lus ?",
+      "restore_one": "Remettre le message sélectionné dans la boîte de réception ?",
+      "restore_other": "Remettre les {{count}} messages sélectionnés dans la boîte de réception ?",
+      "archived_one": "Archiver le message sélectionné ?",
+      "archived_other": "Archiver les {{count}} messages sélectionnés ?",
+      "deleted_one": "Mettre le message sélectionné à la corbeille ?",
+      "deleted_other": "Mettre les {{count}} messages sélectionnés à la corbeille ?"
+    },
     "toast": {
       "moderateSuccess_one": "{{count}} message mis à jour.",
       "moderateSuccess_other": "{{count}} messages mis à jour.",
