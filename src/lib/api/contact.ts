@@ -5,7 +5,7 @@ export const sendEmail = async (
   data: ContactFormData
 ): Promise<{ message: string }> => {
   const response = await httpClient.post<{ message: string }>(
-    "/util/send-mail",
+    "/community/send-mail",
     data
   );
   return response.data;

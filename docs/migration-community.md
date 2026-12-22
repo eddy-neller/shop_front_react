@@ -46,7 +46,7 @@ l'instant, avec les contournements notés dans le suivi.
 
 Déjà présents ici : `Paginate`, `CategoryMenu`, `Spinner`, `LoadingButton`,
 `ErrorLoadingCard`, contextes `Ability` et `Breadcrumb`, formulaire de contact
-(`/util/send-mail`), composants shadcn.
+(`/community/send-mail`), composants shadcn.
 
 - [x] `ModerationActions` en version shadcn (Mailbox, Forum) :
       `src/components/ModerationActions.tsx`.
