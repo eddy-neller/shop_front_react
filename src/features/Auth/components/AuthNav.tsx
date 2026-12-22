@@ -77,9 +77,11 @@ export default function AuthNav() {
             aria-haspopup="dialog"
             aria-expanded={open}
             aria-controls="authPanel"
+            // Sous `md`, le libellé est masqué : il ne reste que l'icône.
+            aria-label={t("nav.signInUp")}
             onClick={(e) => e.preventDefault()}
           >
-            <User className="h-5 w-5" />
+            <User className="h-5 w-5" aria-hidden="true" />
             <span className="hidden md:inline">{t("nav.signInUp")}</span>
           </button>
         </PopoverTrigger>

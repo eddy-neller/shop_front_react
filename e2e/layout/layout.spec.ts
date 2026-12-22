@@ -23,6 +23,19 @@ test.describe("header width", () => {
   }
 });
 
+test.describe("header on a phone", () => {
+  test("should name the sign-in button reduced to its icon", async ({
+    page,
+    header,
+  }) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.goto("/about");
+
+    await expect(header.guestMenu).toBeVisible();
+    await expect(header.guestMenu.getByText("Sign in / Sign up")).toBeHidden();
+  });
+});
+
 test.describe("footer position", () => {
   test("should end a short page at the bottom of the window", async ({
     page,
