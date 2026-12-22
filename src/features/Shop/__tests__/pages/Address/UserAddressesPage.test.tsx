@@ -3,6 +3,7 @@ import { toast } from "@/lib/utils/tests/mocks/mockToastHelper";
 import { act, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderPage } from "@/lib/utils/tests/renderPage";
+import { answerConfirm } from "@/lib/utils/tests/base-tests";
 import {
   useAddresses,
   useDeleteAddress,
@@ -199,26 +200,27 @@ describe("UserAddressesPage", () => {
   });
 
   it("does not delete when confirm is cancelled", async () => {
-    vi.spyOn(window, "confirm").mockReturnValueOnce(false);
-
     setup();
 
     await screen.findByRole("heading", { name: "My addresses" });
     await userEvent.click(
       screen.getAllByRole("button", { name: /delete/i })[0]
     );
+    await answerConfirm(userEvent, "Delete this address?", "Cancel");
+    await waitFor(() =>
+      expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument()
+    );
 
     expect(deleteMutate).not.toHaveBeenCalled();
   });
 
   it("deletes an address after confirmation", async () => {
-    vi.spyOn(window, "confirm").mockReturnValueOnce(true);
-
     setup();
 
     await userEvent.click(
       screen.getAllByRole("button", { name: /delete/i })[0]
     );
+    await answerConfirm(userEvent, "Delete this address?", "Delete");
 
     await waitFor(() => {
       expect(deleteMutate).toHaveBeenCalledWith(
@@ -232,14 +234,13 @@ describe("UserAddressesPage", () => {
   });
 
   it("shows a success toast after delete", async () => {
-    vi.spyOn(window, "confirm").mockReturnValueOnce(true);
-
     setup();
 
     await screen.findByRole("heading", { name: "My addresses" });
     await userEvent.click(
       screen.getAllByRole("button", { name: /delete/i })[0]
     );
+    await answerConfirm(userEvent, "Delete this address?", "Delete");
 
     await waitFor(() => expect(deleteMutate).toHaveBeenCalled());
 
@@ -251,14 +252,13 @@ describe("UserAddressesPage", () => {
   });
 
   it("shows an error toast when delete fails", async () => {
-    vi.spyOn(window, "confirm").mockReturnValueOnce(true);
-
     setup();
 
     await screen.findByRole("heading", { name: "My addresses" });
     await userEvent.click(
       screen.getAllByRole("button", { name: /delete/i })[0]
     );
+    await answerConfirm(userEvent, "Delete this address?", "Delete");
 
     await waitFor(() => expect(deleteMutate).toHaveBeenCalled());
 
@@ -270,8 +270,6 @@ describe("UserAddressesPage", () => {
   });
 
   it("closes the form when deleting the address currently being edited", async () => {
-    vi.spyOn(window, "confirm").mockReturnValueOnce(true);
-
     setup();
 
     await userEvent.click(screen.getAllByRole("button", { name: /edit/i })[0]);
@@ -280,6 +278,7 @@ describe("UserAddressesPage", () => {
     await userEvent.click(
       screen.getAllByRole("button", { name: /delete/i })[0]
     );
+    await answerConfirm(userEvent, "Delete this address?", "Delete");
     await waitFor(() => expect(deleteMutate).toHaveBeenCalled());
 
     act(() => {

@@ -21,6 +21,7 @@ import {
   useSetDefaultAddress,
 } from "@/features/Shop/hooks/useAddresses";
 import type { ShopAddress } from "@/features/Shop/types/address";
+import { useConfirm } from "@/contexts/ConfirmContext";
 
 // Formulaire fermé, en création, ou en édition d'une adresse de la liste.
 type AddressFormState =
@@ -29,6 +30,7 @@ type AddressFormState =
 export default function UserAddressesPage() {
   const { setBreadcrumbItems } = useBreadcrumb();
   const { t } = useTranslation("addresses");
+  const confirm = useConfirm();
 
   const { data: addresses, isPending, isError } = useAddresses();
 
@@ -74,10 +76,13 @@ export default function UserAddressesPage() {
     setAddressForm({ mode: "closed" });
   };
 
-  const handleDelete = (address: ShopAddress) => {
-    if (!window.confirm(t("card.confirmDelete"))) {
-      return;
-    }
+  const handleDelete = async (address: ShopAddress) => {
+    const confirmed = await confirm({
+      title: t("card.confirmDelete"),
+      confirmLabel: t("card.delete"),
+      destructive: true,
+    });
+    if (!confirmed) return;
 
     deleteMutation.mutate(address.id, {
       onSuccess: () => {

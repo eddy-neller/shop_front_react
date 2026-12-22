@@ -9,7 +9,7 @@ export const expectSpinnerWhileLoading = () => {
 // Répond à la boîte de `useConfirm` : attend la question `title`, puis clique
 // le bouton `button` (« Cancel » pour refuser).
 export const answerConfirm = async (
-  user: UserEvent,
+  user: Pick<UserEvent, "click">,
   title: string | RegExp,
   button: string | RegExp
 ) => {
