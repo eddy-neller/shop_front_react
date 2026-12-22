@@ -25,3 +25,11 @@ export interface CommunityMemberProfileUpdatePayload {
   signature?: string;
   website?: string;
 }
+
+// Paramètres de l'annuaire (`GET /community/members/others`). `q` cherche dans
+// le pseudo, sans tenir compte de la casse.
+export interface OtherMembersParams {
+  q?: string;
+  page: number;
+  itemsPerPage: number;
+}

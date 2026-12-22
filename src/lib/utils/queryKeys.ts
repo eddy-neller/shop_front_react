@@ -6,6 +6,7 @@ import type { SignatureListParams } from "@/features/Guestbook/types/signature";
 import type { SiteListParams } from "@/features/Portfolio/types/site";
 import type { PartnerListParams } from "@/features/Partner/types/partner";
 import type { SurveyQuestionListParams } from "@/features/Survey/types/survey";
+import type { OtherMembersParams } from "@/features/User/types/member";
 import type {
   GalleryCategoryListParams,
   GalleryImageListParams,
@@ -52,6 +53,9 @@ export const memberKeys = {
   // Profil public d'un membre : le même pour tous les lecteurs.
   detail: (userAccountId: string | undefined) =>
     [...memberKeys.all, "detail", userAccountId] as const,
+  // L'annuaire, propre à chaque lecteur : il en est exclu.
+  others: (userId: string | undefined, params: OtherMembersParams) =>
+    [...memberKeys.all, "others", userId, params] as const,
 } as const;
 
 export const shopKeys = {
