@@ -146,6 +146,22 @@ describe("Contact pages", () => {
       expect(within(list).getByText("Accepted")).toBeInTheDocument();
     });
 
+    it("should offer to cancel only the requests not yet accepted", async () => {
+      setup("/user/contact?tab=sent");
+      const list = await screen.findByRole("list", { name: "Sent requests" });
+      expect(
+        within(list).getByRole("button", { name: "Cancel the request to emma" })
+      ).toBeInTheDocument();
+      expect(
+        within(list).queryByRole("button", {
+          name: /cancel the request to bruno/i,
+        })
+      ).not.toBeInTheDocument();
+      expect(
+        within(list).getAllByRole("button", { name: /cancel the request/i })
+      ).toHaveLength(2);
+    });
+
     it("should accept a received request once confirmed", async () => {
       const user = userEvent.setup();
       vi.spyOn(window, "confirm").mockReturnValue(true);

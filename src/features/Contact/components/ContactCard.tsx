@@ -84,7 +84,10 @@ export default function ContactCard({
               {actionButton("ignore", <X aria-hidden="true" />, "outline")}
             </>
           )}
+          {/* Acceptée, la demande est devenue un contact : elle se retire
+              depuis « Mes contacts », plus depuis les demandes envoyées. */}
           {tab === "sent" &&
+            contact.state !== "accepted" &&
             actionButton("cancel", <UserX aria-hidden="true" />, "destructive")}
         </div>
       </CardHeader>
