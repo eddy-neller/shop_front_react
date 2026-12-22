@@ -63,44 +63,47 @@ function MainLayout() {
         <meta name="description" content={t("meta.description")} />
       </Helmet>
       <ScrollToTop />
-      <Header />
-      <main className="min-h-screen text-foreground/70">
-        {isHomePage ? (
-          <Hero />
-        ) : (
-          <Breadcrumb className="container mx-auto px-4 py-3">
-            <BreadcrumbList>
-              <BreadcrumbItem>
-                <BreadcrumbLink asChild>
-                  <Link to="/">{t("breadcrumb.home")}</Link>
-                </BreadcrumbLink>
-              </BreadcrumbItem>
-              {breadcrumbItems.map((item) => (
-                <Fragment key={item.key}>
-                  <BreadcrumbSeparator />
-                  <BreadcrumbItem>
-                    {item.active ? (
-                      <BreadcrumbPage>{item.title}</BreadcrumbPage>
-                    ) : (
-                      <BreadcrumbLink asChild>
-                        <Link
-                          to={item.linkProps?.to ?? "#"}
-                          {...item.linkProps}
-                        >
-                          {item.title}
-                        </Link>
-                      </BreadcrumbLink>
-                    )}
-                  </BreadcrumbItem>
-                </Fragment>
-              ))}
-            </BreadcrumbList>
-          </Breadcrumb>
-        )}
-        <Outlet />
-        <JukeboxPlayerDock />
+      {/* Colonne pleine hauteur : le footer reste en bas d'une page courte */}
+      <div className="flex min-h-screen flex-col">
+        <Header />
+        <main className="flex-1 text-foreground/70">
+          {isHomePage ? (
+            <Hero />
+          ) : (
+            <Breadcrumb className="container mx-auto px-4 py-3">
+              <BreadcrumbList>
+                <BreadcrumbItem>
+                  <BreadcrumbLink asChild>
+                    <Link to="/">{t("breadcrumb.home")}</Link>
+                  </BreadcrumbLink>
+                </BreadcrumbItem>
+                {breadcrumbItems.map((item) => (
+                  <Fragment key={item.key}>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                      {item.active ? (
+                        <BreadcrumbPage>{item.title}</BreadcrumbPage>
+                      ) : (
+                        <BreadcrumbLink asChild>
+                          <Link
+                            to={item.linkProps?.to ?? "#"}
+                            {...item.linkProps}
+                          >
+                            {item.title}
+                          </Link>
+                        </BreadcrumbLink>
+                      )}
+                    </BreadcrumbItem>
+                  </Fragment>
+                ))}
+              </BreadcrumbList>
+            </Breadcrumb>
+          )}
+          <Outlet />
+          <JukeboxPlayerDock />
+        </main>
         <Footer />
-      </main>
+      </div>
       <Toaster />
     </JukeboxPlayerProvider>
   );

@@ -31,17 +31,10 @@
   "footer": {
     "brand": "E.N Develop",
     "description": "Eddy NELLER's training project",
-    "navigation": {
-      "title": "Navigation",
-      "home": "Home",
-      "products": "Shop",
-      "contact": "Contact"
-    },
-    "contact": {
-      "title": "Contact",
-      "emailLabel": "Email",
-      "email": "contact@en-develop.fr"
-    },
+    "navigation": "Navigation",
+    "modules": "Modules",
+    "email": "contact@en-develop.fr",
+    "backToTop": "Back to top",
     "copyrightBrand": "E.N Develop.",
     "rights": "All rights reserved."
   },
