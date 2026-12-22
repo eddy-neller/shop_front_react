@@ -36,6 +36,7 @@ import {
 import type { MailboxMember } from "@/features/Mailbox/types/mailbox";
 import { memberName } from "@/features/Mailbox/utils/memberName";
 import { handleAxiosError } from "@/lib/utils/axiosErrorHandler";
+import { cn } from "@/lib/utils";
 
 interface MessageFormProps {
   // Les membres proposés comme destinataires : les contacts, et le membre
@@ -156,6 +157,11 @@ export default function MessageForm({
                 id="mailbox-subject"
                 placeholder={t("form.subject.placeholder")}
                 readOnly={isAnswer}
+                // Figé comme le destinataire d'une réponse : il en a l'air.
+                className={cn(
+                  isAnswer &&
+                    "cursor-default bg-muted text-muted-foreground dark:bg-muted"
+                )}
                 aria-invalid={!!errors.subject}
                 {...register("subject")}
               />
