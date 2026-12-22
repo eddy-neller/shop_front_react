@@ -169,6 +169,41 @@ describe("Mailbox pages", () => {
       expect(toast.success).toHaveBeenCalledWith("1 message updated.");
     });
 
+    it("should move archived messages back to the inbox", async () => {
+      const user = userEvent.setup();
+      vi.mocked(moderateReceivedMessages).mockResolvedValueOnce(undefined);
+      setup("/user/mailbox?tab=archived");
+      const list = await screen.findByRole("list", { name: "Archived" });
+      await user.click(within(list).getAllByRole("checkbox")[0]);
+      await user.click(screen.getByRole("button", { name: /actions/i }));
+      const items = await screen.findAllByRole("menuitem");
+      // Un dossier ne propose pas d'y ranger ce qu'il contient.
+      expect(items.map((item) => item.textContent)).toEqual([
+        "Move back to the inbox",
+        "Move the selection to the trash",
+      ]);
+      await user.click(items[0]);
+      await waitFor(() =>
+        expect(moderateReceivedMessages).toHaveBeenCalledWith({
+          state: "read",
+          messages: [read[0].id],
+        })
+      );
+    });
+
+    it("should offer to archive the messages of the trash", async () => {
+      const user = userEvent.setup();
+      setup("/user/mailbox?tab=deleted");
+      const list = await screen.findByRole("list", { name: "Trash" });
+      await user.click(within(list).getAllByRole("checkbox")[0]);
+      await user.click(screen.getByRole("button", { name: /actions/i }));
+      const items = await screen.findAllByRole("menuitem");
+      expect(items.map((item) => item.textContent)).toEqual([
+        "Move back to the inbox",
+        "Archive the selection",
+      ]);
+    });
+
     it("should select every message of the page", async () => {
       const user = userEvent.setup();
       setup("/user/mailbox");

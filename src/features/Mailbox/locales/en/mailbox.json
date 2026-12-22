@@ -61,6 +61,7 @@
   "moderation": {
     "unread": "Mark as unread",
     "read": "Mark as read",
+    "restore": "Move back to the inbox",
     "archived": "Archive the selection",
     "deleted": "Move the selection to the trash"
   },

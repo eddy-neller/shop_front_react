@@ -56,12 +56,30 @@ export default function MessageList() {
     setSelectedIds([]);
   }
 
-  const actions: readonly ModerationAction<MessageState>[] = [
-    { key: "unread", label: t("moderation.unread"), icon: <Mail /> },
-    { key: "read", label: t("moderation.read"), icon: <MailOpen /> },
-    { key: "archived", label: t("moderation.archived"), icon: <Archive /> },
-    { key: "deleted", label: t("moderation.deleted"), icon: <Trash2 /> },
-  ];
+  const archive: ModerationAction<MessageState> = {
+    key: "archived",
+    label: t("moderation.archived"),
+    icon: <Archive />,
+  };
+  const trash: ModerationAction<MessageState> = {
+    key: "deleted",
+    label: t("moderation.deleted"),
+    icon: <Trash2 />,
+  };
+  // Un dossier ne propose pas d'y ranger ce qu'il contient : ses actions en
+  // sortent la sélection, vers la boîte de réception ou l'autre dossier.
+  const actions: readonly ModerationAction<MessageState>[] =
+    tab === "inbox"
+      ? [
+          { key: "unread", label: t("moderation.unread"), icon: <Mail /> },
+          { key: "read", label: t("moderation.read"), icon: <MailOpen /> },
+          archive,
+          trash,
+        ]
+      : [
+          { key: "read", label: t("moderation.restore"), icon: <Inbox /> },
+          tab === "archived" ? trash : archive,
+        ];
 
   const handleAction = (state: MessageState) => {
     const messages = [...selectedIds];

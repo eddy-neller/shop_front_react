@@ -61,6 +61,7 @@
   "moderation": {
     "unread": "Marquer comme non lu",
     "read": "Marquer comme lu",
+    "restore": "Remettre dans la boîte de réception",
     "archived": "Archiver la sélection",
     "deleted": "Mettre la sélection à la corbeille"
   },
