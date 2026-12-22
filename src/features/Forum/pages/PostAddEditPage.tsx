@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { useTranslation } from "react-i18next";
-import { useParams } from "react-router";
+import { useParams, useSearchParams } from "react-router";
 import { useBreadcrumb } from "@/contexts/BreadcrumbContext";
 import ErrorLoadingCard from "@/components/ErrorLoadingCard";
 import Spinner from "@/components/Spinner";
@@ -17,11 +17,14 @@ import {
 import { findCategory, forumCrumbs } from "@/features/Forum/utils/categoryTree";
 import { viewerAuthor } from "@/features/Forum/utils/viewerAuthor";
 import { useMyMember } from "@/features/User/hooks/useMember";
+import { readPageParam } from "@/lib/utils/pageParam";
 
 // Réponse (`/forum/topic/:id/add`) ou correction d'un message
-// (`/forum/topic/:id/edit/:postId`).
+// (`/forum/topic/:id/edit/:postId`, `?page=` : la page du sujet où il
+// s'affiche).
 export default function PostAddEditPage() {
   const { id, postId } = useParams<{ id: string; postId: string }>();
+  const [searchParams] = useSearchParams();
   const isEditing = postId !== undefined;
   const { t } = useTranslation("forum-message");
   const { t: tForum } = useTranslation("forum");
@@ -104,7 +107,12 @@ export default function PostAddEditPage() {
             {tTopic("topic.closed")}
           </p>
         ) : (
-          <PostForm topicId={topic.data.id} author={author} post={post.data} />
+          <PostForm
+            topicId={topic.data.id}
+            author={author}
+            post={post.data}
+            page={readPageParam(searchParams)}
+          />
         )}
       </PageShell>
     </>

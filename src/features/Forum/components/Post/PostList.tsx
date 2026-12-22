@@ -90,6 +90,7 @@ export default function PostList({ topic }: PostListProps) {
                   <PostActions
                     post={post}
                     categoryId={topic.categoryId}
+                    page={page}
                     onDelete={handleDelete}
                     isDeleting={
                       deleteMutation.isPending &&

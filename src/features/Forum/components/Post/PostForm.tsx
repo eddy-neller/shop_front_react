@@ -24,6 +24,7 @@ import {
 } from "@/features/Forum/schemas/forum";
 import type { ForumPost, ForumPostAuthor } from "@/features/Forum/types/forum";
 import { handleAxiosError } from "@/lib/utils/axiosErrorHandler";
+import { pageSearch } from "@/lib/utils/pageParam";
 
 interface PostFormProps {
   readonly topicId: string;
@@ -31,9 +32,16 @@ interface PostFormProps {
   readonly author: ForumPostAuthor | null;
   // Présent pour corriger un message, absent pour répondre.
   readonly post?: ForumPost;
+  // La page du sujet où s'affiche le message corrigé ; 1 par défaut.
+  readonly page?: number;
 }
 
-export default function PostForm({ topicId, author, post }: PostFormProps) {
+export default function PostForm({
+  topicId,
+  author,
+  post,
+  page = 1,
+}: PostFormProps) {
   const { t } = useTranslation("forum-message");
   const navigate = useNavigate();
   const addMutation = useAddPost();
@@ -68,7 +76,9 @@ export default function PostForm({ topicId, author, post }: PostFormProps) {
         {
           onSuccess: (saved) => {
             toast.success(t("form.updateSuccess"));
-            navigate(`/forum/topic/${topicId}#post-${saved.id}`);
+            navigate(
+              `/forum/topic/${topicId}${pageSearch(page)}#post-${saved.id}`
+            );
           },
           onError: handleError,
         }

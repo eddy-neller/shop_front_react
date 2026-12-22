@@ -18,3 +18,9 @@ export const setPageParam = (
 
   return next;
 };
+
+// La page à ajouter à un chemin (`?page=2`) ; rien pour la page 1.
+export const pageSearch = (page: number): string => {
+  const query = setPageParam(new URLSearchParams(), page).toString();
+  return query ? `?${query}` : "";
+};

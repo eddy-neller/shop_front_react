@@ -450,6 +450,18 @@ describe("Forum pages", () => {
       expect(toast.success).toHaveBeenCalledWith("Post deleted.");
     });
 
+    it("should keep the page of a reply in its edit link", async () => {
+      vi.mocked(getTopic).mockResolvedValueOnce({ ...topic, nbPost: 7 });
+      setup(`/forum/topic/${topic.id}?page=2`, "UserModer");
+      await screen.findByRole("list", { name: "Posts" });
+      expect(
+        screen.getAllByRole("link", { name: "Edit the post" })[1]
+      ).toHaveAttribute(
+        "href",
+        `/forum/topic/${topic.id}/edit/${post.id}?page=2`
+      );
+    });
+
     it("should refuse replies on a closed topic", async () => {
       vi.mocked(getTopic).mockResolvedValueOnce(closedTopic);
       setup(`/forum/topic/${closedTopic.id}`, "UserMember");
@@ -595,10 +607,13 @@ describe("Forum pages", () => {
       );
     });
 
-    it("should edit a post", async () => {
+    it("should edit a post and go back to it on its page", async () => {
       const user = userEvent.setup();
       vi.mocked(editPost).mockResolvedValueOnce(post);
-      setup(`/forum/topic/${topic.id}/edit/${post.id}`, "UserModer");
+      const { router } = setup(
+        `/forum/topic/${topic.id}/edit/${post.id}?page=2`,
+        "UserModer"
+      );
       const content = await screen.findByLabelText("Message");
       await waitFor(() => expect(content).toHaveValue(post.content));
       await user.type(content, " Bye.");
@@ -609,6 +624,13 @@ describe("Forum pages", () => {
         })
       );
       expect(toast.success).toHaveBeenCalledWith("Post updated.");
+      await waitFor(() =>
+        expect(router.state.location).toMatchObject({
+          pathname: `/forum/topic/${topic.id}`,
+          search: "?page=2",
+          hash: `#post-${post.id}`,
+        })
+      );
     });
 
     it("should refuse a reply on a closed topic", async () => {

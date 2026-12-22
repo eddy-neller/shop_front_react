@@ -6,11 +6,14 @@ import { Button } from "@/components/ui/button";
 import { Can } from "@/contexts/AbilityContext";
 import type { ForumPost } from "@/features/Forum/types/forum";
 import { Action, SubjectType } from "@/lib/utils/ability";
+import { pageSearch } from "@/lib/utils/pageParam";
 
 interface PostActionsProps {
   readonly post: ForumPost;
   // La catégorie du sujet : le message initial se corrige avec son sujet.
   readonly categoryId: string;
+  // La page du sujet où il s'affiche : la correction y ramène.
+  readonly page: number;
   readonly onDelete: (post: ForumPost) => void;
   readonly isDeleting: boolean;
 }
@@ -21,6 +24,7 @@ interface PostActionsProps {
 export default function PostActions({
   post,
   categoryId,
+  page,
   onDelete,
   isDeleting,
 }: PostActionsProps) {
@@ -28,7 +32,7 @@ export default function PostActions({
   const caslPost = subject(SubjectType.FORUM_POST, { member: post.member });
   const editPath = post.initial
     ? `/forum/category/${categoryId}/edit/${post.topicId}`
-    : `/forum/topic/${post.topicId}/edit/${post.id}`;
+    : `/forum/topic/${post.topicId}/edit/${post.id}${pageSearch(page)}`;
 
   return (
     <div className="flex gap-2">
