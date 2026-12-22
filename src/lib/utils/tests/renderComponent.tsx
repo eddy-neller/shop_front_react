@@ -8,6 +8,7 @@ import { defineAbilityFor } from "@/lib/utils/ability";
 import { UserType, userMap } from "@/lib/utils/tests/userTypes";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { User } from "@/features/User/types/user";
+import { ConfirmProvider } from "@/contexts/ConfirmContext";
 
 const createTestQueryClient = () => {
   return new QueryClient({
@@ -29,7 +30,9 @@ export const renderComponentQuery = (children: React.ReactNode) => {
   const queryClient = createTestQueryClient();
 
   const wrapper = ({ children }: { children: React.ReactNode }) => (
-    <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+    <QueryClientProvider client={queryClient}>
+      <ConfirmProvider>{children}</ConfirmProvider>
+    </QueryClientProvider>
   );
 
   return { ...render(children, { wrapper }), queryClient };
@@ -47,7 +50,9 @@ export const renderComponentAbility = (
 
   const wrapper = ({ children }: { children: React.ReactNode }) => (
     <QueryClientProvider client={queryClient}>
-      <AbilityProvider value={ability}>{children}</AbilityProvider>
+      <AbilityProvider value={ability}>
+        <ConfirmProvider>{children}</ConfirmProvider>
+      </AbilityProvider>
     </QueryClientProvider>
   );
 

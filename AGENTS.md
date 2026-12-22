@@ -29,6 +29,8 @@ Use the existing feature-first layout.
   contains shadcn-style primitives. Public-page components without a feature
   live in `src/components/<topic>/` (e.g. `home/Hero.tsx`,
   `contact/ContactForm.tsx`, `not-found/BackButton.tsx`).
+- `src/contexts/ConfirmContext.tsx`: `useConfirm()`, the site's single
+  confirmation dialog (see "Confirmations" under UI & Styling).
 - `src/components/layout/PageShell.tsx`: the page background, the vertical
   spacing (`py-8`) and the centered container. A page needing that frame
   renders inside it instead of repeating the two wrapping `div`s; `className`
@@ -115,7 +117,8 @@ QueryClientProvider          // TanStack Query (one shared client)
 └─ HelmetProvider            // <head> management
    └─ BreadcrumbProvider     // global breadcrumb state
       └─ AbilityProvider     // CASL ability derived from the auth session
-         └─ RouterProvider
+         └─ ConfirmProvider  // the site's confirmation dialog (useConfirm)
+            └─ RouterProvider
 ```
 
 A `<Toaster />` from `sonner` is rendered inside `MainLayout`.
@@ -584,6 +587,17 @@ For password-related logic, **reuse `PASSWORD_REGEX` and constants from
   `src/index.css` unless the styling is genuinely shared.
 - **Icons**: `lucide-react` only (set as `iconLibrary` in `components.json`).
 - **Toasts**: `sonner` (`<Toaster />` in `MainLayout`).
+- **Confirmations**: never `window.confirm` (browser-styled, blind to the
+  theme, blocks the page). Ask through `useConfirm()` from
+  `contexts/ConfirmContext.tsx`, which opens the one `AlertDialog` that
+  `ConfirmProvider` mounts in `App.tsx`:
+  `if (!(await confirm({ title, confirmLabel, destructive }))) return;`.
+  `title` is the question; `confirmLabel` names the action (the buttons
+  default to « Confirmer » / « Annuler »); `destructive` turns the button
+  red for a deletion, a trash or a refusal. It resolves to `false` on
+  Cancel, Escape, or when another question replaces it. The render helpers
+  mount the provider: a test clicks the dialog's buttons
+  (`findByRole("alertdialog")`) instead of spying on `window.confirm`.
 - **Dark mode**: class-based (`@custom-variant dark` in `src/index.css`); the
   `.dark` block repeats every `:root` variable with its dark value. The
   sun/moon `ThemeToggle` sits in the header, before the sign-in menu; the

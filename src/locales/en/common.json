@@ -7,7 +7,9 @@
     "seeAll": "See all",
     "goBack": "Go Back »",
     "seeForum": "See the forum »",
-    "close": "Close"
+    "close": "Close",
+    "confirm": "Confirm",
+    "cancel": "Cancel"
   },
   "sections": {
     "news": "News",

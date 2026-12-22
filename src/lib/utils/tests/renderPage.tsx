@@ -12,6 +12,7 @@ import {
 } from "react-router";
 import { HelmetProvider } from "react-helmet-async";
 import { BreadcrumbProvider } from "@/contexts/BreadcrumbContext";
+import { ConfirmProvider } from "@/contexts/ConfirmContext";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import AppRoutes from "@/routes";
 import { UserType, userMap } from "@/lib/utils/tests/userTypes";
@@ -60,9 +61,11 @@ export const renderPage = (
         <HelmetProvider>
           <BreadcrumbProvider>
             <AbilityProvider value={ability}>
-              <Suspense fallback={null}>
-                <RouterProvider router={router} />
-              </Suspense>
+              <ConfirmProvider>
+                <Suspense fallback={null}>
+                  <RouterProvider router={router} />
+                </Suspense>
+              </ConfirmProvider>
             </AbilityProvider>
           </BreadcrumbProvider>
         </HelmetProvider>

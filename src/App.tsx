@@ -4,6 +4,7 @@ import AppRoutes from "@/routes";
 import { AbilityProvider } from "@/contexts/AbilityContext";
 import { HelmetProvider } from "react-helmet-async";
 import { BreadcrumbProvider } from "@/contexts/BreadcrumbContext";
+import { ConfirmProvider } from "@/contexts/ConfirmContext";
 import { clearExpiredSession } from "@/lib/auth/authSession";
 
 // Créé une seule fois, hors du rendu : le recréer remonterait toute
@@ -19,7 +20,9 @@ function App() {
     <HelmetProvider>
       <BreadcrumbProvider>
         <AbilityProvider>
-          <RouterProvider router={router} />
+          <ConfirmProvider>
+            <RouterProvider router={router} />
+          </ConfirmProvider>
         </AbilityProvider>
       </BreadcrumbProvider>
     </HelmetProvider>
