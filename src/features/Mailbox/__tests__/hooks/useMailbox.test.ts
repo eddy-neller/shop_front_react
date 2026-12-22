@@ -225,16 +225,25 @@ describe("mailbox mutations", () => {
     expectMailboxRefresh(invalidate);
   });
 
-  it("should delete a message for good", async () => {
+  it("should delete a message for good without reading it again", async () => {
     vi.mocked(deleteReceivedMessage).mockResolvedValueOnce(undefined);
-    const { result, queryClient } = renderHookTest({
-      useHook: () => useDeleteMessage(),
+    const client = new QueryClient({
+      defaultOptions: { queries: { retry: false, gcTime: Infinity } },
     });
-    const invalidate = vi.spyOn(queryClient, "invalidateQueries");
+    const deletedKey = mailboxKeys.message("user-a", message.id);
+    const countKey = mailboxKeys.count("user-a", "unread");
+    client.setQueryData(deletedKey, message);
+    client.setQueryData(countKey, 1);
+    const { result } = renderHookTest({
+      useHook: () => useDeleteMessage(),
+      queryClient: client,
+    });
     result.current.mutate(message.id);
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
     expect(deleteReceivedMessage).toHaveBeenCalledWith(message.id);
-    expectMailboxRefresh(invalidate);
+    expect(client.getQueryState(countKey)?.isInvalidated).toBe(true);
+    // Sa page, encore ouverte, ne le relit pas (404).
+    expect(client.getQueryState(deletedKey)?.isInvalidated).toBe(false);
   });
 
   it("should send a message", async () => {

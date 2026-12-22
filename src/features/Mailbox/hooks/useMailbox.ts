@@ -1,4 +1,9 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  hashKey,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import { useAuthUser } from "@/features/Auth/hooks/useAuthSession";
 import {
   changeReceivedMessageState,
@@ -106,11 +111,21 @@ export const useModerateMessages = () => {
 };
 
 export const useDeleteMessage = () => {
-  const invalidate = useInvalidateMailbox();
+  const queryClient = useQueryClient();
+  const userId = useAuthUser()?.id;
 
   return useMutation({
     mutationFn: (id: string) => deleteReceivedMessage(id),
-    onSuccess: invalidate,
+    // Le message n'existe plus : relire sa page, encore ouverte, ne donnerait
+    // que des 404, et la redirection attendrait la fin de leurs essais.
+    onSuccess: (_data, id) => {
+      const deletedHash = hashKey(mailboxKeys.message(userId, id));
+
+      return queryClient.invalidateQueries({
+        queryKey: mailboxKeys.mine(userId),
+        predicate: (query) => query.queryHash !== deletedHash,
+      });
+    },
   });
 };
 
