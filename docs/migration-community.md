@@ -151,23 +151,27 @@ utilisateur, et le Forum en dernier.
       demande 100 questions, le maximum d'une page de l'API. Cache isolé par
       compte (l'administrateur voit les questions non publiées), purgé à la
       déconnexion. L'administration des questions existe côté back, pas ici.
-- [x] Gallery : menu des catégories (`CategoryMenu`, rendu générique) et
-      catégorie choisie gardée dans l'URL (`?cat=`), avec ses images, les plus
-      vues d'abord, paginées par 30 (`?page=`), le défaut de l'API. Sans
-      lightGallery ni visionneuse pour l'instant : une image s'ouvre en taille
-      réelle dans un nouvel onglet, ce qui compte une vue. Le back expose
-      `hasChildren` et `weight` dans ses listes pour le menu et les cartes
-      (`service_community`, MR !28). Pastille du
-      menu : les images de la catégorie même (`nbImage`), pas de sa branche.
-      Cache isolé par compte (l'administrateur reçoit l'auteur des images),
-      purgé à la déconnexion. Le dépôt et la gestion des images existent côté
-      back, pas ici.
-      Refonte visuelle demandée (2026-12-21), qui remplace le menu en arbre :
-      catégories racines en tuiles illustrées par leur image la plus vue et
-      en pastilles au-dessus du contenu ; une catégorie montre ses parents,
-      ses sous-catégories en tuiles, puis ses images en grille « bento » (la
-      plus vue en grand sur la première page).
-- [x] Jukebox : même page que Gallery (menu, catégorie dans `?cat=`, morceaux
+- [x] Gallery : catégorie choisie gardée dans l'URL (`?cat=`), avec ses
+      images, les plus vues d'abord, paginées par 30 (`?page=`), le défaut de
+      l'API. Depuis la refonte visuelle du 2026-12-21, qui remplace le menu en
+      arbre (`CategoryMenu`), la page s'ouvre sur les chiffres de la galerie
+      et les catégories racines, en pastilles et en tuiles ; une catégorie
+      montre ses parents (`ancestors`), sa description et ses chiffres, ses
+      sous-catégories en tuiles (`?parent=`), puis ses images en grille
+      « bento » (la plus vue en grand sur la première page). Pastilles et
+      tuiles comptent les images de toute la branche (`nbImageTotal`) ; une
+      tuile et l'en-tête d'une catégorie prennent pour couverture l'image la
+      plus vue de la branche (`includeSubcategories=true`), si bien qu'une
+      catégorie qui ne range ses images que dans ses sous-catégories a aussi
+      la sienne. Les listes de catégories sont paginées par le back : le front
+      en lit une page de 100. Sans lightGallery ni visionneuse pour
+      l'instant : une image s'ouvre en taille réelle dans un nouvel onglet, ce
+      qui compte une vue, ajoutée au compteur dans le cache sans relire la
+      galerie. Le back expose `hasChildren` et `weight` dans ses listes
+      (`service_community`, MR !28). Cache isolé par compte (l'administrateur
+      reçoit l'auteur des images), purgé à la déconnexion. Le dépôt et la
+      gestion des images existent côté back, pas ici.
+- [x] Jukebox : même page que l'ancienne Gallery (menu, catégorie dans `?cat=`, morceaux
       les plus écoutés d'abord, paginés par 30 dans `?page=`), dont les cadres
       sont désormais partagés (`components/category/`). Une balise `<audio>`
       native remplace react-audio-player ; rien n'est chargé avant la lecture
