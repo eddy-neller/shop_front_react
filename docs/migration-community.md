@@ -37,8 +37,9 @@ l'instant, avec les contournements notés dans le suivi.
 - [ ] **Avatar et rôle de l'auteur d'un message du forum.** en_develop les
       montrait sous le pseudo ; `service_community` ne les connaît pas, la
       carte montre les initiales et pas de rôle.
-- [ ] **Filtre multi-états de `GET /community/contacts/sent`** (`state[]=asked&state[]=ignored`),
-      pour que l'onglet des demandes envoyées n'affiche plus celles acceptées.
+- [x] **Filtre multi-états de `GET /community/contacts/sent`** (`state[]=asked&state[]=ignored`),
+      pour que l'onglet des demandes envoyées n'affiche plus celles acceptées
+      (service_community, branche `fix/contact-state-list`).
 
 ## Prérequis front
 

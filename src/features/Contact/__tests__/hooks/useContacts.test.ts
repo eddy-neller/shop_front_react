@@ -73,12 +73,16 @@ describe("useContacts", () => {
     );
   });
 
-  it("should load every sent request", async () => {
+  it("should load only the sent requests still open", async () => {
     vi.mocked(getSentContacts).mockResolvedValueOnce(page);
     const { result } = setup("sent");
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
     expect(getSentContacts).toHaveBeenCalledWith(
-      { page: 2, itemsPerPage: CONTACTS_PER_PAGE },
+      {
+        page: 2,
+        itemsPerPage: CONTACTS_PER_PAGE,
+        state: ["asked", "ignored"],
+      },
       expect.any(AbortSignal)
     );
   });

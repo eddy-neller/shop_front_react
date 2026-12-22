@@ -35,7 +35,8 @@ export interface ContactAnswerPayload {
 export interface ContactListParams {
   page: number;
   itemsPerPage: number;
-  state?: ContactState;
+  // Un état, ou plusieurs (`state[]=asked&state[]=ignored`).
+  state?: ContactState | ContactState[];
 }
 
 // Onglets de la page des contacts, gardés dans l'URL (`?tab=received`).

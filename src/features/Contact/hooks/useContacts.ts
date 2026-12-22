@@ -22,12 +22,15 @@ export const CONTACTS_PER_PAGE = 12;
 export const CONTACT_COUNT_INTERVAL = 30_000;
 
 // Paramètres de chaque onglet. Les demandes reçues sont celles qui attendent
-// une réponse ; les envoyées, toutes : l'API ne filtre que sur un état, et
-// celles en attente et ignorées doivent rester visibles de leur auteur.
-const tabParams = (tab: ContactTab, page: number): ContactListParams =>
-  tab === "received"
-    ? { page, itemsPerPage: CONTACTS_PER_PAGE, state: "asked" }
-    : { page, itemsPerPage: CONTACTS_PER_PAGE };
+// une réponse ; les envoyées, celles encore ouvertes, en attente ou ignorées,
+// comme sur en_develop : acceptée, une demande est devenue un contact.
+const tabParams = (tab: ContactTab, page: number): ContactListParams => {
+  const params = { page, itemsPerPage: CONTACTS_PER_PAGE };
+
+  if (tab === "received") return { ...params, state: "asked" };
+  if (tab === "sent") return { ...params, state: ["asked", "ignored"] };
+  return params;
+};
 
 const TAB_FETCHERS = {
   accepted: getContacts,
