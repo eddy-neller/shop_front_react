@@ -152,8 +152,10 @@ protected page redirects to `/login` the moment the session ends. On sign-in,
 before login (`state.from`, read by `readRequestedPath`), else to `/user`.
 
 `MainLayout` renders `<Hero />` only on `/`; other pages render the breadcrumb
-chain from `BreadcrumbContext`. It also mounts the Sonner `<Toaster />`, owns
-the app-wide `auth:logout` listener, and detects "stale token" state
+chain from `BreadcrumbContext`. It also mounts the Sonner `<Toaster />` and the
+jukebox player (`JukeboxPlayerProvider` + `JukeboxPlayerDock`, so the music
+keeps playing from one page to the next), owns the app-wide `auth:logout`
+listener, and detects "stale token" state
 (`!isAuthenticated && getAuthToken()`), dispatching `auth:logout` with
 `reason: "expired"`.
 

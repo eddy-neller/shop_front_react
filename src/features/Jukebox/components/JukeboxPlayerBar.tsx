@@ -73,12 +73,13 @@ const Slider = ({
 };
 
 interface JukeboxPlayerBarProps {
-  // Le lecteur de la page, qui joue un morceau.
+  // Le lecteur du site, qui joue un morceau.
   readonly player: JukeboxPlayer;
 }
 
-// Barre de lecture collée au bas de l'écran : le morceau en cours, les
-// commandes, la progression et le volume. Elle porte la balise <audio>.
+// Barre de lecture : le morceau en cours, les commandes, la progression et le
+// volume. Elle porte la balise <audio> ; JukeboxPlayerDock la colle au bas de
+// l'écran.
 export default function JukeboxPlayerBar({ player }: JukeboxPlayerBarProps) {
   const { t } = useTranslation("jukebox");
   const { song, playing, currentTime, duration, volume, muted } = player;
@@ -91,7 +92,7 @@ export default function JukeboxPlayerBar({ player }: JukeboxPlayerBarProps) {
   return (
     <section
       aria-label={t("player.label")}
-      className="sticky bottom-4 z-30 rounded-2xl border bg-card/90 p-3 shadow-2xl backdrop-blur-xl sm:px-4"
+      className="rounded-2xl border bg-card/90 p-3 shadow-2xl backdrop-blur-xl sm:px-4"
     >
       {/* Un nouveau morceau démarre seul : le visiteur l'a lancé d'un clic. */}
       <audio {...player.audioProps} autoPlay preload="auto" />

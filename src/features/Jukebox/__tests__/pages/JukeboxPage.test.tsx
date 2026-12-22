@@ -1,5 +1,11 @@
 import "@/lib/utils/tests/mocks/mockAuthHelper";
-import { fireEvent, screen, waitFor, within } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderPage } from "@/lib/utils/tests/renderPage";
 import { makeAxiosError } from "@/lib/utils/tests/axiosHelper";
@@ -278,6 +284,33 @@ describe("JukeboxPage", () => {
         await screen.findByRole("region", { name: "Explore by category" })
       ).toBeInTheDocument();
       expect(player()).toHaveTextContent(songs[1].title);
+    });
+
+    it("should keep playing on the other pages until it is closed", async () => {
+      const user = userEvent.setup();
+      const { router } = setup(`/jukebox?cat=${category.id}`);
+      await user.click(
+        await screen.findByRole("button", { name: `Play ${songs[1].title}` })
+      );
+      const audio = player().querySelector("audio");
+
+      await act(() => router.navigate("/about"));
+
+      expect(
+        await screen.findByRole("heading", { level: 1, name: /about/i })
+      ).toBeInTheDocument();
+      expect(player()).toHaveTextContent(songs[1].title);
+      // La même balise : la lecture n'a pas été coupée.
+      expect(player().querySelector("audio")).toBe(audio);
+      expect(HTMLMediaElement.prototype.pause).not.toHaveBeenCalled();
+
+      await user.click(
+        within(player()).getByRole("button", { name: "Close the player" })
+      );
+
+      expect(
+        screen.queryByRole("region", { name: "Player" })
+      ).not.toBeInTheDocument();
     });
   });
 });

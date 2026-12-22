@@ -10,18 +10,17 @@ import JukeboxCard from "@/features/Jukebox/components/JukeboxCard";
 import JukeboxCategoryGrid from "@/features/Jukebox/components/JukeboxCategoryGrid";
 import JukeboxCategoryNav from "@/features/Jukebox/components/JukeboxCategoryNav";
 import JukeboxHeader from "@/features/Jukebox/components/JukeboxHeader";
-import JukeboxPlayerBar from "@/features/Jukebox/components/JukeboxPlayerBar";
 import JukeboxSkeleton from "@/features/Jukebox/components/JukeboxSkeleton";
 import {
   useCategories,
   useCategory,
 } from "@/features/Jukebox/hooks/useJukebox";
-import { useJukeboxPlayer } from "@/features/Jukebox/hooks/useJukeboxPlayer";
+import { useJukeboxPlayerContext } from "@/features/Jukebox/contexts/JukeboxPlayerContext";
 
 // La catégorie choisie et la page de ses morceaux vivent dans l'URL
 // (`?cat=<id>&page=<n>`) : les pochettes et les pastilles sont des liens. Le
-// lecteur appartient à la page : la musique continue d'une catégorie à
-// l'autre.
+// lecteur appartient au layout (JukeboxPlayerProvider) : la musique continue
+// d'une catégorie à l'autre, et hors du jukebox.
 export default function JukeboxPage() {
   const { t } = useTranslation("jukebox");
   const { setBreadcrumbItems } = useBreadcrumb();
@@ -30,7 +29,7 @@ export default function JukeboxPage() {
   const parsedPage = Number(searchParams.get("page"));
   const page = Number.isInteger(parsedPage) && parsedPage > 0 ? parsedPage : 1;
 
-  const player = useJukeboxPlayer();
+  const player = useJukeboxPlayerContext();
   const categories = useCategories();
   // Même requête que la vue de la catégorie : elle situe sa racine.
   const selectedCategory = useCategory(selectedCategoryId ?? undefined);
@@ -108,7 +107,6 @@ export default function JukeboxPage() {
             />
           )}
           {renderContent()}
-          <JukeboxPlayerBar player={player} />
         </div>
       </PageShell>
     </>

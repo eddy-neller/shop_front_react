@@ -191,7 +191,9 @@ utilisateur, et le Forum en dernier.
       tourne au survol) et en pastilles ; une catégorie s'ouvre comme une
       playlist (pochette, parents, chiffres, bouton « Écouter »), puis ses
       sous-catégories et la liste de ses morceaux (rang, écoutes, durée).
-      Un lecteur unique, collé au bas de l'écran, remplace une balise
+      Un lecteur unique, collé au bas de l'écran sur tout le site (monté
+      dans le layout, il continue quand on quitte le jukebox, jusqu'à ce
+      qu'on le ferme), remplace une balise
       `<audio>` par morceau : précédent / suivant, progression, volume,
       enchaînement des morceaux de la page, lecture aléatoire (le morceau
       en cours en tête, la suite mélangée ; « Écouter » part alors d'un

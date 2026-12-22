@@ -19,6 +19,8 @@ import {
 import { useBreadcrumbItems } from "@/contexts/BreadcrumbContext";
 import { getAuthToken } from "@/lib/auth/authSession";
 import { useLogout } from "@/features/Auth/hooks/useLogout";
+import JukeboxPlayerDock from "@/features/Jukebox/components/JukeboxPlayerDock";
+import { JukeboxPlayerProvider } from "@/features/Jukebox/contexts/JukeboxPlayerContext";
 import {
   removeAuthLogoutListener,
   setupAuthLogoutListener,
@@ -53,8 +55,9 @@ function MainLayout() {
     }
   }, [isAuthenticated]);
 
+  // Le lecteur du jukebox vit ici : il continue de jouer d'une page à l'autre.
   return (
-    <>
+    <JukeboxPlayerProvider>
       <Helmet>
         <title>{t("meta.brand")}</title>
         <meta name="description" content={t("meta.description")} />
@@ -95,10 +98,11 @@ function MainLayout() {
           </Breadcrumb>
         )}
         <Outlet />
+        <JukeboxPlayerDock />
         <Footer />
       </main>
       <Toaster />
-    </>
+    </JukeboxPlayerProvider>
   );
 }
 

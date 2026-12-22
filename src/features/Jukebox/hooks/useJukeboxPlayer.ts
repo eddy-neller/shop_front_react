@@ -32,11 +32,13 @@ interface Playback {
 type AudioEvent = SyntheticEvent<HTMLAudioElement>;
 
 // Le lecteur unique du jukebox : une file de morceaux et la balise <audio>
-// qui la joue. La page le détient ; la barre de lecture affiche son état et
-// les listes de morceaux le lancent, comme les commandes du système (Media
-// Session).
+// qui la joue. JukeboxPlayerProvider le détient pour tout le site ; la barre
+// de lecture affiche son état et les listes de morceaux le lancent, comme les
+// commandes du système (Media Session).
 export const useJukeboxPlayer = () => {
-  const { t } = useTranslation("jukebox");
+  // Monté dans le layout : il n'attend pas les traductions du jukebox, déjà
+  // chargées quand un morceau joue.
+  const { t } = useTranslation("jukebox", { useSuspense: false });
   const audioRef = useRef<HTMLAudioElement>(null);
   const [playback, setPlayback] = useState<Playback>({
     queue: null,
