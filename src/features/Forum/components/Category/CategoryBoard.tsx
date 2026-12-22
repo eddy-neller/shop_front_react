@@ -18,7 +18,12 @@ export default function CategoryBoard({ root }: CategoryBoardProps) {
   return (
     <CategoryCard
       title={
-        <Link to={`/forum/category/${root.id}`} className="hover:underline">
+        // Coloré comme les liens des forums : la page de la racine montre aussi
+        // les sujets posés directement dans la racine.
+        <Link
+          to={`/forum/category/${root.id}`}
+          className="text-primary hover:underline"
+        >
           {name}
         </Link>
       }
