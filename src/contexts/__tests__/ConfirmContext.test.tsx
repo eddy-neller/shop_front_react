@@ -2,6 +2,12 @@ import { render, renderHook, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import i18n from "@/i18n";
 import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
   ConfirmProvider,
   useConfirm,
   type ConfirmOptions,
@@ -136,6 +142,49 @@ describe("ConfirmContext", () => {
     await waitFor(() => expect(first).toHaveBeenCalledWith(false));
     await user.click(screen.getByRole("button", { name: "Confirm" }));
     await waitFor(() => expect(second).toHaveBeenCalledWith(true));
+  });
+
+  it("should give the focus back to the button that asked", async () => {
+    const user = userEvent.setup();
+    setup();
+    const ask = screen.getByRole("button", { name: "Ask" });
+    await user.click(ask);
+    await user.click(await screen.findByRole("button", { name: "Cancel" }));
+
+    await waitFor(() => expect(ask).toHaveFocus());
+  });
+
+  it("should give the focus back to the menu button when a menu item asked", async () => {
+    const Menu = () => {
+      const confirm = useConfirm();
+      return (
+        <DropdownMenu>
+          <DropdownMenuTrigger>Actions</DropdownMenuTrigger>
+          <DropdownMenuContent>
+            <DropdownMenuItem
+              onSelect={() => {
+                void confirm({ title: "Archive them?" });
+              }}
+            >
+              Archive
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      );
+    };
+    const user = userEvent.setup();
+    render(
+      <ConfirmProvider>
+        <Menu />
+      </ConfirmProvider>
+    );
+    await user.click(screen.getByRole("button", { name: "Actions" }));
+    await user.click(await screen.findByRole("menuitem", { name: "Archive" }));
+    await user.click(await screen.findByRole("button", { name: "Cancel" }));
+
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: "Actions" })).toHaveFocus()
+    );
   });
 
   it("should throw when used outside a ConfirmProvider", () => {
