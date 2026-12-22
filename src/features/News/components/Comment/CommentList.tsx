@@ -12,6 +12,7 @@ import {
 } from "@/features/News/hooks/useComments";
 import type { NewsComment } from "@/features/News/types/news";
 import { readPageParam, setPageParam } from "@/lib/utils/pageParam";
+import { useConfirm } from "@/contexts/ConfirmContext";
 
 interface CommentListProps {
   readonly articleId: string;
@@ -21,15 +22,19 @@ interface CommentListProps {
 // l'URL (`?page=2`).
 export default function CommentList({ articleId }: CommentListProps) {
   const { t } = useTranslation("news-comment");
+  const confirm = useConfirm();
   const [searchParams, setSearchParams] = useSearchParams();
   const page = readPageParam(searchParams);
   const { data, isPending, isError } = useComments(articleId, page);
   const deleteMutation = useDeleteComment();
 
-  const handleDelete = (comment: NewsComment) => {
-    if (!window.confirm(t("confirm.delete"))) {
-      return;
-    }
+  const handleDelete = async (comment: NewsComment) => {
+    const confirmed = await confirm({
+      title: t("confirm.delete"),
+      confirmLabel: t("actions.delete"),
+      destructive: true,
+    });
+    if (!confirmed) return;
 
     deleteMutation.mutate(comment.id, {
       onSuccess: () => toast.success(t("toast.deleteSuccess")),

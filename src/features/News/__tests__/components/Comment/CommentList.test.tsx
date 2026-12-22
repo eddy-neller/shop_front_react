@@ -6,6 +6,7 @@ import { setSearchParams } from "@/lib/utils/tests/mocks/mockRouterHelper";
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderComponentAbility } from "@/lib/utils/tests/renderComponent";
+import { answerConfirm } from "@/lib/utils/tests/base-tests";
 import type { UserType } from "@/lib/utils/tests/userTypes";
 import rawComments from "@/features/News/__tests__/fixtures/comments.json";
 import type { NewsComment } from "@/features/News/types/news";
@@ -90,11 +91,15 @@ describe("CommentList", () => {
 
   it("should delete a comment once confirmed", async () => {
     const user = userEvent.setup();
-    vi.spyOn(window, "confirm").mockReturnValueOnce(true);
     vi.mocked(deleteComment).mockResolvedValueOnce(undefined);
     setup("UserMember");
     await user.click(
       await screen.findByRole("button", { name: "Delete the comment" })
+    );
+    await answerConfirm(
+      user,
+      "Are you sure you want to delete this comment?",
+      "Delete the comment"
     );
     await waitFor(() =>
       expect(deleteComment).toHaveBeenCalledWith(ownComment.id)
@@ -104,21 +109,32 @@ describe("CommentList", () => {
 
   it("should keep the comment when the deletion is not confirmed", async () => {
     const user = userEvent.setup();
-    vi.spyOn(window, "confirm").mockReturnValueOnce(false);
     setup("UserMember");
     await user.click(
       await screen.findByRole("button", { name: "Delete the comment" })
+    );
+    await answerConfirm(
+      user,
+      "Are you sure you want to delete this comment?",
+      "Cancel"
+    );
+    await waitFor(() =>
+      expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument()
     );
     expect(deleteComment).not.toHaveBeenCalled();
   });
 
   it("should report a failed deletion", async () => {
     const user = userEvent.setup();
-    vi.spyOn(window, "confirm").mockReturnValueOnce(true);
     vi.mocked(deleteComment).mockRejectedValueOnce(new Error("Forbidden"));
     setup("UserMember");
     await user.click(
       await screen.findByRole("button", { name: "Delete the comment" })
+    );
+    await answerConfirm(
+      user,
+      "Are you sure you want to delete this comment?",
+      "Delete the comment"
     );
     await waitFor(() =>
       expect(toast.error).toHaveBeenCalledWith(
