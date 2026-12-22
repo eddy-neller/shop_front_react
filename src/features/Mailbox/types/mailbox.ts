@@ -50,7 +50,8 @@ export interface ReceivedMessageModerationPayload {
 export interface ReceivedMessageListParams {
   page: number;
   itemsPerPage: number;
-  state?: MessageState;
+  // Un état, ou plusieurs (`state[]=unread&state[]=read`).
+  state?: MessageState | MessageState[];
 }
 
 // Onglets de la boîte, gardés dans l'URL (`?tab=archived`).

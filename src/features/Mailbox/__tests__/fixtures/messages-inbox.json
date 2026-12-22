@@ -1,0 +1,46 @@
+[
+  {
+    "id": "c3000000-0000-4000-8000-000000000004",
+    "state": "read",
+    "subject": "Release notes",
+    "body": "The new version is online.",
+    "sender": {
+      "userAccountId": "b2000000-0000-4000-8000-000000000003",
+      "username": "chloe"
+    },
+    "createdAt": "2026-12-21T10:00:00+00:00",
+    "updatedAt": "2026-12-21T12:00:00+00:00"
+  },
+  {
+    "id": "c3000000-0000-4000-8000-000000000001",
+    "state": "unread",
+    "subject": "Dinner on Friday",
+    "body": "Are you free on Friday evening?",
+    "sender": {
+      "userAccountId": "b2000000-0000-4000-8000-000000000002",
+      "username": "bruno"
+    },
+    "createdAt": "2026-12-20T18:00:00+00:00",
+    "updatedAt": "2026-12-20T18:00:00+00:00"
+  },
+  {
+    "id": "c3000000-0000-4000-8000-000000000002",
+    "state": "read",
+    "subject": "Forum rules",
+    "body": "Please read the forum rules before posting.",
+    "sender": {
+      "userAccountId": "b2000000-0000-4000-8000-000000000003",
+      "username": "chloe"
+    },
+    "createdAt": "2026-12-18T09:00:00+00:00",
+    "updatedAt": "2026-12-19T09:00:00+00:00"
+  },
+  {
+    "id": "c3000000-0000-4000-8000-000000000003",
+    "state": "read",
+    "subject": "Welcome aboard",
+    "body": "Welcome to E.N Develop!",
+    "createdAt": "2026-12-01T09:00:00+00:00",
+    "updatedAt": "2026-12-02T09:00:00+00:00"
+  }
+]

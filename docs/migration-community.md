@@ -31,9 +31,10 @@ l'instant, avec les contournements notés dans le suivi.
       réservé à l'administrateur. Sans lui, ni la demande de contact ni le
       choix des destinataires d'un message n'ont de liste déroulante comme sur
       en_develop (`other-users`).
-- [ ] **Filtre multi-états de `GET /community/mailbox/received`**
+- [x] **Filtre multi-états de `GET /community/mailbox/received`**
       (`state[]=unread&state[]=read`), pour une boîte de réception triée par
-      date comme sur en_develop, sans charger tous les non lus à part.
+      date comme sur en_develop, sans charger tous les non lus à part
+      (service_community, branche `fix/mailbox-state-list`).
 - [ ] **Avatar et rôle de l'auteur d'un message du forum.** en_develop les
       montrait sous le pseudo ; `service_community` ne les connaît pas, la
       carte montre les initiales et pas de rôle.
@@ -224,10 +225,7 @@ utilisateur, et le Forum en dernier.
       Différences imposées par le back : les destinataires se choisissent parmi
       les contacts (jusqu'à 8, la borne du back), plus le membre du lien, faute
       d'annuaire pour un membre. Sujet limité à 80 caractères (100 sur
-      en_develop). L'API ne filtrant que sur un état, la boîte de réception
-      charge tous ses non lus (80 au plus, la borne du back) en tête de la
-      première page, puis les lus paginés : sur en_develop, les deux étaient
-      mêlés par date. Ajout : « Supprimer définitivement » dans la corbeille
+      en_develop). Ajout : « Supprimer définitivement » dans la corbeille
       (`DELETE`), une boîte étant pleine à 2 000 messages. Pas d'onglet des
       messages envoyés, absent d'en_develop, bien que l'API les serve
       (`/mailbox/sent`).

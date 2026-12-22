@@ -19,51 +19,35 @@ import type {
 import { mailboxKeys } from "@/lib/utils/queryKeys";
 
 export const MESSAGES_PER_PAGE = 30;
-// Une boîte est pleine à 80 messages non lus : une page de l'API les contient
-// tous (100 au plus).
-export const UNREAD_LIMIT = 100;
 // Le compteur de la navigation se relit toutes les 30 s, comme sur en_develop.
 export const MAILBOX_COUNT_INTERVAL = 30_000;
 
-const TAB_STATE: Record<Exclude<MailboxTab, "inbox">, MessageState> = {
+// La boîte de réception mêle non lus et lus, comme sur en_develop.
+const TAB_STATES: Record<MailboxTab, MessageState | MessageState[]> = {
+  inbox: ["unread", "read"],
   archived: "archived",
   deleted: "deleted",
 };
 
-const useReceivedPage = (params: ReceivedMessageListParams, enabled = true) => {
-  const userId = useAuthUser()?.id;
-
-  return useQuery({
-    queryKey: mailboxKeys.received(userId, params),
-    queryFn: ({ signal }) => getReceivedMessages(params, signal),
-    enabled: enabled && !!userId,
-  });
-};
-
-// Les messages d'un onglet. La boîte de réception est celle d'en_develop, non
-// lus et lus ; l'API ne filtrant que sur un état, ses non lus (80 au plus)
-// viennent tous en tête de la première page, puis les lus, paginés.
+// Les messages d'un onglet, les plus récents d'abord.
 export const useMailboxMessages = (tab: MailboxTab, page: number) => {
-  const isInbox = tab === "inbox";
-  const unread = useReceivedPage(
-    { page: 1, itemsPerPage: UNREAD_LIMIT, state: "unread" },
-    isInbox && page === 1
-  );
-  const listed = useReceivedPage({
+  const userId = useAuthUser()?.id;
+  const params: ReceivedMessageListParams = {
     page,
     itemsPerPage: MESSAGES_PER_PAGE,
-    state: isInbox ? "read" : TAB_STATE[tab],
+    state: TAB_STATES[tab],
+  };
+  const { data, isPending, isError } = useQuery({
+    queryKey: mailboxKeys.received(userId, params),
+    queryFn: ({ signal }) => getReceivedMessages(params, signal),
+    enabled: !!userId,
   });
-  const withUnread = isInbox && page === 1;
 
   return {
-    items: [
-      ...(withUnread ? (unread.data?.items ?? []) : []),
-      ...(listed.data?.items ?? []),
-    ],
-    totalPages: listed.data?.totalPages ?? 1,
-    isPending: listed.isPending || (withUnread && unread.isPending),
-    isError: listed.isError || (withUnread && unread.isError),
+    items: data?.items ?? [],
+    totalPages: data?.totalPages ?? 1,
+    isPending,
+    isError,
   };
 };
 

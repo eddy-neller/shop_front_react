@@ -12,7 +12,7 @@ import {
   makeAxiosError,
   makeValidationError422,
 } from "@/lib/utils/tests/axiosHelper";
-import rawUnread from "@/features/Mailbox/__tests__/fixtures/messages-unread.json";
+import rawInbox from "@/features/Mailbox/__tests__/fixtures/messages-inbox.json";
 import rawRead from "@/features/Mailbox/__tests__/fixtures/messages-read.json";
 import rawMessage from "@/features/Mailbox/__tests__/fixtures/message.json";
 import rawDeleted from "@/features/Mailbox/__tests__/fixtures/message-deleted.json";
@@ -65,7 +65,7 @@ import {
 } from "@/features/Contact/lib/api/contacts";
 import { getMember, getMyMember } from "@/features/User/lib/api/member";
 
-const unread = rawUnread as ReceivedMessage[];
+const inbox = rawInbox as ReceivedMessage[];
 const read = rawRead as ReceivedMessage[];
 const message = rawMessage as ReceivedMessage;
 const deleted = rawDeleted as ReceivedMessage;
@@ -93,8 +93,8 @@ describe("Mailbox pages", () => {
     vi.mocked(getReceivedMessages).mockImplementation(
       (params: ReceivedMessageListParams) =>
         Promise.resolve(
-          params.state === "unread"
-            ? { items: unread, totalItems: 1, totalPages: 1 }
+          Array.isArray(params.state)
+            ? { items: inbox, totalItems: 4, totalPages: 1 }
             : { items: read, totalItems: 2, totalPages: 1 }
         )
     );
@@ -126,16 +126,17 @@ describe("Mailbox pages", () => {
       ).toHaveAttribute("href", "/user");
     });
 
-    it("should list the unread messages first, then the read ones", async () => {
+    it("should list the unread and read messages newest first", async () => {
       setup("/user/mailbox");
       const list = await screen.findByRole("list", { name: "Inbox" });
       const links = within(list).getAllByRole("link");
       expect(links.map((link) => link.textContent)).toEqual([
+        "Release notes",
         "Unread : Dinner on Friday",
         "Forum rules",
         "Welcome aboard",
       ]);
-      expect(links[0]).toHaveAttribute("href", `/user/mailbox/${message.id}`);
+      expect(links[1]).toHaveAttribute("href", `/user/mailbox/${message.id}`);
       // Auteur supprimé.
       expect(within(list).getByText("Former member")).toBeInTheDocument();
     });
@@ -162,7 +163,7 @@ describe("Mailbox pages", () => {
       await waitFor(() =>
         expect(moderateReceivedMessages).toHaveBeenCalledWith({
           state: "archived",
-          messages: [read[0].id],
+          messages: [inbox[2].id],
         })
       );
       expect(toast.success).toHaveBeenCalledWith("1 message updated.");

@@ -3,13 +3,12 @@ import { waitFor } from "@testing-library/react";
 import { QueryClient } from "@tanstack/react-query";
 import { useAuthUser } from "@/features/Auth/hooks/useAuthSession";
 import { renderHookTest } from "@/lib/utils/tests/renderHook";
-import rawUnread from "@/features/Mailbox/__tests__/fixtures/messages-unread.json";
+import rawInbox from "@/features/Mailbox/__tests__/fixtures/messages-inbox.json";
 import rawRead from "@/features/Mailbox/__tests__/fixtures/messages-read.json";
 import rawMessage from "@/features/Mailbox/__tests__/fixtures/message.json";
 import rawSent from "@/features/Mailbox/__tests__/fixtures/sent-message.json";
 import type {
   ReceivedMessage,
-  ReceivedMessageListParams,
   SentMessage,
 } from "@/features/Mailbox/types/mailbox";
 import { mailboxKeys } from "@/lib/utils/queryKeys";
@@ -34,7 +33,6 @@ import {
 import {
   MAILBOX_COUNT_INTERVAL,
   MESSAGES_PER_PAGE,
-  UNREAD_LIMIT,
   useChangeMessageState,
   useDeleteMessage,
   useMailboxMessages,
@@ -44,7 +42,7 @@ import {
   useUnreadMessageCount,
 } from "@/features/Mailbox/hooks/useMailbox";
 
-const unread = rawUnread as ReceivedMessage[];
+const inbox = rawInbox as ReceivedMessage[];
 const read = rawRead as ReceivedMessage[];
 const message = rawMessage as ReceivedMessage;
 const sent = rawSent as SentMessage;
@@ -56,50 +54,45 @@ const pageOf = (items: ReceivedMessage[], totalPages = 1) => ({
   totalPages,
 });
 
-// Réponses selon l'état demandé, comme le ferait l'API.
-const serveByState = () =>
-  vi
-    .mocked(getReceivedMessages)
-    .mockImplementation((params: ReceivedMessageListParams) =>
-      Promise.resolve(
-        params.state === "unread" ? pageOf(unread) : pageOf(read, 3)
-      )
-    );
-
 describe("useMailboxMessages", () => {
   beforeEach(() => {
     vi.mocked(useAuthUser).mockReturnValue(member);
   });
 
-  it("should put every unread message before the read ones on the first inbox page", async () => {
-    serveByState();
+  it("should list the unread and read messages of the inbox in one page", async () => {
+    vi.mocked(getReceivedMessages).mockResolvedValueOnce(pageOf(inbox, 3));
     const { result } = renderHookTest({
       useHook: () => useMailboxMessages("inbox", 1),
     });
     await waitFor(() => expect(result.current.isPending).toBe(false));
-    expect(result.current.items.map((item) => item.id)).toEqual([
-      ...unread.map((item) => item.id),
-      ...read.map((item) => item.id),
-    ]);
+    expect(result.current.items).toEqual(inbox);
     expect(result.current.totalPages).toBe(3);
+    expect(getReceivedMessages).toHaveBeenCalledTimes(1);
     expect(getReceivedMessages).toHaveBeenCalledWith(
-      { page: 1, itemsPerPage: UNREAD_LIMIT, state: "unread" },
-      expect.any(AbortSignal)
-    );
-    expect(getReceivedMessages).toHaveBeenCalledWith(
-      { page: 1, itemsPerPage: MESSAGES_PER_PAGE, state: "read" },
+      {
+        page: 1,
+        itemsPerPage: MESSAGES_PER_PAGE,
+        state: ["unread", "read"],
+      },
       expect.any(AbortSignal)
     );
   });
 
-  it("should list only read messages past the first inbox page", async () => {
-    serveByState();
+  it("should keep both states on the next inbox pages", async () => {
+    vi.mocked(getReceivedMessages).mockResolvedValueOnce(pageOf(read, 3));
     const { result } = renderHookTest({
       useHook: () => useMailboxMessages("inbox", 2),
     });
     await waitFor(() => expect(result.current.isPending).toBe(false));
     expect(result.current.items).toEqual(read);
-    expect(getReceivedMessages).toHaveBeenCalledTimes(1);
+    expect(getReceivedMessages).toHaveBeenCalledWith(
+      {
+        page: 2,
+        itemsPerPage: MESSAGES_PER_PAGE,
+        state: ["unread", "read"],
+      },
+      expect.any(AbortSignal)
+    );
   });
 
   it("should list the archived messages of their tab", async () => {
