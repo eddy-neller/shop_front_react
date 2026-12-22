@@ -16,12 +16,17 @@ interface JukeboxCardProps {
   // Morceau chargé dans le lecteur de la page, joué ou en pause.
   readonly currentSongId?: string;
   readonly playing: boolean;
+  // Lecture aléatoire du lecteur.
+  readonly shuffle: boolean;
   // Lance le morceau `index` de `songs` ; `source` nomme la liste.
   onPlaySong: (
     songs: readonly JukeboxSong[],
     index: number,
     source: string
   ) => void;
+  // Lance toute la liste, ou met en pause celle qui joue.
+  onPlayList: (songs: readonly JukeboxSong[], source: string) => void;
+  onToggleShuffle: () => void;
 }
 
 // La catégorie choisie : sa présentation, ses sous-catégories, puis ses
@@ -32,7 +37,10 @@ export default function JukeboxCard({
   onPageChange,
   currentSongId,
   playing,
+  shuffle,
   onPlaySong,
+  onPlayList,
+  onToggleShuffle,
 }: JukeboxCardProps) {
   const { t } = useTranslation("jukebox");
   const category = useCategory(categoryId);
@@ -56,12 +64,9 @@ export default function JukeboxCard({
       <JukeboxCategoryHeader
         category={category.data}
         playing={playing && currentIndex >= 0}
-        // Reprend le morceau en cours s'il vient de cette page.
-        onPlay={
-          items.length > 0
-            ? () => playSong(Math.max(currentIndex, 0))
-            : undefined
-        }
+        onPlay={items.length > 0 ? () => onPlayList(items, title) : undefined}
+        shuffle={shuffle}
+        onToggleShuffle={onToggleShuffle}
       />
       {hasChildren && (
         <JukeboxSubcategories parentId={categoryId} count={nbChildren} />

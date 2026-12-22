@@ -11,6 +11,7 @@ import {
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { Button } from "@/components/ui/button";
+import ShuffleButton from "@/features/Jukebox/components/ShuffleButton";
 import Vinyl from "@/features/Jukebox/components/Vinyl";
 import type { JukeboxCategory } from "@/features/Jukebox/types/jukebox";
 import { coverStyle } from "@/features/Jukebox/utils/cover";
@@ -22,6 +23,8 @@ interface JukeboxCategoryHeaderProps {
   readonly playing: boolean;
   // Lance la liste ; absent quand la page n'a pas de morceau.
   onPlay?: () => void;
+  readonly shuffle: boolean;
+  onToggleShuffle: () => void;
 }
 
 const Stat = ({ icon, children }: { icon: ReactNode; children: ReactNode }) => (
@@ -38,6 +41,8 @@ export default function JukeboxCategoryHeader({
   category,
   playing,
   onPlay,
+  shuffle,
+  onToggleShuffle,
 }: JukeboxCategoryHeaderProps) {
   const { t } = useTranslation("jukebox");
 
@@ -116,6 +121,9 @@ export default function JukeboxCategoryHeader({
                 )}
                 {playing ? t("category.pause") : t("category.play")}
               </Button>
+            )}
+            {onPlay && (
+              <ShuffleButton active={shuffle} onToggle={onToggleShuffle} />
             )}
             <ul role="list" className="flex flex-wrap gap-2">
               {/* Une catégorie qui range tout dans ses sous-catégories

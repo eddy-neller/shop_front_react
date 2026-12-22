@@ -1,5 +1,11 @@
 import "@/lib/utils/tests/mocks/mockAuthHelper";
-import { act, fireEvent, screen, waitFor } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderComponentQuery } from "@/lib/utils/tests/renderComponent";
 import rawSongs from "@/features/Jukebox/__tests__/fixtures/songs.json";
@@ -170,6 +176,68 @@ describe("JukeboxPlayerBar", () => {
       screen.queryByRole("region", { name: "Player" })
     ).not.toBeInTheDocument();
   });
+  describe("shuffle", () => {
+    // Le tirage truqué ne déborde pas sur les tests suivants.
+    afterEach(() => vi.restoreAllMocks());
+
+    const shuffleButton = () =>
+      within(bar()).getByRole("button", { name: "Shuffle" });
+
+    it("should play the rest of the list in a random order", async () => {
+      // Toujours 0 : la suite de 0 devient 2, puis 1.
+      vi.spyOn(Math, "random").mockReturnValue(0);
+      const { user } = await setup();
+
+      expect(shuffleButton()).toHaveAttribute("aria-pressed", "false");
+      await user.click(shuffleButton());
+      expect(shuffleButton()).toHaveAttribute("aria-pressed", "true");
+      // Le morceau en cours continue.
+      expect(bar()).toHaveTextContent("Blue Lantern - Night Walk");
+
+      await user.click(screen.getByRole("button", { name: "Next" }));
+      expect(bar()).toHaveTextContent("Late Train");
+      await user.click(screen.getByRole("button", { name: "Next" }));
+      expect(bar()).toHaveTextContent("Quiet Harbour");
+      expect(screen.getByRole("button", { name: "Next" })).toBeDisabled();
+
+      await user.click(screen.getByRole("button", { name: "Previous" }));
+      expect(bar()).toHaveTextContent("Late Train");
+    });
+
+    it("should go back to the list order from the current song", async () => {
+      vi.spyOn(Math, "random").mockReturnValue(0);
+      const { user } = await setup();
+      await user.click(shuffleButton());
+      await user.click(screen.getByRole("button", { name: "Next" }));
+      expect(bar()).toHaveTextContent("Late Train");
+
+      await user.click(shuffleButton());
+
+      expect(shuffleButton()).toHaveAttribute("aria-pressed", "false");
+      expect(bar()).toHaveTextContent("Late Train");
+      expect(screen.getByRole("button", { name: "Next" })).toBeDisabled();
+      await user.click(screen.getByRole("button", { name: "Previous" }));
+      expect(bar()).toHaveTextContent("Quiet Harbour");
+    });
+
+    it("should shuffle the next list it starts", async () => {
+      vi.spyOn(Math, "random").mockReturnValue(0);
+      const { user } = await setup(1);
+      await user.click(shuffleButton());
+      await user.click(
+        screen.getByRole("button", { name: "Close the player" })
+      );
+
+      await user.click(screen.getByRole("button", { name: "Start" }));
+
+      expect(bar()).toHaveTextContent("Quiet Harbour");
+      expect(shuffleButton()).toHaveAttribute("aria-pressed", "true");
+      // Le reste de 1, mélangé : 2, puis 0.
+      await user.click(screen.getByRole("button", { name: "Next" }));
+      expect(bar()).toHaveTextContent("Late Train");
+    });
+  });
+
   describe("media session", () => {
     // jsdom n'a pas de Media Session : une fausse, qui garde ses commandes.
     const handlers = new Map<MediaSessionAction, MediaSessionActionHandler>();

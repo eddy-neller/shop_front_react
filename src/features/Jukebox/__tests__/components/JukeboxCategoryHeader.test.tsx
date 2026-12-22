@@ -15,7 +15,13 @@ describe("JukeboxCategoryHeader", () => {
     props: Partial<Parameters<typeof JukeboxCategoryHeader>[0]> = {}
   ) =>
     renderComponentQuery(
-      <JukeboxCategoryHeader category={category} playing={false} {...props} />
+      <JukeboxCategoryHeader
+        category={category}
+        playing={false}
+        shuffle={false}
+        onToggleShuffle={vi.fn()}
+        {...props}
+      />
     );
 
   it("should show the title, the description and the song count", () => {
@@ -66,6 +72,18 @@ describe("JukeboxCategoryHeader", () => {
     setup({ onPlay: vi.fn(), playing: true });
 
     expect(screen.getByRole("button", { name: "Pause" })).toBeInTheDocument();
+  });
+
+  it("should switch the shuffle on and off", async () => {
+    const user = userEvent.setup();
+    const onToggleShuffle = vi.fn();
+    setup({ onPlay: vi.fn(), shuffle: true, onToggleShuffle });
+
+    const shuffle = screen.getByRole("button", { name: "Shuffle" });
+    expect(shuffle).toHaveAttribute("aria-pressed", "true");
+    await user.click(shuffle);
+
+    expect(onToggleShuffle).toHaveBeenCalledTimes(1);
   });
 
   it("should offer no play button without songs", () => {

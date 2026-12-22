@@ -64,6 +64,7 @@
     "pause": "Pause",
     "previous": "Previous",
     "next": "Next",
+    "shuffle": "Shuffle",
     "seek": "Position in the song",
     "position": "{{current}} of {{duration}}",
     "volume": "Volume",

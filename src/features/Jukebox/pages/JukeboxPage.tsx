@@ -65,7 +65,10 @@ export default function JukeboxPage() {
           onPageChange={handlePageChange}
           currentSongId={player.song?.id}
           playing={player.playing}
+          shuffle={player.shuffle}
           onPlaySong={player.playAt}
+          onPlayList={player.playList}
+          onToggleShuffle={player.toggleShuffle}
         />
       );
     }

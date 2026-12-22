@@ -212,6 +212,9 @@ describe("JukeboxPage", () => {
   });
 
   describe("player", () => {
+    // Le tirage truqué ne déborde pas sur les tests suivants.
+    afterEach(() => vi.restoreAllMocks());
+
     const player = () => screen.getByRole("region", { name: "Player" });
     const audio = () => {
       const element = player().querySelector("audio");
@@ -245,6 +248,21 @@ describe("JukeboxPage", () => {
 
       expect(player()).toHaveTextContent(songs[0].title);
       expect(player()).toHaveTextContent("Jazz");
+    });
+
+    it("should start the list on a random song in shuffle mode", async () => {
+      // 0.9 : le dernier des trois morceaux.
+      vi.spyOn(Math, "random").mockReturnValue(0.9);
+      const user = userEvent.setup();
+      setup(`/jukebox?cat=${category.id}`);
+
+      await user.click(await screen.findByRole("button", { name: "Shuffle" }));
+      await user.click(screen.getByRole("button", { name: "Play" }));
+
+      expect(player()).toHaveTextContent(songs[2].title);
+      expect(
+        within(player()).getByRole("button", { name: "Shuffle" })
+      ).toHaveAttribute("aria-pressed", "true");
     });
 
     it("should keep playing in another category", async () => {

@@ -3,18 +3,28 @@ import { useTranslation } from "react-i18next";
 import { useSongListen } from "@/features/Jukebox/hooks/useJukebox";
 import { useMediaSession } from "@/features/Jukebox/hooks/useMediaSession";
 import type { JukeboxSong } from "@/features/Jukebox/types/jukebox";
+import {
+  createQueue,
+  currentIndex,
+  currentSong,
+  hasNextSong,
+  hasPreviousSong,
+  listOrder,
+  moveTo,
+  randomIndex,
+  reorder,
+  shuffledOrder,
+  type PlayQueue,
+} from "@/features/Jukebox/utils/playQueue";
 import { resolveStaticUrl } from "@/lib/utils/url";
 
 // Au-delà, « précédent » revient au début du morceau en cours.
 const RESTART_AFTER_SECONDS = 3;
 
-interface PlayerQueue {
-  // Copie de la liste lancée : la lecture continue quand le visiteur ouvre
-  // une autre catégorie ou une autre page, qui n'ont plus ces morceaux.
-  readonly songs: readonly JukeboxSong[];
-  readonly index: number;
-  // Intitulé de la catégorie d'où vient la liste.
-  readonly source: string;
+// Ensemble : le mode aléatoire décide de l'ordre de la file.
+interface Playback {
+  readonly queue: PlayQueue | null;
+  readonly shuffle: boolean;
 }
 
 type AudioEvent = SyntheticEvent<HTMLAudioElement>;
@@ -26,7 +36,11 @@ type AudioEvent = SyntheticEvent<HTMLAudioElement>;
 export const useJukeboxPlayer = () => {
   const { t } = useTranslation("jukebox");
   const audioRef = useRef<HTMLAudioElement>(null);
-  const [queue, setQueue] = useState<PlayerQueue | null>(null);
+  const [playback, setPlayback] = useState<Playback>({
+    queue: null,
+    shuffle: false,
+  });
+  const { queue, shuffle } = playback;
   const [playing, setPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   // 0 tant que le fichier n'a pas donné la sienne.
@@ -35,18 +49,21 @@ export const useJukeboxPlayer = () => {
   const [muted, setMuted] = useState(false);
   const songListen = useSongListen();
 
-  const song = queue ? queue.songs[queue.index] : undefined;
-  const hasPrevious = !!queue && queue.index > 0;
-  const hasNext = !!queue && queue.index < queue.songs.length - 1;
+  const song = queue ? currentSong(queue) : undefined;
+  const hasPrevious = !!queue && hasPreviousSong(queue);
+  const hasNext = !!queue && hasNextSong(queue);
   // Celle de l'API en attendant celle du fichier.
   const duration =
     loadedDuration > 0 ? loadedDuration : (song?.msDuration ?? 0) / 1000;
 
-  const goTo = (index: number) => {
-    if (!queue) return;
-    setQueue({ ...queue, index });
+  const setQueue = (next: PlayQueue | null) => {
+    setPlayback((prev) => ({ ...prev, queue: next }));
     setCurrentTime(0);
     setLoadedDuration(0);
+  };
+
+  const goTo = (position: number) => {
+    if (queue) setQueue(moveTo(queue, position));
   };
 
   const resume = () => {
@@ -79,9 +96,42 @@ export const useJukeboxPlayer = () => {
       return;
     }
 
-    setQueue({ songs: [...songs], index, source });
-    setCurrentTime(0);
-    setLoadedDuration(0);
+    const order = shuffle
+      ? shuffledOrder(songs.length, index)
+      : listOrder(songs.length);
+    setQueue(createQueue(songs, index, source, order));
+  };
+
+  // Lance toute la liste : au début, ou sur un morceau au hasard en mode
+  // aléatoire. Si elle joue déjà, met en pause ou reprend.
+  const playList = (songs: readonly JukeboxSong[], source: string) => {
+    if (songs.length === 0) return;
+
+    if (songs.some((item) => item.id === song?.id)) {
+      toggle();
+      return;
+    }
+
+    playAt(songs, shuffle ? randomIndex(songs.length) : 0, source);
+  };
+
+  // Mélange la suite de la file, le morceau en cours en tête ; sans le mode
+  // aléatoire, la file reprend l'ordre de la liste depuis ce morceau.
+  const toggleShuffle = () => {
+    // Tiré ici : un updater doit rester pur.
+    const drawn = queue
+      ? shuffledOrder(queue.songs.length, currentIndex(queue))
+      : [];
+
+    setPlayback((prev) => ({
+      shuffle: !prev.shuffle,
+      queue:
+        prev.queue &&
+        reorder(
+          prev.queue,
+          prev.shuffle ? listOrder(prev.queue.songs.length) : drawn
+        ),
+    }));
   };
 
   const seek = (time: number) => {
@@ -92,14 +142,14 @@ export const useJukeboxPlayer = () => {
   };
 
   const next = () => {
-    if (queue && hasNext) goTo(queue.index + 1);
+    if (queue && hasNext) goTo(queue.position + 1);
   };
 
   const previous = () => {
     if (!queue) return;
 
     if (hasPrevious && currentTime <= RESTART_AFTER_SECONDS) {
-      goTo(queue.index - 1);
+      goTo(queue.position - 1);
     } else {
       seek(0);
     }
@@ -118,8 +168,6 @@ export const useJukeboxPlayer = () => {
     audioRef.current?.pause();
     setQueue(null);
     setPlaying(false);
-    setCurrentTime(0);
-    setLoadedDuration(0);
   };
 
   useMediaSession({
@@ -181,9 +229,12 @@ export const useJukeboxPlayer = () => {
     duration,
     volume,
     muted,
+    shuffle,
     hasNext,
     audioProps,
     playAt,
+    playList,
+    toggleShuffle,
     toggle,
     next,
     previous,

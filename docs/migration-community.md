@@ -193,7 +193,9 @@ utilisateur, et le Forum en dernier.
       sous-catégories et la liste de ses morceaux (rang, écoutes, durée).
       Un lecteur unique, collé au bas de l'écran, remplace une balise
       `<audio>` par morceau : précédent / suivant, progression, volume,
-      enchaînement des morceaux de la page, et la musique continue d'une
+      enchaînement des morceaux de la page, lecture aléatoire (le morceau
+      en cours en tête, la suite mélangée ; « Écouter » part alors d'un
+      morceau au hasard), et la musique continue d'une
       catégorie à l'autre. Il passe par la Media Session du système (titre
       affiché par l'OS, touches multimédia, casque, écran de verrouillage).
       Une écoute compte toujours quand la lecture part du début ; le

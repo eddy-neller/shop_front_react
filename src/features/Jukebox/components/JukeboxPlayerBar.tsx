@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
+import ShuffleButton from "@/features/Jukebox/components/ShuffleButton";
 import Vinyl from "@/features/Jukebox/components/Vinyl";
 import type { JukeboxPlayer } from "@/features/Jukebox/hooks/useJukeboxPlayer";
 import { formatDuration } from "@/lib/utils/helper";
@@ -120,6 +121,12 @@ export default function JukeboxPlayerBar({ player }: JukeboxPlayerBarProps) {
             plus large, elles s'empilent au centre. */}
         <div className="contents md:col-start-2 md:row-start-1 md:flex md:flex-col md:gap-1.5">
           <div className="col-start-2 row-start-1 flex items-center justify-center gap-1 sm:gap-2">
+            {/* Sur mobile, le bouton de l'en-tête de la playlist suffit. */}
+            <ShuffleButton
+              active={player.shuffle}
+              onToggle={player.toggleShuffle}
+              className="hidden sm:inline-flex"
+            />
             <Button
               type="button"
               variant="ghost"
