@@ -96,7 +96,8 @@ export default function Header() {
           </span>
         </Link>
 
-        <div className="hidden items-center gap-1 md:flex">
+        {/* `xl` : la barre complète demande environ 1100 px en français */}
+        <div className="hidden items-center gap-1 xl:flex">
           {LEADING_NAV_ITEMS.map(renderLink)}
           {MODULE_NAV_ITEMS.length > 0 && (
             <ModulesMenu items={MODULE_NAV_ITEMS} />

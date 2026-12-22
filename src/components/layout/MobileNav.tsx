@@ -55,7 +55,7 @@ function MobileNavList({ items, pathname }: MobileNavListProps) {
   );
 }
 
-// Menu burger des petits écrans : liens principaux, puis modules.
+// Menu burger, sous `xl` (voir Header) : liens principaux, puis modules.
 export default function MobileNav({ items, modules }: MobileNavProps) {
   const { t } = useTranslation("navbar");
   const { pathname } = useLocation();
@@ -63,7 +63,7 @@ export default function MobileNav({ items, modules }: MobileNavProps) {
   return (
     <Sheet>
       <SheetTrigger
-        className={cn(NAV_ITEM_CLASS, "w-11 px-0 md:hidden")}
+        className={cn(NAV_ITEM_CLASS, "w-11 px-0 xl:hidden")}
         aria-label={t("openMenu")}
       >
         <Menu className="h-5 w-5" aria-hidden="true" />

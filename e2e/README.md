@@ -39,7 +39,8 @@ tourne déjà.
 | `support/env.ts`       | comptes (`.env.e2e`), port, chemins des sessions                  |
 | `support/fixtures.ts`  | `test` étendu (`header`, `openContext`), aides de connexion       |
 | `auth.setup.ts`        | projet `setup` : vérifie la pile, enregistre une session par rôle |
-| `auth/*.spec.ts`       | les scénarios                                                     |
+| `auth/*.spec.ts`       | les scénarios d'authentification                                  |
+| `layout/*.spec.ts`     | largeur du header                                                 |
 
 Les sessions du setup sont dans `e2e/.auth/` (ignoré par git) et réutilisées
 tant que le jeton vaut encore 5 minutes.
