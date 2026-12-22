@@ -71,7 +71,11 @@ export default function PostList({ topic }: PostListProps) {
   return (
     <div className="flex flex-col gap-4">
       {pagination}
-      <div className="overflow-hidden rounded-xl border bg-card">
+      {/* `overflow-clip` et non `overflow-hidden` : un conteneur `hidden`
+          défile, et le navigateur alignerait l'ancre d'un message sur son
+          bord à lui, sous l'en-tête fixe, au lieu de garder son
+          `scroll-mt-24`. */}
+      <div className="overflow-clip rounded-xl border bg-card">
         <div
           aria-hidden="true"
           className="hidden border-b bg-muted px-4 py-3 text-sm font-bold md:grid md:grid-cols-[10rem_1fr] md:gap-4"
