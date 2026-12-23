@@ -6,6 +6,7 @@ import { Helmet } from "react-helmet-async";
 import { useTranslation } from "react-i18next";
 import Header from "@/components/layout/Header";
 import NavigationProgress from "@/components/layout/NavigationProgress";
+import SkipLink from "@/components/layout/SkipLink";
 import Footer from "@/components/layout/Footer";
 import { Toaster } from "@/components/ui/sonner";
 import { useIsAuthenticated } from "@/features/Auth/hooks/useAuthSession";
@@ -27,6 +28,8 @@ import {
   removeAuthLogoutListener,
   setupAuthLogoutListener,
 } from "@/features/Auth/utils/authEventListener";
+
+const CONTENT_ID = "content";
 
 function MainLayout() {
   const location = useLocation();
@@ -64,6 +67,7 @@ function MainLayout() {
         <title>{t("meta.brand")}</title>
         <meta name="description" content={t("meta.description")} />
       </Helmet>
+      <SkipLink targetId={CONTENT_ID} />
       <ScrollToTop />
       <NavigationProgress />
       {/* Colonne pleine hauteur : le footer reste en bas d'une page courte */}
@@ -71,7 +75,11 @@ function MainLayout() {
         <Header />
         {/* Prend le fond de la page quand elle en a un : le lecteur du jukebox,
             posé sous elle, laisserait voir celui du site de chaque côté. */}
-        <main className="flex flex-1 flex-col text-foreground/70 has-[>.bg-page]:bg-page">
+        <main
+          id={CONTENT_ID}
+          tabIndex={-1}
+          className="flex flex-1 flex-col text-foreground/70 outline-none has-[>.bg-page]:bg-page"
+        >
           {/* Attente des traductions de la page : l'en-tête reste affiché. En
               changeant de page, l'ancienne reste jusqu'à ce que la nouvelle
               soit prête. */}
