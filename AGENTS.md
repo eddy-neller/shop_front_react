@@ -37,6 +37,8 @@ Use the existing feature-first layout.
   adjusts the spacing only when a page needs another one.
   `MainLayout` is a full-height column and the page root fills it with `grow`:
   never `min-h-screen` on a page, it pushes the footer below the screen.
+- `src/components/layout/StatusPage.tsx`: a page reduced to one centered card
+  (icon, title, message, actions), used by the 404 and error pages.
 - `src/components/layout/PageHeader.tsx`: the centered `h1` + tagline of the
   public pages (`<PageHeader title={…}>tagline</PageHeader>`).
 - `src/components/category/`: frames of the category modules (Gallery,
@@ -152,6 +154,17 @@ Both outlets follow the session as it changes (another tab, a 401): an open
 protected page redirects to `/login` the moment the session ends. On sign-in,
 `GuestOnlyOutlet` and `useLogin` both send the user to the page requested
 before login (`state.from`, read by `readRequestedPath`), else to `/user`.
+
+**Pages load on demand**: a route takes its page through
+`lazy={page(() => import("@/…"))}`, never a direct import, so each page ships
+in its own file. Two exceptions stay in the main file: `HomePage`, and
+`RouteErrorPage`, which is shown when a file is missing.
+
+**Errors**: `RouteErrorPage` replaces a page that crashes or whose file cannot
+be loaded. It is the `errorElement` of a route placed under `MainLayout` (the
+header, the footer and the jukebox stay) and of the root route (a crash of the
+layout itself). Declare new pages inside the first one. Its texts live in
+`common`, already loaded: another namespace could be missing too.
 
 `MainLayout` renders `<Hero />` only on `/`; other pages render the breadcrumb
 chain from `BreadcrumbContext`. It also mounts the Sonner `<Toaster />` and the
@@ -366,6 +379,14 @@ through `VITE_API_URL` / `VITE_STATIC_URL` (directly or via `httpClient` /
     session is not the one refused
   - `/login` is exempt; a network error keeps the session.
 - **`lib/api/contact.ts`** — top-level (non-feature) API call.
+- **`lib/api/queryClient.ts`** — `createQueryClient()`, the app's React Query
+  settings. A failed query is retried only for a passing failure (no response,
+  5xx), never when the API refuses it (4xx). Data stays fresh for 30 s
+  (`DEFAULT_STALE_TIME`): coming back to a page does not call the API again, so
+  **a mutation must invalidate everything it changes** — no refetch at mount
+  will make up for it. Set `staleTime: 0` in the hook of a list announced by a
+  live counter (`useMailboxMessages`, `useContacts`) or that must be exact
+  (`useCart`).
 - **`lib/utils/queryKeys.ts`** — TanStack Query key factories. Add new keys
   here, never inline. Current: `userKeys.all | me() | detail(id) | others(id)`.
   **Per-user data must index its key on the account id** (e.g.
@@ -567,10 +588,17 @@ For password-related logic, **reuse `PASSWORD_REGEX` and constants from
     (`news`, `news-comment` → `features/News/locales/…`; `contact` →
     `features/Contact/locales/…`; `mailbox` → `features/Mailbox/locales/…`;
     `forum`, `forum-sujet`, `forum-message` → `features/Forum/locales/…`).
-- When **adding a new namespace**: register it in the `ns` array of
-  `src/i18n.ts`, ensure both `en` and `fr` JSON files exist, and add a routing
-  rule to the `resourcesToBackend` callback if the namespace lives outside
-  `src/locales/`.
+- **The `ns` array of `src/i18n.ts` is loaded at startup**: it holds only the
+  layout's namespaces (`common`, `navbar`). The others load when a component
+  first calls `useTranslation(ns)`, which suspends it until they arrive.
+  `MainLayout` has a `<Suspense>` around the page and `Header` one around the
+  member's links. A component rendered elsewhere in the layout with its own
+  namespace needs one too: without it, showing it outside a navigation (at
+  sign-in, on a click) breaks the whole site.
+- When **adding a new namespace**: ensure both `en` and `fr` JSON files exist,
+  and add a routing rule to the `resourcesToBackend` callback if the namespace
+  lives outside `src/locales/` (`i18n.test.ts` fails without it). Do not add it
+  to the `ns` array.
 - The header language switcher (`components/layout/Header.tsx`) calls
   `queryClient.invalidateQueries()` + `refetchQueries({ type: "active" })` after
   `i18n.changeLanguage` so server data re-fetches with the new `Accept-Language`
@@ -646,6 +674,7 @@ For password-related logic, **reuse `PASSWORD_REGEX` and constants from
   ambient — `tsconfig.app.json` has `"types": ["vitest/globals"]`).
 - Test discovery: `src/**/*.test.{ts,tsx}` and `src/**/__tests__/**/*.{ts,tsx}`.
 - Setup file `src/setupTests.ts`: imports `@testing-library/jest-dom/vitest`,
+  loads every translation namespace up front (the app loads them on demand),
   resets `i18n` to `en` before each test, polyfills `scrollTo` /
   `URL.createObjectURL` / `matchMedia`, and trims Testing Library's verbose DOM
   dump. `vi.clearAllMocks()` runs before each test; `cleanup()` after.
@@ -664,7 +693,9 @@ Pick the **smallest helper that fits**, never re-build providers manually:
   `createMemoryRouter(AppRoutes)` with HelmetProvider + BreadcrumbProvider +
   AbilityContext + QueryClientProvider + Suspense. Mocks `RequireAuthOutlet` to a
   passthrough `<Outlet />` so protected pages render unconditionally. Use for
-  **page integration tests**. It also returns the `router`: call
+  **page integration tests**. Pages load on demand, so the first lookup of a
+  test waits for the page (`await screen.findBy…`), and an absence is only
+  checked after it. It also returns the `router`: call
   `await act(() => router.navigate("/products/2"))` to change the URL while
   the page stays mounted (a route param change, as in `ProductDetailPage`).
 - **`renderComponentQuery(children)` / `renderComponentAbility(children,
@@ -1009,9 +1040,9 @@ assertions across files.
   `<Route element={<RequireAuthOutlet fallbackPath="/login" />}>` in `routes.tsx`. For
   guest-only flows, use the local `<GuestOnlyOutlet fallbackPath="/user" />`.
 - **Adding a translated screen**: create `<ns>.json` files under the appropriate
-  `locales/<lng>/`, register the namespace in `src/i18n.ts` (and the
-  `resourcesToBackend` routing if outside `src/locales/`), then
-  `useTranslation("<ns>")` in the component.
+  `locales/<lng>/`, add the `resourcesToBackend` routing in `src/i18n.ts` if
+  they live outside `src/locales/`, then `useTranslation("<ns>")` in the
+  component.
 
 ## End-to-end Tests (Playwright)
 
