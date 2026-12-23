@@ -156,9 +156,13 @@ protected page redirects to `/login` the moment the session ends. On sign-in,
 before login (`state.from`, read by `readRequestedPath`), else to `/user`.
 
 **Pages load on demand**: a route takes its page through
-`lazy={page(() => import("@/…"))}`, never a direct import, so each page ships
-in its own file. Two exceptions stay in the main file: `HomePage`, and
-`RouteErrorPage`, which is shown when a file is missing.
+`lazy={page(() => import("@/…"), "forum", "user")}`
+(`lib/utils/lazyPage.ts`), never a direct import, so each page ships in its own
+file. The names after it are the translation namespaces its components use: they
+load together with the code instead of after it. A missing name breaks nothing,
+it adds a second wait. Leave out `common` and `navbar`, loaded at startup. Two
+exceptions stay in the main file: `HomePage` (only its translations are asked
+for), and `RouteErrorPage`, which is shown when a file is missing.
 
 **Errors**: `RouteErrorPage` replaces a page that crashes or whose file cannot
 be loaded. It is the `errorElement` of a route placed under `MainLayout` (the
@@ -591,8 +595,9 @@ For password-related logic, **reuse `PASSWORD_REGEX` and constants from
     `features/Contact/locales/…`; `mailbox` → `features/Mailbox/locales/…`;
     `forum`, `forum-sujet`, `forum-message` → `features/Forum/locales/…`).
 - **The `ns` array of `src/i18n.ts` is loaded at startup**: it holds only the
-  layout's namespaces (`common`, `navbar`). The others load when a component
-  first calls `useTranslation(ns)`, which suspends it until they arrive.
+  layout's namespaces (`common`, `navbar`). The others load with the page whose
+  route names them, or else when a component first calls `useTranslation(ns)`,
+  which suspends it until they arrive.
   `MainLayout` has a `<Suspense>` around the page and `Header` one around the
   member's links. A component rendered elsewhere in the layout with its own
   namespace needs one too: without it, showing it outside a navigation (at
@@ -601,7 +606,7 @@ For password-related logic, **reuse `PASSWORD_REGEX` and constants from
 - When **adding a new namespace**: ensure both `en` and `fr` JSON files exist,
   and add a routing rule to the `resourcesToBackend` callback if the namespace
   lives outside `src/locales/` (`i18n.test.ts` fails without it). Do not add it
-  to the `ns` array.
+  to the `ns` array: name it on the routes of the pages that use it.
 - The header language switcher (`components/layout/Header.tsx`) calls
   `queryClient.invalidateQueries()` + `refetchQueries({ type: "active" })` after
   `i18n.changeLanguage` so server data re-fetches with the new `Accept-Language`

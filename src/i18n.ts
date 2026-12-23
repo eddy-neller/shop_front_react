@@ -75,9 +75,10 @@ i18n
       escapeValue: false,
     },
     // Seulement les textes de la mise en page : tout ce qui est listé ici se
-    // charge au démarrage, dans chaque langue. Les autres namespaces se
-    // chargent au premier `useTranslation(ns)` qui les demande ; le composant
-    // attend alors dans le `<Suspense>` le plus proche (MainLayout, Header).
+    // charge au démarrage, dans chaque langue. Les autres se chargent avec la
+    // page dont la route les nomme (`page()`), sinon au premier
+    // `useTranslation(ns)` qui les demande ; le composant attend alors dans le
+    // `<Suspense>` le plus proche (MainLayout, Header).
     ns: ["common", "navbar"],
     defaultNS: "common",
     react: {
