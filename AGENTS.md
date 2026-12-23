@@ -578,6 +578,8 @@ For password-related logic, **reuse `PASSWORD_REGEX` and constants from
 
 - Languages: `en` (default + fallback) and `fr`. Persisted in
   `localStorage.i18nextLng`. Detection order: `localStorage`, then `navigator`.
+  `src/i18n.ts` copies the current one to `<html lang>` (`languageChanged`),
+  which gives screen readers their pronunciation.
 - **Lazy-loaded namespaces** via `i18next-resources-to-backend`:
   - Global namespaces (`common`, `navbar`, `home`, `about`, `contact-us`,
     `notFound`) → `src/locales/<lng>/<ns>.json`

@@ -3,6 +3,13 @@ import { initReactI18next } from "react-i18next";
 import LanguageDetector from "i18next-browser-languagedetector";
 import resourcesToBackend from "i18next-resources-to-backend";
 
+// La langue déclarée de la page suit celle des textes : un lecteur d'écran en
+// tire sa prononciation. Posé avant `init`, qui émet déjà cet événement pour la
+// langue de départ.
+i18n.on("languageChanged", (lng) => {
+  document.documentElement.lang = lng;
+});
+
 i18n
   .use(LanguageDetector)
   .use(
