@@ -58,12 +58,16 @@ export const useOtherMembers = (params: OtherMembersParams) => {
 };
 
 // Le back renvoie le profil à jour : rangé sous le compte qu'il décrit, même
-// si la session a changé pendant la requête.
+// si la session a changé pendant la requête. La fiche publique du membre, lue
+// à part, est à relire.
 const useStoreMyMember = () => {
   const queryClient = useQueryClient();
 
   return (member: CommunityMember) => {
     queryClient.setQueryData(memberKeys.me(member.userAccountId), member);
+    void queryClient.invalidateQueries({
+      queryKey: memberKeys.detail(member.userAccountId),
+    });
   };
 };
 

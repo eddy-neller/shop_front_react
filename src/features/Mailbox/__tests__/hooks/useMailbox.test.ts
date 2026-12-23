@@ -11,6 +11,7 @@ import type {
   ReceivedMessage,
   SentMessage,
 } from "@/features/Mailbox/types/mailbox";
+import { createQueryClient } from "@/lib/api/queryClient";
 import { mailboxKeys } from "@/lib/utils/queryKeys";
 vi.mock("@/features/Mailbox/lib/api/mailbox", () => ({
   getReceivedMessages: vi.fn(),
@@ -76,6 +77,23 @@ describe("useMailboxMessages", () => {
       },
       expect.any(AbortSignal)
     );
+  });
+
+  it("should read the inbox again each time it is opened", async () => {
+    vi.mocked(getReceivedMessages).mockResolvedValue(pageOf(inbox));
+    const queryClient = createQueryClient();
+    const open = () =>
+      renderHookTest({
+        useHook: () => useMailboxMessages("inbox", 1),
+        queryClient,
+      });
+
+    const first = open();
+    await waitFor(() => expect(first.result.current.isPending).toBe(false));
+    first.unmount();
+    open();
+
+    await waitFor(() => expect(getReceivedMessages).toHaveBeenCalledTimes(2));
   });
 
   it("should keep both states on the next inbox pages", async () => {

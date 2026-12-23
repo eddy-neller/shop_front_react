@@ -27,6 +27,7 @@ describe("useUpdateMyMemberUserbar", () => {
     vi.mocked(updateMyMemberUserbar).mockResolvedValueOnce(member);
     const { result, queryClient } = setup();
     const setQueryData = vi.spyOn(queryClient, "setQueryData");
+    const invalidateQueries = vi.spyOn(queryClient, "invalidateQueries");
 
     act(() => {
       result.current.mutate(file);
@@ -38,6 +39,10 @@ describe("useUpdateMyMemberUserbar", () => {
       memberKeys.me(member.userAccountId),
       member
     );
+    // La fiche publique du membre montre les mêmes champs.
+    expect(invalidateQueries).toHaveBeenCalledWith({
+      queryKey: memberKeys.detail(member.userAccountId),
+    });
   });
 
   it("should leave the cache untouched on error", async () => {

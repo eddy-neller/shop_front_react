@@ -6,6 +6,7 @@ import { renderHookTest } from "@/lib/utils/tests/renderHook";
 import rawContacts from "@/features/Contact/__tests__/fixtures/contacts.json";
 import rawReceived from "@/features/Contact/__tests__/fixtures/contacts-received.json";
 import type { Contact, ContactTab } from "@/features/Contact/types/contact";
+import { createQueryClient } from "@/lib/api/queryClient";
 import { contactKeys } from "@/lib/utils/queryKeys";
 vi.mock("@/features/Contact/lib/api/contacts", () => ({
   getContacts: vi.fn(),
@@ -46,6 +47,18 @@ describe("useContacts", () => {
 
   beforeEach(() => {
     vi.mocked(useAuthUser).mockReturnValue(member);
+  });
+
+  it("should read the requests again each time the list is opened", async () => {
+    vi.mocked(getReceivedContacts).mockResolvedValue(page);
+    const queryClient = createQueryClient();
+
+    const first = setup("received", queryClient);
+    await waitFor(() => expect(first.result.current.isSuccess).toBe(true));
+    first.unmount();
+    setup("received", queryClient);
+
+    await waitFor(() => expect(getReceivedContacts).toHaveBeenCalledTimes(2));
   });
 
   it("should load the accepted contacts under the account key", async () => {

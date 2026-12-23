@@ -169,8 +169,10 @@ export const contactKeys = {
 export const forumKeys = {
   all: ["forum"] as const,
   categories: () => [...forumKeys.all, "categories"] as const,
+  // Préfixe de toutes les listes de sujets chargées.
+  topicLists: () => [...forumKeys.all, "topics"] as const,
   topics: (params: ForumTopicListParams) =>
-    [...forumKeys.all, "topics", params] as const,
+    [...forumKeys.topicLists(), params] as const,
   topic: (id: string | undefined) => [...forumKeys.all, "topic", id] as const,
   posts: (params: ForumPostListParams) =>
     [...forumKeys.all, "posts", params] as const,

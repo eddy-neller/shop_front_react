@@ -2,7 +2,11 @@ import { waitFor } from "@testing-library/react";
 import { AxiosError } from "axios";
 import { useQuery } from "@tanstack/react-query";
 import { vi } from "vitest";
-import { createQueryClient, shouldRetryQuery } from "@/lib/api/queryClient";
+import {
+  createQueryClient,
+  DEFAULT_STALE_TIME,
+  shouldRetryQuery,
+} from "@/lib/api/queryClient";
 import {
   makeAxiosError,
   makeRateLimitError429,
@@ -50,5 +54,38 @@ describe("queryClient", () => {
 
     await waitFor(() => expect(result.current.isError).toBe(true));
     expect(queryFn).toHaveBeenCalledTimes(1);
+  });
+
+  describe("coming back to a page", () => {
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    it.each([
+      ["reuse recent data", DEFAULT_STALE_TIME - 1, 1],
+      ["refresh older data", DEFAULT_STALE_TIME, 2],
+    ])("should %s", async (_label, elapsed, calls) => {
+      const now = Date.now();
+      vi.useFakeTimers({ toFake: ["Date"], now });
+      const queryFn = vi.fn().mockResolvedValue("data");
+      const queryClient = createQueryClient();
+      const open = () =>
+        renderHookTest({
+          useHook: () => useQuery({ queryKey: ["page"], queryFn }),
+          queryClient,
+        });
+
+      const first = open();
+      await waitFor(() => expect(first.result.current.isSuccess).toBe(true));
+      first.unmount();
+      vi.setSystemTime(now + elapsed);
+
+      const second = open();
+      expect(second.result.current.data).toBe("data");
+      await waitFor(() =>
+        expect(second.result.current.fetchStatus).toBe("idle")
+      );
+      expect(queryFn).toHaveBeenCalledTimes(calls);
+    });
   });
 });

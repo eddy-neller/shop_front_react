@@ -18,7 +18,17 @@ export const shouldRetryQuery = (
   return status === undefined || status >= 500;
 };
 
+// Revenir sur une page dans les 30 s réaffiche ses données sans rappeler l'API
+// (0 par défaut : une requête à chaque montage et à chaque retour sur l'onglet).
+// Une mutation doit donc invalider ce qu'elle change : le prochain montage ne
+// le relira plus de lui-même. Ce que d'autres membres changent et qu'un
+// compteur annonce (messagerie, contacts) ou qui doit être exact (panier)
+// remet `staleTime: 0` dans son hook.
+export const DEFAULT_STALE_TIME = 30_000;
+
 export const createQueryClient = () =>
   new QueryClient({
-    defaultOptions: { queries: { retry: shouldRetryQuery } },
+    defaultOptions: {
+      queries: { retry: shouldRetryQuery, staleTime: DEFAULT_STALE_TIME },
+    },
   });

@@ -33,6 +33,7 @@ import {
   getCategories,
   getPosts,
   getTopics,
+  incrementTopicView,
   moderateTopics,
 } from "@/features/Forum/lib/api/forum";
 import {
@@ -40,6 +41,7 @@ import {
   TOPICS_PER_PAGE,
   useAddPost,
   useForumCategories,
+  useIncrementTopicView,
   useModerateTopics,
   usePosts,
   useTopics,
@@ -142,6 +144,22 @@ describe("useForum", () => {
 
       await waitFor(() => expect(result.current.isSuccess).toBe(true));
       expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: forumKeys.all });
+    });
+
+    it("should refresh the topic lists after a view", async () => {
+      vi.mocked(incrementTopicView).mockResolvedValueOnce(undefined);
+      const { result, queryClient } = renderHookTest({
+        useHook: () => useIncrementTopicView(),
+      });
+      const invalidateSpy = vi.spyOn(queryClient, "invalidateQueries");
+
+      result.current.mutate("t1");
+
+      await waitFor(() => expect(result.current.isSuccess).toBe(true));
+      expect(incrementTopicView).toHaveBeenCalledWith("t1");
+      expect(invalidateSpy).toHaveBeenCalledWith({
+        queryKey: forumKeys.topicLists(),
+      });
     });
 
     it("should expose a failed reply", async () => {

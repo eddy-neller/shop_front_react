@@ -11,6 +11,7 @@ import {
   makeValidationError422,
 } from "@/lib/utils/tests/axiosHelper";
 import { renderComponentQuery } from "@/lib/utils/tests/renderComponent";
+import { userKeys } from "@/lib/utils/queryKeys";
 import { Mock } from "vitest";
 
 vi.mock("@/features/User/lib/api/user", () => ({
@@ -21,7 +22,7 @@ const mockUpdateAvatar = updateAvatar as Mock;
 
 describe("AvatarForm", () => {
   const setup = () => {
-    renderComponentQuery(<AvatarForm />);
+    return renderComponentQuery(<AvatarForm />);
   };
 
   it("should render the form correctly", () => {
@@ -99,7 +100,8 @@ describe("AvatarForm", () => {
   it("should call the mutation on valid form submission", async () => {
     mockUpdateAvatar.mockResolvedValueOnce(AxiosResponseOK({}));
 
-    setup();
+    const { queryClient } = setup();
+    const invalidateQueries = vi.spyOn(queryClient, "invalidateQueries");
 
     const file = new File(["valid-image"], "avatar.png", {
       type: "image/png",
@@ -114,9 +116,13 @@ describe("AvatarForm", () => {
 
     await waitFor(() => {
       expect(mockUpdateAvatar).toHaveBeenCalled();
-      expect(toast.success).toHaveBeenCalledWith("Avatar updated successfully!");
+      expect(toast.success).toHaveBeenCalledWith(
+        "Avatar updated successfully!"
+      );
       expect(navigate).toHaveBeenCalledWith("/user/profile");
     });
+    // Le profil ouvert ensuite doit montrer le nouvel avatar.
+    expect(invalidateQueries).toHaveBeenCalledWith({ queryKey: userKeys.all });
   });
 
   it("should handle server-side validation errors", async () => {
@@ -161,9 +167,7 @@ describe("AvatarForm", () => {
 
     await waitFor(() => {
       expect(toast.error).toHaveBeenCalledWith(
-        expect.stringContaining(
-          "An error occurred while uploading your avatar"
-        )
+        expect.stringContaining("An error occurred while uploading your avatar")
       );
     });
   });

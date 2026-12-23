@@ -139,9 +139,17 @@ export const useDeleteTopic = () => {
   });
 };
 
-// Une vue par ouverture du sujet ; le compteur se relira avec la liste.
-export const useIncrementTopicView = () =>
-  useMutation({ mutationFn: (id: string) => incrementTopicView(id) });
+// Une vue par ouverture du sujet ; le compteur se relira avec la liste, à son
+// prochain affichage.
+export const useIncrementTopicView = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (id: string) => incrementTopicView(id),
+    onSuccess: () =>
+      queryClient.invalidateQueries({ queryKey: forumKeys.topicLists() }),
+  });
+};
 
 export const useAddPost = () => {
   const invalidate = useInvalidateForum();

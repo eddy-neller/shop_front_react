@@ -1,7 +1,7 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useNavigate } from "react-router";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import LoadingButton from "@/components/LoadingButton";
 import {
   Field,
@@ -19,11 +19,13 @@ import {
 } from "@/features/User/schemas/avatar";
 import { toast } from "sonner";
 import { handleAxiosError } from "@/lib/utils/axiosErrorHandler";
+import { userKeys } from "@/lib/utils/queryKeys";
 import { Upload } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 export default function AvatarForm() {
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const { t } = useTranslation("user");
 
   const {
@@ -41,6 +43,8 @@ export default function AvatarForm() {
       return updateAvatar(avatarFile);
     },
     onSuccess: () => {
+      // Le compte porte l'adresse de l'avatar : à relire avant de l'afficher.
+      void queryClient.invalidateQueries({ queryKey: userKeys.all });
       toast.success(t("forms.avatar.toast.success"));
       navigate("/user/profile");
     },

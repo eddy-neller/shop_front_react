@@ -46,6 +46,9 @@ export const useMailboxMessages = (tab: MailboxTab, page: number) => {
     queryKey: mailboxKeys.received(userId, params),
     queryFn: ({ signal }) => getReceivedMessages(params, signal),
     enabled: !!userId,
+    // Le compteur annonce un nouveau message : la liste ouverte ensuite doit
+    // le montrer.
+    staleTime: 0,
   });
 
   return {

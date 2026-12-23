@@ -46,6 +46,9 @@ export const useContacts = (tab: ContactTab, page: number) => {
     queryKey: contactKeys.list(userId, tab, params),
     queryFn: ({ signal }) => TAB_FETCHERS[tab](params, signal),
     enabled: !!userId,
+    // Le compteur annonce une nouvelle demande : la liste ouverte ensuite doit
+    // la montrer.
+    staleTime: 0,
   });
 };
 
