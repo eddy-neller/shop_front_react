@@ -67,7 +67,6 @@ const FooterNav = ({
 
 export default function Footer() {
   const { t } = useTranslation("common");
-  const brand = t("footer.brand");
   const email = t("footer.email");
 
   return (
@@ -78,10 +77,10 @@ export default function Footer() {
         className="pointer-events-none absolute inset-0 -z-10"
       >
         <div className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-cyan-300/60 to-transparent" />
-        <div className="absolute -bottom-64 left-1/2 h-96 w-[56rem] -translate-x-1/2 rounded-full bg-blue-600/25 blur-3xl" />
+        <div className="absolute -bottom-80 left-1/2 h-96 w-[56rem] -translate-x-1/2 rounded-full bg-blue-600/25 blur-3xl" />
       </div>
 
-      <div className="container mx-auto px-4 pt-14">
+      <div className="container mx-auto px-4 pt-14 pb-6">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 lg:grid-cols-[2fr_1fr_2fr] lg:gap-x-12">
           <div className="col-span-2 md:col-span-4 lg:col-span-1">
             <Link
@@ -93,7 +92,7 @@ export default function Footer() {
             >
               <img src={logo} alt="" className="h-11 w-auto" />
               <span className="text-xl font-semibold tracking-tight text-white">
-                {brand}
+                {t("footer.brand")}
               </span>
             </Link>
             <p className="mt-4 max-w-sm">{t("footer.description")}</p>
@@ -140,14 +139,6 @@ export default function Footer() {
           </button>
         </div>
       </div>
-
-      {/* Signature : le nom du site en très grand, coupé par le bas de page */}
-      <p
-        aria-hidden="true"
-        className="pointer-events-none -mb-[0.22em] mt-6 select-none whitespace-nowrap bg-linear-to-b from-white/15 to-white/0 bg-clip-text text-center text-[min(13vw,14rem)] font-bold leading-none tracking-tighter text-transparent"
-      >
-        {brand}
-      </p>
     </footer>
   );
 }
