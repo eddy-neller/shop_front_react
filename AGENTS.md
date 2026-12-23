@@ -594,7 +594,8 @@ For password-related logic, **reuse `PASSWORD_REGEX` and constants from
   `MainLayout` has a `<Suspense>` around the page and `Header` one around the
   member's links. A component rendered elsewhere in the layout with its own
   namespace needs one too: without it, showing it outside a navigation (at
-  sign-in, on a click) breaks the whole site.
+  sign-in, on a click) freezes the whole site on its previous state until the
+  texts arrive.
 - When **adding a new namespace**: ensure both `en` and `fr` JSON files exist,
   and add a routing rule to the `resourcesToBackend` callback if the namespace
   lives outside `src/locales/` (`i18n.test.ts` fails without it). Do not add it
