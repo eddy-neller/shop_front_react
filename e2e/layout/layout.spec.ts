@@ -52,3 +52,20 @@ test.describe("footer position", () => {
     expect(Math.round(box!.y + box!.height)).toBe(height);
   });
 });
+
+test.describe("page background", () => {
+  test("should also fill the strip under the page, where the player sits", async ({
+    page,
+  }) => {
+    await page.goto("/about");
+    const main = page.getByRole("main");
+    await expect(main.getByRole("heading", { level: 1 })).toBeVisible();
+
+    const [frame, content] = await main.evaluate((element) =>
+      [element, element.querySelector(":scope > .bg-page")!].map(
+        (node) => getComputedStyle(node).backgroundColor
+      )
+    );
+    expect(frame).toBe(content);
+  });
+});

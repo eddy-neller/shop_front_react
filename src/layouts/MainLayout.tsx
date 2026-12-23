@@ -66,7 +66,9 @@ function MainLayout() {
       {/* Colonne pleine hauteur : le footer reste en bas d'une page courte */}
       <div className="flex min-h-screen flex-col">
         <Header />
-        <main className="flex flex-1 flex-col text-foreground/70">
+        {/* Prend le fond de la page quand elle en a un : le lecteur du jukebox,
+            posé sous elle, laisserait voir celui du site de chaque côté. */}
+        <main className="flex flex-1 flex-col text-foreground/70 has-[>.bg-page]:bg-page">
           {isHomePage ? (
             <Hero />
           ) : (
