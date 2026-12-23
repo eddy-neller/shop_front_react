@@ -69,3 +69,22 @@ test.describe("page background", () => {
     expect(frame).toBe(content);
   });
 });
+
+test.describe("skip link", () => {
+  test("should show on the first Tab and lead to the content", async ({
+    page,
+  }) => {
+    await page.goto("/contact");
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    const link = page.getByRole("link", { name: "Skip to content" });
+    await expect(link).not.toBeInViewport({ ratio: 1 });
+
+    await page.keyboard.press("Tab");
+    await expect(link).toBeFocused();
+    await expect(link).toBeInViewport({ ratio: 1 });
+
+    await page.keyboard.press("Enter");
+    await page.keyboard.press("Tab");
+    await expect(page.getByRole("main").locator(":focus")).toHaveCount(1);
+  });
+});

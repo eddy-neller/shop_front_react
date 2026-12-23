@@ -665,6 +665,8 @@ For password-related logic, **reuse `PASSWORD_REGEX` and constants from
   (LoadingButton).
 - Use `<Link>` / `<NavLink>` for navigation, never manual `window.location`
   mutations.
+- `SkipLink` stays the first focusable element of `MainLayout`: nothing
+  focusable goes before it.
 
 ## Pre-commit Hook (Husky)
 
