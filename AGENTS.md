@@ -162,7 +162,10 @@ file. The names after it are the translation namespaces its components use: they
 load together with the code instead of after it. A missing name breaks nothing,
 it adds a second wait. Leave out `common` and `navbar`, loaded at startup. Two
 exceptions stay in the main file: `HomePage` (only its translations are asked
-for), and `RouteErrorPage`, which is shown when a file is missing.
+for), and `RouteErrorPage`, which is shown when a file is missing. Until the page
+arrives the current one stays on screen, under the progress bar of
+`components/layout/NavigationProgress.tsx`; the wait for API data is the page's
+own spinner.
 
 **Errors**: `RouteErrorPage` replaces a page that crashes or whose file cannot
 be loaded. It is the `errorElement` of a route placed under `MainLayout` (the
