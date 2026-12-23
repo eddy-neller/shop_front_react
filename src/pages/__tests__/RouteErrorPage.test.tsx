@@ -42,6 +42,7 @@ describe("RouteErrorPage", () => {
 
   afterEach(() => {
     vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
     vi.restoreAllMocks();
   });
 
@@ -117,7 +118,6 @@ describe("RouteErrorPage", () => {
     );
 
     expect(reload).toHaveBeenCalledOnce();
-    vi.unstubAllGlobals();
   });
 
   it("should handle a page whose file cannot be loaded", async () => {
