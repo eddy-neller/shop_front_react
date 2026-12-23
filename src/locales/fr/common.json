@@ -47,5 +47,13 @@
   },
   "breadcrumb": {
     "home": "Accueil"
+  },
+  "routeError": {
+    "helmetTitle": "E.N Develop - Erreur",
+    "heading": "Oups",
+    "title": "Cette page n'a pas pu s'afficher",
+    "message": "Une erreur inattendue s'est produite. Rechargez la page : cela suffit souvent, par exemple si le site vient d'être mis à jour.",
+    "reload": "Recharger la page",
+    "home": "Retour à l'accueil"
   }
 }

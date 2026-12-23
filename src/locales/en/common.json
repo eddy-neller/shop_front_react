@@ -47,5 +47,13 @@
   },
   "breadcrumb": {
     "home": "Home"
+  },
+  "routeError": {
+    "helmetTitle": "E.N Develop - Error",
+    "heading": "Oops",
+    "title": "This page could not be displayed",
+    "message": "An unexpected error occurred. Reload the page: that is often enough, for example if the site has just been updated.",
+    "reload": "Reload the page",
+    "home": "Back to home"
   }
 }
