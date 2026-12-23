@@ -5,6 +5,7 @@ import Spinner from "@/components/Spinner";
 import { Helmet } from "react-helmet-async";
 import { useTranslation } from "react-i18next";
 import Header from "@/components/layout/Header";
+import NavigationProgress from "@/components/layout/NavigationProgress";
 import Footer from "@/components/layout/Footer";
 import { Toaster } from "@/components/ui/sonner";
 import { useIsAuthenticated } from "@/features/Auth/hooks/useAuthSession";
@@ -64,6 +65,7 @@ function MainLayout() {
         <meta name="description" content={t("meta.description")} />
       </Helmet>
       <ScrollToTop />
+      <NavigationProgress />
       {/* Colonne pleine hauteur : le footer reste en bas d'une page courte */}
       <div className="flex min-h-screen flex-col">
         <Header />
