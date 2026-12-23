@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 import { useIsAuthenticated } from "@/features/Auth/hooks/useAuthSession";
 import { useQueryClient } from "@tanstack/react-query";
@@ -107,10 +108,15 @@ export default function Header() {
 
         <div className="ml-auto flex items-center gap-1">
           <ThemeToggle />
-          {isAuthenticated && <CartBadge />}
-          {isAuthenticated && <MailboxNavLink />}
-          {isAuthenticated && <ContactNavLink />}
-          {isAuthenticated ? <UserNav /> : <AuthNav />}
+          {/* À la connexion, ces liens arrivent hors navigation et leurs
+              traductions ne sont pas encore chargées : sans cette limite, tout
+              le site attendrait avec eux. */}
+          <Suspense fallback={null}>
+            {isAuthenticated && <CartBadge />}
+            {isAuthenticated && <MailboxNavLink />}
+            {isAuthenticated && <ContactNavLink />}
+            {isAuthenticated ? <UserNav /> : <AuthNav />}
+          </Suspense>
           <div
             role="group"
             className="ml-2 flex items-center gap-2"

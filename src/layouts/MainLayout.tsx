@@ -1,6 +1,7 @@
 import { Link, Outlet, useLocation } from "react-router";
-import { Fragment, useEffect } from "react";
+import { Fragment, Suspense, useEffect } from "react";
 import ScrollToTop from "@/components/layout/ScrollToTop";
+import Spinner from "@/components/Spinner";
 import { Helmet } from "react-helmet-async";
 import { useTranslation } from "react-i18next";
 import Header from "@/components/layout/Header";
@@ -69,39 +70,44 @@ function MainLayout() {
         {/* Prend le fond de la page quand elle en a un : le lecteur du jukebox,
             posé sous elle, laisserait voir celui du site de chaque côté. */}
         <main className="flex flex-1 flex-col text-foreground/70 has-[>.bg-page]:bg-page">
-          {isHomePage ? (
-            <Hero />
-          ) : (
-            <Breadcrumb className="container mx-auto px-4 py-3">
-              <BreadcrumbList>
-                <BreadcrumbItem>
-                  <BreadcrumbLink asChild>
-                    <Link to="/">{t("breadcrumb.home")}</Link>
-                  </BreadcrumbLink>
-                </BreadcrumbItem>
-                {breadcrumbItems.map((item) => (
-                  <Fragment key={item.key}>
-                    <BreadcrumbSeparator />
-                    <BreadcrumbItem>
-                      {item.active ? (
-                        <BreadcrumbPage>{item.title}</BreadcrumbPage>
-                      ) : (
-                        <BreadcrumbLink asChild>
-                          <Link
-                            to={item.linkProps?.to ?? "#"}
-                            {...item.linkProps}
-                          >
-                            {item.title}
-                          </Link>
-                        </BreadcrumbLink>
-                      )}
-                    </BreadcrumbItem>
-                  </Fragment>
-                ))}
-              </BreadcrumbList>
-            </Breadcrumb>
-          )}
-          <Outlet />
+          {/* Attente des traductions de la page : l'en-tête reste affiché. En
+              changeant de page, l'ancienne reste jusqu'à ce que la nouvelle
+              soit prête. */}
+          <Suspense fallback={<Spinner loading />}>
+            {isHomePage ? (
+              <Hero />
+            ) : (
+              <Breadcrumb className="container mx-auto px-4 py-3">
+                <BreadcrumbList>
+                  <BreadcrumbItem>
+                    <BreadcrumbLink asChild>
+                      <Link to="/">{t("breadcrumb.home")}</Link>
+                    </BreadcrumbLink>
+                  </BreadcrumbItem>
+                  {breadcrumbItems.map((item) => (
+                    <Fragment key={item.key}>
+                      <BreadcrumbSeparator />
+                      <BreadcrumbItem>
+                        {item.active ? (
+                          <BreadcrumbPage>{item.title}</BreadcrumbPage>
+                        ) : (
+                          <BreadcrumbLink asChild>
+                            <Link
+                              to={item.linkProps?.to ?? "#"}
+                              {...item.linkProps}
+                            >
+                              {item.title}
+                            </Link>
+                          </BreadcrumbLink>
+                        )}
+                      </BreadcrumbItem>
+                    </Fragment>
+                  ))}
+                </BreadcrumbList>
+              </Breadcrumb>
+            )}
+            <Outlet />
+          </Suspense>
           <JukeboxPlayerDock />
         </main>
         <Footer />

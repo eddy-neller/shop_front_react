@@ -1,11 +1,22 @@
 import React from "react";
-import { beforeEach, afterEach, vi } from "vitest";
+import { beforeAll, beforeEach, afterEach, vi } from "vitest";
 import { cleanup } from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
 import { configure as domConfigure } from "@testing-library/dom";
 import i18n from "@/i18n";
 
 globalThis.React = React;
+
+// L'application charge ses traductions avec la page qui les demande. Les tests
+// de composants n'ont pas de `<Suspense>` et lisent l'écran juste après le
+// rendu : on charge tout d'avance.
+const NAMESPACES = Object.keys(
+  import.meta.glob("/src/**/locales/en/*.json")
+).map((path) => path.replace(/^.*\/(.+)\.json$/, "$1"));
+
+beforeAll(async () => {
+  await i18n.loadNamespaces(NAMESPACES);
+});
 
 beforeEach(() => {
   vi.clearAllMocks();

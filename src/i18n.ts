@@ -67,37 +67,11 @@ i18n
     interpolation: {
       escapeValue: false,
     },
-    // Resources are loaded on-demand via resourcesToBackend
-    ns: [
-      "common",
-      "navbar",
-      "home",
-      "about",
-      "contact-us",
-      "notFound",
-      "auth",
-      "auth-forgotPassword",
-      "auth-register",
-      "auth-registerValidation",
-      "contact",
-      "user",
-      "catalog",
-      "addresses",
-      "cart",
-      "shop-common",
-      "guestbook",
-      "portfolio",
-      "partner",
-      "survey",
-      "gallery",
-      "jukebox",
-      "news",
-      "news-comment",
-      "mailbox",
-      "forum",
-      "forum-sujet",
-      "forum-message",
-    ],
+    // Seulement les textes de la mise en page : tout ce qui est listé ici se
+    // charge au démarrage, dans chaque langue. Les autres namespaces se
+    // chargent au premier `useTranslation(ns)` qui les demande ; le composant
+    // attend alors dans le `<Suspense>` le plus proche (MainLayout, Header).
+    ns: ["common", "navbar"],
     defaultNS: "common",
     react: {
       useSuspense: true,
