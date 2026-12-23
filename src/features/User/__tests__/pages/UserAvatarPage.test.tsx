@@ -38,7 +38,7 @@ describe("UserAvatarPage", () => {
   it("should set the breadcrumb correctly", async () => {
     setup();
 
-    const breadcrumbNav = screen.getByRole("navigation", {
+    const breadcrumbNav = await screen.findByRole("navigation", {
       name: /breadcrumb/i,
     });
     expect(breadcrumbNav).toBeInTheDocument();
@@ -85,9 +85,11 @@ describe("UserAvatarPage", () => {
     });
   });
 
-  it("renders the avatar instructions", () => {
+  it("renders the avatar instructions", async () => {
     setup();
 
-    expect(screen.getByText(/an avatar is a small image/i)).toBeInTheDocument();
+    expect(
+      await screen.findByText(/an avatar is a small image/i)
+    ).toBeInTheDocument();
   });
 });

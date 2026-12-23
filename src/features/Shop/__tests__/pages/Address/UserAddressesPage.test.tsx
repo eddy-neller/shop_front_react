@@ -134,7 +134,9 @@ describe("UserAddressesPage", () => {
   it("opens the edit form with the selected address", async () => {
     setup();
 
-    await userEvent.click(screen.getAllByRole("button", { name: /edit/i })[0]);
+    await userEvent.click(
+      (await screen.findAllByRole("button", { name: /edit/i }))[0]
+    );
 
     expect(await screen.findByText("Edit address")).toBeInTheDocument();
     expect(screen.getByDisplayValue("Home")).toBeInTheDocument();
@@ -144,7 +146,9 @@ describe("UserAddressesPage", () => {
     const user = userEvent.setup();
     setup();
 
-    await user.click(screen.getAllByRole("button", { name: /edit/i })[0]);
+    await user.click(
+      (await screen.findAllByRole("button", { name: /edit/i }))[0]
+    );
     expect(await screen.findByDisplayValue("Home")).toBeInTheDocument();
 
     await user.click(screen.getAllByRole("button", { name: /edit/i })[1]);
@@ -218,7 +222,7 @@ describe("UserAddressesPage", () => {
     setup();
 
     await userEvent.click(
-      screen.getAllByRole("button", { name: /delete/i })[0]
+      (await screen.findAllByRole("button", { name: /delete/i }))[0]
     );
     await answerConfirm(userEvent, "Delete this address?", "Delete");
 
@@ -272,7 +276,9 @@ describe("UserAddressesPage", () => {
   it("closes the form when deleting the address currently being edited", async () => {
     setup();
 
-    await userEvent.click(screen.getAllByRole("button", { name: /edit/i })[0]);
+    await userEvent.click(
+      (await screen.findAllByRole("button", { name: /edit/i }))[0]
+    );
     expect(await screen.findByText("Edit address")).toBeInTheDocument();
 
     await userEvent.click(

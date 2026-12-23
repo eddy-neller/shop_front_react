@@ -23,7 +23,7 @@ describe("RegisterPage", () => {
   it("should set the breadcrumb correctly", async () => {
     setup();
 
-    const breadcrumbNav = screen.getByRole("navigation", {
+    const breadcrumbNav = await screen.findByRole("navigation", {
       name: /breadcrumb/i,
     });
     expect(breadcrumbNav).toBeInTheDocument();
@@ -40,11 +40,11 @@ describe("RegisterPage", () => {
     expect(activeItem).toHaveAttribute("aria-current", "page");
   });
 
-  it("should render the main heading and description", () => {
+  it("should render the main heading and description", async () => {
     setup();
 
     expect(
-      screen.getByRole("heading", { name: "Create your account" })
+      await screen.findByRole("heading", { name: "Create your account" })
     ).toBeInTheDocument();
     expect(
       screen.getByText(
@@ -55,10 +55,10 @@ describe("RegisterPage", () => {
     ).toBeInTheDocument();
   });
 
-  it("should render SSO buttons", () => {
+  it("should render SSO buttons", async () => {
     setup();
 
-    const googleButton = screen.getByRole("button", {
+    const googleButton = await screen.findByRole("button", {
       name: /continue with google/i,
     });
     expect(googleButton).toHaveAttribute("type", "button");
@@ -74,16 +74,16 @@ describe("RegisterPage", () => {
     expect(appleButton).toHaveAttribute("type", "button");
   });
 
-  it("should render the separator with 'or' text", () => {
+  it("should render the separator with 'or' text", async () => {
     setup();
 
-    expect(screen.getByText("or")).toBeInTheDocument();
+    expect(await screen.findByText("or")).toBeInTheDocument();
   });
 
-  it("should render the register form", () => {
+  it("should render the register form", async () => {
     setup();
 
-    expect(screen.getByLabelText(/email address/i)).toBeInTheDocument();
+    expect(await screen.findByLabelText(/email address/i)).toBeInTheDocument();
     expect(
       screen.getByPlaceholderText(/name@example.com/i)
     ).toBeInTheDocument();
@@ -101,37 +101,36 @@ describe("RegisterPage", () => {
     ).toBeInTheDocument();
   });
 
-  it("should render the sign in link", () => {
-    setup();
-
-    expect(screen.getByRole("link", { name: /sign in/i })).toHaveAttribute(
-      "href",
-      "/login"
-    );
-  });
-
-  it("should render trust indicators", () => {
-    setup();
-
-    expect(screen.getByText("Secure by default")).toBeInTheDocument();
-    expect(screen.getByText("No spam • Cancel anytime")).toBeInTheDocument();
-  });
-
-  it("should render the benefits section", () => {
+  it("should render the sign in link", async () => {
     setup();
 
     expect(
-      screen.getByRole("heading", { name: "Why join?" })
+      await screen.findByRole("link", { name: /sign in/i })
+    ).toHaveAttribute("href", "/login");
+  });
+
+  it("should render trust indicators", async () => {
+    setup();
+
+    expect(await screen.findByText("Secure by default")).toBeInTheDocument();
+    expect(screen.getByText("No spam • Cancel anytime")).toBeInTheDocument();
+  });
+
+  it("should render the benefits section", async () => {
+    setup();
+
+    expect(
+      await screen.findByRole("heading", { name: "Why join?" })
     ).toBeInTheDocument();
     expect(screen.getByText("Faster onboarding")).toBeInTheDocument();
     expect(screen.getByText("Built-in best practices")).toBeInTheDocument();
     expect(screen.getByText("Security first")).toBeInTheDocument();
   });
 
-  it("should render uptime information", () => {
+  it("should render uptime information", async () => {
     setup();
 
-    expect(screen.getByText("Uptime last 30d")).toBeInTheDocument();
+    expect(await screen.findByText("Uptime last 30d")).toBeInTheDocument();
     expect(screen.getByText("99.98%")).toBeInTheDocument();
     expect(screen.getByText("SOC2-ready • GDPR-friendly")).toBeInTheDocument();
   });
@@ -143,7 +142,7 @@ describe("RegisterPage", () => {
     setup();
 
     await user.type(
-      screen.getByPlaceholderText(/name@example.com/i),
+      await screen.findByPlaceholderText(/name@example.com/i),
       "john.doe@example.com"
     );
     await user.type(

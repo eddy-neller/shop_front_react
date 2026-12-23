@@ -59,7 +59,7 @@ describe("UserPublicProfilePage", () => {
   it("should name the member in the breadcrumb", async () => {
     setup();
 
-    const breadcrumbNav = screen.getByRole("navigation", {
+    const breadcrumbNav = await screen.findByRole("navigation", {
       name: /breadcrumb/i,
     });
     const activeItem = await within(breadcrumbNav).findByRole("link", {

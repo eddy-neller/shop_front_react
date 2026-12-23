@@ -19,7 +19,7 @@ describe("RegisterSuccessPage", () => {
   it("should set the breadcrumb correctly", async () => {
     setup();
 
-    const breadcrumbNav = screen.getByRole("navigation", {
+    const breadcrumbNav = await screen.findByRole("navigation", {
       name: /breadcrumb/i,
     });
     expect(breadcrumbNav).toBeInTheDocument();
@@ -55,39 +55,39 @@ describe("RegisterSuccessPage", () => {
     expect(screen.getByText(/test@example\.com/i)).toBeInTheDocument();
   });
 
-  it("should render the activation instructions", () => {
+  it("should render the activation instructions", async () => {
     setup();
 
-    expect(screen.getByText("Open the email")).toBeInTheDocument();
+    expect(await screen.findByText("Open the email")).toBeInTheDocument();
     expect(
       screen.getByText(/and click the link to validate your address/i)
     ).toBeInTheDocument();
   });
 
-  it("should render the expiration information", () => {
+  it("should render the expiration information", async () => {
     setup();
 
     expect(
-      screen.getByText(/the activation link is valid for/i)
+      await screen.findByText(/the activation link is valid for/i)
     ).toBeInTheDocument();
     expect(screen.getByText(/48 hours/i)).toBeInTheDocument();
   });
 
-  it("should render the activation alert", () => {
+  it("should render the activation alert", async () => {
     setup();
 
-    const alert = screen.getByRole("alert");
+    const alert = await screen.findByRole("alert");
     expect(alert).toBeInTheDocument();
     expect(alert).toHaveTextContent(
       "Please activate your account before signing in."
     );
   });
 
-  it("should render the sign in action link", () => {
+  it("should render the sign in action link", async () => {
     setup();
 
     expect(
-      screen.getByRole("link", { name: /go to sign in/i })
+      await screen.findByRole("link", { name: /go to sign in/i })
     ).toHaveAttribute("href", "/login");
   });
 

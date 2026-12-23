@@ -66,7 +66,7 @@ describe("ProductDetailPage", () => {
   it("should set the breadcrumb with the product title as the active item", async () => {
     setup();
 
-    const breadcrumbNav = screen.getByRole("navigation", {
+    const breadcrumbNav = await screen.findByRole("navigation", {
       name: /breadcrumb/i,
     });
     expect(breadcrumbNav).toBeInTheDocument();

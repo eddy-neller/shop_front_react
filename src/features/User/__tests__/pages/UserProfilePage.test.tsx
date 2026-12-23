@@ -63,7 +63,7 @@ describe("UserProfilePage", () => {
   it("should set the breadcrumb correctly", async () => {
     setup();
 
-    const breadcrumbNav = screen.getByRole("navigation", {
+    const breadcrumbNav = await screen.findByRole("navigation", {
       name: /breadcrumb/i,
     });
     expect(breadcrumbNav).toBeInTheDocument();
@@ -110,18 +110,18 @@ describe("UserProfilePage", () => {
     });
   });
 
-  it("renders the private profile card", () => {
+  it("renders the private profile card", async () => {
     setup();
 
-    expect(screen.getByText("venom")).toBeInTheDocument();
+    expect(await screen.findByText("venom")).toBeInTheDocument();
     expect(screen.getByText(/venom@en-develop.fr/i)).toBeInTheDocument();
     expect(screen.getByText(/sign-ins/i)).toBeInTheDocument();
   });
 
-  it("should show the community profile", () => {
+  it("should show the community profile", async () => {
     setup();
 
-    expect(screen.getByText("City:").parentElement).toHaveTextContent(
+    expect((await screen.findByText("City:")).parentElement).toHaveTextContent(
       "City: Lyon"
     );
   });
@@ -140,7 +140,7 @@ describe("UserProfilePage", () => {
     });
   });
 
-  it("should show the account when the community profile fails", () => {
+  it("should show the account when the community profile fails", async () => {
     mockUseMyMember.mockReturnValue({
       data: undefined,
       isPending: false,
@@ -149,7 +149,7 @@ describe("UserProfilePage", () => {
 
     setup();
 
-    expect(screen.getByText(/venom@en-develop.fr/i)).toBeInTheDocument();
+    expect(await screen.findByText(/venom@en-develop.fr/i)).toBeInTheDocument();
     expect(screen.queryByText("City:")).not.toBeInTheDocument();
   });
 
@@ -158,7 +158,9 @@ describe("UserProfilePage", () => {
       const userEv = userEvent.setup();
       setup();
 
-      await userEv.click(screen.getByRole("button", { name: /edit profile/i }));
+      await userEv.click(
+        await screen.findByRole("button", { name: /edit profile/i })
+      );
 
       expect(await screen.findByLabelText(/^city$/i)).toHaveValue("Lyon");
       expect(screen.getByText(/venom@en-develop.fr/i)).toBeInTheDocument();

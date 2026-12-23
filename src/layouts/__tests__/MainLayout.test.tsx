@@ -74,7 +74,10 @@ describe("MainLayout", () => {
         })
       );
       expect(signOut).toHaveBeenCalled();
-      expect(router.state.location.pathname).toBe("/login");
+      // La page de connexion se charge à la demande.
+      await waitFor(() =>
+        expect(router.state.location.pathname).toBe("/login")
+      );
     });
 
     it("should stay silent when no token is left", async () => {

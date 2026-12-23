@@ -48,7 +48,7 @@ describe("UserUserbarPage", () => {
   it("should set the breadcrumb correctly", async () => {
     setup();
 
-    const breadcrumbNav = screen.getByRole("navigation", {
+    const breadcrumbNav = await screen.findByRole("navigation", {
       name: /breadcrumb/i,
     });
     const breadcrumbList = within(breadcrumbNav).getByRole("list");

@@ -21,7 +21,7 @@ describe("ForgotPasswordSuccessPage", () => {
   it("should set the breadcrumb correctly", async () => {
     setup();
 
-    const breadcrumbNav = screen.getByRole("navigation", {
+    const breadcrumbNav = await screen.findByRole("navigation", {
       name: /breadcrumb/i,
     });
     expect(breadcrumbNav).toBeInTheDocument();
@@ -57,59 +57,64 @@ describe("ForgotPasswordSuccessPage", () => {
     expect(screen.getByText(/test@example\.com/i)).toBeInTheDocument();
   });
 
-  it("should render the success message", () => {
+  it("should render the success message", async () => {
     setup();
 
     expect(
-      screen.getByRole("heading", { name: "Check your email" })
+      await screen.findByRole("heading", { name: "Check your email" })
     ).toBeInTheDocument();
   });
 
-  it("should render the reset instructions", () => {
+  it("should render the reset instructions", async () => {
     setup();
 
-    expect(screen.getByText(/reset instructions sent!/i)).toBeInTheDocument();
+    expect(
+      await screen.findByText(/reset instructions sent!/i)
+    ).toBeInTheDocument();
     expect(
       screen.getByText(/please check your inbox and follow the link/i)
     ).toBeInTheDocument();
   });
 
-  it("should render the expiration information", () => {
+  it("should render the expiration information", async () => {
     setup();
 
     expect(
-      screen.getByText(/link expires in 15 minutes/i)
+      await screen.findByText(/link expires in 15 minutes/i)
     ).toBeInTheDocument();
     expect(screen.getByText(/for security reasons/i)).toBeInTheDocument();
   });
 
-  it("should render the spam folder note with request link", () => {
+  it("should render the spam folder note with request link", async () => {
     setup();
 
     expect(
-      screen.getByText(/didn't receive the email\? check your spam folder/i)
+      await screen.findByText(
+        /didn't receive the email\? check your spam folder/i
+      )
     ).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: /request a new link/i })
     ).toHaveAttribute("href", "/forgot-password");
   });
 
-  it("should render the action links correctly", () => {
+  it("should render the action links correctly", async () => {
     setup();
 
     expect(
-      screen.getByRole("link", { name: /back to sign in/i })
+      await screen.findByRole("link", { name: /back to sign in/i })
     ).toHaveAttribute("href", "/login");
 
-    expect(
-      screen.getByRole("link", { name: /send again/i })
-    ).toHaveAttribute("href", "/forgot-password");
+    expect(screen.getByRole("link", { name: /send again/i })).toHaveAttribute(
+      "href",
+      "/forgot-password"
+    );
   });
 
-  it("should render trust indicators", () => {
+  it("should render trust indicators", async () => {
     setup();
 
-    expect(screen.getByText("Secure by default")).toBeInTheDocument();
+    expect(await screen.findByText("Secure by default")).toBeInTheDocument();
     expect(screen.getByText("No spam • Cancel anytime")).toBeInTheDocument();
   });
 
@@ -125,10 +130,10 @@ describe("ForgotPasswordSuccessPage", () => {
     expect(screen.getByText("Sign in again")).toBeInTheDocument();
   });
 
-  it("should render security information", () => {
+  it("should render security information", async () => {
     setup();
 
-    expect(screen.getByText("Security level")).toBeInTheDocument();
+    expect(await screen.findByText("Security level")).toBeInTheDocument();
     expect(screen.getByText("High")).toBeInTheDocument();
     expect(
       screen.getByText("Encrypted tokens • Rate limited • 15m expiry")

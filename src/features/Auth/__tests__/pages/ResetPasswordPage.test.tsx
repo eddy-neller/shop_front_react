@@ -68,11 +68,13 @@ describe("ResetPasswordPage", () => {
     });
   });
 
-  it("should handle missing token gracefully", () => {
+  it("should handle missing token gracefully", async () => {
     setup("");
 
     expect(
-      screen.getByText(/this password reset link is invalid or has expired/i)
+      await screen.findByText(
+        /this password reset link is invalid or has expired/i
+      )
     ).toBeInTheDocument();
   });
 
@@ -83,9 +85,7 @@ describe("ResetPasswordPage", () => {
 
     await waitFor(() => {
       expect(document.title).toBe("E.N Develop - Invalid Reset Link");
-      expect(
-        screen.getByText(/invalid or expired link/i)
-      ).toBeInTheDocument();
+      expect(screen.getByText(/invalid or expired link/i)).toBeInTheDocument();
       expect(
         screen.getByText(/this password reset link is invalid or has expired/i)
       ).toBeInTheDocument();

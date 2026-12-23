@@ -17,7 +17,7 @@ describe("LoginPage", () => {
   it("should set the breadcrumb correctly", async () => {
     setup();
 
-    const breadcrumbNav = screen.getByRole("navigation", {
+    const breadcrumbNav = await screen.findByRole("navigation", {
       name: /breadcrumb/i,
     });
     expect(breadcrumbNav).toBeInTheDocument();
@@ -34,21 +34,19 @@ describe("LoginPage", () => {
     expect(activeItem).toHaveAttribute("aria-current", "page");
   });
 
-  it("should render the main heading and description", () => {
+  it("should render the main heading and description", async () => {
     setup();
 
     expect(
-      screen.getByRole("heading", { name: "Welcome back" })
+      await screen.findByRole("heading", { name: "Welcome back" })
     ).toBeInTheDocument();
-    expect(
-      screen.getByText(/sign in to continue/i)
-    ).toBeInTheDocument();
+    expect(screen.getByText(/sign in to continue/i)).toBeInTheDocument();
   });
 
-  it("should render SSO buttons", () => {
+  it("should render SSO buttons", async () => {
     setup();
 
-    const googleButton = screen.getByRole("button", {
+    const googleButton = await screen.findByRole("button", {
       name: /continue with google/i,
     });
     expect(googleButton).toHaveAttribute("type", "button");
@@ -64,49 +62,49 @@ describe("LoginPage", () => {
     expect(appleButton).toHaveAttribute("type", "button");
   });
 
-  it("should render the separator with 'or' text", () => {
+  it("should render the separator with 'or' text", async () => {
     setup();
 
-    expect(screen.getByText("or")).toBeInTheDocument();
+    expect(await screen.findByText("or")).toBeInTheDocument();
   });
 
-  it("should render the login form", () => {
+  it("should render the login form", async () => {
     setup();
 
     expect(
-      screen.getByPlaceholderText(/name@example.com/i)
+      await screen.findByPlaceholderText(/name@example.com/i)
     ).toBeInTheDocument();
     expect(screen.getByPlaceholderText(/your password/i)).toBeInTheDocument();
   });
 
-  it("should render the forgot password link", () => {
+  it("should render the forgot password link", async () => {
     setup();
 
     expect(
-      screen.getByRole("link", { name: /forgot password\?/i })
+      await screen.findByRole("link", { name: /forgot password\?/i })
     ).toHaveAttribute("href", "/forgot-password");
   });
 
-  it("should render the register link", () => {
+  it("should render the register link", async () => {
     setup();
 
     expect(
-      screen.getByRole("link", { name: /create an account/i })
+      await screen.findByRole("link", { name: /create an account/i })
     ).toHaveAttribute("href", "/register");
   });
 
-  it("should render trust indicators", () => {
+  it("should render trust indicators", async () => {
     setup();
 
-    expect(screen.getByText("Secure by default")).toBeInTheDocument();
+    expect(await screen.findByText("Secure by default")).toBeInTheDocument();
     expect(screen.getByText("No spam • Cancel anytime")).toBeInTheDocument();
   });
 
-  it("should render the benefits section", () => {
+  it("should render the benefits section", async () => {
     setup();
 
     expect(
-      screen.getByRole("heading", { name: "Why sign in?" })
+      await screen.findByRole("heading", { name: "Why sign in?" })
     ).toBeInTheDocument();
     expect(screen.getByText("Faster workflow")).toBeInTheDocument();
     expect(screen.getByText("Security first")).toBeInTheDocument();
@@ -114,10 +112,10 @@ describe("LoginPage", () => {
     expect(screen.getByText("Delightful UX")).toBeInTheDocument();
   });
 
-  it("should render uptime information", () => {
+  it("should render uptime information", async () => {
     setup();
 
-    expect(screen.getByText("Uptime last 30d")).toBeInTheDocument();
+    expect(await screen.findByText("Uptime last 30d")).toBeInTheDocument();
     expect(screen.getByText("99.98%")).toBeInTheDocument();
     expect(screen.getByText("SOC2-ready • GDPR-friendly")).toBeInTheDocument();
   });

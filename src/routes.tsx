@@ -1,36 +1,18 @@
+import type { ComponentType } from "react";
 import { Navigate, Route } from "react-router";
 import RequireAuthOutlet from "@/features/Auth/components/RequireAuthOutlet";
 import Spinner from "@/components/Spinner";
 import MainLayout from "@/layouts/MainLayout";
 import HomePage from "@/pages/HomePage";
-import AboutPage from "@/pages/AboutPage";
-import ContactPage from "@/pages/ContactPage";
-import NotFoundPage from "@/pages/NotFoundPage";
 import RouteErrorPage from "@/pages/RouteErrorPage";
 import GuestOnlyOutlet from "@/features/Auth/components/GuestOnlyOutlet";
-import LoginPage from "@/features/Auth/pages/LoginPage";
-import RegisterPage from "@/features/Auth/pages/RegisterPage";
-import RegisterSuccessPage from "@/features/Auth/pages/RegisterSuccessPage";
-import RegisterValidationPage from "@/features/Auth/pages/RegisterValidationPage";
-import RegisterValidationSuccessPage from "@/features/Auth/pages/RegisterValidationSuccessPage";
-import ForgotPasswordPage from "@/features/Auth/pages/ForgotPasswordPage";
-import ForgotPasswordSuccessPage from "@/features/Auth/pages/ForgotPasswordSuccessPage";
-import ResetPasswordPage from "@/features/Auth/pages/ResetPasswordPage";
-import UserHomePage from "@/features/User/pages/UserHomePage";
-import UserProfilePage from "@/features/User/pages/UserProfilePage";
-import UserEditPasswordPage from "@/features/User/pages/UserEditPasswordPage";
-import UserAvatarPage from "@/features/User/pages/UserAvatarPage";
-import UserUserbarPage from "@/features/User/pages/UserUserbarPage";
-import UserPublicProfilePage from "@/features/User/pages/UserPublicProfilePage";
-import CatalogLayout from "@/features/Shop/layouts/CatalogLayout";
-import CatalogHomePage from "@/features/Shop/pages/Catalog/CatalogHomePage";
-import ProductDetailPage from "@/features/Shop/pages/Catalog/ProductDetailPage";
-import UserAddressesPage from "@/features/Shop/pages/Address/UserAddressesPage";
-import CartPage from "@/features/Shop/pages/Cart/CartPage";
-import GuestbookHomePage from "@/features/Guestbook/pages/GuestbookHomePage";
-import GuestbookAddPage from "@/features/Guestbook/pages/GuestbookAddPage";
-import PortfolioHomePage from "@/features/Portfolio/pages/PortfolioHomePage";
-import SiteDetailPage from "@/features/Portfolio/pages/SiteDetailPage";
+
+// Charge la page à sa première visite, dans son propre fichier JS. L'accueil
+// reste dans le fichier principal : le charger à part ajouterait un aller-retour
+// à la première visite. La page d'erreur aussi : elle sert quand un fichier manque.
+const page = (load: () => Promise<{ default: ComponentType }>) => async () => ({
+  Component: (await load()).default,
+});
 
 const AppRoutes = (
   <Route
@@ -48,77 +30,92 @@ const AppRoutes = (
         reste et la musique continue. */}
     <Route errorElement={<RouteErrorPage />}>
       <Route index element={<HomePage />} />
-      <Route path="about" element={<AboutPage />} />
-      <Route path="contact" element={<ContactPage />} />
-      <Route path="public-profile/:id" element={<UserPublicProfilePage />} />
-      <Route path="products" element={<CatalogLayout />}>
-        <Route index element={<CatalogHomePage />} />
-        <Route path=":id" element={<ProductDetailPage />} />
+      <Route path="about" lazy={page(() => import("@/pages/AboutPage"))} />
+      <Route path="contact" lazy={page(() => import("@/pages/ContactPage"))} />
+      <Route
+        path="public-profile/:id"
+        lazy={page(() => import("@/features/User/pages/UserPublicProfilePage"))}
+      />
+      <Route
+        path="products"
+        lazy={page(() => import("@/features/Shop/layouts/CatalogLayout"))}
+      >
+        <Route
+          index
+          lazy={page(
+            () => import("@/features/Shop/pages/Catalog/CatalogHomePage")
+          )}
+        />
+        <Route
+          path=":id"
+          lazy={page(
+            () => import("@/features/Shop/pages/Catalog/ProductDetailPage")
+          )}
+        />
       </Route>
       <Route path="guestbook">
-        <Route index element={<GuestbookHomePage />} />
-        <Route path="add" element={<GuestbookAddPage />} />
+        <Route
+          index
+          lazy={page(
+            () => import("@/features/Guestbook/pages/GuestbookHomePage")
+          )}
+        />
+        <Route
+          path="add"
+          lazy={page(
+            () => import("@/features/Guestbook/pages/GuestbookAddPage")
+          )}
+        />
       </Route>
       <Route path="portfolio">
-        <Route index element={<PortfolioHomePage />} />
-        <Route path=":id" element={<SiteDetailPage />} />
+        <Route
+          index
+          lazy={page(
+            () => import("@/features/Portfolio/pages/PortfolioHomePage")
+          )}
+        />
+        <Route
+          path=":id"
+          lazy={page(() => import("@/features/Portfolio/pages/SiteDetailPage"))}
+        />
       </Route>
 
       <Route
         path="gallery"
-        lazy={async () => ({
-          Component: (await import("@/features/Gallery/pages/GalleryPage"))
-            .default,
-        })}
+        lazy={page(() => import("@/features/Gallery/pages/GalleryPage"))}
       />
 
       <Route
         path="jukebox"
-        lazy={async () => ({
-          Component: (await import("@/features/Jukebox/pages/JukeboxPage"))
-            .default,
-        })}
+        lazy={page(() => import("@/features/Jukebox/pages/JukeboxPage"))}
       />
 
       <Route
         path="survey"
-        lazy={async () => ({
-          Component: (await import("@/features/Survey/pages/SurveyPage"))
-            .default,
-        })}
+        lazy={page(() => import("@/features/Survey/pages/SurveyPage"))}
       />
 
       <Route path="news">
         <Route
           index
-          lazy={async () => ({
-            Component: (await import("@/features/News/pages/NewsHomePage"))
-              .default,
-          })}
+          lazy={page(() => import("@/features/News/pages/NewsHomePage"))}
         />
         <Route
           path=":id"
-          lazy={async () => ({
-            Component: (await import("@/features/News/pages/ArticleDetailPage"))
-              .default,
-          })}
+          lazy={page(() => import("@/features/News/pages/ArticleDetailPage"))}
         />
         <Route element={<RequireAuthOutlet fallbackPath="/login" />}>
           <Route
             path=":id/add"
-            lazy={async () => ({
-              Component: (
-                await import("@/features/News/pages/CommentAddEditPage")
-              ).default,
-            })}
+            lazy={page(
+              () => import("@/features/News/pages/CommentAddEditPage")
+            )}
           />
           <Route
             path=":id/edit/:commentId"
-            lazy={async () => ({
-              Component: (
-                await import("@/features/News/pages/CommentAddEditPage")
-              ).default,
-            })}
+            lazy={page(
+              () => import("@/features/News/pages/CommentAddEditPage")
+            )}
           />
         </Route>
       </Route>
@@ -126,58 +123,32 @@ const AppRoutes = (
       <Route path="forum">
         <Route
           index
-          lazy={async () => ({
-            Component: (await import("@/features/Forum/pages/ForumHomePage"))
-              .default,
-          })}
+          lazy={page(() => import("@/features/Forum/pages/ForumHomePage"))}
         />
         <Route
           path="category/:id"
-          lazy={async () => ({
-            Component: (
-              await import("@/features/Forum/pages/ForumCategoryPage")
-            ).default,
-          })}
+          lazy={page(() => import("@/features/Forum/pages/ForumCategoryPage"))}
         />
         <Route
           path="topic/:id"
-          lazy={async () => ({
-            Component: (await import("@/features/Forum/pages/ForumTopicPage"))
-              .default,
-          })}
+          lazy={page(() => import("@/features/Forum/pages/ForumTopicPage"))}
         />
         <Route element={<RequireAuthOutlet fallbackPath="/login" />}>
           <Route
             path="category/:id/add"
-            lazy={async () => ({
-              Component: (
-                await import("@/features/Forum/pages/TopicAddEditPage")
-              ).default,
-            })}
+            lazy={page(() => import("@/features/Forum/pages/TopicAddEditPage"))}
           />
           <Route
             path="category/:id/edit/:topicId"
-            lazy={async () => ({
-              Component: (
-                await import("@/features/Forum/pages/TopicAddEditPage")
-              ).default,
-            })}
+            lazy={page(() => import("@/features/Forum/pages/TopicAddEditPage"))}
           />
           <Route
             path="topic/:id/add"
-            lazy={async () => ({
-              Component: (
-                await import("@/features/Forum/pages/PostAddEditPage")
-              ).default,
-            })}
+            lazy={page(() => import("@/features/Forum/pages/PostAddEditPage"))}
           />
           <Route
             path="topic/:id/edit/:postId"
-            lazy={async () => ({
-              Component: (
-                await import("@/features/Forum/pages/PostAddEditPage")
-              ).default,
-            })}
+            lazy={page(() => import("@/features/Forum/pages/PostAddEditPage"))}
           />
         </Route>
       </Route>
@@ -185,119 +156,153 @@ const AppRoutes = (
       <Route path="partner">
         <Route
           index
-          lazy={async () => ({
-            Component: (
-              await import("@/features/Partner/pages/PartnerHomePage")
-            ).default,
-          })}
+          lazy={page(() => import("@/features/Partner/pages/PartnerHomePage"))}
         />
         <Route
           path=":id"
-          lazy={async () => ({
-            Component: (
-              await import("@/features/Partner/pages/PartnerDetailPage")
-            ).default,
-          })}
+          lazy={page(
+            () => import("@/features/Partner/pages/PartnerDetailPage")
+          )}
         />
         <Route element={<RequireAuthOutlet fallbackPath="/login" />}>
           <Route
             path="add"
-            lazy={async () => ({
-              Component: (
-                await import("@/features/Partner/pages/PartnerAddPage")
-              ).default,
-            })}
+            lazy={page(() => import("@/features/Partner/pages/PartnerAddPage"))}
           />
         </Route>
       </Route>
 
       <Route element={<GuestOnlyOutlet fallbackPath="/user" />}>
         <Route path="register">
-          <Route index element={<RegisterPage />} />
-          <Route path="success" element={<RegisterSuccessPage />} />
-          <Route path="validation" element={<RegisterValidationPage />} />
+          <Route
+            index
+            lazy={page(() => import("@/features/Auth/pages/RegisterPage"))}
+          />
+          <Route
+            path="success"
+            lazy={page(
+              () => import("@/features/Auth/pages/RegisterSuccessPage")
+            )}
+          />
+          <Route
+            path="validation"
+            lazy={page(
+              () => import("@/features/Auth/pages/RegisterValidationPage")
+            )}
+          />
           <Route
             path="validation/success"
-            element={<RegisterValidationSuccessPage />}
+            lazy={page(
+              () =>
+                import("@/features/Auth/pages/RegisterValidationSuccessPage")
+            )}
           />
         </Route>
-        <Route path="login" element={<LoginPage />} />
+        <Route
+          path="login"
+          lazy={page(() => import("@/features/Auth/pages/LoginPage"))}
+        />
         <Route path="forgot-password">
-          <Route index element={<ForgotPasswordPage />} />
-          <Route path="success" element={<ForgotPasswordSuccessPage />} />
-          <Route path="reset" element={<ResetPasswordPage />} />
+          <Route
+            index
+            lazy={page(
+              () => import("@/features/Auth/pages/ForgotPasswordPage")
+            )}
+          />
+          <Route
+            path="success"
+            lazy={page(
+              () => import("@/features/Auth/pages/ForgotPasswordSuccessPage")
+            )}
+          />
+          <Route
+            path="reset"
+            lazy={page(() => import("@/features/Auth/pages/ResetPasswordPage"))}
+          />
         </Route>
       </Route>
 
       <Route element={<RequireAuthOutlet fallbackPath="/login" />}>
-        <Route path="cart" element={<CartPage />} />
+        <Route
+          path="cart"
+          lazy={page(() => import("@/features/Shop/pages/Cart/CartPage"))}
+        />
         <Route path="user">
-          <Route index element={<UserHomePage />} />
-          <Route path="profile" element={<UserProfilePage />} />
+          <Route
+            index
+            lazy={page(() => import("@/features/User/pages/UserHomePage"))}
+          />
+          <Route
+            path="profile"
+            lazy={page(() => import("@/features/User/pages/UserProfilePage"))}
+          />
           {/* Ancienne page de modification : la fiche porte désormais son mode édition. */}
           <Route
             path="edit-profile"
             element={<Navigate to="/user/profile?edit" replace />}
           />
-          <Route path="password" element={<UserEditPasswordPage />} />
-          <Route path="avatar" element={<UserAvatarPage />} />
-          <Route path="userbar" element={<UserUserbarPage />} />
-          <Route path="addresses" element={<UserAddressesPage />} />
+          <Route
+            path="password"
+            lazy={page(
+              () => import("@/features/User/pages/UserEditPasswordPage")
+            )}
+          />
+          <Route
+            path="avatar"
+            lazy={page(() => import("@/features/User/pages/UserAvatarPage"))}
+          />
+          <Route
+            path="userbar"
+            lazy={page(() => import("@/features/User/pages/UserUserbarPage"))}
+          />
+          <Route
+            path="addresses"
+            lazy={page(
+              () => import("@/features/Shop/pages/Address/UserAddressesPage")
+            )}
+          />
           <Route path="mailbox">
             <Route
               index
-              lazy={async () => ({
-                Component: (await import("@/features/Mailbox/pages/InboxPage"))
-                  .default,
-              })}
+              lazy={page(() => import("@/features/Mailbox/pages/InboxPage"))}
             />
             <Route
               path="add"
-              lazy={async () => ({
-                Component: (
-                  await import("@/features/Mailbox/pages/MessageAddPage")
-                ).default,
-              })}
+              lazy={page(
+                () => import("@/features/Mailbox/pages/MessageAddPage")
+              )}
             />
             <Route
               path="answer/:id"
-              lazy={async () => ({
-                Component: (
-                  await import("@/features/Mailbox/pages/MessageAddPage")
-                ).default,
-              })}
+              lazy={page(
+                () => import("@/features/Mailbox/pages/MessageAddPage")
+              )}
             />
             <Route
               path=":id"
-              lazy={async () => ({
-                Component: (
-                  await import("@/features/Mailbox/pages/MessageDetailPage")
-                ).default,
-              })}
+              lazy={page(
+                () => import("@/features/Mailbox/pages/MessageDetailPage")
+              )}
             />
           </Route>
           <Route path="contact">
             <Route
               index
-              lazy={async () => ({
-                Component: (
-                  await import("@/features/Contact/pages/ContactHomePage")
-                ).default,
-              })}
+              lazy={page(
+                () => import("@/features/Contact/pages/ContactHomePage")
+              )}
             />
             <Route
               path="add"
-              lazy={async () => ({
-                Component: (
-                  await import("@/features/Contact/pages/ContactAddPage")
-                ).default,
-              })}
+              lazy={page(
+                () => import("@/features/Contact/pages/ContactAddPage")
+              )}
             />
           </Route>
         </Route>
       </Route>
 
-      <Route path="*" element={<NotFoundPage />} />
+      <Route path="*" lazy={page(() => import("@/pages/NotFoundPage"))} />
     </Route>
   </Route>
 );

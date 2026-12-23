@@ -63,15 +63,15 @@ describe("RegisterValidationPage", () => {
     // L'état pending de la mutation arrive après le flush initial du rendu.
     expect(await screen.findByRole("status")).toBeInTheDocument();
     expect(
-      screen.getByText("Validating your activation link…")
+      await screen.findByText("Validating your activation link…")
     ).toBeInTheDocument();
   });
 
-  it("should handle missing token gracefully", () => {
+  it("should handle missing token gracefully", async () => {
     setup("");
 
     expect(
-      screen.getByText(/this activation link is invalid or has expired/i)
+      await screen.findByText(/this activation link is invalid or has expired/i)
     ).toBeInTheDocument();
   });
 

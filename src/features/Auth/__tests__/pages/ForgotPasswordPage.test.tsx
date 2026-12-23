@@ -23,7 +23,7 @@ describe("ForgotPasswordPage", () => {
   it("should set the breadcrumb correctly", async () => {
     setup();
 
-    const breadcrumbNav = screen.getByRole("navigation", {
+    const breadcrumbNav = await screen.findByRole("navigation", {
       name: /breadcrumb/i,
     });
     expect(breadcrumbNav).toBeInTheDocument();
@@ -40,46 +40,48 @@ describe("ForgotPasswordPage", () => {
     expect(activeItem).toHaveAttribute("aria-current", "page");
   });
 
-  it("should render the main heading and description", () => {
+  it("should render the main heading and description", async () => {
     setup();
 
     expect(
-      screen.getByRole("heading", { name: "Forgot your password?" })
+      await screen.findByRole("heading", { name: "Forgot your password?" })
     ).toBeInTheDocument();
     expect(
       screen.getByText(/no worries! we'll send you reset instructions/i)
     ).toBeInTheDocument();
   });
 
-  it("should render the password reset form", () => {
+  it("should render the password reset form", async () => {
     setup();
 
-    expect(screen.getByPlaceholderText(/you@example.com/i)).toBeInTheDocument();
+    expect(
+      await screen.findByPlaceholderText(/you@example.com/i)
+    ).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: /send reset instructions/i })
     ).toBeInTheDocument();
   });
 
-  it("should render the back to sign in link", () => {
+  it("should render the back to sign in link", async () => {
     setup();
 
     expect(
-      screen.getByRole("link", { name: /back to sign in/i })
+      await screen.findByRole("link", { name: /back to sign in/i })
     ).toHaveAttribute("href", "/login");
   });
 
-  it("should render trust indicators", () => {
+  it("should render trust indicators", async () => {
     setup();
 
-    expect(screen.getByText("Secure by default")).toBeInTheDocument();
+    expect(await screen.findByText("Secure by default")).toBeInTheDocument();
     expect(screen.getByText("No spam • Cancel anytime")).toBeInTheDocument();
   });
 
-  it("should render the benefits section", () => {
+  it("should render the benefits section", async () => {
     setup();
 
     expect(
-      screen.getByRole("heading", { name: "Why reset your password?" })
+      await screen.findByRole("heading", { name: "Why reset your password?" })
     ).toBeInTheDocument();
     expect(screen.getByText("Security first")).toBeInTheDocument();
     expect(screen.getByText("Quick recovery")).toBeInTheDocument();
@@ -87,10 +89,10 @@ describe("ForgotPasswordPage", () => {
     expect(screen.getByText("Peace of mind")).toBeInTheDocument();
   });
 
-  it("should render reset success rate information", () => {
+  it("should render reset success rate information", async () => {
     setup();
 
-    expect(screen.getByText("Reset success rate")).toBeInTheDocument();
+    expect(await screen.findByText("Reset success rate")).toBeInTheDocument();
     expect(screen.getByText("99.9%")).toBeInTheDocument();
     expect(
       screen.getByText("Instant delivery • Secure tokens")
@@ -104,7 +106,7 @@ describe("ForgotPasswordPage", () => {
     setup();
 
     await user.type(
-      screen.getByPlaceholderText(/you@example.com/i),
+      await screen.findByPlaceholderText(/you@example.com/i),
       "john.doe@example.com"
     );
     await user.click(
