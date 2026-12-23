@@ -18,6 +18,15 @@ describe("i18n", () => {
     expect(i18n.hasResourceBundle(lng, ns)).toBe(true);
   });
 
+  // Un lecteur d'écran choisit sa prononciation d'après `<html lang>`.
+  it.each(["fr", "en"])("should declare the page in %s", async (lng) => {
+    document.documentElement.lang = "";
+
+    await i18n.changeLanguage(lng);
+
+    expect(document.documentElement.lang).toBe(lng);
+  });
+
   it("should translate every namespace in both languages", () => {
     const namespaces = (lng: string) =>
       LOCALE_FILES.filter(([fileLng]) => fileLng === lng)
