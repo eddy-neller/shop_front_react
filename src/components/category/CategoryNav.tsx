@@ -24,14 +24,14 @@ interface CategoryNavProps {
 
 const pillClassName = (active: boolean) =>
   cn(
-    "inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium whitespace-nowrap transition-colors focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+    "inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
     active
       ? "border-foreground bg-foreground text-background"
       : "border-border bg-card text-muted-foreground hover:border-foreground/30 hover:text-foreground"
   );
 
 // Catégories racines d'un module (Gallery, Jukebox) en pastilles, précédées
-// d'un retour à l'accueil.
+// d'un retour à l'accueil. Elles passent à la ligne pour rester toutes visibles.
 export default function CategoryNav({
   label,
   allLabel,
@@ -39,14 +39,9 @@ export default function CategoryNav({
   activeId,
 }: CategoryNavProps) {
   return (
-    <nav aria-label={label} className="-mx-4 px-4">
-      {/* `relative` : les textes sr-only, en position absolue, restent dans la
-          liste défilante au lieu d'élargir la page. */}
-      <ul
-        role="list"
-        className="relative flex gap-2 overflow-x-auto py-1 [scrollbar-width:none]"
-      >
-        <li className="shrink-0">
+    <nav aria-label={label}>
+      <ul role="list" className="flex flex-wrap gap-2">
+        <li>
           <Link
             to="."
             aria-current={activeId === null ? "page" : undefined}
@@ -59,7 +54,7 @@ export default function CategoryNav({
           const active = item.id === activeId;
 
           return (
-            <li key={item.id} className="shrink-0">
+            <li key={item.id}>
               <Link
                 to={categoryLink(item.id)}
                 aria-current={active ? "page" : undefined}
