@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import Paginate from "@/components/Paginate";
 
@@ -183,6 +183,64 @@ describe("Paginate", () => {
     it("should show every page in a narrow list when they fit", () => {
       setup(5, 3);
       expect(readItems("@max-lg:hidden")).toEqual(["1", "2", "3", "4", "5"]);
+    });
+  });
+
+  describe("scroll", () => {
+    const scrollIntoView = vi.fn();
+
+    beforeEach(() => {
+      // Absent de jsdom.
+      Element.prototype.scrollIntoView = scrollIntoView;
+    });
+
+    afterEach(() => {
+      Reflect.deleteProperty(Element.prototype, "scrollIntoView");
+    });
+
+    const setupList = () => {
+      const pagination = (
+        <Paginate pageCount={3} currentPage={1} onPageChange={onPageChange} />
+      );
+      render(
+        <div>
+          {pagination}
+          <ul aria-label="List" />
+          {pagination}
+        </div>
+      );
+
+      return screen.getAllByRole("navigation", { name: /pagination/i });
+    };
+
+    it("should go back to the top pagination from the bottom one", async () => {
+      const [top, bottom] = setupList();
+
+      await userEvent.click(
+        within(bottom).getByRole("link", { name: "Page 2" })
+      );
+
+      expect(scrollIntoView.mock.contexts).toEqual([top]);
+      expect(onPageChange).toHaveBeenCalledWith(2);
+    });
+
+    it("should stay in place from the top pagination", async () => {
+      const [top] = setupList();
+
+      await userEvent.click(within(top).getByRole("link", { name: "Page 2" }));
+
+      expect(scrollIntoView).not.toHaveBeenCalled();
+      expect(onPageChange).toHaveBeenCalledWith(2);
+    });
+
+    it("should stay in place when the clicked page is already active", async () => {
+      const [, bottom] = setupList();
+
+      await userEvent.click(
+        within(bottom).getByRole("link", { name: "Page 1" })
+      );
+
+      expect(scrollIntoView).not.toHaveBeenCalled();
     });
   });
 });

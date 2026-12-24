@@ -417,6 +417,9 @@ through `VITE_API_URL` / `VITE_STATIC_URL` (directly or via `httpClient` /
   API answers an empty page past the last one: a paginated list checks
   `isPastLastPage(page, totalPages)` before its empty state and then renders
   `components/LastPageRedirect.tsx`.
+  `components/Paginate.tsx` shows five items at most in a narrow list, and its bottom
+  copy scrolls back to the top one: render both as direct children of the same
+  block, around the list.
 - **`lib/utils/helper.ts`** — the single home for date/string/file-size
   formatters (`formatDate`, `formatPrice`, `diffForHumans`, `truncate`,
   `formatFileSize`, `coupeMot`, `supRepLettre`). The older `format.ts` that

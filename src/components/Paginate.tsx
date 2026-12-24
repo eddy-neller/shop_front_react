@@ -19,6 +19,8 @@ interface PaginateProps {
   nextLabel?: string;
 }
 
+const PAGINATION_SELECTOR = '[data-slot="pagination"]';
+
 type PageItem = number | "ellipsis-start" | "ellipsis-end";
 
 // Cases affichées au plus, points de suspension compris : une pagination
@@ -68,6 +70,19 @@ const itemRank = (item: PageItem, pageCount: number): number => {
   return item;
 };
 
+// Une liste porte une pagination en haut et une en bas : depuis celle du bas,
+// on revient à celle du haut, au début de la nouvelle page.
+const scrollToTopPagination = (link: HTMLElement) => {
+  const pagination = link.closest(PAGINATION_SELECTOR);
+  const topPagination = pagination?.parentElement?.querySelector(
+    `:scope > ${PAGINATION_SELECTOR}`
+  );
+
+  if (topPagination && topPagination !== pagination) {
+    topPagination.scrollIntoView?.();
+  }
+};
+
 export default function Paginate({
   pageCount,
   currentPage,
@@ -99,11 +114,12 @@ export default function Paginate({
       return;
     }
 
+    scrollToTopPagination(event.currentTarget);
     onPageChange(page);
   };
 
   return (
-    <Pagination className={cn("@container", className)}>
+    <Pagination className={cn("@container scroll-mt-24", className)}>
       <PaginationContent>
         <PaginationItem>
           <PaginationLink
