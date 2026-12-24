@@ -36,7 +36,6 @@
     "voteError": "Une erreur est survenue lors de l'envoi du vote."
   },
   "chart": {
-    "votes": "Votes",
     "aria": "Camembert des résultats du vote",
     "answerVotes_one": "{{title}} : {{count}} vote",
     "answerVotes_other": "{{title}} : {{count}} votes"
