@@ -36,7 +36,6 @@
     "voteError": "An error occurred while submitting the vote."
   },
   "chart": {
-    "votes": "Votes",
     "aria": "Vote Results Pie Chart",
     "answerVotes_one": "{{title}}: {{count}} vote",
     "answerVotes_other": "{{title}}: {{count}} votes"
