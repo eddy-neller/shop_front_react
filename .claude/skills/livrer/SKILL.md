@@ -1,11 +1,11 @@
 ---
 name: livrer
-description: Livre le travail en cours du front React (dépôt GitLab en-shop/react) — vérification lint + types + tests, découpage des commits soumis à validation, commit, push, merge request GitLab, pipeline (annulée tant que les crédits CI manquent), puis merge en avance rapide sur autorisation explicite et ménage des branches mergées. À utiliser dès que l'utilisateur dit « commit et pousse », « committe, pousse, ouvre la MR », « crée la MR et merge-la », « livre », « fais le ménage », « c'est mergé, maj main », « supprime les branches gone », même sans nommer ce skill. Argument `merge` pour merger sans redemander, `menage` pour le seul ménage après un merge fait à la main, `ci` pour laisser tourner et attendre la pipeline, `build` pour vérifier aussi le build de production. Pas pour le back PHP (il a son propre /livrer), ni pour pousser sur GitHub.
+description: Livre le travail en cours du front React (dépôt GitLab en-develop-v3/react) — vérification lint + types + tests, découpage des commits soumis à validation, commit, push, merge request GitLab, pipeline (annulée tant que les crédits CI manquent), puis merge en avance rapide sur autorisation explicite et ménage des branches mergées. À utiliser dès que l'utilisateur dit « commit et pousse », « committe, pousse, ouvre la MR », « crée la MR et merge-la », « livre », « fais le ménage », « c'est mergé, maj main », « supprime les branches gone », même sans nommer ce skill. Argument `merge` pour merger sans redemander, `menage` pour le seul ménage après un merge fait à la main, `ci` pour laisser tourner et attendre la pipeline, `build` pour vérifier aussi le build de production. Pas pour le back PHP (il a son propre /livrer), ni pour pousser sur GitHub.
 ---
 
 # Livrer — de l'arbre de travail au `main` à jour
 
-Un seul dépôt : `front_react`, projet GitLab `en-shop/react`. GitLab est le seul distant ; GitHub
+Un seul dépôt : `front_react`, projet GitLab `en-develop-v3/react`. GitLab est le seul distant ; GitHub
 est un miroir poussé par GitLab, on n'y pousse jamais. `main` est protégé et ne bouge que par une
 MR, mergée en **avance rapide** (`merge_method: ff`, sans squash) : une branche en retard sur
 `main` doit être rebasée avant le merge.

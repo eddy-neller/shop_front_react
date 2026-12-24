@@ -68,7 +68,7 @@ Cas typiques :
 
 ## 4. Pousser
 
-GitLab via `glab` (merge method du projet : `glab api projects/en-shop%2Freact` → `merge_method`, attendu `ff`). Vérifier d'abord l'accès avec `glab api user` (`glab auth status` peut afficher « Invalid token » alors que l'API répond) ; si l'appel échoue, pousser seulement et donner le lien de création de MR affiché par `git push`.
+GitLab via `glab` (merge method du projet : `glab api projects/en-develop-v3%2Freact` → `merge_method`, attendu `ff`). Vérifier d'abord l'accès avec `glab api user` (`glab auth status` peut afficher « Invalid token » alors que l'API répond) ; si l'appel échoue, pousser seulement et donner le lien de création de MR affiché par `git push`.
 
 1. `git log --oneline main..` : relire la liste des commits.
 2. `git fetch -p origin` : si `origin/main` a bougé, `git rebase origin/main` (le fast-forward l'exige), puis CHECK.
