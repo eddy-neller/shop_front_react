@@ -11,18 +11,21 @@ vi.mock("@/features/Partner/lib/api/partners", () => ({
   getPartner: vi.fn(),
   addPartner: vi.fn(),
   incrementPartnerClick: vi.fn(),
+  uploadPartnerImage: vi.fn(),
 }));
 import {
   getPartners,
   getPartner,
   addPartner,
   incrementPartnerClick,
+  uploadPartnerImage,
 } from "@/features/Partner/lib/api/partners";
 import {
   usePartners,
   usePartner,
   useAddPartner,
   usePartnerClick,
+  useUploadPartnerImage,
 } from "@/features/Partner/hooks/usePartners";
 const page = { items: rawPartners, totalItems: 1, totalPages: 1 };
 const payload = {
@@ -149,6 +152,35 @@ describe("useAddPartner", () => {
     vi.mocked(addPartner).mockRejectedValueOnce(new Error("Failed"));
     const { result } = setup();
     result.current.mutate(payload);
+    await waitFor(() => expect(result.current.isError).toBe(true));
+  });
+});
+describe("useUploadPartnerImage", () => {
+  const image = {
+    id: rawPartner.id,
+    imageFile: new File(["png"], "partner.png", { type: "image/png" }),
+  };
+  const setup = () =>
+    renderHookTest({ useHook: () => useUploadPartnerImage() });
+  it("should send the image and refresh the current reader's partners", async () => {
+    vi.mocked(useAuthUser).mockReturnValue({
+      id: "user-a",
+      roles: ["ROLE_USER"],
+    });
+    vi.mocked(uploadPartnerImage).mockResolvedValueOnce(rawPartner);
+    const { result, queryClient } = setup();
+    const invalidate = vi.spyOn(queryClient, "invalidateQueries");
+    result.current.mutate(image);
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    expect(uploadPartnerImage).toHaveBeenCalledWith(image.id, image.imageFile);
+    expect(invalidate).toHaveBeenCalledWith({
+      queryKey: partnerKeys.viewer("user-a"),
+    });
+  });
+  it("should expose upload errors", async () => {
+    vi.mocked(uploadPartnerImage).mockRejectedValueOnce(new Error("Failed"));
+    const { result } = setup();
+    result.current.mutate(image);
     await waitFor(() => expect(result.current.isError).toBe(true));
   });
 });

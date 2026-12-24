@@ -58,7 +58,7 @@ export default function PartnerDetailView({
       action={action}
       headingLevel={headingLevel}
     >
-      {/* Comme l'ancienne fiche : pas de bloc image tant que l'admin n'en a pas ajouté. */}
+      {/* Comme l'ancienne fiche : pas de bloc image pour un partenaire sans image. */}
       {partner.imageUrl && (
         <PartnerImage imageUrl={partner.imageUrl} alt={partner.title} />
       )}

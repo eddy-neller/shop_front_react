@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslation } from "react-i18next";
@@ -18,6 +18,7 @@ import {
 import {
   Field,
   FieldContent,
+  FieldDescription,
   FieldError,
   FieldGroup,
   FieldLabel,
@@ -25,12 +26,22 @@ import {
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import PartnerDetailView from "@/features/Partner/components/PartnerDetailView";
-import { useAddPartner } from "@/features/Partner/hooks/usePartners";
 import {
+  useAddPartner,
+  useUploadPartnerImage,
+} from "@/features/Partner/hooks/usePartners";
+import {
+  PARTNER_IMAGE_TYPES,
   createPartnerSchema,
   type PartnerFormData,
 } from "@/features/Partner/schemas/partner";
 import { handleAxiosError } from "@/lib/utils/axiosErrorHandler";
+
+interface PartnerPreview {
+  readonly date: string;
+  // Adresse `blob:` du fichier choisi, libérée quand l'aperçu se ferme.
+  readonly imageUrl: string;
+}
 
 interface PartnerAddFormProps {
   readonly userAccountId: string;
@@ -39,8 +50,12 @@ interface PartnerAddFormProps {
 export default function PartnerAddForm({ userAccountId }: PartnerAddFormProps) {
   const { t, i18n } = useTranslation("partner");
   const navigate = useNavigate();
-  const mutation = useAddPartner();
-  const [previewDate, setPreviewDate] = useState<string | null>(null);
+  const addPartner = useAddPartner();
+  const uploadImage = useUploadPartnerImage();
+  // Proposition déjà enregistrée dont l'image n'est pas passée : seul l'envoi
+  // de l'image se rejoue, le titre étant désormais pris.
+  const savedPartner = addPartner.data;
+  const [preview, setPreview] = useState<PartnerPreview | null>(null);
   const {
     register,
     handleSubmit,
@@ -56,8 +71,37 @@ export default function PartnerAddForm({ userAccountId }: PartnerAddFormProps) {
     i18n.language.startsWith("fr") && values.description?.fr?.trim()
       ? values.description.fr.trim()
       : values.description?.en?.trim();
+
+  const previewImageUrl = preview?.imageUrl;
+  useEffect(() => {
+    if (!previewImageUrl) return undefined;
+    return () => URL.revokeObjectURL(previewImageUrl);
+  }, [previewImageUrl]);
+
+  const sendImage = (id: string, imageFile: File) => {
+    uploadImage.mutate(
+      { id, imageFile },
+      {
+        onSuccess: () => {
+          toast.success(t("toast.addSuccess"));
+          navigate(`/partner/${id}`);
+        },
+        onError: (error) =>
+          handleAxiosError(error, setError, true, t("errors.imageGeneric")),
+      }
+    );
+  };
+
   const submit = (data: PartnerFormData) => {
-    mutation.mutate(
+    // Le schéma garantit la présence du fichier.
+    const [imageFile] = data.imageFile;
+
+    if (savedPartner) {
+      sendImage(savedPartner.id, imageFile);
+      return;
+    }
+
+    addPartner.mutate(
       {
         title: data.title,
         url: data.url,
@@ -68,10 +112,7 @@ export default function PartnerAddForm({ userAccountId }: PartnerAddFormProps) {
         },
       },
       {
-        onSuccess: (partner) => {
-          toast.success(t("toast.addSuccess"));
-          navigate(`/partner/${partner.id}`);
-        },
+        onSuccess: (partner) => sendImage(partner.id, imageFile),
         onError: (error) =>
           handleAxiosError(error, setError, true, t("errors.addGeneric")),
       }
@@ -90,6 +131,7 @@ export default function PartnerAddForm({ userAccountId }: PartnerAddFormProps) {
               <FieldContent>
                 <Input
                   id="partner-title"
+                  readOnly={!!savedPartner}
                   aria-invalid={!!errors.title}
                   {...register("title")}
                 />
@@ -107,10 +149,29 @@ export default function PartnerAddForm({ userAccountId }: PartnerAddFormProps) {
                   id="partner-url"
                   type="url"
                   placeholder="https://example.com"
+                  readOnly={!!savedPartner}
                   aria-invalid={!!errors.url}
                   {...register("url")}
                 />
                 <FieldError errors={errors.url ? [errors.url] : undefined} />
+              </FieldContent>
+            </Field>
+            <Field data-invalid={!!errors.imageFile}>
+              <FieldLabel htmlFor="partner-image">
+                {t("form.image.label")}
+              </FieldLabel>
+              <FieldContent>
+                <Input
+                  id="partner-image"
+                  type="file"
+                  accept={PARTNER_IMAGE_TYPES.join(", ")}
+                  aria-invalid={!!errors.imageFile}
+                  {...register("imageFile")}
+                />
+                <FieldDescription>{t("form.image.hint")}</FieldDescription>
+                <FieldError
+                  errors={errors.imageFile ? [errors.imageFile] : undefined}
+                />
               </FieldContent>
             </Field>
             {(["en", "fr"] as const).map((language) => (
@@ -125,6 +186,7 @@ export default function PartnerAddForm({ userAccountId }: PartnerAddFormProps) {
                   <Textarea
                     id={`partner-description-${language}`}
                     rows={6}
+                    readOnly={!!savedPartner}
                     aria-invalid={!!errors.description?.[language]}
                     {...register(`description.${language}`)}
                   />
@@ -139,19 +201,27 @@ export default function PartnerAddForm({ userAccountId }: PartnerAddFormProps) {
               </Field>
             ))}
           </FieldGroup>
+          {savedPartner && uploadImage.isError && (
+            <p role="alert" className="mt-6 text-sm text-destructive">
+              {t("errors.imageOnly")}
+            </p>
+          )}
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <LoadingButton
               type="submit"
-              isBusy={mutation.isPending}
-              label={t("actions.add")}
+              isBusy={addPartner.isPending || uploadImage.isPending}
+              label={t(savedPartner ? "actions.sendImage" : "actions.add")}
               busyLabel={t("actions.sending")}
               icon={<Save className="h-4 w-4" />}
             />
             <Button
               type="button"
               variant="outline"
-              onClick={handleSubmit(() =>
-                setPreviewDate(new Date().toISOString())
+              onClick={handleSubmit((data) =>
+                setPreview({
+                  date: new Date().toISOString(),
+                  imageUrl: URL.createObjectURL(data.imageFile[0]),
+                })
               )}
             >
               <Eye className="h-4 w-4" aria-hidden="true" />
@@ -160,9 +230,9 @@ export default function PartnerAddForm({ userAccountId }: PartnerAddFormProps) {
           </div>
         </form>
         <Dialog
-          open={previewDate !== null}
+          open={preview !== null}
           onOpenChange={(open) => {
-            if (!open) setPreviewDate(null);
+            if (!open) setPreview(null);
           }}
         >
           <DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-4xl">
@@ -170,15 +240,15 @@ export default function PartnerAddForm({ userAccountId }: PartnerAddFormProps) {
               <DialogTitle>{t("actions.preview")}</DialogTitle>
               <DialogDescription>{t("form.notice")}</DialogDescription>
             </DialogHeader>
-            {previewDate !== null && (
+            {preview !== null && (
               <PartnerDetailView
                 headingLevel="h3"
                 partner={{
                   title: values.title?.trim() ?? "",
                   url: values.url?.trim() ?? "",
                   description: previewDescription ?? "",
-                  imageUrl: null,
-                  createdAt: previewDate,
+                  imageUrl: preview.imageUrl,
+                  createdAt: preview.date,
                   nbClic: 0,
                   published: false,
                 }}

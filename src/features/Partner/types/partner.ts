@@ -25,6 +25,11 @@ export interface PartnerCreatePayload {
   userAccountId: string;
 }
 
+export interface PartnerImagePayload {
+  id: string;
+  imageFile: File;
+}
+
 export interface PartnerListParams {
   page: number;
   itemsPerPage: number;

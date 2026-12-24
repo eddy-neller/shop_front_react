@@ -1,5 +1,12 @@
 import type { TFunction } from "i18next";
 import { z } from "zod";
+import { readImageSize } from "@/lib/utils/image";
+
+// Bornes du back (`app.partner_image.*`).
+export const PARTNER_IMAGE_TYPES = ["image/png", "image/jpeg"];
+export const PARTNER_IMAGE_MAX_SIZE = 2 * 1024 * 1024;
+export const PARTNER_IMAGE_MAX_WIDTH = 1280;
+export const PARTNER_IMAGE_MAX_HEIGHT = 960;
 
 // Bornes de PartnerPostInput : anglais obligatoire, français facultatif.
 export const createPartnerSchema = (t: TFunction<"partner">) => {
@@ -47,6 +54,37 @@ export const createPartnerSchema = (t: TFunction<"partner">) => {
           t("form.description.min")
         )
         .max(1000, t("form.description.max")),
+    }),
+    // Facultative pour l'API, obligatoire ici comme dans l'ancien front : un
+    // partenaire sans image ne peut pas être publié.
+    imageFile: z.instanceof(FileList).superRefine(async (files, ctx) => {
+      const file = files[0];
+      const fail = (message: string) => {
+        ctx.addIssue({ code: "custom", message });
+      };
+
+      if (!file) {
+        fail(t("form.image.required"));
+        return;
+      }
+      if (!PARTNER_IMAGE_TYPES.includes(file.type)) {
+        fail(t("form.image.type"));
+        return;
+      }
+      if (file.size > PARTNER_IMAGE_MAX_SIZE) {
+        fail(t("form.image.size"));
+        return;
+      }
+
+      const size = await readImageSize(file);
+      if (!size) {
+        fail(t("form.image.type"));
+      } else if (
+        size.width > PARTNER_IMAGE_MAX_WIDTH ||
+        size.height > PARTNER_IMAGE_MAX_HEIGHT
+      ) {
+        fail(t("form.image.dimensions"));
+      }
     }),
   });
 };

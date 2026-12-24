@@ -5,8 +5,12 @@ import {
   getPartner,
   getPartners,
   incrementPartnerClick,
+  uploadPartnerImage,
 } from "@/features/Partner/lib/api/partners";
-import type { PartnerCreatePayload } from "@/features/Partner/types/partner";
+import type {
+  PartnerCreatePayload,
+  PartnerImagePayload,
+} from "@/features/Partner/types/partner";
 import { partnerKeys } from "@/lib/utils/queryKeys";
 
 export const PARTNERS_PER_PAGE = 6;
@@ -47,6 +51,18 @@ export const useAddPartner = () => {
 
   return useMutation({
     mutationFn: (payload: PartnerCreatePayload) => addPartner(payload),
+    onSuccess: () =>
+      queryClient.invalidateQueries({ queryKey: partnerKeys.viewer(userId) }),
+  });
+};
+
+export const useUploadPartnerImage = () => {
+  const queryClient = useQueryClient();
+  const userId = useAuthUser()?.id;
+
+  return useMutation({
+    mutationFn: ({ id, imageFile }: PartnerImagePayload) =>
+      uploadPartnerImage(id, imageFile),
     onSuccess: () =>
       queryClient.invalidateQueries({ queryKey: partnerKeys.viewer(userId) }),
   });

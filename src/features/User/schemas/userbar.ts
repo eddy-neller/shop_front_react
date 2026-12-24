@@ -1,6 +1,6 @@
 import type { TFunction } from "i18next";
 import { z } from "zod";
-import { readImageSize } from "@/features/User/utils/image";
+import { readImageSize } from "@/lib/utils/image";
 
 // Règles de service_community (`MemberUserbarValidatorInterface`).
 export const USERBAR_TYPES = ["image/png", "image/gif", "image/jpeg"];

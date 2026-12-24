@@ -143,9 +143,10 @@ utilisateur, et le Forum en dernier.
       capture) existe côté back, pas encore ici.
 - [x] Partner : liste paginée (`?page=`), fiche et proposition réservée aux
       membres, avec aperçu. Création JSON (description anglaise obligatoire,
-      française facultative), statut en attente et cache isolé par compte,
-      purgé à la déconnexion. Les clics des partenaires publiés sont comptés.
-      Publication, modification et upload de l’image restent dans l’administration.
+      française facultative), puis envoi de l'image, que le membre peut fournir
+      tant que sa proposition est en attente. Statut en attente et cache isolé
+      par compte, purgé à la déconnexion. Les clics des partenaires publiés sont comptés.
+      Publication et modification restent dans l’administration.
 - [x] Survey : menu des sondages publiés et carte de la question choisie, gardée
       dans l'URL (`?question=`). Vote anonyme, retenu un an par le navigateur
       et seulement s'il a compté ; ensuite les résultats en camembert (shadcn
