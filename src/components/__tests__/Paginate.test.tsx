@@ -121,6 +121,17 @@ describe("Paginate", () => {
   });
 
   describe("getPageItems — ellipsis and truncation", () => {
+    // Le CSS choisit entre les cases d'une liste étroite et celles d'une
+    // large ; jsdom ne l'applique pas, on lit donc les classes.
+    const readItems = (hiddenClass: string) =>
+      screen
+        .getAllByRole("listitem")
+        .slice(1, -1)
+        .filter((item) => !item.classList.contains(hiddenClass))
+        .map((item) =>
+          /^\d+$/.test(item.textContent) ? item.textContent : "…"
+        );
+
     it("should display ellipsis-end and the last page when currentPage <= 4 (pageCount > 7)", () => {
       setup(10, 2);
       const links = screen.getAllByRole("link", { name: /Page \d+/ });
@@ -134,7 +145,15 @@ describe("Paginate", () => {
       const links = screen.getAllByRole("link", { name: /Page \d+/ });
       const pageNumbers = links.map((l) => Number(l.textContent));
       expect(pageNumbers).toEqual([1, 6, 7, 8, 9, 10]);
-      expect(screen.getAllByText("More pages")).toHaveLength(1);
+      expect(readItems("@lg:hidden")).toEqual([
+        "1",
+        "…",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+      ]);
     });
 
     it("should display two ellipses in the middle of the pagination (pageCount > 7)", () => {
@@ -143,6 +162,27 @@ describe("Paginate", () => {
       const pageNumbers = links.map((l) => Number(l.textContent));
       expect(pageNumbers).toEqual([1, 7, 8, 9, 15]);
       expect(screen.getAllByText("More pages")).toHaveLength(2);
+    });
+
+    it.each([
+      [1, ["1", "2", "3", "…", "12"]],
+      [2, ["1", "2", "3", "…", "12"]],
+      [3, ["1", "…", "3", "…", "12"]],
+      [6, ["1", "…", "6", "…", "12"]],
+      [10, ["1", "…", "10", "…", "12"]],
+      [11, ["1", "…", "10", "11", "12"]],
+      [12, ["1", "…", "10", "11", "12"]],
+    ])(
+      "should keep five items at most in a narrow list, on page %i",
+      (currentPage, expected) => {
+        setup(12, currentPage);
+        expect(readItems("@max-lg:hidden")).toEqual(expected);
+      }
+    );
+
+    it("should show every page in a narrow list when they fit", () => {
+      setup(5, 3);
+      expect(readItems("@max-lg:hidden")).toEqual(["1", "2", "3", "4", "5"]);
     });
   });
 });
