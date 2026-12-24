@@ -11,17 +11,28 @@ import {
   makeAxiosError,
 } from "@/lib/utils/tests/axiosHelper";
 import partner from "@/features/Partner/__tests__/fixtures/partner.json";
+// jsdom n'a pas createImageBitmap : la lecture des dimensions est simulée.
+vi.mock("@/lib/utils/image", () => ({ readImageSize: vi.fn() }));
 vi.mock("@/features/Partner/lib/api/partners", () => ({
   addPartner: vi.fn(),
   incrementPartnerClick: vi.fn(),
+  uploadPartnerImage: vi.fn(),
 }));
 import {
   addPartner,
   incrementPartnerClick,
+  uploadPartnerImage,
 } from "@/features/Partner/lib/api/partners";
+import { readImageSize } from "@/lib/utils/image";
 import PartnerAddForm from "@/features/Partner/components/PartnerAddForm";
 
+const imageFile = new File(["png"], "partner.png", { type: "image/png" });
+
 describe("PartnerAddForm", () => {
+  beforeEach(() => {
+    vi.mocked(readImageSize).mockResolvedValue({ width: 640, height: 480 });
+  });
+
   const setup = () =>
     renderComponentQuery(<PartnerAddForm userAccountId="user-a" />);
   const fill = async () => {
@@ -36,6 +47,7 @@ describe("PartnerAddForm", () => {
       screen.getByLabelText("Description in English (required)"),
       partner.description
     );
+    await user.upload(screen.getByLabelText("Website image"), imageFile);
     return user;
   };
   it("should show localized validation errors", async () => {
@@ -48,6 +60,9 @@ describe("PartnerAddForm", () => {
     expect(screen.getByText("The URL is required")).toBeInTheDocument();
     expect(
       screen.getByText("The English description is required")
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("The website image is required")
     ).toBeInTheDocument();
     expect(addPartner).not.toHaveBeenCalled();
   });
@@ -62,8 +77,8 @@ describe("PartnerAddForm", () => {
     expect(within(dialog).getByText(partner.url)).toBeInTheDocument();
     expect(within(dialog).getByText("0 clicks")).toBeInTheDocument();
     expect(
-      within(dialog).queryByText("No image available")
-    ).not.toBeInTheDocument();
+      within(dialog).getByRole("img", { name: partner.title })
+    ).toHaveAttribute("src", "mocked-image-url");
     expect(
       within(dialog).getByRole("button", { name: "Visit the website" })
     ).toBeDisabled();
@@ -86,6 +101,7 @@ describe("PartnerAddForm", () => {
     await screen.findByRole("dialog");
     await user.keyboard("{Escape}");
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(URL.revokeObjectURL).toHaveBeenCalledWith("mocked-image-url");
     expect(screen.getByLabelText("Website URL")).toHaveValue(partner.url);
     await user.clear(screen.getByLabelText("Website name"));
     await user.type(screen.getByLabelText("Website name"), "Updated title");
@@ -110,8 +126,9 @@ describe("PartnerAddForm", () => {
       within(dialog).queryByText(partner.description)
     ).not.toBeInTheDocument();
   });
-  it("should submit JSON with English only and navigate to the pending detail", async () => {
+  it("should submit the proposal, then its image, and open the pending detail", async () => {
     vi.mocked(addPartner).mockResolvedValueOnce(partner);
+    vi.mocked(uploadPartnerImage).mockResolvedValueOnce(partner);
     const user = await fill();
     await user.click(screen.getByRole("button", { name: "Propose a partner" }));
     await waitFor(() =>
@@ -122,8 +139,36 @@ describe("PartnerAddForm", () => {
         userAccountId: "user-a",
       })
     );
+    await waitFor(() =>
+      expect(navigate).toHaveBeenCalledWith(`/partner/${partner.id}`)
+    );
+    expect(uploadPartnerImage).toHaveBeenCalledWith(partner.id, imageFile);
     expect(toast.success).toHaveBeenCalled();
-    expect(navigate).toHaveBeenCalledWith(`/partner/${partner.id}`);
+  });
+  it("should send only the image again when its upload failed", async () => {
+    vi.mocked(addPartner).mockResolvedValueOnce(partner);
+    vi.mocked(uploadPartnerImage)
+      .mockRejectedValueOnce(makeAxiosError(500, "Error", {}))
+      .mockResolvedValueOnce(partner);
+    const user = await fill();
+    await user.click(screen.getByRole("button", { name: "Propose a partner" }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Your proposal is saved, but its image could not be sent."
+    );
+    expect(navigate).not.toHaveBeenCalled();
+    // Le titre est pris : la proposition enregistrée ne se modifie plus.
+    expect(screen.getByLabelText("Website name")).toHaveAttribute("readonly");
+
+    const other = new File(["jpg"], "other.jpg", { type: "image/jpeg" });
+    await user.upload(screen.getByLabelText("Website image"), other);
+    await user.click(screen.getByRole("button", { name: "Send the image" }));
+
+    await waitFor(() =>
+      expect(navigate).toHaveBeenCalledWith(`/partner/${partner.id}`)
+    );
+    expect(addPartner).toHaveBeenCalledTimes(1);
+    expect(uploadPartnerImage).toHaveBeenLastCalledWith(partner.id, other);
   });
   it("should submit the optional French translation", async () => {
     vi.mocked(addPartner).mockResolvedValueOnce(partner);

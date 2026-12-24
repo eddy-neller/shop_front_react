@@ -9,6 +9,7 @@ import {
   getPartner,
   getPartners,
   incrementPartnerClick,
+  uploadPartnerImage,
 } from "@/features/Partner/lib/api/partners";
 
 vi.mock("@/lib/api/httpClient", () => ({
@@ -73,6 +74,22 @@ describe("partner partners api", () => {
       "/community/partners",
       payload
     );
+  });
+
+  it("should send the image as a multipart form", async () => {
+    const illustrated = { ...partner, imageUrl: "/uploads/partner.png" };
+    vi.mocked(httpClient.post).mockResolvedValueOnce(
+      makeAxiosResponse(illustrated)
+    );
+    const imageFile = new File(["png"], "partner.png", { type: "image/png" });
+
+    expect(await uploadPartnerImage(partner.id, imageFile)).toEqual(
+      illustrated
+    );
+
+    const [url, body] = vi.mocked(httpClient.post).mock.calls[0];
+    expect(url).toBe(`/community/partners/${partner.id}/image`);
+    expect((body as FormData).get("imageFile")).toEqual(imageFile);
   });
 
   it("should count a click as a merge-patch request", async () => {

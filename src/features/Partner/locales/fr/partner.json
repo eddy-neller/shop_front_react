@@ -18,7 +18,8 @@
   "actions": {
     "add": "Proposer un partenaire",
     "sending": "Envoi…",
-    "preview": "Aperçu"
+    "preview": "Aperçu",
+    "sendImage": "Envoyer l’image"
   },
   "messages": {
     "propose": "pour proposer un partenariat"
@@ -26,7 +27,9 @@
   "errors": {
     "loadEntries": "Erreur lors du chargement des partenaires.",
     "loadPartner": "Erreur lors du chargement du partenaire.",
-    "addGeneric": "Impossible d’envoyer votre proposition."
+    "addGeneric": "Impossible d’envoyer votre proposition.",
+    "imageGeneric": "Impossible d’envoyer l’image.",
+    "imageOnly": "Votre proposition est enregistrée, mais son image n’a pas pu être envoyée. Réessayez, ou choisissez une autre image."
   },
   "list": {
     "label": "Sites partenaires",
@@ -46,7 +49,7 @@
     "addSuccess": "Votre proposition a été envoyée et attend sa validation."
   },
   "form": {
-    "notice": "Un administrateur examinera votre proposition avant sa publication et ajoutera son image.",
+    "notice": "Un administrateur examinera votre proposition avant sa publication.",
     "title": {
       "label": "Nom du site",
       "required": "Le nom du site est obligatoire",
@@ -66,6 +69,14 @@
       "required": "La description en anglais est obligatoire",
       "min": "La description doit contenir au moins 2 caractères",
       "max": "La description doit contenir au plus 1000 caractères"
+    },
+    "image": {
+      "label": "Image du site",
+      "hint": "PNG ou JPEG, 1280×960 px et 2 Mo au plus",
+      "required": "L’image du site est obligatoire",
+      "type": "Seules les images PNG et JPEG sont acceptées",
+      "size": "L’image doit peser au plus 2 Mo",
+      "dimensions": "L’image doit faire au plus 1280×960 pixels"
     }
   }
 }

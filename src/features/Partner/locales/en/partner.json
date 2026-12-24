@@ -18,7 +18,8 @@
   "actions": {
     "add": "Propose a partner",
     "sending": "Sending…",
-    "preview": "Preview"
+    "preview": "Preview",
+    "sendImage": "Send the image"
   },
   "messages": {
     "propose": "to propose a partnership"
@@ -26,7 +27,9 @@
   "errors": {
     "loadEntries": "Error loading the partners.",
     "loadPartner": "Error loading the partner.",
-    "addGeneric": "Unable to submit your proposal."
+    "addGeneric": "Unable to submit your proposal.",
+    "imageGeneric": "Unable to send the image.",
+    "imageOnly": "Your proposal is saved, but its image could not be sent. Try again, or choose another image."
   },
   "list": {
     "label": "Partner websites",
@@ -46,7 +49,7 @@
     "addSuccess": "Your proposal has been submitted and is awaiting approval."
   },
   "form": {
-    "notice": "An administrator will review your proposal before publishing it and will add its image.",
+    "notice": "An administrator will review your proposal before publishing it.",
     "title": {
       "label": "Website name",
       "required": "The website name is required",
@@ -66,6 +69,14 @@
       "required": "The English description is required",
       "min": "The description must be at least 2 characters",
       "max": "The description must be at most 1000 characters"
+    },
+    "image": {
+      "label": "Website image",
+      "hint": "PNG or JPEG, at most 1280×960 px and 2 MB",
+      "required": "The website image is required",
+      "type": "Only PNG and JPEG images are allowed",
+      "size": "The image must be at most 2 MB",
+      "dimensions": "The image must be at most 1280×960 pixels"
     }
   }
 }

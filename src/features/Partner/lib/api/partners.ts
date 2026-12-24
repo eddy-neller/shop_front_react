@@ -44,6 +44,22 @@ export const addPartner = async (
   return response.data;
 };
 
+// Permis au propriétaire tant que sa proposition est en attente.
+export const uploadPartnerImage = async (
+  id: string,
+  imageFile: File
+): Promise<Partner> => {
+  const formData = new FormData();
+  formData.append("imageFile", imageFile);
+
+  const response = await httpClient.post<Partner>(
+    `/community/partners/${id}/image`,
+    formData
+  );
+
+  return response.data;
+};
+
 // Le compteur ne renvoie aucun corps (204).
 export const incrementPartnerClick = async (id: string): Promise<void> => {
   await httpClient.patch(

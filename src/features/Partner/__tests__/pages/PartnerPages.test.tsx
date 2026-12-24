@@ -9,17 +9,23 @@ import { renderPage } from "@/lib/utils/tests/renderPage";
 import { makeAxiosError } from "@/lib/utils/tests/axiosHelper";
 import partner from "@/features/Partner/__tests__/fixtures/partner.json";
 import partners from "@/features/Partner/__tests__/fixtures/partners.json";
+// jsdom n'a pas createImageBitmap : la lecture des dimensions est simulée.
+vi.mock("@/lib/utils/image", () => ({
+  readImageSize: vi.fn(() => Promise.resolve({ width: 640, height: 480 })),
+}));
 vi.mock("@/features/Partner/lib/api/partners", () => ({
   getPartners: vi.fn(),
   getPartner: vi.fn(),
   addPartner: vi.fn(),
   incrementPartnerClick: vi.fn(),
+  uploadPartnerImage: vi.fn(),
 }));
 import {
   getPartners,
   getPartner,
   addPartner,
   incrementPartnerClick,
+  uploadPartnerImage,
 } from "@/features/Partner/lib/api/partners";
 
 describe("Partner pages", () => {
@@ -120,6 +126,10 @@ describe("Partner pages", () => {
   });
   it("should hand a submitted proposal over to its detail page", async () => {
     vi.mocked(addPartner).mockResolvedValue({ ...partner, published: false });
+    vi.mocked(uploadPartnerImage).mockResolvedValue({
+      ...partner,
+      published: false,
+    });
     vi.mocked(getPartner).mockResolvedValue({ ...partner, published: false });
     const user = userEvent.setup();
     const { router } = setup("/partner/add", true);
@@ -131,6 +141,10 @@ describe("Partner pages", () => {
     await user.type(
       screen.getByLabelText("Description in English (required)"),
       partner.description
+    );
+    await user.upload(
+      screen.getByLabelText("Website image"),
+      new File(["png"], "partner.png", { type: "image/png" })
     );
     await user.click(screen.getByRole("button", { name: "Propose a partner" }));
     expect(

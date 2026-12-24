@@ -18,12 +18,12 @@ vi.mock("@/features/User/lib/api/member", () => ({
   updateMyMemberProfile: vi.fn(),
   updateMyMemberUserbar: vi.fn(),
 }));
-vi.mock("@/features/User/utils/image", () => ({
+vi.mock("@/lib/utils/image", () => ({
   readImageSize: vi.fn(),
 }));
 
 import { updateMyMemberUserbar } from "@/features/User/lib/api/member";
-import { readImageSize } from "@/features/User/utils/image";
+import { readImageSize } from "@/lib/utils/image";
 import UserbarForm from "@/features/User/components/UserbarForm";
 
 const member = rawMember as CommunityMember;

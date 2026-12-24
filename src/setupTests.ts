@@ -36,6 +36,7 @@ globalThis.scrollTo = vi.fn();
 
 // Mock global URL.createObjectURL for previewing in tests
 globalThis.URL.createObjectURL = vi.fn(() => "mocked-image-url");
+globalThis.URL.revokeObjectURL = vi.fn();
 
 // Mock window.matchMedia for components that read media preferences in jsdom
 Object.defineProperty(window, "matchMedia", {
