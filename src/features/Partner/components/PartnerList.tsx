@@ -5,27 +5,17 @@ import Paginate from "@/components/Paginate";
 import Spinner from "@/components/Spinner";
 import PartnerCard from "@/features/Partner/components/PartnerCard";
 import { usePartners } from "@/features/Partner/hooks/usePartners";
+import { readPageParam, setPageParam } from "@/lib/utils/pageParam";
 
 // Grille des partenaires ; la page courante vit dans l'URL (`?page=2`).
 export default function PartnerList() {
   const { t } = useTranslation("partner");
   const [searchParams, setSearchParams] = useSearchParams();
-  const parsedPage = Number(searchParams.get("page"));
-  const page = Number.isInteger(parsedPage) && parsedPage > 0 ? parsedPage : 1;
+  const page = readPageParam(searchParams);
   const { data, isPending, isError } = usePartners(page);
 
   const handlePageChange = (nextPage: number) => {
-    setSearchParams((params) => {
-      const nextParams = new URLSearchParams(params);
-
-      if (nextPage <= 1) {
-        nextParams.delete("page");
-      } else {
-        nextParams.set("page", String(nextPage));
-      }
-
-      return nextParams;
-    });
+    setSearchParams((params) => setPageParam(params, nextPage));
   };
 
   if (isPending) return <Spinner loading={isPending} fullscreen />;

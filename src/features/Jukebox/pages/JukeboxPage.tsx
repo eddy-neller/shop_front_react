@@ -16,6 +16,7 @@ import {
   useCategory,
 } from "@/features/Jukebox/hooks/useJukebox";
 import { useJukeboxPlayerContext } from "@/features/Jukebox/contexts/JukeboxPlayerContext";
+import { readPageParam, setPageParam } from "@/lib/utils/pageParam";
 
 // La catégorie choisie et la page de ses morceaux vivent dans l'URL
 // (`?cat=<id>&page=<n>`) : les pochettes et les pastilles sont des liens. Le
@@ -26,8 +27,7 @@ export default function JukeboxPage() {
   const { setBreadcrumbItems } = useBreadcrumb();
   const [searchParams, setSearchParams] = useSearchParams();
   const selectedCategoryId = searchParams.get("cat");
-  const parsedPage = Number(searchParams.get("page"));
-  const page = Number.isInteger(parsedPage) && parsedPage > 0 ? parsedPage : 1;
+  const page = readPageParam(searchParams);
 
   const player = useJukeboxPlayerContext();
   const categories = useCategories();
@@ -42,17 +42,7 @@ export default function JukeboxPage() {
   }, [setBreadcrumbItems, t]);
 
   const handlePageChange = (nextPage: number) => {
-    setSearchParams((params) => {
-      const nextParams = new URLSearchParams(params);
-
-      if (nextPage <= 1) {
-        nextParams.delete("page");
-      } else {
-        nextParams.set("page", String(nextPage));
-      }
-
-      return nextParams;
-    });
+    setSearchParams((params) => setPageParam(params, nextPage));
   };
 
   const renderContent = () => {

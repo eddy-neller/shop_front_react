@@ -5,6 +5,7 @@ import CategoryCard from "@/features/Shop/components/Catalog/CategoryCard";
 import Products from "@/features/Shop/components/Catalog/Products";
 import { useCatalogData } from "@/features/Shop/hooks/useCatalog";
 import ErrorLoadingCard from "@/components/ErrorLoadingCard";
+import { readPageParam, setPageParam } from "@/lib/utils/pageParam";
 
 interface CatalogCardProps {
   selectedCategoryId: string;
@@ -13,25 +14,14 @@ interface CatalogCardProps {
 export default function CatalogCard({ selectedCategoryId }: CatalogCardProps) {
   const { t } = useTranslation("catalog");
   const [searchParams, setSearchParams] = useSearchParams();
-  const parsedPage = Number(searchParams.get("page"));
-  const page = Number.isInteger(parsedPage) && parsedPage > 0 ? parsedPage : 1;
+  const page = readPageParam(searchParams);
   const { category, products, isPending, isError } = useCatalogData(
     selectedCategoryId,
     page
   );
 
   const handlePageChange = (nextPage: number) => {
-    setSearchParams((params) => {
-      const nextParams = new URLSearchParams(params);
-
-      if (nextPage <= 1) {
-        nextParams.delete("page");
-      } else {
-        nextParams.set("page", String(nextPage));
-      }
-
-      return nextParams;
-    });
+    setSearchParams((params) => setPageParam(params, nextPage));
   };
 
   if (isPending) return <Spinner loading={isPending} fullscreen />;

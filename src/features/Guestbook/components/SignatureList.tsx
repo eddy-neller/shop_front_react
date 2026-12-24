@@ -5,27 +5,17 @@ import Paginate from "@/components/Paginate";
 import Spinner from "@/components/Spinner";
 import SignatureCard from "@/features/Guestbook/components/SignatureCard";
 import { useSignatures } from "@/features/Guestbook/hooks/useSignatures";
+import { readPageParam, setPageParam } from "@/lib/utils/pageParam";
 
 // Messages du livre d'or ; la page courante vit dans l'URL (`?page=2`).
 export default function SignatureList() {
   const { t } = useTranslation("guestbook");
   const [searchParams, setSearchParams] = useSearchParams();
-  const parsedPage = Number(searchParams.get("page"));
-  const page = Number.isInteger(parsedPage) && parsedPage > 0 ? parsedPage : 1;
+  const page = readPageParam(searchParams);
   const { data, isPending, isError } = useSignatures(page);
 
   const handlePageChange = (nextPage: number) => {
-    setSearchParams((params) => {
-      const nextParams = new URLSearchParams(params);
-
-      if (nextPage <= 1) {
-        nextParams.delete("page");
-      } else {
-        nextParams.set("page", String(nextPage));
-      }
-
-      return nextParams;
-    });
+    setSearchParams((params) => setPageParam(params, nextPage));
   };
 
   if (isPending) return <Spinner loading={isPending} fullscreen />;

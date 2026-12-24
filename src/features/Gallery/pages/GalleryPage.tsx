@@ -15,6 +15,7 @@ import {
   useCategories,
   useCategory,
 } from "@/features/Gallery/hooks/useGallery";
+import { readPageParam, setPageParam } from "@/lib/utils/pageParam";
 
 // La catégorie choisie et la page de ses images vivent dans l'URL
 // (`?cat=<id>&page=<n>`) : les tuiles et les pastilles sont des liens.
@@ -23,8 +24,7 @@ export default function GalleryPage() {
   const { setBreadcrumbItems } = useBreadcrumb();
   const [searchParams, setSearchParams] = useSearchParams();
   const selectedCategoryId = searchParams.get("cat");
-  const parsedPage = Number(searchParams.get("page"));
-  const page = Number.isInteger(parsedPage) && parsedPage > 0 ? parsedPage : 1;
+  const page = readPageParam(searchParams);
 
   const categories = useCategories();
   // Même requête que la vue de la catégorie : elle situe sa racine.
@@ -38,17 +38,7 @@ export default function GalleryPage() {
   }, [setBreadcrumbItems, t]);
 
   const handlePageChange = (nextPage: number) => {
-    setSearchParams((params) => {
-      const nextParams = new URLSearchParams(params);
-
-      if (nextPage <= 1) {
-        nextParams.delete("page");
-      } else {
-        nextParams.set("page", String(nextPage));
-      }
-
-      return nextParams;
-    });
+    setSearchParams((params) => setPageParam(params, nextPage));
   };
 
   const renderContent = () => {
