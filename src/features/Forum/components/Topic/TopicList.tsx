@@ -37,8 +37,8 @@ interface TopicListProps {
   readonly categoryId: string;
 }
 
-// Sujets d'une catégorie et de ses sous-catégories, épinglés d'abord ; la page
-// vit dans l'URL (`?page=2`). Les modérateurs les sélectionnent pour les
+// Sujets rangés directement dans une catégorie, épinglés d'abord ; la page vit
+// dans l'URL (`?page=2`). Les modérateurs les sélectionnent pour les
 // ouvrir, fermer, épingler ou désépingler d'un geste.
 export default function TopicList({ categoryId }: TopicListProps) {
   const { t } = useTranslation("forum-sujet");

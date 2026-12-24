@@ -18,7 +18,7 @@ import { findCategory, forumCrumbs } from "@/features/Forum/utils/categoryTree";
 import { SubjectType } from "@/lib/utils/ability";
 
 // Une catégorie (les thèmes d'en_develop) : ses sous-catégories, puis ses
-// sujets et ceux de ses sous-catégories.
+// propres sujets.
 export default function ForumCategoryPage() {
   const { id } = useParams<{ id: string }>();
   const { t } = useTranslation("forum");

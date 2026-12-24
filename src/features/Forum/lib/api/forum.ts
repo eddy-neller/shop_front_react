@@ -34,8 +34,8 @@ export const getCategories = async (
   return response.data;
 };
 
-// Les sujets d'une catégorie et de ses sous-catégories : épinglés d'abord,
-// puis par message le plus récent.
+// Les sujets rangés directement dans une catégorie, sans ceux de ses
+// sous-catégories : épinglés d'abord, puis par message le plus récent.
 export const getTopics = async (
   params: ForumTopicListParams,
   signal?: AbortSignal
