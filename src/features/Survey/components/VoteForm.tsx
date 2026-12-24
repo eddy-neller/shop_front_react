@@ -36,7 +36,12 @@ export default function VoteForm({
       >
         {answers.map((answer) => (
           <div key={answer.id} className="flex items-center gap-2">
-            <RadioGroupItem value={answer.id} id={`answer-${answer.id}`} />
+            {/* Le contour par défaut des champs se voit à peine sur un rond vide. */}
+            <RadioGroupItem
+              value={answer.id}
+              id={`answer-${answer.id}`}
+              className="border-primary"
+            />
             <Label htmlFor={`answer-${answer.id}`} className="font-normal">
               {answer.title}
             </Label>
