@@ -17,7 +17,9 @@ export default function DetailCard({
   children,
 }: DetailCardProps) {
   return (
-    <Card className="mx-auto max-w-4xl">
+    // `w-full` : sans lui, dans la grille d'une fenêtre d'aperçu, `mx-auto`
+    // réduirait la carte à la largeur de son texte.
+    <Card className="mx-auto w-full max-w-4xl">
       <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-4">
         <div className="min-w-0">
           <Heading className="wrap-break-word text-3xl font-bold text-foreground">
