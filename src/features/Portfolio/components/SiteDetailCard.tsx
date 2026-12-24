@@ -49,7 +49,7 @@ export default function SiteDetailCard({ site }: SiteDetailCardProps) {
         </Button>
       }
     >
-      <SiteScreenshot imageUrl={site.imageUrl} alt={site.title} />
+      <SiteScreenshot imageUrl={site.imageUrl} alt={site.title} whole />
 
       <dl className="grid gap-4 sm:grid-cols-2">
         <div>

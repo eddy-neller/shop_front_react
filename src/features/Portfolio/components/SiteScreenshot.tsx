@@ -7,13 +7,17 @@ interface SiteScreenshotProps {
   readonly imageUrl: string | null;
   // Texte alternatif ; vide quand le titre du site est déjà lu à côté.
   readonly alt: string;
+  // Image entière, jamais agrandie (la fiche), au lieu d'être recadrée en 4/3.
+  readonly whole?: boolean;
   readonly className?: string;
 }
 
-// Capture d'écran d'un site, au format 4/3, ou un cadre neutre sans capture.
+// Capture d'écran d'un site, recadrée en 4/3 pour aligner les vignettes, ou un
+// cadre neutre sans capture.
 export default function SiteScreenshot({
   imageUrl,
   alt,
+  whole = false,
   className,
 }: SiteScreenshotProps) {
   const { t } = useTranslation("portfolio");
@@ -34,6 +38,16 @@ export default function SiteScreenshot({
         <ImageOff className="h-8 w-8" aria-hidden="true" />
         <span className="text-sm">{t("card.noImage")}</span>
       </div>
+    );
+  }
+
+  if (whole) {
+    return (
+      <img
+        src={src}
+        alt={alt}
+        className={cn("mx-auto h-auto max-w-full rounded-md border", className)}
+      />
     );
   }
 

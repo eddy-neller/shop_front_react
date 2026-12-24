@@ -137,8 +137,9 @@ utilisateur, et le Forum en dernier.
       du formulaire suivent le back (auteur 2 à 40, message 4 à 500 caractères).
       La modération (`PATCH`, `DELETE`) existe côté back, pas encore ici.
 - [x] Portfolio : grille paginée (`?page=`) et fiche d'un site ; le lien
-      « Visiter le site » compte le clic. `role` et `description` suivent la
-      langue de l'interface. L'administration des sites (création, modification,
+      « Visiter le site » compte le clic. La fiche montre la capture entière,
+      sans l'agrandir ; la grille la recadre en 4/3. `role` et `description`
+      suivent la langue de l'interface. L'administration des sites (création, modification,
       capture) existe côté back, pas encore ici.
 - [x] Partner : liste paginée (`?page=`), fiche et proposition réservée aux
       membres, avec aperçu. Création JSON (description anglaise obligatoire,

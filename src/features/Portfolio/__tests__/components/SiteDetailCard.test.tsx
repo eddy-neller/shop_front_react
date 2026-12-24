@@ -33,6 +33,15 @@ describe("SiteDetailCard", () => {
     expect(screen.getByRole("img", { name: site.title })).toBeInTheDocument();
   });
 
+  it("should show the whole screenshot, neither cropped nor enlarged", () => {
+    setup();
+
+    const screenshot = screen.getByRole("img", { name: site.title });
+    expect(screenshot).toHaveClass("max-w-full", "h-auto");
+    expect(screenshot).not.toHaveClass("object-cover");
+    expect(screenshot).not.toHaveClass("w-full");
+  });
+
   it("should format the date and the visits in French", async () => {
     await i18n.changeLanguage("fr");
     setup();
