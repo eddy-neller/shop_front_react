@@ -60,7 +60,7 @@ export default function PartnerDetailView({
     >
       {/* Comme l'ancienne fiche : pas de bloc image tant que l'admin n'en a pas ajouté. */}
       {partner.imageUrl && (
-        <PartnerImage imageUrl={partner.imageUrl} alt={partner.title} />
+        <PartnerImage imageUrl={partner.imageUrl} alt={partner.title} whole />
       )}
       <p className="whitespace-pre-line wrap-break-word leading-relaxed text-muted-foreground">
         {partner.description}

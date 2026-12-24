@@ -104,9 +104,10 @@ describe("Partner pages", () => {
       imageUrl: "/uploads/partners/example.png",
     });
     setup(`/partner/${partner.id}`);
-    expect(
-      await screen.findByRole("img", { name: partner.title })
-    ).toHaveAttribute("src", "/uploads/partners/example.png");
+    const image = await screen.findByRole("img", { name: partner.title });
+    expect(image).toHaveAttribute("src", "/uploads/partners/example.png");
+    // Entière, à la différence de la vignette de la liste.
+    expect(image).not.toHaveClass("object-cover");
   });
   it("should show detail errors", async () => {
     vi.mocked(getPartner).mockRejectedValue(
