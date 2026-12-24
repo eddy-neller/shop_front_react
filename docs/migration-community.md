@@ -1,4 +1,4 @@
-# Migration des features d'en_develop vers en_shop
+# Migration des features d'en_develop vers en_develop_v3
 
 Inventaire pour porter les features communautaires du front
 `en_develop_v2/front_react` (React-Bootstrap, SCSS) dans ce front (Tailwind,
