@@ -48,7 +48,14 @@ export default function VoteResultPie({ answers }: VoteResultPieProps) {
           <ChartTooltip
             content={<ChartTooltipContent nameKey="answer" hideLabel />}
           />
-          <Pie data={chartData} dataKey="nbVote" nameKey="answer" />
+          {/* Du haut, dans le sens horaire : recharts part de la droite, à l'envers. */}
+          <Pie
+            data={chartData}
+            dataKey="nbVote"
+            nameKey="answer"
+            startAngle={90}
+            endAngle={-270}
+          />
           <ChartLegend
             content={
               <ChartLegendContent
