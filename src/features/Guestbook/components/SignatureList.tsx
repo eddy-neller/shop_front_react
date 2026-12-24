@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { useSearchParams } from "react-router";
+import { Navigate, useSearchParams } from "react-router";
 import ErrorLoadingCard from "@/components/ErrorLoadingCard";
 import Paginate from "@/components/Paginate";
 import Spinner from "@/components/Spinner";
@@ -20,6 +20,14 @@ export default function SignatureList() {
 
   if (isPending) return <Spinner loading={isPending} fullscreen />;
   if (isError) return <ErrorLoadingCard message={t("errors.loadEntries")} />;
+
+  // Page au-delà de la fin (vieux lien, messages supprimés) : l'API répond une
+  // page vide, à ne pas confondre avec un livre d'or sans message.
+  const lastPage = Math.max(data.totalPages, 1);
+  if (page > lastPage) {
+    const search = setPageParam(searchParams, lastPage).toString();
+    return <Navigate to={{ search }} replace />;
+  }
 
   if (data.items.length === 0) {
     return (

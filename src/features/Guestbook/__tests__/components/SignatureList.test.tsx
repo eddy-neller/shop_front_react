@@ -100,6 +100,39 @@ describe("SignatureList", () => {
     expect(mockUseSignatures).toHaveBeenCalledWith(1);
   });
 
+  it("should go to the last page when the requested one is past the end", async () => {
+    // Comme l'API : une page au-delà de la fin est vide, mais garde les totaux.
+    mockUseSignatures.mockImplementation((page) =>
+      partialMock<ReturnType<typeof useSignatures>>({
+        data: {
+          items: page > 5 ? [] : signatures,
+          totalItems: 30,
+          totalPages: 5,
+        },
+        isPending: false,
+        isError: false,
+      })
+    );
+    setup("/guestbook?page=99");
+
+    expect(
+      await screen.findByRole("list", { name: "Guestbook messages" })
+    ).toBeInTheDocument();
+    expect(screen.getByTestId("location")).toHaveTextContent("?page=5");
+    expect(screen.queryByText(/no message yet/i)).not.toBeInTheDocument();
+  });
+
+  it.each([0, 1])(
+    "should go back to the first page of an empty guestbook (%i total pages)",
+    (totalPages) => {
+      mockPage(totalPages, []);
+      setup("/guestbook?page=3");
+
+      expect(screen.getByText(/no message yet/i)).toBeInTheDocument();
+      expect(screen.getByTestId("location")).toBeEmptyDOMElement();
+    }
+  );
+
   it("should write the chosen page into the URL", async () => {
     const user = userEvent.setup();
     setup();
