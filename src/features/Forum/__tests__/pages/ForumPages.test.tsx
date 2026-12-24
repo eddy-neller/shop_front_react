@@ -199,6 +199,16 @@ describe("Forum pages", () => {
   });
 
   describe("ForumCategoryPage", () => {
+    it("should go to the last page of topics when the requested one is past the end", async () => {
+      vi.mocked(getTopics).mockResolvedValue({
+        items: topics,
+        totalItems: 13,
+        totalPages: 3,
+      });
+      const { router } = setup(`/forum/category/${introductions.id}?page=9`);
+      await waitFor(() => expect(router.state.location.search).toBe("?page=3"));
+    });
+
     it("should show the category, its breadcrumb and its topics", async () => {
       setup(`/forum/category/${introductions.id}`);
       expect(
@@ -361,6 +371,16 @@ describe("Forum pages", () => {
   });
 
   describe("ForumTopicPage", () => {
+    it("should go to the last page of posts when the requested one is past the end", async () => {
+      vi.mocked(getPosts).mockResolvedValue({
+        items: posts,
+        totalItems: 13,
+        totalPages: 3,
+      });
+      const { router } = setup(`/forum/topic/${topic.id}?page=9`);
+      await waitFor(() => expect(router.state.location.search).toBe("?page=3"));
+    });
+
     it("should show the topic, its breadcrumb and its posts", async () => {
       setup(`/forum/topic/${topic.id}`);
       expect(
@@ -457,6 +477,11 @@ describe("Forum pages", () => {
 
     it("should keep the page of a reply in its edit link", async () => {
       vi.mocked(getTopic).mockResolvedValueOnce({ ...topic, nbPost: 7 });
+      vi.mocked(getPosts).mockResolvedValue({
+        items: posts,
+        totalItems: 9,
+        totalPages: 2,
+      });
       setup(`/forum/topic/${topic.id}?page=2`, "UserModer");
       await screen.findByRole("list", { name: "Posts" });
       expect(
@@ -615,6 +640,11 @@ describe("Forum pages", () => {
     it("should edit a post and go back to it on its page", async () => {
       const user = userEvent.setup();
       vi.mocked(editPost).mockResolvedValueOnce(post);
+      vi.mocked(getPosts).mockResolvedValue({
+        items: posts,
+        totalItems: 9,
+        totalPages: 2,
+      });
       const { router } = setup(
         `/forum/topic/${topic.id}/edit/${post.id}?page=2`,
         "UserModer"

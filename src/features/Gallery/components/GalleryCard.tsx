@@ -1,6 +1,7 @@
 import { ArrowDownWideNarrow } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import ErrorLoadingCard from "@/components/ErrorLoadingCard";
+import LastPageRedirect from "@/components/LastPageRedirect";
 import CategorySection from "@/components/category/CategorySection";
 import GalleryCategoryHeader from "@/features/Gallery/components/GalleryCategoryHeader";
 import GalleryImages from "@/features/Gallery/components/GalleryImages";
@@ -11,6 +12,7 @@ import {
   useImageView,
   useImages,
 } from "@/features/Gallery/hooks/useGallery";
+import { isPastLastPage } from "@/lib/utils/pageParam";
 
 interface GalleryCardProps {
   categoryId: string;
@@ -32,6 +34,15 @@ export default function GalleryCard({
   if (category.isPending || images.isPending) return <GallerySkeleton />;
   if (category.isError || images.isError) {
     return <ErrorLoadingCard message={t("errors.loadData")} />;
+  }
+
+  if (isPastLastPage(page, images.data.totalPages)) {
+    return (
+      <LastPageRedirect
+        totalPages={images.data.totalPages}
+        isFetching={images.isFetching}
+      />
+    );
   }
 
   const { hasChildren, nbChildren, title } = category.data;

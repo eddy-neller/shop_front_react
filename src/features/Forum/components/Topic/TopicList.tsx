@@ -4,6 +4,7 @@ import { Lock, Pin, PinOff, Unlock } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import ErrorLoadingCard from "@/components/ErrorLoadingCard";
+import LastPageRedirect from "@/components/LastPageRedirect";
 import ModerationActions, {
   type ModerationAction,
 } from "@/components/ModerationActions";
@@ -25,7 +26,11 @@ import type {
   ForumTopicModerationAction,
 } from "@/features/Forum/types/forum";
 import { Action, SubjectType } from "@/lib/utils/ability";
-import { readPageParam, setPageParam } from "@/lib/utils/pageParam";
+import {
+  isPastLastPage,
+  readPageParam,
+  setPageParam,
+} from "@/lib/utils/pageParam";
 import { useConfirm } from "@/contexts/ConfirmContext";
 
 interface TopicListProps {
@@ -40,7 +45,7 @@ export default function TopicList({ categoryId }: TopicListProps) {
   const confirm = useConfirm();
   const [searchParams, setSearchParams] = useSearchParams();
   const page = readPageParam(searchParams);
-  const { data, isPending, isError } = useTopics(categoryId, page);
+  const { data, isPending, isFetching, isError } = useTopics(categoryId, page);
   const categories = useForumCategories();
   const moderateMutation = useModerateTopics();
   const moveMutation = useMoveTopic();
@@ -112,6 +117,12 @@ export default function TopicList({ categoryId }: TopicListProps) {
 
   if (isPending) return <Spinner loading={isPending} />;
   if (isError) return <ErrorLoadingCard message={t("errors.loadTopics")} />;
+
+  if (isPastLastPage(page, data.totalPages)) {
+    return (
+      <LastPageRedirect totalPages={data.totalPages} isFetching={isFetching} />
+    );
+  }
 
   if (data.items.length === 0) {
     return (

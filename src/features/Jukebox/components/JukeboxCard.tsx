@@ -1,6 +1,7 @@
 import { ArrowDownWideNarrow } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import ErrorLoadingCard from "@/components/ErrorLoadingCard";
+import LastPageRedirect from "@/components/LastPageRedirect";
 import CategorySection from "@/components/category/CategorySection";
 import JukeboxCategoryHeader from "@/features/Jukebox/components/JukeboxCategoryHeader";
 import JukeboxSkeleton from "@/features/Jukebox/components/JukeboxSkeleton";
@@ -8,6 +9,7 @@ import JukeboxSubcategories from "@/features/Jukebox/components/JukeboxSubcatego
 import JukeboxTracklist from "@/features/Jukebox/components/JukeboxTracklist";
 import { useCategory, useSongs } from "@/features/Jukebox/hooks/useJukebox";
 import type { JukeboxSong } from "@/features/Jukebox/types/jukebox";
+import { isPastLastPage } from "@/lib/utils/pageParam";
 
 interface JukeboxCardProps {
   categoryId: string;
@@ -49,6 +51,15 @@ export default function JukeboxCard({
   if (category.isPending || songs.isPending) return <JukeboxSkeleton />;
   if (category.isError || songs.isError) {
     return <ErrorLoadingCard message={t("errors.loadData")} />;
+  }
+
+  if (isPastLastPage(page, songs.data.totalPages)) {
+    return (
+      <LastPageRedirect
+        totalPages={songs.data.totalPages}
+        isFetching={songs.isFetching}
+      />
+    );
   }
 
   const { hasChildren, nbChildren, title } = category.data;

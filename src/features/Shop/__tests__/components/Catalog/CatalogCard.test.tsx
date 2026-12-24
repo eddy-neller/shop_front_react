@@ -92,6 +92,15 @@ describe("CatalogCard", () => {
     );
   });
 
+  it("should go to the last page when the requested one is past the end", () => {
+    renderCatalogCard("/products?cat=category-1&page=9");
+
+    expect(screen.getByTestId("location")).toHaveTextContent(
+      "?cat=category-1&page=4"
+    );
+    expect(screen.getByText("Page 4")).toBeInTheDocument();
+  });
+
   it("shows a spinner while loading", () => {
     mockUseCatalogData.mockReturnValue(
       partialMock<ReturnType<typeof useCatalogData>>({

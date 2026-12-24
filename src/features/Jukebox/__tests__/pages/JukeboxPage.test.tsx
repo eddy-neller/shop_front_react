@@ -166,6 +166,13 @@ describe("JukeboxPage", () => {
     );
   });
 
+  it("should go to the last page when the requested one is past the end", async () => {
+    const { router } = setup(`/jukebox?cat=${category.id}&page=9`);
+    await waitFor(() =>
+      expect(router.state.location.search).toBe(`?cat=${category.id}&page=2`)
+    );
+  });
+
   it("should open the category and the page named in the URL", async () => {
     setup(`/jukebox?cat=${category.id}&page=2`);
 

@@ -167,6 +167,13 @@ describe("GalleryPage", () => {
     );
   });
 
+  it("should go to the last page when the requested one is past the end", async () => {
+    const { router } = setup(`/gallery?cat=${category.id}&page=9`);
+    await waitFor(() =>
+      expect(router.state.location.search).toBe(`?cat=${category.id}&page=2`)
+    );
+  });
+
   it("should keep the page in the URL and drop it for another category", async () => {
     const user = userEvent.setup();
     const { router } = setup(`/gallery?cat=${category.id}`);

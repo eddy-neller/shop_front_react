@@ -44,6 +44,11 @@ describe("CommentList", () => {
   });
 
   it("should read the page from the URL", async () => {
+    vi.mocked(getComments).mockResolvedValue({
+      items: comments,
+      totalItems: 14,
+      totalPages: 3,
+    });
     setSearchParams("page=3");
     setup();
     await screen.findByRole("list", { name: "Comments" });

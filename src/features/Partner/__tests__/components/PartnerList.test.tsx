@@ -92,6 +92,12 @@ describe("PartnerList", () => {
     expect(mockUsePartners).toHaveBeenCalledWith(2);
   });
 
+  it("should go to the last page when the requested one is past the end", () => {
+    setup("/partner?page=9");
+
+    expect(screen.getByTestId("location")).toHaveTextContent("?page=2");
+  });
+
   it("should write the chosen page into the URL", async () => {
     const user = userEvent.setup();
     setup();

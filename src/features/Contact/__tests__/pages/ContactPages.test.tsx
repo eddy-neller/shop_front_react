@@ -147,8 +147,25 @@ describe("Contact pages", () => {
       ).toHaveAttribute("aria-selected", "true");
     });
 
+    it("should go to the last page of the tab when the requested one is past the end", async () => {
+      vi.mocked(getReceivedContacts).mockResolvedValue({
+        items: received,
+        totalItems: 13,
+        totalPages: 3,
+      });
+      const { router } = setup("/user/contact?tab=received&page=9");
+      await waitFor(() =>
+        expect(router.state.location.search).toBe("?tab=received&page=3")
+      );
+    });
+
     it("should switch tab through the URL", async () => {
       const user = userEvent.setup();
+      vi.mocked(getContacts).mockResolvedValue({
+        items: contacts,
+        totalItems: 14,
+        totalPages: 2,
+      });
       const { router } = setup("/user/contact?page=2");
       await screen.findByRole("list", { name: "My contacts" });
       await user.click(screen.getByRole("tab", { name: /sent requests/i }));

@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router";
 import { toast } from "sonner";
 import { Inbox, Send, Users } from "lucide-react";
 import ErrorLoadingCard from "@/components/ErrorLoadingCard";
+import LastPageRedirect from "@/components/LastPageRedirect";
 import Paginate from "@/components/Paginate";
 import Spinner from "@/components/Spinner";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -20,7 +21,11 @@ import {
   otherMember,
   readContactTab,
 } from "@/features/Contact/utils/contactMember";
-import { readPageParam, setPageParam } from "@/lib/utils/pageParam";
+import {
+  isPastLastPage,
+  readPageParam,
+  setPageParam,
+} from "@/lib/utils/pageParam";
 import { useConfirm } from "@/contexts/ConfirmContext";
 
 const TABS: readonly { value: ContactTab; icon: typeof Users }[] = [
@@ -38,7 +43,7 @@ export default function ContactList() {
   const [searchParams, setSearchParams] = useSearchParams();
   const tab = readContactTab(searchParams);
   const page = readPageParam(searchParams);
-  const { data, isPending, isError } = useContacts(tab, page);
+  const { data, isPending, isFetching, isError } = useContacts(tab, page);
   const answerMutation = useAnswerContact();
   const deleteMutation = useDeleteContact();
 
@@ -87,6 +92,15 @@ export default function ContactList() {
   const renderContent = () => {
     if (isPending) return <Spinner loading={isPending} />;
     if (isError) return <ErrorLoadingCard message={t("errors.loadEntries")} />;
+
+    if (isPastLastPage(page, data.totalPages)) {
+      return (
+        <LastPageRedirect
+          totalPages={data.totalPages}
+          isFetching={isFetching}
+        />
+      );
+    }
 
     if (data.items.length === 0) {
       return (

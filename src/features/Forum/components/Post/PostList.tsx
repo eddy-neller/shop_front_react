@@ -3,6 +3,7 @@ import { useLocation, useSearchParams } from "react-router";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import ErrorLoadingCard from "@/components/ErrorLoadingCard";
+import LastPageRedirect from "@/components/LastPageRedirect";
 import Paginate from "@/components/Paginate";
 import Spinner from "@/components/Spinner";
 import PostActions from "@/features/Forum/components/Post/PostActions";
@@ -14,7 +15,11 @@ import {
 } from "@/features/Forum/hooks/useForum";
 import type { ForumPost, ForumTopic } from "@/features/Forum/types/forum";
 import { lastPage } from "@/features/Forum/utils/categoryTree";
-import { readPageParam, setPageParam } from "@/lib/utils/pageParam";
+import {
+  isPastLastPage,
+  readPageParam,
+  setPageParam,
+} from "@/lib/utils/pageParam";
 import { useConfirm } from "@/contexts/ConfirmContext";
 
 interface PostListProps {
@@ -32,7 +37,7 @@ export default function PostList({ topic }: PostListProps) {
     searchParams.get("page") === "last"
       ? lastPage(topic.nbPost, POSTS_PER_PAGE)
       : readPageParam(searchParams);
-  const { data, isPending, isError } = usePosts(topic.id, page);
+  const { data, isPending, isFetching, isError } = usePosts(topic.id, page);
   const deleteMutation = useDeletePost();
   const isLoaded = data !== undefined;
 
@@ -62,6 +67,12 @@ export default function PostList({ topic }: PostListProps) {
 
   if (isPending) return <Spinner loading={isPending} />;
   if (isError) return <ErrorLoadingCard message={t("errors.loadPosts")} />;
+
+  if (isPastLastPage(page, data.totalPages)) {
+    return (
+      <LastPageRedirect totalPages={data.totalPages} isFetching={isFetching} />
+    );
+  }
 
   const pagination = (
     <Paginate

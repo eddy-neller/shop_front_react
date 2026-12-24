@@ -4,6 +4,11 @@ export const readPageParam = (searchParams: URLSearchParams): number => {
   return Number.isInteger(page) && page > 0 ? page : 1;
 };
 
+// L'API répond une page vide au-delà de la dernière, à ne pas confondre avec
+// une liste sans élément (0 ou 1 page selon l'API, dont on affiche la première).
+export const isPastLastPage = (page: number, totalPages: number): boolean =>
+  page > Math.max(totalPages, 1);
+
 export const setPageParam = (
   searchParams: URLSearchParams,
   page: number

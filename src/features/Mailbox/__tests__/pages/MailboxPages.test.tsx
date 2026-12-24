@@ -1,7 +1,7 @@
 import "@/lib/utils/tests/mocks/mockAuthHelper";
 import "@/lib/utils/tests/mocks/mockToastHelper";
 import { toast } from "@/lib/utils/tests/mocks/mockToastHelper";
-import { screen, waitFor, within } from "@testing-library/react";
+import { act, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import {
   useAuthUser,
@@ -152,6 +152,40 @@ describe("Mailbox pages", () => {
       expect(links[1]).toHaveAttribute("href", `/user/mailbox/${message.id}`);
       // Auteur supprimé.
       expect(within(list).getByText("Former member")).toBeInTheDocument();
+    });
+
+    it("should go to the last page of the folder when the requested one is past the end", async () => {
+      vi.mocked(getReceivedMessages).mockResolvedValue({
+        items: read,
+        totalItems: 13,
+        totalPages: 3,
+      });
+      const { router } = setup("/user/mailbox?tab=archived&page=9");
+      await waitFor(() =>
+        expect(router.state.location.search).toBe("?tab=archived&page=3")
+      );
+    });
+
+    it("should open again a page that was emptied then filled", async () => {
+      const page = (totalPages: number, items: ReceivedMessage[]) => ({
+        items,
+        totalItems: items.length,
+        totalPages,
+      });
+      // La page 2, vidée, renvoie à la première et reste vide dans le cache.
+      vi.mocked(getReceivedMessages).mockImplementation((params) =>
+        Promise.resolve(page(1, params.page > 1 ? [] : inbox))
+      );
+      const { router } = setup("/user/mailbox?page=2");
+      await waitFor(() => expect(router.state.location.search).toBe(""));
+
+      vi.mocked(getReceivedMessages).mockResolvedValue(page(2, inbox));
+      await act(() => router.navigate("/user/mailbox?page=2"));
+
+      expect(
+        await screen.findByRole("list", { name: "Inbox" })
+      ).toBeInTheDocument();
+      expect(router.state.location.search).toBe("?page=2");
     });
 
     it("should show the unread count in the header", async () => {

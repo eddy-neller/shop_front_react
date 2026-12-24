@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router";
 import { toast } from "sonner";
 import ErrorLoadingCard from "@/components/ErrorLoadingCard";
+import LastPageRedirect from "@/components/LastPageRedirect";
 import Paginate from "@/components/Paginate";
 import Spinner from "@/components/Spinner";
 import CommentActions from "@/features/News/components/Comment/CommentActions";
@@ -11,7 +12,11 @@ import {
   useDeleteComment,
 } from "@/features/News/hooks/useComments";
 import type { NewsComment } from "@/features/News/types/news";
-import { readPageParam, setPageParam } from "@/lib/utils/pageParam";
+import {
+  isPastLastPage,
+  readPageParam,
+  setPageParam,
+} from "@/lib/utils/pageParam";
 import { useConfirm } from "@/contexts/ConfirmContext";
 
 interface CommentListProps {
@@ -25,7 +30,7 @@ export default function CommentList({ articleId }: CommentListProps) {
   const confirm = useConfirm();
   const [searchParams, setSearchParams] = useSearchParams();
   const page = readPageParam(searchParams);
-  const { data, isPending, isError } = useComments(articleId, page);
+  const { data, isPending, isFetching, isError } = useComments(articleId, page);
   const deleteMutation = useDeleteComment();
 
   const handleDelete = async (comment: NewsComment) => {
@@ -44,6 +49,12 @@ export default function CommentList({ articleId }: CommentListProps) {
 
   if (isPending) return <Spinner loading={isPending} />;
   if (isError) return <ErrorLoadingCard message={t("errors.loadComments")} />;
+
+  if (isPastLastPage(page, data.totalPages)) {
+    return (
+      <LastPageRedirect totalPages={data.totalPages} isFetching={isFetching} />
+    );
+  }
 
   if (data.items.length === 0) {
     return (

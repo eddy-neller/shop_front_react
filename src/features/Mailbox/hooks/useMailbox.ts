@@ -42,7 +42,7 @@ export const useMailboxMessages = (tab: MailboxTab, page: number) => {
     itemsPerPage: MESSAGES_PER_PAGE,
     state: TAB_STATES[tab],
   };
-  const { data, isPending, isError } = useQuery({
+  const { data, isPending, isFetching, isError } = useQuery({
     queryKey: mailboxKeys.received(userId, params),
     queryFn: ({ signal }) => getReceivedMessages(params, signal),
     enabled: !!userId,
@@ -55,6 +55,7 @@ export const useMailboxMessages = (tab: MailboxTab, page: number) => {
     items: data?.items ?? [],
     totalPages: data?.totalPages ?? 1,
     isPending,
+    isFetching,
     isError,
   };
 };

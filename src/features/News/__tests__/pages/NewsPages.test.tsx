@@ -92,6 +92,16 @@ describe("News pages", () => {
       );
     });
 
+    it("should go to the last page when the requested one is past the end", async () => {
+      vi.mocked(getArticles).mockResolvedValue({
+        items: articles,
+        totalItems: 13,
+        totalPages: 3,
+      });
+      const { router } = setup("/news?page=9");
+      await waitFor(() => expect(router.state.location.search).toBe("?page=3"));
+    });
+
     it("should say when there is no news", async () => {
       vi.mocked(getArticles).mockResolvedValueOnce({
         items: [],
@@ -134,6 +144,17 @@ describe("News pages", () => {
         expect.any(AbortSignal)
       );
       expect(screen.getByText(/to add a comment/)).toBeInTheDocument();
+    });
+
+    it("should go to the last page of comments and keep the anchor", async () => {
+      vi.mocked(getComments).mockResolvedValue({
+        items: comments,
+        totalItems: 13,
+        totalPages: 3,
+      });
+      const { router } = setup(`/news/${article.id}?page=9#comments`);
+      await waitFor(() => expect(router.state.location.search).toBe("?page=3"));
+      expect(router.state.location.hash).toBe("#comments");
     });
 
     it("should offer a member to add a comment", async () => {

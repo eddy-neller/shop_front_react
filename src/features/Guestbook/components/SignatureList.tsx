@@ -1,18 +1,23 @@
 import { useTranslation } from "react-i18next";
-import { Navigate, useSearchParams } from "react-router";
+import { useSearchParams } from "react-router";
 import ErrorLoadingCard from "@/components/ErrorLoadingCard";
+import LastPageRedirect from "@/components/LastPageRedirect";
 import Paginate from "@/components/Paginate";
 import Spinner from "@/components/Spinner";
 import SignatureCard from "@/features/Guestbook/components/SignatureCard";
 import { useSignatures } from "@/features/Guestbook/hooks/useSignatures";
-import { readPageParam, setPageParam } from "@/lib/utils/pageParam";
+import {
+  isPastLastPage,
+  readPageParam,
+  setPageParam,
+} from "@/lib/utils/pageParam";
 
 // Messages du livre d'or ; la page courante vit dans l'URL (`?page=2`).
 export default function SignatureList() {
   const { t } = useTranslation("guestbook");
   const [searchParams, setSearchParams] = useSearchParams();
   const page = readPageParam(searchParams);
-  const { data, isPending, isError } = useSignatures(page);
+  const { data, isPending, isFetching, isError } = useSignatures(page);
 
   const handlePageChange = (nextPage: number) => {
     setSearchParams((params) => setPageParam(params, nextPage));
@@ -21,12 +26,10 @@ export default function SignatureList() {
   if (isPending) return <Spinner loading={isPending} fullscreen />;
   if (isError) return <ErrorLoadingCard message={t("errors.loadEntries")} />;
 
-  // Page au-delà de la fin (vieux lien, messages supprimés) : l'API répond une
-  // page vide, à ne pas confondre avec un livre d'or sans message.
-  const lastPage = Math.max(data.totalPages, 1);
-  if (page > lastPage) {
-    const search = setPageParam(searchParams, lastPage).toString();
-    return <Navigate to={{ search }} replace />;
+  if (isPastLastPage(page, data.totalPages)) {
+    return (
+      <LastPageRedirect totalPages={data.totalPages} isFetching={isFetching} />
+    );
   }
 
   if (data.items.length === 0) {

@@ -5,7 +5,12 @@ import CategoryCard from "@/features/Shop/components/Catalog/CategoryCard";
 import Products from "@/features/Shop/components/Catalog/Products";
 import { useCatalogData } from "@/features/Shop/hooks/useCatalog";
 import ErrorLoadingCard from "@/components/ErrorLoadingCard";
-import { readPageParam, setPageParam } from "@/lib/utils/pageParam";
+import LastPageRedirect from "@/components/LastPageRedirect";
+import {
+  isPastLastPage,
+  readPageParam,
+  setPageParam,
+} from "@/lib/utils/pageParam";
 
 interface CatalogCardProps {
   selectedCategoryId: string;
@@ -27,6 +32,15 @@ export default function CatalogCard({ selectedCategoryId }: CatalogCardProps) {
   if (isPending) return <Spinner loading={isPending} fullscreen />;
   if (isError || !category.data || !products.data) {
     return <ErrorLoadingCard message={t("errors.loadData")} />;
+  }
+
+  if (isPastLastPage(page, products.data.totalPages)) {
+    return (
+      <LastPageRedirect
+        totalPages={products.data.totalPages}
+        isFetching={products.isFetching}
+      />
+    );
   }
 
   return (

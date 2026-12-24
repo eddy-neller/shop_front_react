@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { Archive, Inbox, Mail, MailOpen, Trash2 } from "lucide-react";
 import ErrorLoadingCard from "@/components/ErrorLoadingCard";
+import LastPageRedirect from "@/components/LastPageRedirect";
 import ModerationActions, {
   type ModerationAction,
 } from "@/components/ModerationActions";
@@ -24,7 +25,11 @@ import {
   readMailboxTab,
 } from "@/features/Mailbox/utils/memberName";
 import { diffForHumans } from "@/lib/utils/helper";
-import { readPageParam, setPageParam } from "@/lib/utils/pageParam";
+import {
+  isPastLastPage,
+  readPageParam,
+  setPageParam,
+} from "@/lib/utils/pageParam";
 import { cn } from "@/lib/utils";
 import { useConfirm } from "@/contexts/ConfirmContext";
 
@@ -44,10 +49,8 @@ export default function MessageList() {
   const [searchParams, setSearchParams] = useSearchParams();
   const tab = readMailboxTab(searchParams);
   const page = readPageParam(searchParams);
-  const { items, totalPages, isPending, isError } = useMailboxMessages(
-    tab,
-    page
-  );
+  const { items, totalPages, isPending, isFetching, isError } =
+    useMailboxMessages(tab, page);
   const moderateMutation = useModerateMessages();
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   // La sélection ne vaut que pour la page affichée.
@@ -123,6 +126,12 @@ export default function MessageList() {
   const renderContent = () => {
     if (isPending) return <Spinner loading={isPending} />;
     if (isError) return <ErrorLoadingCard message={t("errors.loadEntries")} />;
+
+    if (isPastLastPage(page, totalPages)) {
+      return (
+        <LastPageRedirect totalPages={totalPages} isFetching={isFetching} />
+      );
+    }
 
     if (items.length === 0) {
       return (
