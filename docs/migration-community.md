@@ -172,9 +172,9 @@ utilisateur, et le Forum en dernier.
       l'instant : une image s'ouvre en taille réelle dans un nouvel onglet, ce
       qui compte une vue, ajoutée au compteur dans le cache sans relire la
       galerie. Le back expose `hasChildren` et `weight` dans ses listes
-      (`service_community`, MR !28). Cache isolé par compte (l'administrateur
-      reçoit l'auteur des images), purgé à la déconnexion. Le dépôt et la
-      gestion des images existent côté back, pas ici.
+      (`service_community`, MR !28). Cache commun à tous les lecteurs : l'API
+      rend la même galerie à tous. Le dépôt et la gestion des images se font
+      dans l'admin, pas ici.
 - [x] Jukebox : même page que l'ancienne Gallery (menu, catégorie dans `?cat=`, morceaux
       les plus écoutés d'abord, paginés par 30 dans `?page=`), dont les cadres
       sont désormais partagés (`components/category/`). Une balise `<audio>`
@@ -183,10 +183,9 @@ utilisateur, et le Forum en dernier.
       lecture part du début ; le compteur s'incrémente dans le cache sans
       relire la page, qui se retrierait et pourrait arrêter le morceau en
       cours. Le back expose `hasChildren` dans la liste des catégories
-      (`service_community`, branche `feat/jukebox-list-fields`). Cache isolé
-      par compte (l'administrateur reçoit l'auteur des morceaux), purgé à la
-      déconnexion. Le dépôt et la gestion des morceaux existent côté back, pas
-      ici.
+      (`service_community`, branche `feat/jukebox-list-fields`). Cache commun à
+      tous les lecteurs. Le dépôt et la gestion des morceaux se font dans
+      l'admin, pas ici.
       Refonte visuelle demandée (2026-12-22), sur le modèle de la Gallery, qui
       remplace le menu en arbre : catégories en pochettes de disque (un
       dégradé propre à chaque catégorie, faute d'image, et un vinyle qui

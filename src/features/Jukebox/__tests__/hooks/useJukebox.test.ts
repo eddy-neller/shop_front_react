@@ -1,7 +1,5 @@
-import "@/lib/utils/tests/mocks/mockAuthHelper";
 import { waitFor } from "@testing-library/react";
 import { QueryClient } from "@tanstack/react-query";
-import { useAuthUser } from "@/features/Auth/hooks/useAuthSession";
 import { renderHookTest } from "@/lib/utils/tests/renderHook";
 import rawCategories from "@/features/Jukebox/__tests__/fixtures/categories.json";
 import rawChildren from "@/features/Jukebox/__tests__/fixtures/categories-children.json";
@@ -51,10 +49,6 @@ const songParams = (page: number) => ({
   order: { nbListen: "desc" as const },
 });
 
-beforeEach(() => {
-  vi.mocked(useAuthUser).mockReturnValue(null);
-});
-
 describe("useCategories", () => {
   const setup = () => renderHookTest({ useHook: () => useCategories() });
 
@@ -68,7 +62,7 @@ describe("useCategories", () => {
       expect.any(AbortSignal)
     );
     expect(
-      queryClient.getQueryData(jukeboxKeys.categories(undefined, rootParams))
+      queryClient.getQueryData(jukeboxKeys.categories(rootParams))
     ).toEqual(categories);
   });
 
@@ -100,7 +94,7 @@ describe("useSubcategories", () => {
       expect.any(AbortSignal)
     );
     expect(
-      queryClient.getQueryData(jukeboxKeys.categories(undefined, childParams))
+      queryClient.getQueryData(jukeboxKeys.categories(childParams))
     ).toEqual(children);
   });
 
@@ -118,11 +112,7 @@ describe("useCategory", () => {
   const setup = () =>
     renderHookTest({ useHook: () => useCategory(category.id) });
 
-  it("should load a category under the reader's key", async () => {
-    vi.mocked(useAuthUser).mockReturnValue({
-      id: "user-a",
-      roles: ["ROLE_USER"],
-    });
+  it("should load a category", async () => {
     vi.mocked(getCategory).mockResolvedValueOnce(category);
     const { result, queryClient } = setup();
 
@@ -131,9 +121,9 @@ describe("useCategory", () => {
       category.id,
       expect.any(AbortSignal)
     );
-    expect(
-      queryClient.getQueryData(jukeboxKeys.category("user-a", category.id))
-    ).toEqual(category);
+    expect(queryClient.getQueryData(jukeboxKeys.category(category.id))).toEqual(
+      category
+    );
   });
 
   it("should expose loading errors", async () => {
@@ -169,9 +159,9 @@ describe("useSongs", () => {
       songParams(2),
       expect.any(AbortSignal)
     );
-    expect(
-      queryClient.getQueryData(jukeboxKeys.songs(undefined, songParams(2)))
-    ).toEqual(songPage);
+    expect(queryClient.getQueryData(jukeboxKeys.songs(songParams(2)))).toEqual(
+      songPage
+    );
   });
 
   it("should expose loading errors", async () => {
@@ -189,33 +179,6 @@ describe("useSongs", () => {
     expect(result.current.fetchStatus).toBe("idle");
     expect(getSongs).not.toHaveBeenCalled();
   });
-
-  it("should not show a visitor the song authors an administrator read", async () => {
-    const client = new QueryClient({
-      defaultOptions: { queries: { retry: false, staleTime: Infinity } },
-    });
-    vi.mocked(useAuthUser).mockReturnValue({
-      id: "admin-id",
-      roles: ["ROLE_USER"],
-    });
-    vi.mocked(getSongs).mockResolvedValueOnce({
-      ...songPage,
-      items: songs.map((song) => ({ ...song, userAccountId: "author-id" })),
-    });
-    const admin = setup(1, client);
-    await waitFor(() => expect(admin.result.current.isSuccess).toBe(true));
-    admin.unmount();
-
-    vi.mocked(useAuthUser).mockReturnValue(null);
-    vi.mocked(getSongs).mockResolvedValueOnce(songPage);
-    const visitor = setup(1, client);
-
-    expect(visitor.result.current.data).toBeUndefined();
-    await waitFor(() => expect(visitor.result.current.data).toEqual(songPage));
-    expect(getSongs).toHaveBeenCalledTimes(2);
-    visitor.unmount();
-    client.clear();
-  });
 });
 
 describe("useSongListen", () => {
@@ -231,7 +194,7 @@ describe("useSongListen", () => {
   it("should count a listen and add it to the cached page without a refetch", async () => {
     vi.mocked(listenSong).mockResolvedValueOnce(undefined);
     const { result, queryClient } = setup();
-    const key = jukeboxKeys.songs(undefined, songParams(2));
+    const key = jukeboxKeys.songs(songParams(2));
     queryClient.setQueryData(key, songPage);
     const invalidateSpy = vi.spyOn(queryClient, "invalidateQueries");
 
@@ -250,11 +213,11 @@ describe("useSongListen", () => {
   it("should update the song on every cached page, whatever its category", async () => {
     vi.mocked(listenSong).mockResolvedValueOnce(undefined);
     const { result, queryClient } = setup();
-    const otherKey = jukeboxKeys.songs(undefined, {
+    const otherKey = jukeboxKeys.songs({
       ...songParams(1),
       category: categories[1].id,
     });
-    const shownKey = jukeboxKeys.songs(undefined, songParams(2));
+    const shownKey = jukeboxKeys.songs(songParams(2));
     queryClient.setQueryData(otherKey, songPage);
     queryClient.setQueryData(shownKey, songPage);
 
@@ -276,7 +239,7 @@ describe("useSongListen", () => {
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
     expect(
-      queryClient.getQueryData(jukeboxKeys.songs(undefined, songParams(2)))
+      queryClient.getQueryData(jukeboxKeys.songs(songParams(2)))
     ).toBeUndefined();
   });
 

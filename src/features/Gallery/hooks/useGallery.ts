@@ -1,5 +1,4 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useAuthUser } from "@/features/Auth/hooks/useAuthSession";
 import {
   CATEGORIES_PER_MENU,
   getCategories,
@@ -26,17 +25,14 @@ const ROOT_CATEGORY_PARAMS: GalleryCategoryListParams = {
 
 // Les catégories racines du menu, par intitulé.
 export const useCategories = () => {
-  const userId = useAuthUser()?.id;
-
   return useQuery({
-    queryKey: galleryKeys.categories(userId, ROOT_CATEGORY_PARAMS),
+    queryKey: galleryKeys.categories(ROOT_CATEGORY_PARAMS),
     queryFn: ({ signal }) => getCategories(ROOT_CATEGORY_PARAMS, signal),
   });
 };
 
 // Sous-catégories directes d'une catégorie, par intitulé.
 export const useSubcategories = (parentId: string) => {
-  const userId = useAuthUser()?.id;
   const params: GalleryCategoryListParams = {
     parent: parentId,
     itemsPerPage: CATEGORIES_PER_MENU,
@@ -44,16 +40,14 @@ export const useSubcategories = (parentId: string) => {
   };
 
   return useQuery({
-    queryKey: galleryKeys.categories(userId, params),
+    queryKey: galleryKeys.categories(params),
     queryFn: ({ signal }) => getCategories(params, signal),
   });
 };
 
 export const useCategory = (id: string | undefined) => {
-  const userId = useAuthUser()?.id;
-
   return useQuery({
-    queryKey: galleryKeys.category(userId, id),
+    queryKey: galleryKeys.category(id),
     queryFn: ({ signal }) => {
       if (!id) throw new Error("ID not found.");
       return getCategory(id, signal);
@@ -64,7 +58,6 @@ export const useCategory = (id: string | undefined) => {
 
 // Page `page` (à partir de 1) des images d'une catégorie, les plus vues d'abord.
 export const useImages = (categoryId: string | undefined, page: number) => {
-  const userId = useAuthUser()?.id;
   const params: GalleryImageListParams | undefined = categoryId
     ? {
         category: categoryId,
@@ -75,7 +68,7 @@ export const useImages = (categoryId: string | undefined, page: number) => {
     : undefined;
 
   return useQuery({
-    queryKey: galleryKeys.images(userId, params),
+    queryKey: galleryKeys.images(params),
     queryFn: ({ signal }) => {
       if (!params) throw new Error("ID not found.");
       return getImages(params, signal);
@@ -88,7 +81,6 @@ export const useImages = (categoryId: string | undefined, page: number) => {
 // qu'une catégorie dont les images sont rangées dans ses sous-catégories ait
 // aussi la sienne. Sans id (branche sans image), rien n'est demandé.
 export const useCategoryCover = (categoryId: string | undefined) => {
-  const userId = useAuthUser()?.id;
   const params: GalleryImageListParams | undefined = categoryId
     ? {
         category: categoryId,
@@ -100,7 +92,7 @@ export const useCategoryCover = (categoryId: string | undefined) => {
     : undefined;
 
   return useQuery({
-    queryKey: galleryKeys.images(userId, params),
+    queryKey: galleryKeys.images(params),
     queryFn: ({ signal }) => {
       if (!params) throw new Error("ID not found.");
       return getImages(params, signal);
@@ -117,13 +109,11 @@ export const useCategoryCover = (categoryId: string | undefined) => {
 // couverture de chaque tuile.
 export const useImageView = () => {
   const queryClient = useQueryClient();
-  const userId = useAuthUser()?.id;
-
   return useMutation({
     mutationFn: (id: string) => viewImage(id),
     onSuccess: (_data, id) => {
       queryClient.setQueriesData<PaginatedResult<GalleryImage>>(
-        { queryKey: galleryKeys.imageLists(userId) },
+        { queryKey: galleryKeys.imageLists() },
         (images) =>
           images && {
             ...images,

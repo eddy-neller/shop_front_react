@@ -1,7 +1,5 @@
-import "@/lib/utils/tests/mocks/mockAuthHelper";
 import { waitFor } from "@testing-library/react";
 import { QueryClient } from "@tanstack/react-query";
-import { useAuthUser } from "@/features/Auth/hooks/useAuthSession";
 import { renderHookTest } from "@/lib/utils/tests/renderHook";
 import rawCategories from "@/features/Gallery/__tests__/fixtures/categories.json";
 import rawCategory from "@/features/Gallery/__tests__/fixtures/category.json";
@@ -52,10 +50,6 @@ const imageParams = (page: number) => ({
   order: { nbView: "desc" as const },
 });
 
-beforeEach(() => {
-  vi.mocked(useAuthUser).mockReturnValue(null);
-});
-
 describe("useCategories", () => {
   const setup = () => renderHookTest({ useHook: () => useCategories() });
 
@@ -69,7 +63,7 @@ describe("useCategories", () => {
       expect.any(AbortSignal)
     );
     expect(
-      queryClient.getQueryData(galleryKeys.categories(undefined, rootParams))
+      queryClient.getQueryData(galleryKeys.categories(rootParams))
     ).toEqual(categories);
   });
 
@@ -100,7 +94,7 @@ describe("useSubcategories", () => {
       expect.any(AbortSignal)
     );
     expect(
-      queryClient.getQueryData(galleryKeys.categories(undefined, childParams))
+      queryClient.getQueryData(galleryKeys.categories(childParams))
     ).toEqual(children);
   });
 
@@ -118,11 +112,7 @@ describe("useCategory", () => {
   const setup = () =>
     renderHookTest({ useHook: () => useCategory(category.id) });
 
-  it("should load a category under the reader's key", async () => {
-    vi.mocked(useAuthUser).mockReturnValue({
-      id: "user-a",
-      roles: ["ROLE_USER"],
-    });
+  it("should load a category", async () => {
     vi.mocked(getCategory).mockResolvedValueOnce(category);
     const { result, queryClient } = setup();
 
@@ -131,9 +121,9 @@ describe("useCategory", () => {
       category.id,
       expect.any(AbortSignal)
     );
-    expect(
-      queryClient.getQueryData(galleryKeys.category("user-a", category.id))
-    ).toEqual(category);
+    expect(queryClient.getQueryData(galleryKeys.category(category.id))).toEqual(
+      category
+    );
   });
 
   it("should expose loading errors", async () => {
@@ -170,7 +160,7 @@ describe("useImages", () => {
       expect.any(AbortSignal)
     );
     expect(
-      queryClient.getQueryData(galleryKeys.images(undefined, imageParams(2)))
+      queryClient.getQueryData(galleryKeys.images(imageParams(2)))
     ).toEqual(imagePage);
   });
 
@@ -188,33 +178,6 @@ describe("useImages", () => {
 
     expect(result.current.fetchStatus).toBe("idle");
     expect(getImages).not.toHaveBeenCalled();
-  });
-
-  it("should not show a visitor the image authors an administrator read", async () => {
-    const client = new QueryClient({
-      defaultOptions: { queries: { retry: false, staleTime: Infinity } },
-    });
-    vi.mocked(useAuthUser).mockReturnValue({
-      id: "admin-id",
-      roles: ["ROLE_USER"],
-    });
-    vi.mocked(getImages).mockResolvedValueOnce({
-      ...imagePage,
-      items: images.map((image) => ({ ...image, userAccountId: "author-id" })),
-    });
-    const admin = setup(1, client);
-    await waitFor(() => expect(admin.result.current.isSuccess).toBe(true));
-    admin.unmount();
-
-    vi.mocked(useAuthUser).mockReturnValue(null);
-    vi.mocked(getImages).mockResolvedValueOnce(imagePage);
-    const visitor = setup(1, client);
-
-    expect(visitor.result.current.data).toBeUndefined();
-    await waitFor(() => expect(visitor.result.current.data).toEqual(imagePage));
-    expect(getImages).toHaveBeenCalledTimes(2);
-    visitor.unmount();
-    client.clear();
   });
 });
 
@@ -285,11 +248,8 @@ describe("useImageView", () => {
       includeSubcategories: true,
       itemsPerPage: 1,
     };
-    queryClient.setQueryData(
-      galleryKeys.images(undefined, imageParams(1)),
-      imagePage
-    );
-    queryClient.setQueryData(galleryKeys.images(undefined, coverParams), {
+    queryClient.setQueryData(galleryKeys.images(imageParams(1)), imagePage);
+    queryClient.setQueryData(galleryKeys.images(coverParams), {
       items: [images[0]],
       totalItems: 3,
       totalPages: 3,
@@ -303,7 +263,7 @@ describe("useImageView", () => {
       params: typeof coverParams | ReturnType<typeof imageParams>
     ) =>
       queryClient
-        .getQueryData<typeof imagePage>(galleryKeys.images(undefined, params))
+        .getQueryData<typeof imagePage>(galleryKeys.images(params))
         ?.items.map((image) => image.nbView);
     expect(nbViews(imageParams(1))).toEqual([
       images[0].nbView + 1,

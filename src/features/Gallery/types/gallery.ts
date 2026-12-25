@@ -41,8 +41,6 @@ export interface GalleryImage {
   weight: number;
   nbView: number;
   createdAt: string;
-  // Pour l'administrateur seulement.
-  userAccountId?: string;
 }
 
 export interface GalleryCategoryListParams {

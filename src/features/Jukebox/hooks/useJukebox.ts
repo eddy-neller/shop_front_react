@@ -1,5 +1,4 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useAuthUser } from "@/features/Auth/hooks/useAuthSession";
 import {
   CATEGORIES_PER_MENU,
   getCategories,
@@ -41,17 +40,14 @@ const songListParams = (
 
 // Les catégories racines, par intitulé.
 export const useCategories = () => {
-  const userId = useAuthUser()?.id;
-
   return useQuery({
-    queryKey: jukeboxKeys.categories(userId, ROOT_CATEGORY_PARAMS),
+    queryKey: jukeboxKeys.categories(ROOT_CATEGORY_PARAMS),
     queryFn: ({ signal }) => getCategories(ROOT_CATEGORY_PARAMS, signal),
   });
 };
 
 // Sous-catégories directes d'une catégorie, par intitulé.
 export const useSubcategories = (parentId: string) => {
-  const userId = useAuthUser()?.id;
   const params: JukeboxCategoryListParams = {
     parent: parentId,
     itemsPerPage: CATEGORIES_PER_MENU,
@@ -59,16 +55,14 @@ export const useSubcategories = (parentId: string) => {
   };
 
   return useQuery({
-    queryKey: jukeboxKeys.categories(userId, params),
+    queryKey: jukeboxKeys.categories(params),
     queryFn: ({ signal }) => getCategories(params, signal),
   });
 };
 
 export const useCategory = (id: string | undefined) => {
-  const userId = useAuthUser()?.id;
-
   return useQuery({
-    queryKey: jukeboxKeys.category(userId, id),
+    queryKey: jukeboxKeys.category(id),
     queryFn: ({ signal }) => {
       if (!id) throw new Error("ID not found.");
       return getCategory(id, signal);
@@ -78,11 +72,10 @@ export const useCategory = (id: string | undefined) => {
 };
 
 export const useSongs = (categoryId: string | undefined, page: number) => {
-  const userId = useAuthUser()?.id;
   const params = songListParams(categoryId, page);
 
   return useQuery({
-    queryKey: jukeboxKeys.songs(userId, params),
+    queryKey: jukeboxKeys.songs(params),
     queryFn: ({ signal }) => {
       if (!params) throw new Error("ID not found.");
       return getSongs(params, signal);
@@ -97,13 +90,11 @@ export const useSongs = (categoryId: string | undefined, page: number) => {
 // l'autre, d'où toutes les pages et pas seulement celle affichée.
 export const useSongListen = () => {
   const queryClient = useQueryClient();
-  const userId = useAuthUser()?.id;
-
   return useMutation({
     mutationFn: (id: string) => listenSong(id),
     onSuccess: (_data, id) => {
       queryClient.setQueriesData<PaginatedResult<JukeboxSong>>(
-        { queryKey: jukeboxKeys.songLists(userId) },
+        { queryKey: jukeboxKeys.songLists() },
         (songs) =>
           songs && {
             ...songs,

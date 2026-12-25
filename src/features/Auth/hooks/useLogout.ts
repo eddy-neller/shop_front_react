@@ -3,8 +3,6 @@ import { useQueryClient } from "@tanstack/react-query";
 import {
   cartKeys,
   contactKeys,
-  galleryKeys,
-  jukeboxKeys,
   mailboxKeys,
   memberKeys,
   newsKeys,
@@ -43,8 +41,6 @@ export const useLogout = () => {
       queryClient.removeQueries({ queryKey: shopKeys.all });
       queryClient.removeQueries({ queryKey: partnerKeys.all });
       queryClient.removeQueries({ queryKey: surveyKeys.all });
-      queryClient.removeQueries({ queryKey: galleryKeys.all });
-      queryClient.removeQueries({ queryKey: jukeboxKeys.all });
       queryClient.removeQueries({ queryKey: newsKeys.all });
       queryClient.removeQueries({ queryKey: contactKeys.all });
       queryClient.removeQueries({ queryKey: mailboxKeys.all });

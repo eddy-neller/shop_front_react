@@ -43,8 +43,6 @@ export interface JukeboxSong {
   weight: number;
   nbListen: number;
   createdAt: string;
-  // Pour l'administrateur seulement.
-  userAccountId?: string;
 }
 
 export interface JukeboxCategoryListParams {

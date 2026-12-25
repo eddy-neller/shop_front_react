@@ -114,40 +114,30 @@ export const surveyKeys = {
     [...surveyKeys.viewer(userId), "question", id] as const,
 } as const;
 
-// Indexées sur le lecteur : l'administrateur reçoit l'auteur de chaque image.
+// Galerie : la même pour tous les lecteurs.
 export const galleryKeys = {
   all: ["gallery"] as const,
-  viewer: (userId: string | undefined) =>
-    [...galleryKeys.all, "viewer", userId ?? null] as const,
-  categories: (userId: string | undefined, params: GalleryCategoryListParams) =>
-    [...galleryKeys.viewer(userId), "categories", params] as const,
-  category: (userId: string | undefined, id: string | undefined) =>
-    [...galleryKeys.viewer(userId), "category", id] as const,
-  // Préfixe de toutes les listes d'images du lecteur, couvertures comprises.
-  imageLists: (userId: string | undefined) =>
-    [...galleryKeys.viewer(userId), "images"] as const,
-  images: (
-    userId: string | undefined,
-    params: GalleryImageListParams | undefined
-  ) => [...galleryKeys.imageLists(userId), params ?? null] as const,
+  categories: (params: GalleryCategoryListParams) =>
+    [...galleryKeys.all, "categories", params] as const,
+  category: (id: string | undefined) =>
+    [...galleryKeys.all, "category", id] as const,
+  // Préfixe de toutes les listes d'images chargées, couvertures comprises.
+  imageLists: () => [...galleryKeys.all, "images"] as const,
+  images: (params: GalleryImageListParams | undefined) =>
+    [...galleryKeys.imageLists(), params ?? null] as const,
 } as const;
 
-// Indexées sur le lecteur : l'administrateur reçoit l'auteur de chaque morceau.
+// Jukebox : le même pour tous les lecteurs.
 export const jukeboxKeys = {
   all: ["jukebox"] as const,
-  viewer: (userId: string | undefined) =>
-    [...jukeboxKeys.all, "viewer", userId ?? null] as const,
-  categories: (userId: string | undefined, params: JukeboxCategoryListParams) =>
-    [...jukeboxKeys.viewer(userId), "categories", params] as const,
-  category: (userId: string | undefined, id: string | undefined) =>
-    [...jukeboxKeys.viewer(userId), "category", id] as const,
+  categories: (params: JukeboxCategoryListParams) =>
+    [...jukeboxKeys.all, "categories", params] as const,
+  category: (id: string | undefined) =>
+    [...jukeboxKeys.all, "category", id] as const,
   // Toutes les pages de morceaux chargées, quelle que soit leur catégorie.
-  songLists: (userId: string | undefined) =>
-    [...jukeboxKeys.viewer(userId), "songs"] as const,
-  songs: (
-    userId: string | undefined,
-    params: JukeboxSongListParams | undefined
-  ) => [...jukeboxKeys.songLists(userId), params ?? null] as const,
+  songLists: () => [...jukeboxKeys.all, "songs"] as const,
+  songs: (params: JukeboxSongListParams | undefined) =>
+    [...jukeboxKeys.songLists(), params ?? null] as const,
 } as const;
 
 // Carnet de contacts du membre connecté.

@@ -475,8 +475,8 @@ appropriate, as `useMe` does with `useIsAuthenticated()`.
    examples: `useCart` (`features/Shop/hooks/useCart.ts`) and `useAddresses`.
 2. **Purge on logout** — `useLogout` (`features/Auth/hooks/useLogout.ts`)
    removes every per-user key family (`userKeys`, `memberKeys`, `cartKeys`,
-   `shopKeys`, `partnerKeys`, `surveyKeys`, `galleryKeys`, `jukeboxKeys`,
-   `newsKeys`, `contactKeys`, `mailboxKeys`). A **new** family
+   `shopKeys`, `partnerKeys`, `surveyKeys`, `newsKeys`, `contactKeys`,
+   `mailboxKeys`). A **new** family
    whose factories take a `userId` must be added to its `removeQueries(...)`
    list: `useLogout.test.ts` finds such families in `queryKeys.ts` and fails
    when one is not purged.
