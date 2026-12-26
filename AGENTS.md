@@ -431,6 +431,8 @@ through `VITE_API_URL` / `VITE_STATIC_URL` (directly or via `httpClient` /
   once per product card or cart line. Custom `Intl.DateTimeFormatOptions` are
   not a reliable cache key, so `formatDate` falls back to the native path when
   `options` is passed. An unparsable date returns `""`.
+  `diffForHumans(date, now, locale)` takes the current time from `useNow()`
+  (see `lib/time/`), so "2 minutes ago" keeps moving.
 - **`lib/utils/category-tree.ts`** — `BaseCategory`, the shape `CategoryMenu`
   reads from any module's categories (`id`, `title`, `hasChildren`). The badge
   count comes from the `getCount` prop (`nbProduct`, `nbImage`…): pass a
@@ -451,6 +453,11 @@ through `VITE_API_URL` / `VITE_STATIC_URL` (directly or via `httpClient` /
   `index.html` applies the same rule before the first paint, so a dark page
   never flashes light: keep its storage key in step with
   `THEME_STORAGE_KEY`.
+- **`lib/time/`** — the site's clock, to the minute. `useNow()` returns the
+  start of the current minute and re-renders its readers at each new one, all
+  on one timer (`clockStore.ts`). A text that must follow the time never reads
+  it during a render (`Date.now()`, `new Date()`), even through a helper: the
+  React Compiler keeps the first value. In an event handler, read it directly.
 - **`lib/utils.ts`** — shadcn's `cn(...)` (clsx + tailwind-merge).
 
 ## API, Data Fetching & Errors

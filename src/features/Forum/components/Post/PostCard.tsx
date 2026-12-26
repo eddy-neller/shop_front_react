@@ -5,6 +5,7 @@ import MemberLink from "@/features/Forum/components/MemberLink";
 import type { ForumPost } from "@/features/Forum/types/forum";
 import { forumMemberName, isEdited } from "@/features/Forum/utils/memberName";
 import UserAvatar from "@/features/User/components/UserAvatar";
+import { useNow } from "@/lib/time/useNow";
 import { diffForHumans } from "@/lib/utils/helper";
 import { resolveStaticUrl } from "@/lib/utils/url";
 import { cn } from "@/lib/utils";
@@ -32,6 +33,7 @@ export default function PostCard({
   const { t, i18n } = useTranslation("forum-message");
   const { t: tForum } = useTranslation("forum");
   const locale = i18n.language.startsWith("fr") ? "fr" : "en";
+  const now = useNow();
   const author = post.member;
   const username = forumMemberName(author, tForum);
   const userbarUrl = resolveStaticUrl(author?.userbarUrl ?? undefined);
@@ -67,7 +69,7 @@ export default function PostCard({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-sm text-muted-foreground">
             {t("card.posted", {
-              createdAt: diffForHumans(post.createdAt, locale),
+              createdAt: diffForHumans(post.createdAt, now, locale),
             })}
           </p>
           {actions}
@@ -77,7 +79,7 @@ export default function PostCard({
         {isEdited(post.createdAt, post.updatedAt) && (
           <p className="mt-2 text-right text-sm text-muted-foreground">
             {t("card.updated", {
-              updatedAt: diffForHumans(post.updatedAt, locale),
+              updatedAt: diffForHumans(post.updatedAt, now, locale),
             })}
           </p>
         )}

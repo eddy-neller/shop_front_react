@@ -1,4 +1,5 @@
 import {
+  diffForHumans,
   formatDate,
   formatDuration,
   formatPrice,
@@ -163,5 +164,33 @@ describe("formatDuration", () => {
   it("should read an unknown duration as zero", () => {
     expect(formatDuration(Number.NaN)).toBe("0:00");
     expect(formatDuration(-3)).toBe("0:00");
+  });
+});
+
+describe("diffForHumans", () => {
+  const now = Date.parse("2026-01-01T12:00:00Z");
+
+  it("should measure the date against the given time", () => {
+    const date = "2026-01-01T11:58:00Z";
+
+    expect(diffForHumans(date, now)).toBe("2 minutes ago");
+    expect(diffForHumans(date, now + 60_000)).toBe("3 minutes ago");
+  });
+
+  it("should follow the locale", () => {
+    expect(diffForHumans("2026-01-01T11:58:00Z", now, "fr")).toBe(
+      "il y a 2 minutes"
+    );
+  });
+
+  // `now` est le début de la minute : la date vient de passer.
+  it("should not announce a date of the current minute as future", () => {
+    expect(diffForHumans("2026-01-01T12:00:50Z", now)).toBe(
+      "less than a minute ago"
+    );
+  });
+
+  it("should keep a later date in the future", () => {
+    expect(diffForHumans("2026-01-01T12:05:00Z", now)).toBe("in 5 minutes");
   });
 });

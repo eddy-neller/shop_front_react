@@ -5,6 +5,7 @@ import { Separator } from "@/components/ui/separator";
 import UserAvatar from "@/features/User/components/UserAvatar";
 import type { NewsComment } from "@/features/News/types/news";
 import { isEdited } from "@/features/News/utils/isEdited";
+import { useNow } from "@/lib/time/useNow";
 import { diffForHumans } from "@/lib/utils/helper";
 import { resolveStaticUrl } from "@/lib/utils/url";
 import { cn } from "@/lib/utils";
@@ -28,6 +29,7 @@ export default function CommentCard({
 }: CommentCardProps) {
   const { t, i18n } = useTranslation("news-comment");
   const locale = i18n.language.startsWith("fr") ? "fr" : "en";
+  const now = useNow();
   const author = comment.member;
   // Compte supprimé, ou profil pas encore arrivé dans le service.
   const username = author
@@ -69,7 +71,7 @@ export default function CommentCard({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-sm text-muted-foreground">
             {t("comment.posted", {
-              createdAt: diffForHumans(comment.createdAt, locale),
+              createdAt: diffForHumans(comment.createdAt, now, locale),
             })}
           </p>
           {actions}
@@ -79,7 +81,7 @@ export default function CommentCard({
         {isEdited(comment.createdAt, comment.updatedAt) && (
           <p className="mt-2 text-right text-sm text-muted-foreground">
             {t("comment.updated", {
-              updatedAt: diffForHumans(comment.updatedAt, locale),
+              updatedAt: diffForHumans(comment.updatedAt, now, locale),
             })}
           </p>
         )}

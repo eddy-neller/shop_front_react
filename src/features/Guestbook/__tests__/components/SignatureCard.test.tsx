@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import rawSignature from "@/features/Guestbook/__tests__/fixtures/signature.json";
 import rawShortSignature from "@/features/Guestbook/__tests__/fixtures/signature-short.json";
@@ -16,6 +16,21 @@ describe("SignatureCard", () => {
     setup(shortSignature);
 
     expect(screen.getByText(/^By marie\.l, .+ ago$/)).toBeInTheDocument();
+  });
+
+  it("should keep the age of the message up to date", () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(Date.parse(shortSignature.createdAt) + 2 * 60_000);
+    try {
+      setup(shortSignature);
+      expect(screen.getByText(/, 2 minutes ago$/)).toBeInTheDocument();
+
+      act(() => vi.advanceTimersByTime(60_000));
+
+      expect(screen.getByText(/, 3 minutes ago$/)).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("should show a short message in full, without a toggle", () => {

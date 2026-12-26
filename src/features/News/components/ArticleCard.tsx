@@ -6,6 +6,7 @@ import type {
   NewsArticle,
   NewsArticleSummary,
 } from "@/features/News/types/news";
+import { useNow } from "@/lib/time/useNow";
 import { diffForHumans } from "@/lib/utils/helper";
 import { resolveStaticUrl } from "@/lib/utils/url";
 import { isEdited } from "@/features/News/utils/isEdited";
@@ -25,6 +26,7 @@ export default function ArticleCard(props: ArticleCardProps) {
   const { article } = props;
   const { t, i18n } = useTranslation("news");
   const locale = i18n.language.startsWith("fr") ? "fr" : "en";
+  const now = useNow();
   const Heading = props.isDetail ? "h1" : (props.headingLevel ?? "h2");
   const imageUrl = resolveStaticUrl(article.imageUrl ?? undefined);
   const detailPath = `/news/${article.id}`;
@@ -71,7 +73,7 @@ export default function ArticleCard(props: ArticleCardProps) {
                 author: article.member
                   ? (article.member.username ?? t("card.anonymousAuthor"))
                   : t("card.unknownAuthor"),
-                createdAt: diffForHumans(article.createdAt, locale),
+                createdAt: diffForHumans(article.createdAt, now, locale),
               }}
             />
           </p>
@@ -114,7 +116,11 @@ export default function ArticleCard(props: ArticleCardProps) {
               {isEdited(article.createdAt, props.article.updatedAt) && (
                 <p className="text-sm text-muted-foreground">
                   {t("card.lastUpdated", {
-                    updatedAt: diffForHumans(props.article.updatedAt, locale),
+                    updatedAt: diffForHumans(
+                      props.article.updatedAt,
+                      now,
+                      locale
+                    ),
                   })}
                 </p>
               )}

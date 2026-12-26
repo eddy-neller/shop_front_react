@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { ReceivedMessage } from "@/features/Mailbox/types/mailbox";
 import { memberName } from "@/features/Mailbox/utils/memberName";
+import { useNow } from "@/lib/time/useNow";
 import { diffForHumans } from "@/lib/utils/helper";
 
 interface MessageDetailCardProps {
@@ -23,6 +24,7 @@ export default function MessageDetailCard({
 }: MessageDetailCardProps) {
   const { t, i18n } = useTranslation("mailbox");
   const locale = i18n.language.startsWith("fr") ? "fr" : "en";
+  const now = useNow();
   const sender = message.sender;
   const senderName = memberName(sender, t);
 
@@ -49,7 +51,7 @@ export default function MessageDetailCard({
           </p>
           <p>
             <span className="font-semibold">{t("detail.date")} : </span>
-            {diffForHumans(message.createdAt, locale)}
+            {diffForHumans(message.createdAt, now, locale)}
           </p>
         </div>
         <p className="whitespace-pre-line wrap-break-word">{message.body}</p>

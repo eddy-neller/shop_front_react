@@ -1,5 +1,5 @@
 import { vi } from "vitest";
-import { parseISO, formatDistanceToNow } from "date-fns";
+import { formatDistance, parseISO } from "date-fns";
 import { enUS, fr } from "date-fns/locale";
 import { filesize } from "filesize";
 
@@ -12,15 +12,12 @@ vi.mock("@/lib/utils/helper.ts", () => ({
     const regex = new RegExp(`(.)\\1{${limit},}`, "g");
     return str.replace(regex, "$1");
   }),
-  diffForHumans: vi.fn((date: string, locale: string = "en") => {
-    const parsedDate = typeof date === "string" ? parseISO(date) : date;
-
-    if (locale === "fr") {
-      return formatDistanceToNow(parsedDate, { addSuffix: true, locale: fr });
-    }
-
-    return formatDistanceToNow(parsedDate, { addSuffix: true, locale: enUS });
-  }),
+  diffForHumans: vi.fn((date: string, now: number, locale: string = "en") =>
+    formatDistance(parseISO(date), now, {
+      addSuffix: true,
+      locale: locale === "fr" ? fr : enUS,
+    })
+  ),
   formatFileSize: vi.fn((octets: number) => {
     return filesize(octets, { locale: "fr", round: 2, base: 2 });
   }),

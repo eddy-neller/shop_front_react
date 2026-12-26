@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { useNow } from "@/lib/time/useNow";
 import { diffForHumans, supRepLettre, truncate } from "@/lib/utils/helper";
 import type { Signature } from "@/features/Guestbook/types/signature";
 
@@ -21,6 +22,7 @@ export default function SignatureCard({ signature }: SignatureCardProps) {
   const message = supRepLettre(signature.message);
   const isLong = message.length > MESSAGE_PREVIEW_LENGTH;
   const lang = i18n.language?.startsWith("fr") ? "fr" : "en";
+  const now = useNow();
 
   return (
     <Card className="gap-3">
@@ -28,7 +30,7 @@ export default function SignatureCard({ signature }: SignatureCardProps) {
         <p className="wrap-break-word text-sm text-muted-foreground">
           {t("card.header", {
             author: supRepLettre(signature.auteur),
-            relativeDate: diffForHumans(signature.createdAt, lang),
+            relativeDate: diffForHumans(signature.createdAt, now, lang),
           })}
         </p>
       </CardHeader>

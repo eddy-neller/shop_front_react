@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
 import MemberLink from "@/features/Forum/components/MemberLink";
 import type { ForumMember } from "@/features/Forum/types/forum";
+import { useNow } from "@/lib/time/useNow";
 import { diffForHumans } from "@/lib/utils/helper";
 
 interface LastPostProps {
@@ -19,6 +20,7 @@ interface LastPostProps {
 export default function LastPost({ lastPost, to, topicTitle }: LastPostProps) {
   const { t, i18n } = useTranslation("forum");
   const locale = i18n.language.startsWith("fr") ? "fr" : "en";
+  const now = useNow();
 
   if (!lastPost) {
     return (
@@ -34,7 +36,7 @@ export default function LastPost({ lastPost, to, topicTitle }: LastPostProps) {
         to={`${to}#post-${lastPost.id}`}
         className="text-primary hover:underline"
       >
-        {diffForHumans(lastPost.createdAt, locale)}
+        {diffForHumans(lastPost.createdAt, now, locale)}
       </Link>
       {topicTitle && (
         <p className="truncate text-muted-foreground">

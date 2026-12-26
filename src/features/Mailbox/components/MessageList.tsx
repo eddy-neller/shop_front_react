@@ -24,6 +24,7 @@ import {
   memberName,
   readMailboxTab,
 } from "@/features/Mailbox/utils/memberName";
+import { useNow } from "@/lib/time/useNow";
 import { diffForHumans } from "@/lib/utils/helper";
 import {
   isPastLastPage,
@@ -46,6 +47,7 @@ export default function MessageList() {
   const { t, i18n } = useTranslation("mailbox");
   const confirm = useConfirm();
   const locale = i18n.language.startsWith("fr") ? "fr" : "en";
+  const now = useNow();
   const [searchParams, setSearchParams] = useSearchParams();
   const tab = readMailboxTab(searchParams);
   const page = readPageParam(searchParams);
@@ -209,7 +211,7 @@ export default function MessageList() {
                     {message.subject}
                   </Link>
                   <span className="col-start-2 text-sm text-muted-foreground md:col-start-auto md:text-center">
-                    {diffForHumans(message.createdAt, locale)}
+                    {diffForHumans(message.createdAt, now, locale)}
                   </span>
                 </li>
               );

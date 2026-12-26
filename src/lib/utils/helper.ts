@@ -1,18 +1,25 @@
-import { formatDistanceToNow, parseISO } from "date-fns";
+import { formatDistance, parseISO } from "date-fns";
 import { fr, enUS } from "date-fns/locale";
 import { filesize } from "filesize";
+import { MINUTE_MS } from "@/lib/time/clockStore";
 
+// `now` vient de `useNow()` : lire l'heure ici figerait le texte, que le React
+// Compiler garde tant que ses arguments ne changent pas.
 const diffForHumans = (
   date: string | Date,
+  now: number,
   locale: "fr" | "en" = "en"
 ): string => {
   const parsedDate = typeof date === "string" ? parseISO(date) : date;
+  const time = parsedDate.getTime();
+  // `now` est le début de la minute : une date de cette même minute vient de
+  // passer, elle n'est pas à venir.
+  const isCurrentMinute = time > now && time < now + MINUTE_MS;
 
-  if (locale === "fr") {
-    return formatDistanceToNow(parsedDate, { addSuffix: true, locale: fr });
-  }
-
-  return formatDistanceToNow(parsedDate, { addSuffix: true, locale: enUS });
+  return formatDistance(isCurrentMinute ? now : parsedDate, now, {
+    addSuffix: true,
+    locale: locale === "fr" ? fr : enUS,
+  });
 };
 
 const truncate = (
