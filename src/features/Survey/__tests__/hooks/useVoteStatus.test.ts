@@ -10,6 +10,8 @@ describe("useVoteStatus", () => {
     localStorage.clear();
   });
 
+  afterEach(() => vi.restoreAllMocks());
+
   it("should report no vote when none is stored", () => {
     const { result } = renderHook(() => useVoteStatus(questionId));
 
@@ -57,5 +59,49 @@ describe("useVoteStatus", () => {
 
     rerender({ id: questionId });
     expect(result.current.hasVoted).toBe(true);
+  });
+
+  it("should follow a vote made in another tab", () => {
+    const { result } = renderHook(() => useVoteStatus(questionId));
+    expect(result.current.hasVoted).toBe(false);
+
+    act(() => {
+      localStorage.setItem(voteKey, String(Date.now()));
+      window.dispatchEvent(new StorageEvent("storage", { key: voteKey }));
+    });
+
+    expect(result.current.hasVoted).toBe(true);
+  });
+
+  it("should share a recorded vote with the other readers", () => {
+    const { result: voter } = renderHook(() => useVoteStatus(questionId));
+    const { result: reader } = renderHook(() => useVoteStatus(questionId));
+
+    act(() => voter.current.recordVote());
+
+    expect(reader.current.hasVoted).toBe(true);
+  });
+
+  it("should report no vote when the storage cannot be read", () => {
+    vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
+      throw new Error("SecurityError");
+    });
+    const { result } = renderHook(() => useVoteStatus(questionId));
+
+    expect(result.current.hasVoted).toBe(false);
+  });
+
+  it("should keep the vote for the visit when the storage refuses it", () => {
+    vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new Error("QuotaExceededError");
+    });
+    // Question à part : le vote gardé en mémoire ne fuit pas dans les autres
+    // tests.
+    const { result } = renderHook(() => useVoteStatus("unsaved"));
+
+    act(() => result.current.recordVote());
+
+    expect(result.current.hasVoted).toBe(true);
+    expect(localStorage.getItem("survey_unsaved_voted")).toBeNull();
   });
 });
