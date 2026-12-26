@@ -31,6 +31,15 @@ npx playwright codegen http://localhost:4300               # enregistrer des act
 Le serveur Vite est lancé sur le port 4300 (`E2E_PORT`) et réutilisé s'il
 tourne déjà.
 
+**La commande reste muette environ 2 minutes au départ (WSL)** : Playwright
+cherche d'abord un serveur déjà lancé, et la connexion au port fermé peut
+rester en attente au lieu d'être refusée. Lancer le serveur avant, dans un
+autre terminal, évite cette attente :
+
+```bash
+npx vite --port 4300 --strictPort
+```
+
 ## Organisation
 
 | Fichier                | Rôle                                                              |
