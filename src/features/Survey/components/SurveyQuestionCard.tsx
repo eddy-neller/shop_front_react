@@ -7,6 +7,7 @@ import VoteForm from "@/features/Survey/components/VoteForm";
 import VoteResultPie from "@/features/Survey/components/VoteResultPie";
 import { useQuestion, useVote } from "@/features/Survey/hooks/useSurvey";
 import { useVoteStatus } from "@/features/Survey/hooks/useVoteStatus";
+import { handleAxiosError } from "@/lib/utils/axiosErrorHandler";
 import { coupeMot, supRepLettre } from "@/lib/utils/helper";
 
 interface SurveyQuestionCardProps {
@@ -30,7 +31,9 @@ export default function SurveyQuestionCard({
         recordVote();
         toast.success(t("toast.voteSuccess"));
       },
-      onError: () => toast.error(t("toast.voteError")),
+      // Dit aussi pourquoi : la passerelle limite les votes par adresse IP (429).
+      onError: (error) =>
+        handleAxiosError(error, undefined, true, t("toast.voteError")),
     });
   };
 

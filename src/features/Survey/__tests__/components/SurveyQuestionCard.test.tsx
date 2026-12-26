@@ -82,7 +82,7 @@ describe("SurveyQuestionCard", () => {
     expect(localStorage.getItem(voteKey)).not.toBeNull();
   });
 
-  it("should keep the form after a failed vote so the voter can retry", async () => {
+  it("should say when the votes are limited and keep the form to retry", async () => {
     vi.mocked(voteForAnswer).mockRejectedValueOnce(
       makeAxiosError(429, "Too Many Requests", {})
     );
@@ -93,9 +93,9 @@ describe("SurveyQuestionCard", () => {
     await user.click(screen.getByRole("button", { name: "Vote" }));
 
     await vi.waitFor(() =>
-      expect(toast.error).toHaveBeenCalledWith(
-        "An error occurred while submitting the vote."
-      )
+      expect(toast.error).toHaveBeenCalledWith("Request limit reached", {
+        description: "Too many requests. Please try again later.",
+      })
     );
     expect(screen.getByRole("form", { name: "Vote form" })).toBeInTheDocument();
     expect(localStorage.getItem(voteKey)).toBeNull();
