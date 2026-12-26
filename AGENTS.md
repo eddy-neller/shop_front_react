@@ -741,6 +741,12 @@ pushing (`/livrer` does it).
   dump. `vi.clearAllMocks()` runs before each test; `cleanup()` after.
 - Reporter: `dot`. Test timeout: **10 s**. Locally, at most **5 workers**, so
   that two suites can run at the same time; CI keeps the Vitest default.
+- **Pool `vmForks`**: jsdom is set up once per worker, not once per file, and
+  each file still gets its own `window` and modules. `vmMemoryLimit` recycles
+  a worker that keeps too much memory. As in a browser, `window` and
+  `window.location` cannot be replaced (`vi.stubGlobal` throws): put the call
+  in a helper and mock it (`lib/utils/reloadPage.ts`). Never set
+  `isolate: false`: files would share their modules, mocked or not.
 - **Coverage exclusions** (`vitest.config.ts`): `contexts/`, `layouts/`,
   `lib/api/`, `lib/utils/`, `types/`, `components/ui/`, `main.tsx`, `i18n.ts`,
   `features/Auth/utils/authEventListener.ts`. Still test these when behavior is

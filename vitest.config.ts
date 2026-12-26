@@ -21,6 +21,12 @@ export default defineConfig({
     // en même temps satureraient la machine. Les runners CI, plus petits,
     // gardent la valeur par défaut.
     maxWorkers: process.env.CI ? undefined : 5,
+    // jsdom est préparé une fois par processus et non par fichier ; chaque
+    // fichier garde sa propre `window` et ses modules. Ce mode retient la
+    // mémoire d'un fichier à l'autre : au-delà de la limite, le processus est
+    // remplacé.
+    pool: "vmForks",
+    vmMemoryLimit: "400MB",
     coverage: {
       reporter: ["html"],
       include: ["**/src/**"],
