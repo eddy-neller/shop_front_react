@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
-import { Link, useLocation, useNavigate } from "react-router";
+import { Link, Navigate, useLocation } from "react-router";
 import {
   CheckCircle,
   Mail,
@@ -24,16 +24,9 @@ import BenefitItem from "@/features/Auth/components/Layout/BenefitItem";
 export default function ForgotPasswordSuccessPage() {
   const { setBreadcrumbItems } = useBreadcrumb();
   const { t } = useTranslation("auth-forgotPassword");
-  const navigate = useNavigate();
   const location = useLocation();
 
   const email = readStringField(location.state, "email") ?? null;
-
-  useEffect(() => {
-    if (!email) {
-      navigate("/forgot-password", { replace: true });
-    }
-  }, [navigate, email]);
 
   useEffect(() => {
     setBreadcrumbItems([
@@ -50,9 +43,7 @@ export default function ForgotPasswordSuccessPage() {
     ]);
   }, [setBreadcrumbItems, t]);
 
-  if (!email) {
-    return null; // Ou un loader pendant la redirection
-  }
+  if (!email) return <Navigate to="/forgot-password" replace />;
 
   return (
     <>

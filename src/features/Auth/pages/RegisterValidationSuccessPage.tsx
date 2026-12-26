@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
-import { Link, useLocation, useNavigate } from "react-router";
+import { Link, Navigate, useLocation } from "react-router";
 import { CheckCircle, ArrowRight, IdCard, Shield, Gauge } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Card, CardContent } from "@/components/ui/card";
@@ -15,16 +15,9 @@ import AuthInfoBox from "@/features/Auth/components/Layout/AuthInfoBox";
 export default function RegisterValidationSuccessPage() {
   const { setBreadcrumbItems } = useBreadcrumb();
   const { t } = useTranslation("auth-registerValidation");
-  const navigate = useNavigate();
   const location = useLocation();
 
   const isValid = location.state !== null && location.state !== undefined;
-
-  useEffect(() => {
-    if (!isValid) {
-      navigate("/register", { replace: true });
-    }
-  }, [navigate, isValid]);
 
   useEffect(() => {
     setBreadcrumbItems([
@@ -41,9 +34,7 @@ export default function RegisterValidationSuccessPage() {
     ]);
   }, [setBreadcrumbItems, t]);
 
-  if (!isValid) {
-    return null;
-  }
+  if (!isValid) return <Navigate to="/register" replace />;
 
   return (
     <>

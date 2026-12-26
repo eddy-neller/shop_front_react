@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
-import { Link, useLocation, useNavigate } from "react-router";
+import { Link, Navigate, useLocation } from "react-router";
 import { CheckCircle, Mail, Clock, LogIn } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
@@ -14,15 +14,8 @@ import AuthStatusHero from "@/features/Auth/components/Layout/AuthStatusHero";
 export default function RegisterSuccessPage() {
   const { setBreadcrumbItems } = useBreadcrumb();
   const { t } = useTranslation("auth-register");
-  const navigate = useNavigate();
   const location = useLocation();
   const email = readStringField(location.state, "email") ?? null;
-
-  useEffect(() => {
-    if (!email) {
-      navigate("/register", { replace: true });
-    }
-  }, [navigate, email]);
 
   useEffect(() => {
     setBreadcrumbItems([
@@ -35,9 +28,7 @@ export default function RegisterSuccessPage() {
     ]);
   }, [setBreadcrumbItems, t]);
 
-  if (!email) {
-    return null; // Ou un loader pendant la redirection
-  }
+  if (!email) return <Navigate to="/register" replace />;
 
   return (
     <>
