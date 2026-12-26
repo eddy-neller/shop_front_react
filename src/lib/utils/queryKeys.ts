@@ -45,6 +45,13 @@ export const userKeys = {
   others: (id: string) => [...userKeys.all, "others", id] as const,
 } as const;
 
+// Liens reçus par e-mail, ouverts sans session : rien n'y dépend du compte.
+export const authKeys = {
+  all: ["auth"] as const,
+  passwordResetToken: (token: string) =>
+    [...authKeys.all, "password-reset-token", token] as const,
+} as const;
+
 // Profil public tenu par service_community, par compte.
 export const memberKeys = {
   all: ["member"] as const,

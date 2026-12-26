@@ -1,7 +1,7 @@
 import { screen, waitFor, within } from "@testing-library/react";
 import { renderPage } from "@/lib/utils/tests/renderPage";
 import { checkPasswordResetToken } from "@/features/Auth/lib/api/auth";
-import { vi, type Mock } from "vitest";
+import { onTestFinished, vi, type Mock } from "vitest";
 
 vi.mock("@/features/Auth/lib/api/auth", () => ({
   checkPasswordResetToken: vi.fn(),
@@ -14,7 +14,12 @@ describe("ResetPasswordPage", () => {
     const params = new URLSearchParams();
     if (token) params.set("token", token);
     const queryString = params.toString();
-    renderPage(`/forgot-password/reset${queryString ? `?${queryString}` : ""}`);
+    const { queryClient } = renderPage(
+      `/forgot-password/reset${queryString ? `?${queryString}` : ""}`
+    );
+    // Client commun à tous les tests : une vérification laissée en cours ne
+    // doit pas servir au test suivant, qui a le même jeton.
+    onTestFinished(() => queryClient.clear());
   };
 
   it("should render the page title in the Helmet for valid token", async () => {

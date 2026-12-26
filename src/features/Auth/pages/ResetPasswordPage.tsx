@@ -4,8 +4,7 @@ import { Link, useSearchParams } from "react-router";
 import { XCircle, Loader2, Lock, AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { useMutation } from "@tanstack/react-query";
-import { checkPasswordResetToken } from "@/features/Auth/lib/api/auth";
+import { usePasswordResetToken } from "@/features/Auth/hooks/usePasswordResetToken";
 import ResetPasswordConfirmForm from "@/features/Auth/components/ResetPasswordConfirmForm";
 import { useTranslation } from "react-i18next";
 import { useBreadcrumb } from "@/contexts/BreadcrumbContext";
@@ -24,13 +23,7 @@ export default function ResetPasswordPage() {
 
   const noToken = !token.trim();
 
-  const mutation = useMutation({
-    mutationFn: (token: string) => checkPasswordResetToken({ token }),
-  });
-
-  // Dérivé de l'URL et de la vérification : null tant qu'elle n'a pas abouti.
-  const isTokenValid =
-    noToken || mutation.isError ? false : mutation.isSuccess ? true : null;
+  const { isPending, isError } = usePasswordResetToken(token);
 
   useEffect(() => {
     setBreadcrumbItems([
@@ -43,50 +36,8 @@ export default function ResetPasswordPage() {
     ]);
   }, [setBreadcrumbItems, t]);
 
-  // Vérifier le token au chargement. `mutate` est stable, contrairement à
-  // l'objet `mutation` qui change à chaque rendu.
-  const { mutate } = mutation;
-  useEffect(() => {
-    if (!noToken) {
-      mutate(token);
-    }
-  }, [noToken, token, mutate]);
-
-  // Afficher la vérification
-  if (isTokenValid === null) {
-    return (
-      <>
-        <Helmet>
-          <title>{t("reset.helmet.verify.title")}</title>
-          <meta
-            name="description"
-            content={t("reset.helmet.verify.description")}
-          />
-        </Helmet>
-
-        <AuthPageLayout>
-          <AuthCard contentClassName="p-8">
-            {mutation.isPending && (
-              <div
-                role="status"
-                className="text-center"
-                aria-live="polite"
-                aria-busy="true"
-              >
-                <Loader2 className="h-8 w-8 animate-spin mx-auto text-blue-600" />
-                <p className="text-muted-foreground mt-3 mb-0">
-                  {t("reset.verify.message")}
-                </p>
-              </div>
-            )}
-          </AuthCard>
-        </AuthPageLayout>
-      </>
-    );
-  }
-
-  // Si le token est invalide
-  if (!isTokenValid) {
+  // Si le token est absent ou refusé
+  if (noToken || isError) {
     return (
       <>
         <Helmet>
@@ -115,6 +66,37 @@ export default function ResetPasswordPage() {
                 <Link to="/forgot-password">{t("reset.invalid.button")}</Link>
               </Button>
             </AuthStatusHero>
+          </AuthCard>
+        </AuthPageLayout>
+      </>
+    );
+  }
+
+  // Afficher la vérification
+  if (isPending) {
+    return (
+      <>
+        <Helmet>
+          <title>{t("reset.helmet.verify.title")}</title>
+          <meta
+            name="description"
+            content={t("reset.helmet.verify.description")}
+          />
+        </Helmet>
+
+        <AuthPageLayout>
+          <AuthCard contentClassName="p-8">
+            <div
+              role="status"
+              className="text-center"
+              aria-live="polite"
+              aria-busy="true"
+            >
+              <Loader2 className="h-8 w-8 animate-spin mx-auto text-blue-600" />
+              <p className="text-muted-foreground mt-3 mb-0">
+                {t("reset.verify.message")}
+              </p>
+            </div>
           </AuthCard>
         </AuthPageLayout>
       </>
