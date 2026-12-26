@@ -45,7 +45,8 @@ Use the existing feature-first layout.
   Jukebox) — `CategoryModuleHeader` (eyebrow, `h1`, tagline and key
   figures), `CategoryNav` (root categories as pills, linked by
   `categoryLink` from `lib/utils/categoryLink.ts`: the chosen category lives
-  in `?cat=`) and `CategorySection` (a titled region).
+  in `?cat=`, and changing it brings the pills back on screen) and
+  `CategorySection` (a titled region).
 - `src/features/Auth/components/Layout/`: Auth page containers —
   `AuthPageLayout` (centered column, or two columns with an `aside` slot),
   `AuthCard`, `AuthHero`, `AuthStatusHero`, `BenefitItem`, `AuthInfoBox`.

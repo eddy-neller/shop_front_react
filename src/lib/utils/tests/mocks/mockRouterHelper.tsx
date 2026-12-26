@@ -61,5 +61,7 @@ vi.mock("react-router", async () => {
     useNavigate: () => navigate,
     useLocation: () => location(),
     useSearchParams: () => useSearchParams(),
+    // Le vrai lit le routeur, absent ici.
+    useNavigationType: () => "PUSH",
   };
 });

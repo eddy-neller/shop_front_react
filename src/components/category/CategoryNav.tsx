@@ -1,4 +1,5 @@
-import { Link } from "react-router";
+import { useEffect, useRef } from "react";
+import { Link, useNavigationType, useSearchParams } from "react-router";
 import { categoryLink } from "@/lib/utils/categoryLink";
 import { cn } from "@/lib/utils";
 
@@ -32,12 +33,30 @@ const pillClassName = (active: boolean) =>
 
 // Catégories racines d'un module (Gallery, Jukebox) en pastilles, précédées
 // d'un retour à l'accueil. Elles passent à la ligne pour rester toutes visibles.
+// Ouverte depuis une tuile du bas de la page, une catégorie s'afficherait
+// au-dessus de l'écran : le bas de la barre, juste avant elle, y revient.
 export default function CategoryNav({
   label,
   allLabel,
   items,
   activeId,
 }: CategoryNavProps) {
+  const endRef = useRef<HTMLDivElement>(null);
+  const categoryId = useSearchParams()[0].get("cat");
+  const previousCategoryIdRef = useRef(categoryId);
+  const navigationType = useNavigationType();
+
+  useEffect(() => {
+    const isSameCategory = previousCategoryIdRef.current === categoryId;
+    previousCategoryIdRef.current = categoryId;
+
+    // Avec Précédent / Suivant (POP), le navigateur rend lui-même la position.
+    if (isSameCategory || navigationType === "POP") return;
+
+    // « nearest » : aucun mouvement quand il est déjà à l'écran.
+    endRef.current?.scrollIntoView?.({ block: "nearest" });
+  }, [categoryId, navigationType]);
+
   return (
     <nav aria-label={label}>
       <ul role="list" className="flex flex-wrap gap-2">
@@ -75,6 +94,14 @@ export default function CategoryNav({
           );
         })}
       </ul>
+      {/* Bas de la barre plutôt que son haut : sur un téléphone, les pastilles
+          du jukebox remplissent l'écran. La marge garde les dernières. Un pixel
+          de haut : Chromium ne défile pas vers un élément sans hauteur. */}
+      <div
+        ref={endRef}
+        aria-hidden="true"
+        className="-mt-px h-px scroll-mt-44"
+      />
     </nav>
   );
 }
