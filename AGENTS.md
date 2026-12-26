@@ -246,6 +246,21 @@ through `VITE_API_URL` / `VITE_STATIC_URL` (directly or via `httpClient` /
   place: put a shared helper in the feature's `utils/` (e.g.
   `features/Shop/utils/quantity.ts`). Context files, shadcn primitives and
   tests are exempt. Vite/Vitest/Tailwind config files are ignored.
+- **Components are pure**: the same props, state and context give the same
+  render. React may run a render several times, interrupt it or start it
+  again, and the React Compiler may skip it. While rendering (hook bodies,
+  `useMemo` and state updaters included), never change an outside variable,
+  write to the DOM or to storage, send a request, show a toast or call
+  `navigate()`.
+  A side effect goes in the event handler that causes it, or in `useEffect`
+  when it synchronizes with an external system. Reading a changing outside
+  value (`localStorage`, `matchMedia`, the clock) is impure too: read it
+  through `useSyncExternalStore`, and draw a random value in the handler, not
+  in the updater (`toggleShuffle` in `useJukeboxPlayer`). `react-hooks` lint
+  catches the direct cases only, not a helper that hides the read. Allowed:
+  adjusting the component's own state under a condition (see "Derive, don't
+  copy into state") and a cache whose answer depends only on its input
+  (`formatPrice`). References: `useTheme`, `useVoteStatus`, `useNow`.
 - **Props are read-only**: `no-param-reassign` (`props: true`) forbids
   reassigning a parameter or writing to its properties, so a component never
   mutates what it receives — the parent produces the new value. Only `config`
