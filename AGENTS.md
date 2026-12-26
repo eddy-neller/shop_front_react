@@ -262,6 +262,18 @@ through `VITE_API_URL` / `VITE_STATIC_URL` (directly or via `httpClient` /
   adjusting the component's own state under a condition (see "Derive, don't
   copy into state") and a cache whose answer depends only on its input
   (`formatPrice`). References: `useTheme`, `useVoteStatus`, `useNow`.
+- **Rules of Hooks**: React matches each Hook to its state by call order, so
+  every render must call the same Hooks in the same order.
+  - Call a Hook at the top level of the component, never in a condition, a
+    loop, a nested function or after an early `return`: the condition goes
+    inside the Hook (`useEffect(() => { if (open) … }, [open])`,
+    `enabled: !!userId` for a query).
+  - Call it only from a component or a custom Hook (`useXxx`), never from a
+    plain function: outside React, read the store (`getSession()`).
+  - Exception: `use()` may be called in a condition or a loop, but still only
+    from a component or a custom Hook, and never in a `try` block.
+  - `react-hooks/rules-of-hooks` and `exhaustive-deps` are errors: fix the
+    code, never disable them.
 - **Props are read-only**: `no-param-reassign` (`props: true`) forbids
   reassigning a parameter or writing to its properties, so a component never
   mutates what it receives — the parent produces the new value. Only `config`
