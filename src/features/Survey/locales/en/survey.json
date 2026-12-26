@@ -37,7 +37,8 @@
   },
   "chart": {
     "aria": "Vote Results Pie Chart",
-    "answerVotes_one": "{{title}}: {{count}} vote",
-    "answerVotes_other": "{{title}}: {{count}} votes"
+    "legend": "Results by answer",
+    "answerVotes_one": "{{count, number}} vote ({{share, number(style: percent)}})",
+    "answerVotes_other": "{{count, number}} votes ({{share, number(style: percent)}})"
   }
 }

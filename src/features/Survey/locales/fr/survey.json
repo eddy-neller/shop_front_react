@@ -37,7 +37,8 @@
   },
   "chart": {
     "aria": "Camembert des résultats du vote",
-    "answerVotes_one": "{{title}} : {{count}} vote",
-    "answerVotes_other": "{{title}} : {{count}} votes"
+    "legend": "Résultats par réponse",
+    "answerVotes_one": "{{count, number}} vote ({{share, number(style: percent)}})",
+    "answerVotes_other": "{{count, number}} votes ({{share, number(style: percent)}})"
   }
 }
