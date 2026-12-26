@@ -91,7 +91,8 @@ npm run build        # tsc -b (project refs) + Vite production build → dist/
 npm run preview      # Serve the dist/ build locally
 npm run lint         # ESLint 10 (flat config)
 npm run test         # Vitest watch mode
-npm run test:ci      # Vitest single run (used by the pre-commit hook)
+npm run test:ci      # Vitest single run, whole suite (run it before pushing)
+npm run test:staged  # Tests related to the staged files (pre-commit hook)
 npm run test:cov     # Coverage HTML report → coverage/
 npm run test-ui      # Vitest UI
 npm run e2e          # Playwright end-to-end suite (needs the back_php stack)
@@ -703,7 +704,12 @@ For password-related logic, **reuse `PASSWORD_REGEX` and constants from
 1. **Refuses commits on `main` / `master`** (use a `feat/*`, `fix/*` or
    `chore/*` branch; `--no-verify` only in emergencies).
 2. Runs `npm run lint`.
-3. Runs `npm run test:ci`, which type-checks first through `pretest:ci`.
+3. Runs `npm run test:staged`, which type-checks first through
+   `pretest:staged`, then runs only the tests related to the staged files. A
+   change to `package.json` or `vitest.config.ts` still runs the whole suite.
+
+The hook does not replace the whole suite: run `npm run test:ci` once before
+pushing (`/livrer` does it).
 
 `main` is protected on GitLab: it only moves through a merge request.
 
@@ -719,7 +725,8 @@ For password-related logic, **reuse `PASSWORD_REGEX` and constants from
   resets `i18n` to `en` before each test, polyfills `scrollTo` /
   `URL.createObjectURL` / `matchMedia`, and trims Testing Library's verbose DOM
   dump. `vi.clearAllMocks()` runs before each test; `cleanup()` after.
-- Reporter: `dot`. Test timeout: **10 s**.
+- Reporter: `dot`. Test timeout: **10 s**. Locally, at most **5 workers**, so
+  that two suites can run at the same time; CI keeps the Vitest default.
 - **Coverage exclusions** (`vitest.config.ts`): `contexts/`, `layouts/`,
   `lib/api/`, `lib/utils/`, `types/`, `components/ui/`, `main.tsx`, `i18n.ts`,
   `features/Auth/utils/authEventListener.ts`. Still test these when behavior is
@@ -1175,7 +1182,7 @@ Same policy as the PHP backend (`back_php/AGENTS.md`).
 
 Commit subjects: follow the Git & Hygiene convention above: imperative, in
 English, ≤ 70 characters, and scoped to one change. The pre-commit hook blocks
-`main`/`master` and runs lint + type-check + tests; bypassing with
+`main`/`master` and runs lint + type-check + related tests; bypassing with
 `--no-verify` is for emergencies only.
 
 PR / MR descriptions should include:

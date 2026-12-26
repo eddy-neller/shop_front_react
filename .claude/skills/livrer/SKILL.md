@@ -62,7 +62,8 @@ Noter ce que l'utilisateur a **déjà indexé** : c'est son découpage, il prime
 
 ## 2. Vérifier
 
-Sur le travail **pas encore committé** (le hook a déjà vérifié chaque commit fait) :
+Toujours, **même si tout est déjà committé** : le hook ne lance que les tests liés aux fichiers
+indexés, la suite complète ne tourne qu'ici.
 
 ```bash
 npm run lint 2>&1 | tail -20
@@ -70,7 +71,7 @@ npm run test:ci 2>&1 | tail -20   # pretest:ci = typecheck
 npx prettier --check <fichiers modifiés .ts .tsx .js .json .css .scss .md>
 ```
 
-- `test:ci` prend environ 30 s : timeout 10 min.
+- `test:ci` prend environ 1 min : timeout 10 min.
 - Prettier : seulement les fichiers de la livraison (`git diff --name-only origin/main...HEAD`
   plus l'arbre de travail). Un fichier déjà non conforme sur `main` n'est pas reformaté en entier :
   le signaler, sans élargir le diff.

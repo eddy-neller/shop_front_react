@@ -17,6 +17,10 @@ export default defineConfig({
     env: { VITE_API_URL: "/api" },
     reporters: ["dot"],
     testTimeout: 10000,
+    // En local, Vitest prendrait presque tous les cœurs : deux suites lancées
+    // en même temps satureraient la machine. Les runners CI, plus petits,
+    // gardent la valeur par défaut.
+    maxWorkers: process.env.CI ? undefined : 5,
     coverage: {
       reporter: ["html"],
       include: ["**/src/**"],

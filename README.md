@@ -144,6 +144,7 @@ L'URL locale est affichée dans le terminal au démarrage, généralement `http:
 - `npm run lint` : exécute ESLint sur le projet.
 - `npm run test` : lance Vitest en mode watch.
 - `npm run test:ci` : lance les tests une seule fois.
+- `npm run test:staged` : lance les tests liés aux fichiers indexés (hook pre-commit).
 - `npm run test:cov` : lance les tests avec couverture.
 - `npm run test-ui` : ouvre l'interface Vitest UI.
 - `npm run prepare` : initialise Husky.

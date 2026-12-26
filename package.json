@@ -15,6 +15,7 @@
     "test:cov": "vitest run --coverage",
     "pretest:ci": "npm run typecheck",
     "test:ci": "vitest run",
+    "pretest:staged": "npm run typecheck",
     "test:staged": "vitest related --run $(git diff --cached --name-only --diff-filter=d)",
     "test-ui": "vitest --ui",
     "e2e": "playwright test",
