@@ -1,9 +1,19 @@
 import { isAxiosError } from "axios";
 import { toast } from "sonner";
 import type { FieldValues, Path, UseFormSetError } from "react-hook-form";
+import i18n from "@/i18n";
 import { getErrorMessage, getViolations } from "@/lib/utils/apiErrorPayload";
 
 export type { Violation } from "@/lib/utils/apiErrorPayload";
+
+// Textes de `common`, chargé au démarrage : ils sont là quelle que soit la page.
+type CommonError =
+  "rateLimit" | "validation" | "forbidden" | "notFound" | "server" | "network";
+
+const showError = (error: CommonError) =>
+  toast.error(i18n.t(`errors.${error}.title`), {
+    description: i18n.t(`errors.${error}.description`),
+  });
 
 /**
  * Centralized error handler for Axios errors
@@ -18,7 +28,7 @@ export const handleAxiosError = <TFieldValues extends FieldValues>(
   // `<unknown>` : sans lui, `response.data` serait typé `any`
   if (!isAxiosError<unknown>(error)) {
     if (showToast) {
-      toast.error(defaultMessage || "Une erreur est survenue");
+      toast.error(defaultMessage || i18n.t("errors.generic"));
     }
     return;
   }
@@ -26,12 +36,7 @@ export const handleAxiosError = <TFieldValues extends FieldValues>(
   const response = error.response;
 
   if (response?.status === 429) {
-    const message = "Trop de requêtes. Veuillez réessayer plus tard.";
-    if (showToast) {
-      toast.error("Limite de requêtes atteinte", {
-        description: message,
-      });
-    }
+    if (showToast) showError("rateLimit");
     return;
   }
 
@@ -49,60 +54,35 @@ export const handleAxiosError = <TFieldValues extends FieldValues>(
       });
     }
 
-    if (showToast) {
-      toast.error("Erreur de validation", {
-        description: "Veuillez vérifier les champs du formulaire.",
-      });
-    }
+    if (showToast) showError("validation");
     return;
   }
 
   if (response?.status === 403) {
-    const message = "Vous n'avez pas la permission d'effectuer cette action.";
-    if (showToast) {
-      toast.error("Accès refusé", {
-        description: message,
-      });
-    }
+    if (showToast) showError("forbidden");
     return;
   }
 
   if (response?.status === 404) {
-    const message = "La ressource demandée n'a pas été trouvée.";
-    if (showToast) {
-      toast.error("Ressource introuvable", {
-        description: message,
-      });
-    }
+    if (showToast) showError("notFound");
     return;
   }
 
   if (response?.status && response.status >= 500) {
-    const message =
-      "Une erreur serveur est survenue. Veuillez réessayer plus tard.";
-    if (showToast) {
-      toast.error("Erreur serveur", {
-        description: message,
-      });
-    }
+    if (showToast) showError("server");
     return;
   }
 
   if (!response) {
-    const message = "Erreur réseau. Veuillez vérifier votre connexion.";
-    if (showToast) {
-      toast.error("Erreur de connexion", {
-        description: message,
-      });
-    }
+    if (showToast) showError("network");
     return;
   }
 
   if (showToast) {
     const errorMessage = getErrorMessage(response.data) || defaultMessage;
 
-    toast.error("Erreur", {
-      description: errorMessage || "Une erreur est survenue.",
+    toast.error(i18n.t("errors.title"), {
+      description: errorMessage || i18n.t("errors.generic"),
     });
   }
 };

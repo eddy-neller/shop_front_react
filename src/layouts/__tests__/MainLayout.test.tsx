@@ -71,8 +71,8 @@ describe("MainLayout", () => {
       const { router } = renderPage("/about");
 
       await waitFor(() =>
-        expect(toast.warning).toHaveBeenCalledWith("Session expirée", {
-          description: "Votre session a expiré. Veuillez vous reconnecter.",
+        expect(toast.warning).toHaveBeenCalledWith("Session expired", {
+          description: "Your session has expired. Please sign in again.",
         })
       );
       expect(signOut).toHaveBeenCalled();
@@ -97,9 +97,8 @@ describe("MainLayout", () => {
 
       dispatchLogout("invalid");
 
-      expect(toast.warning).toHaveBeenCalledWith("Session invalide", {
-        description:
-          "Votre session n'est plus valide. Veuillez vous reconnecter.",
+      expect(toast.warning).toHaveBeenCalledWith("Invalid session", {
+        description: "Your session is no longer valid. Please sign in again.",
       });
       expect(signOut).toHaveBeenCalled();
       await waitFor(() =>

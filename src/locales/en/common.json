@@ -56,5 +56,43 @@
     "message": "An unexpected error occurred. Reload the page: that is often enough, for example if the site has just been updated.",
     "reload": "Reload the page",
     "home": "Back to home"
+  },
+  "errors": {
+    "title": "Error",
+    "generic": "An error occurred.",
+    "rateLimit": {
+      "title": "Request limit reached",
+      "description": "Too many requests. Please try again later."
+    },
+    "validation": {
+      "title": "Validation error",
+      "description": "Please check the form fields."
+    },
+    "forbidden": {
+      "title": "Access denied",
+      "description": "You don't have permission to perform this action."
+    },
+    "notFound": {
+      "title": "Resource not found",
+      "description": "The requested resource was not found."
+    },
+    "server": {
+      "title": "Server error",
+      "description": "A server error occurred. Please try again later."
+    },
+    "network": {
+      "title": "Connection error",
+      "description": "Network error. Please check your connection."
+    }
+  },
+  "session": {
+    "expired": {
+      "title": "Session expired",
+      "description": "Your session has expired. Please sign in again."
+    },
+    "invalid": {
+      "title": "Invalid session",
+      "description": "Your session is no longer valid. Please sign in again."
+    }
   }
 }

@@ -4,6 +4,8 @@ import { toast } from "@/lib/utils/tests/mocks/mockToastHelper";
 
 import { vi } from "vitest";
 
+import i18n from "@/i18n";
+
 import {
   makeAxiosError,
   makeValidationError422,
@@ -38,8 +40,8 @@ describe("handleAxiosError", () => {
         type: "server",
         message: "Too short.",
       });
-      expect(toast.error).toHaveBeenCalledWith("Erreur de validation", {
-        description: "Veuillez vérifier les champs du formulaire.",
+      expect(toast.error).toHaveBeenCalledWith("Validation error", {
+        description: "Please check the form fields.",
       });
     });
 
@@ -52,10 +54,35 @@ describe("handleAxiosError", () => {
       handleAxiosError<FormValues>(error, setError, true, "Fallback");
 
       expect(setError).not.toHaveBeenCalled();
-      expect(toast.error).toHaveBeenCalledWith("Erreur", {
+      expect(toast.error).toHaveBeenCalledWith("Error", {
         description: "Fallback",
       });
     });
+  });
+
+  describe("on a failure shared by every form", () => {
+    it.each([
+      [429, "Request limit reached", "Limite de requêtes atteinte"],
+      [403, "Access denied", "Accès refusé"],
+      [404, "Resource not found", "Ressource introuvable"],
+      [500, "Server error", "Erreur serveur"],
+    ])(
+      "should announce a %i in the language of the site",
+      async (status, english, french) => {
+        const error = makeAxiosError(status, "Refused", {});
+
+        handleAxiosError(error, undefined, true);
+        expect(toast.error).toHaveBeenLastCalledWith(english, {
+          description: expect.any(String),
+        });
+
+        await i18n.changeLanguage("fr");
+        handleAxiosError(error, undefined, true);
+        expect(toast.error).toHaveBeenLastCalledWith(french, {
+          description: expect.any(String),
+        });
+      }
+    );
   });
 
   describe("on other errors", () => {
@@ -67,7 +94,7 @@ describe("handleAxiosError", () => {
         "Fallback"
       );
 
-      expect(toast.error).toHaveBeenCalledWith("Erreur", {
+      expect(toast.error).toHaveBeenCalledWith("Error", {
         description: "Invalid token.",
       });
     });
@@ -84,7 +111,7 @@ describe("handleAxiosError", () => {
         "Fallback"
       );
 
-      expect(toast.error).toHaveBeenCalledWith("Erreur", {
+      expect(toast.error).toHaveBeenCalledWith("Error", {
         description: "This member has already sent you a request.",
       });
     });
@@ -97,7 +124,7 @@ describe("handleAxiosError", () => {
         "Fallback"
       );
 
-      expect(toast.error).toHaveBeenCalledWith("Erreur", {
+      expect(toast.error).toHaveBeenCalledWith("Error", {
         description: "Fallback",
       });
     });

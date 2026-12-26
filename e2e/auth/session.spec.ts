@@ -35,7 +35,7 @@ test.describe("sign in", () => {
       password: "Wrong-pass-1",
     });
 
-    await expect(page.getByText("Identifiants invalides")).toBeVisible();
+    await expect(page.getByText("Invalid credentials")).toBeVisible();
     await expect(page).toHaveURL("/login");
     expect(await storedAuthKeys(page)).toEqual([]);
   });

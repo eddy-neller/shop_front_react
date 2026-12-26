@@ -11,25 +11,18 @@ import {
   surveyKeys,
   userKeys,
 } from "@/lib/utils/queryKeys";
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 import { toast } from "sonner";
 import { signOut } from "@/lib/auth/authSession";
 
 // Fin de session subie : jeton expiré ou refusé par l'API.
-const LOGOUT_MESSAGES: Record<string, { title: string; description: string }> =
-  {
-    expired: {
-      title: "Session expirée",
-      description: "Votre session a expiré. Veuillez vous reconnecter.",
-    },
-    invalid: {
-      title: "Session invalide",
-      description:
-        "Votre session n'est plus valide. Veuillez vous reconnecter.",
-    },
-  };
+// Ses textes sont dans `common` : une session peut finir sur n'importe quelle
+// page, où le namespace `auth` n'est pas forcément chargé.
+const LOGOUT_REASONS = ["expired", "invalid"];
 
 export const useLogout = () => {
+  const { t } = useTranslation("common");
   const queryClient = useQueryClient();
   const navigate = useNavigate();
 
@@ -48,14 +41,15 @@ export const useLogout = () => {
 
       // Raison posée par httpClient ou MainLayout ; une fermeture voulue
       // (bouton de déconnexion) n'en a pas et reste silencieuse.
-      const message = reason ? LOGOUT_MESSAGES[reason] : undefined;
-      if (message) {
-        toast.warning(message.title, { description: message.description });
+      if (reason && LOGOUT_REASONS.includes(reason)) {
+        toast.warning(t(`session.${reason}.title`), {
+          description: t(`session.${reason}.description`),
+        });
       }
 
       navigate("/login", { replace: true });
     },
-    [navigate, queryClient]
+    [navigate, queryClient, t]
   );
 
   const logout = useCallback(() => {

@@ -225,12 +225,9 @@ describe("RegisterActivationEmailResendForm", () => {
       );
 
       await waitFor(() => {
-        expect(toast.error).toHaveBeenCalledWith(
-          "Limite de requêtes atteinte",
-          {
-            description: "Trop de requêtes. Veuillez réessayer plus tard.",
-          }
-        );
+        expect(toast.error).toHaveBeenCalledWith("Request limit reached", {
+          description: "Too many requests. Please try again later.",
+        });
       });
     });
 

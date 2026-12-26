@@ -217,8 +217,8 @@ describe("EditPasswordForm", () => {
 
     await waitFor(() => {
       expect(screen.getByText(/weak password/i)).toBeInTheDocument();
-      expect(toast.error).toHaveBeenCalledWith("Erreur de validation", {
-        description: "Veuillez vérifier les champs du formulaire.",
+      expect(toast.error).toHaveBeenCalledWith("Validation error", {
+        description: "Please check the form fields.",
       });
     });
   });

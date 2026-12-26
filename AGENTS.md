@@ -377,10 +377,12 @@ through `VITE_API_URL` / `VITE_STATIC_URL` (directly or via `httpClient` /
     the other in an unrelated change.
 - **Imports**: always `@/` absolute. Group order in practice: external libs,
   then `@/...`.
-- **Locale of comments and toasts**: French (the project's working language;
-  commit messages and runtime UI strings are bilingual via i18n, but inline
-  comments are predominantly French). Keep comments short and useful; do not add
-  English/French duplicates for self-explanatory code.
+- **Locale of comments**: French (the project's working language). Keep
+  comments short and useful; do not add English/French duplicates for
+  self-explanatory code.
+- **Texts shown to the user**, toasts included, come from i18n in both
+  languages, never from a string in the code. Outside a component, read them
+  with `i18n.t(...)` (`@/i18n`) from `common`, the namespace always loaded.
 - **Test titles** (`describe` / `it` strings): always in **English**. This
   matches the existing suite and keeps CI output readable regardless of locale.
 
@@ -425,8 +427,8 @@ through `VITE_API_URL` / `VITE_STATIC_URL` (directly or via `httpClient` /
 - **`lib/utils/axiosErrorHandler.ts`** — centralized form-error handler. Maps
   **422 violations** onto `react-hook-form` via
   `setError(violation.propertyPath, ...)`, plus toast-friendly messages for
-  403/404/429/5xx/network errors. Canonical `onError` shape:
-  `handleAxiosError(error, setError, true, defaultMessage)`.
+  403/404/429/5xx/network errors (`errors` in `common.json`). Canonical
+  `onError` shape: `handleAxiosError(error, setError, true, defaultMessage)`.
 - **`lib/utils/url.ts`** — `resolveStaticUrl(path)` and `getStaticBaseUrl()`.
 - **`lib/utils/pageParam.ts`** — `readPageParam` / `setPageParam`: the page
   of a list kept in the URL (`?page=2`, 1 by default and then removed). The
@@ -543,7 +545,7 @@ decoded or it has expired. CASL rules derive from that session.
    `MainLayout` listens for the whole life of the app and calls
    `clearAndRedirect(reason)` from `useLogout`, which removes the per-user
    query families, calls `signOut()`, shows a warning toast for `expired`
-   ("Session expirée") or `invalid` ("Session invalide") — silent for any
+   ("Session expired") or `invalid` ("Invalid session") — silent for any
    other reason — then `navigate("/login", { replace: true })`.
    - During use: a 401 (`httpClient`) or the token reaching its `exp` (the
      store's timer, then `MainLayout`'s stale-token check) → toast + redirect.

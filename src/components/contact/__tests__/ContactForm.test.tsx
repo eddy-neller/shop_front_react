@@ -171,8 +171,8 @@ describe("ContactForm", () => {
 
     expect(await screen.findByText(/invalid name/i)).toBeInTheDocument();
     expect(screen.getByText(/invalid subject/i)).toBeInTheDocument();
-    expect(toast.error).toHaveBeenCalledWith("Erreur de validation", {
-      description: "Veuillez vérifier les champs du formulaire.",
+    expect(toast.error).toHaveBeenCalledWith("Validation error", {
+      description: "Please check the form fields.",
     });
   });
 

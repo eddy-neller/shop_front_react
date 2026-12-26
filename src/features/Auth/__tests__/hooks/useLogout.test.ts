@@ -106,13 +106,13 @@ describe("useLogout", () => {
   it.each([
     [
       "expired",
-      "Session expirée",
-      "Votre session a expiré. Veuillez vous reconnecter.",
+      "Session expired",
+      "Your session has expired. Please sign in again.",
     ],
     [
       "invalid",
-      "Session invalide",
-      "Votre session n'est plus valide. Veuillez vous reconnecter.",
+      "Invalid session",
+      "Your session is no longer valid. Please sign in again.",
     ],
   ])(
     "should warn about an %s session, then sign out and redirect",

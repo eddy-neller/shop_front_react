@@ -138,7 +138,7 @@ describe("ResetPasswordRequestForm", () => {
 
     await waitFor(() => {
       expect(toast.error).toHaveBeenCalledWith(
-        "Limite de requêtes atteinte",
+        "Request limit reached",
         expect.objectContaining({ description: expect.any(String) })
       );
     });

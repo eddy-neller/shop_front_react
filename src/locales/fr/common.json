@@ -56,5 +56,43 @@
     "message": "Une erreur inattendue s'est produite. Rechargez la page : cela suffit souvent, par exemple si le site vient d'être mis à jour.",
     "reload": "Recharger la page",
     "home": "Retour à l'accueil"
+  },
+  "errors": {
+    "title": "Erreur",
+    "generic": "Une erreur est survenue.",
+    "rateLimit": {
+      "title": "Limite de requêtes atteinte",
+      "description": "Trop de requêtes. Veuillez réessayer plus tard."
+    },
+    "validation": {
+      "title": "Erreur de validation",
+      "description": "Veuillez vérifier les champs du formulaire."
+    },
+    "forbidden": {
+      "title": "Accès refusé",
+      "description": "Vous n'avez pas la permission d'effectuer cette action."
+    },
+    "notFound": {
+      "title": "Ressource introuvable",
+      "description": "La ressource demandée n'a pas été trouvée."
+    },
+    "server": {
+      "title": "Erreur serveur",
+      "description": "Une erreur serveur est survenue. Veuillez réessayer plus tard."
+    },
+    "network": {
+      "title": "Erreur de connexion",
+      "description": "Erreur réseau. Veuillez vérifier votre connexion."
+    }
+  },
+  "session": {
+    "expired": {
+      "title": "Session expirée",
+      "description": "Votre session a expiré. Veuillez vous reconnecter."
+    },
+    "invalid": {
+      "title": "Session invalide",
+      "description": "Votre session n'est plus valide. Veuillez vous reconnecter."
+    }
   }
 }

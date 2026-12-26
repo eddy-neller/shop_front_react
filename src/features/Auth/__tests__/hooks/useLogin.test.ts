@@ -112,20 +112,16 @@ describe("useLogin", () => {
 
   describe("Login errors", () => {
     it.each([
-      [
-        401,
-        "Identifiants invalides",
-        "Vérifiez votre email et votre mot de passe.",
-      ],
+      [401, "Invalid credentials", "Check your email and password."],
       [
         403,
-        "Compte non activé",
-        "Activez votre compte avec le lien reçu par email avant de vous connecter.",
+        "Account not activated",
+        "Activate your account with the link sent by email before signing in.",
       ],
       [
         423,
-        "Compte verrouillé",
-        "Votre compte est temporairement verrouillé. Réessayez plus tard.",
+        "Account locked",
+        "Your account is temporarily locked. Please try again later.",
       ],
     ])("should explain a %i refusal", async (status, title, description) => {
       mockLogin.mockRejectedValueOnce(
@@ -153,15 +149,12 @@ describe("useLogin", () => {
       });
 
       await waitFor(() => {
-        expect(toast.error).toHaveBeenCalledWith(
-          "Limite de requêtes atteinte",
-          {
-            description: "Trop de requêtes. Veuillez réessayer plus tard.",
-          }
-        );
+        expect(toast.error).toHaveBeenCalledWith("Request limit reached", {
+          description: "Too many requests. Please try again later.",
+        });
       });
       expect(toast.error).not.toHaveBeenCalledWith(
-        "Identifiants invalides",
+        "Invalid credentials",
         expect.anything()
       );
     });
@@ -170,12 +163,12 @@ describe("useLogin", () => {
       [
         "a server error",
         makeAxiosError(500, "Internal Server Error", {}),
-        "Erreur serveur",
+        "Server error",
       ],
       [
         "a network error",
         new AxiosError("Network Error", "ERR_NETWORK"),
-        "Erreur de connexion",
+        "Connection error",
       ],
     ])(
       "should not blame the credentials on %s",
@@ -192,7 +185,7 @@ describe("useLogin", () => {
           expect(toast.error).toHaveBeenCalledWith(title, expect.anything());
         });
         expect(toast.error).not.toHaveBeenCalledWith(
-          "Identifiants invalides",
+          "Invalid credentials",
           expect.anything()
         );
       }
@@ -210,9 +203,8 @@ describe("useLogin", () => {
       });
 
       await waitFor(() => {
-        expect(toast.error).toHaveBeenCalledWith("Connexion impossible", {
-          description:
-            "Une erreur est survenue lors de la création de la session.",
+        expect(toast.error).toHaveBeenCalledWith("Unable to sign in", {
+          description: "An error occurred while creating the session.",
         });
       });
     });
