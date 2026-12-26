@@ -88,6 +88,11 @@ describe("Partner pages", () => {
       expect(incrementPartnerClick).toHaveBeenCalledWith(partner.id)
     );
   });
+  it("should separate the thousands of the click count", async () => {
+    vi.mocked(getPartner).mockResolvedValue({ ...partner, nbClic: 8330 });
+    setup(`/partner/${partner.id}`);
+    expect(await screen.findByText("8,330 clicks")).toBeInTheDocument();
+  });
   it("should show pending status without counting a click", async () => {
     vi.mocked(getPartner).mockResolvedValue({ ...partner, published: false });
     const user = userEvent.setup();
