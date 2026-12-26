@@ -82,8 +82,11 @@ describe("Partner pages", () => {
       expect(document.title).toBe(`E.N Develop - Partners - ${partner.title}`)
     );
     expect(screen.getByText(partner.description)).toBeInTheDocument();
-    expect(screen.getByText(partner.url)).toBeInTheDocument();
-    await user.click(screen.getByRole("link", { name: "Visit the website" }));
+    // L'adresse n'est pas affichée : le bouton y mène.
+    expect(screen.queryByText(partner.url)).not.toBeInTheDocument();
+    const visit = screen.getByRole("link", { name: "Visit the website" });
+    expect(visit).toHaveAttribute("href", partner.url);
+    await user.click(visit);
     await waitFor(() =>
       expect(incrementPartnerClick).toHaveBeenCalledWith(partner.id)
     );
