@@ -29,11 +29,13 @@ describe("MainLayout", () => {
     ).toHaveAttribute("href", "/");
   });
 
-  it("should translate the breadcrumb home link", async () => {
+  it("should translate the breadcrumb name and its home link", async () => {
     await i18n.changeLanguage("fr");
     renderPage("/about");
 
-    const breadcrumb = await findBreadcrumb();
+    const breadcrumb = await screen.findByRole("navigation", {
+      name: "Fil d'Ariane",
+    });
     expect(
       await within(breadcrumb).findByRole("link", { name: "Accueil" })
     ).toHaveAttribute("href", "/");

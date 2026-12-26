@@ -46,6 +46,7 @@
     "actions": "Actions"
   },
   "breadcrumb": {
+    "label": "Fil d'Ariane",
     "home": "Accueil"
   },
   "routeError": {

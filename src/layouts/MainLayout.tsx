@@ -87,7 +87,10 @@ function MainLayout() {
             {isHomePage ? (
               <Hero />
             ) : (
-              <Breadcrumb className="container mx-auto px-4 py-3">
+              <Breadcrumb
+                aria-label={t("breadcrumb.label")}
+                className="container mx-auto px-4 py-3"
+              >
                 <BreadcrumbList>
                   <BreadcrumbItem>
                     <BreadcrumbLink asChild>

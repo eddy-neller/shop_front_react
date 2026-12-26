@@ -46,6 +46,7 @@
     "actions": "Actions"
   },
   "breadcrumb": {
+    "label": "Breadcrumb",
     "home": "Home"
   },
   "routeError": {
