@@ -41,8 +41,8 @@
     "noImage": "Aucune image disponible",
     "pending": "En attente de validation",
     "created": "Ajouté le {{date}}",
-    "clicks_one": "{{count}} clic",
-    "clicks_other": "{{count}} clics",
+    "clicks_one": "{{count, number}} clic",
+    "clicks_other": "{{count, number}} clics",
     "visit": "Visiter le site"
   },
   "toast": {
