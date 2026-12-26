@@ -4,6 +4,9 @@ import { vi } from "vitest";
 import i18n from "@/i18n";
 import UserErrorCard from "@/features/User/components/UserErrorCard";
 import { renderComponentQuery } from "@/lib/utils/tests/renderComponent";
+import { reloadPage } from "@/lib/utils/reloadPage";
+
+vi.mock("@/lib/utils/reloadPage", () => ({ reloadPage: vi.fn() }));
 
 describe("UserErrorCard", () => {
   const setup = () => {
@@ -26,26 +29,11 @@ describe("UserErrorCard", () => {
   });
 
   it("reloads the page when the retry button is clicked", async () => {
-    const reload = vi.fn();
-    const windowMock: unknown = Object.create(window, {
-      location: {
-        value: {
-          ...window.location,
-          reload,
-        },
-      },
-    });
+    const user = userEvent.setup();
+    setup();
 
-    vi.stubGlobal("window", windowMock);
+    await user.click(screen.getByRole("button", { name: /try again/i }));
 
-    try {
-      setup();
-
-      await userEvent.click(screen.getByRole("button", { name: /try again/i }));
-
-      expect(reload).toHaveBeenCalledTimes(1);
-    } finally {
-      vi.unstubAllGlobals();
-    }
+    expect(reloadPage).toHaveBeenCalledOnce();
   });
 });

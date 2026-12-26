@@ -6,6 +6,7 @@ import { Home, RotateCw, TriangleAlert } from "lucide-react";
 import StatusPage from "@/components/layout/StatusPage";
 import { Button } from "@/components/ui/button";
 import { useBreadcrumb } from "@/contexts/BreadcrumbContext";
+import { reloadPage } from "@/lib/utils/reloadPage";
 
 // Prend la place d'une page qui plante, ou dont le fichier JS ne se charge pas
 // (site redéployé entre-temps, réseau coupé). Ses textes sont dans `common`,
@@ -38,11 +39,7 @@ export default function RouteErrorPage() {
         subtitle={title}
         actions={
           <>
-            <Button
-              className="w-full"
-              size="lg"
-              onClick={() => window.location.reload()}
-            >
+            <Button className="w-full" size="lg" onClick={reloadPage}>
               <RotateCw className="mr-2 h-4 w-4" aria-hidden="true" />
               {t("routeError.reload")}
             </Button>

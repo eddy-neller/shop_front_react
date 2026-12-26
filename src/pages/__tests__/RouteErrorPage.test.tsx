@@ -3,6 +3,9 @@ import userEvent from "@testing-library/user-event";
 import { vi } from "vitest";
 import i18n from "@/i18n";
 import { renderPage } from "@/lib/utils/tests/renderPage";
+import { reloadPage } from "@/lib/utils/reloadPage";
+
+vi.mock("@/lib/utils/reloadPage", () => ({ reloadPage: vi.fn() }));
 
 const { broken } = vi.hoisted(() => ({
   broken: { page: false, layout: false },
@@ -42,7 +45,6 @@ describe("RouteErrorPage", () => {
 
   afterEach(() => {
     vi.unstubAllEnvs();
-    vi.unstubAllGlobals();
     vi.restoreAllMocks();
   });
 
@@ -108,8 +110,6 @@ describe("RouteErrorPage", () => {
 
   it("should reload the page on demand", async () => {
     const user = userEvent.setup();
-    const reload = vi.fn();
-    vi.stubGlobal("location", { ...window.location, reload });
     broken.page = true;
     renderPage("/about");
 
@@ -117,7 +117,7 @@ describe("RouteErrorPage", () => {
       await screen.findByRole("button", { name: /reload the page/i })
     );
 
-    expect(reload).toHaveBeenCalledOnce();
+    expect(reloadPage).toHaveBeenCalledOnce();
   });
 
   it("should handle a page whose file cannot be loaded", async () => {

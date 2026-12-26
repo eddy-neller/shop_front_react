@@ -2,6 +2,7 @@ import { AlertCircle } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { reloadPage } from "@/lib/utils/reloadPage";
 
 // Carte seule : la page qui l'affiche choisit son emplacement (PageShell…).
 export default function UserErrorCard() {
@@ -17,7 +18,7 @@ export default function UserErrorCard() {
       </CardHeader>
       <CardContent className="space-y-4">
         <p className="text-muted-foreground">{t("errorCard.description")}</p>
-        <Button onClick={() => window.location.reload()} variant="outline">
+        <Button onClick={reloadPage} variant="outline">
           {t("errorCard.retry")}
         </Button>
       </CardContent>
