@@ -31,7 +31,8 @@ const LoadingButton = ({
     >
       {isBusy ? (
         <>
-          <Spinner className="mr-2" />
+          {/* Décoratif : `aria-busy` et le libellé disent déjà l'attente. */}
+          <Spinner role="presentation" aria-hidden="true" className="mr-2" />
           {busyLabel ?? label}
         </>
       ) : (
