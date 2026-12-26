@@ -74,7 +74,6 @@ describe("PartnerAddForm", () => {
       within(dialog).getByRole("heading", { level: 3, name: partner.title })
     ).toBeInTheDocument();
     expect(within(dialog).getByText(partner.description)).toBeInTheDocument();
-    expect(within(dialog).getByText(partner.url)).toBeInTheDocument();
     expect(within(dialog).getByText("0 clicks")).toBeInTheDocument();
     expect(
       within(dialog).getByRole("img", { name: partner.title })

@@ -245,7 +245,6 @@ export default function PartnerAddForm({ userAccountId }: PartnerAddFormProps) {
                 headingLevel="h3"
                 partner={{
                   title: values.title?.trim() ?? "",
-                  url: values.url?.trim() ?? "",
                   description: previewDescription ?? "",
                   imageUrl: preview.imageUrl,
                   createdAt: preview.date,
