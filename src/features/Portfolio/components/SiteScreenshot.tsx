@@ -23,7 +23,10 @@ export default function SiteScreenshot({
   const { t } = useTranslation("portfolio");
   const src = resolveStaticUrl(imageUrl ?? undefined);
   const frame = cn(
-    "aspect-4/3 w-full overflow-hidden rounded-md border bg-muted",
+    "w-full overflow-hidden rounded-md border bg-muted",
+    // Sans capture, la fiche n'a rien à aligner : un bandeau bas suffit, pour
+    // ne pas repousser le texte hors de l'écran.
+    whole ? "py-8" : "aspect-4/3",
     className
   );
 

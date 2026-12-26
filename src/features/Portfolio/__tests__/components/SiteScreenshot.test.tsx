@@ -22,4 +22,21 @@ describe("SiteScreenshot", () => {
     expect(screen.queryByRole("img")).not.toBeInTheDocument();
     expect(screen.getByText("No screenshot")).toBeInTheDocument();
   });
+
+  // jsdom ne calcule pas la mise en page : on lit la classe du cadre.
+  it("should keep the 4/3 frame of the grid without a screenshot", () => {
+    renderComponentQuery(<SiteScreenshot imageUrl={null} alt="" />);
+
+    expect(screen.getByText("No screenshot").parentElement).toHaveClass(
+      "aspect-4/3"
+    );
+  });
+
+  it("should reduce the frame to a band on the site page without a screenshot", () => {
+    renderComponentQuery(<SiteScreenshot imageUrl={null} alt="" whole />);
+
+    expect(screen.getByText("No screenshot").parentElement).not.toHaveClass(
+      "aspect-4/3"
+    );
+  });
 });
