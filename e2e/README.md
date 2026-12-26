@@ -41,6 +41,7 @@ tourne déjà.
 | `auth.setup.ts`        | projet `setup` : vérifie la pile, enregistre une session par rôle |
 | `auth/*.spec.ts`       | les scénarios d'authentification                                  |
 | `layout/*.spec.ts`     | largeur du header, position du footer                             |
+| `survey/*.spec.ts`     | le vote suivi d'un onglet à l'autre (vote simulé, rien en base)   |
 
 Les sessions du setup sont dans `e2e/.auth/` (ignoré par git) et réutilisées
 tant que le jeton vaut encore 5 minutes.
